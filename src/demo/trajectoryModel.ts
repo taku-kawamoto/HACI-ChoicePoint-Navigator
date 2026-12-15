@@ -53,17 +53,18 @@ function materializeEvidence(context: ComparisonContext, role: ScenarioRole, pro
     for (const [index, score] of profile[axis].entries()) {
       if (score === null) continue;
       const item = referenceFrame.axes[axis][index];
-      const official = (axis === 'Z' && score >= 3) ||
-        (axis === 'X' && context.stage === 'organizational-after');
+      const isConfirmedResource = axis === 'Z' && score >= 3;
+      const isOrganizationProposal = context.stage === 'organizational-after' && (axis === 'X' || axis === 'Z');
+      const confirmedByOrganization = isConfirmedResource || isOrganizationProposal;
       const kind = context.valueKind === 'conditional' ? 'conditional-hypothesis' :
-        axis === 'Z' && score >= 3 ? 'resource' : context.valueKind === 'observed' ? 'self-report'
-        : official ? 'org-proposal' : 'person-goal';
+        isConfirmedResource ? 'resource' : context.valueKind === 'observed' ? 'self-report'
+        : isOrganizationProposal ? 'org-proposal' : 'person-goal';
       const stage = item.anchorsJa[score];
       const detail = context.stage === 'before' ? '初回の架空振り返り' : scenarios[role].title.ja;
       const wording = kind === 'conditional-hypothesis' ? `必要な条件が維持される場合に試す段階：${stage}。` : kind === 'resource'
         ? `部署責任者が対象枠・責任者を確認。記録した段階：${stage}。`
         : context.valueKind === 'observed' ? `本人の記録で確認した段階：${stage}。`
-        : official ? `部署がマイルストーン案に指定した段階：${stage}。`
+        : isOrganizationProposal ? `部署がマイルストーン案に指定した段階：${stage}。`
         : `本人がマイルストーン案で希望した段階：${stage}。`;
       const text = `${detail}。項目「${item.labelJa}」。${wording}`;
       const id = `${role}-${context.stage}-${item.itemId}`;
@@ -71,7 +72,7 @@ function materializeEvidence(context: ComparisonContext, role: ScenarioRole, pro
       evidence.push({
         ...binding, sourceId: id, start: [...text].length - [...wording].length, end: [...text].length,
         sourceText: text, span: wording, kind, polarity: context.valueKind === 'conditional' ? 'conditional' : 'affirmative', tense: context.valueKind === 'observed' ? 'past' : 'future',
-        actor: official ? 'organization' : 'self', reviewerRole: official ? 'authorized-org' : 'person',
+        actor: confirmedByOrganization ? 'organization' : 'self', reviewerRole: confirmedByOrganization ? 'authorized-org' : 'person',
         review: 'confirmed', origin: 'synthetic-demo', dataClass: 'development-plan', asOf: context.asOf, caseId, provenanceIds: [],
       });
       assessments.push({

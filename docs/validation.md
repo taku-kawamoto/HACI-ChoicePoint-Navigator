@@ -1,8 +1,27 @@
 # Validation
 
-## Acceptance results
+## v0.4 acceptance results
 
-The local verification environment used Node.js 24, TypeScript 5.9, Vitest 5 and Chrome on macOS. The public CI runs the dependency lock, tests, build and Chromium against the built bundle. The original research fixtures were evaluated locally from the private working copy.
+The public GitHub Actions workflow installs from the lockfile, runs the public tests, builds the app and runs Chromium against that build. The separate local run evaluates the original research fixtures from the authorized private working copy. The local verification environment used Node.js 24, TypeScript 5.9, Vitest 5 and Chrome on macOS.
+
+| Verification of the audited commit `1c4d6e1` | Result |
+| --- | --- |
+| [Public GitHub Actions run](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/runs/49475387017) | 83 passing unit and domain tests, three private-fixture skips, 20 passing browser tests, successful build and Pages deployment |
+| [Local run with authorized research fixtures](acceptance-report.md#reproduction-and-results) | 97 passing tests, including 12 archived numerical cases and 34 corrected original-sentence cases |
+| [AT-10 human comprehension](acceptance-report.md#acceptance-coverage) | Not run. A human first-time visitor session is still pending. |
+
+### Local verification after the audit fix
+
+| Command | Verified result |
+| --- | --- |
+| `npm test` (public configuration) | 86 passed and three private-fixture cases skipped |
+| `HACI_RESEARCH_ROOT=<authorized-working-research-dir> npm test` | 100 passed, including the 12 archived numerical cases and verification of the 34 corrected original sentences |
+| `npm run build` | TypeScript and Vite production build succeeded |
+| `npm run test:e2e` | All 20 browser tests passed against the corrected production build |
+
+Deployment runs for the follow-up and subsequent commits are listed in the [GitHub Pages workflow](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/workflows/pages.yml).
+
+### Test coverage
 
 | Coverage | Verification |
 | --- | --- |
@@ -12,12 +31,27 @@ The local verification environment used Node.js 24, TypeScript 5.9, Vitest 5 and
 | T17 | 34 source sentences checked via the mock adapter against corrected expectations, plus independent public fixtures and browser tests for editing and explicit confirmation |
 | T18 | Invalid or incomplete coordinates suppressed, with a 3×5 ordinal fallback tested in the domain layer and in Chromium with WebGL disabled |
 | Archived hand calculations | 12/12 verified against the original expected values in TypeScript: 10 axis cases and 2 GAS cases. M3 is covered independently by T09–T13. |
+| AT-01–AT-05, AT-07–AT-09 | Japanese and English entry, both modes, guided playback and recovery, state separation, evidence and approval, 390 px layout, keyboard, reduced motion, WebGL fallback, subpath assets, and existing regressions |
+| AT-06 | Role-scoped consent, withdrawal, selection and purpose checks, and actual JSON/Markdown downloads in hands-on mode |
+| AT-10 | Human first-time visitor comprehension. Automated browser checks cover whether the controls and expected states work. |
 
 In the archived replay, CASE-07 exercises the historical positive-weight-only guard. The current domain's nonnegative-weight policy is tested independently with a nonzero total. The numerical GAS outputs 54.0161 and 37.9517 are research checks. The visualization does not use GAS.
 
 The private annotated material preserves all 34 original sentences, with full SHA-256 bindings, Unicode code-point ranges and axis-specific evidence authority. Its comparison with the deterministic mock establishes fixture agreement. General-purpose NLP accuracy was outside the test.
 
-Reproduce the public checks with `npm ci`, `npm test`, `npm run build`, and `npm run test:e2e` after installing the Playwright Chromium build. Where the authorized research working copy is available, set `HACI_RESEARCH_ROOT` to its research directory to include the archived arithmetic cases and original-sentence checks. The public run reports 73 passed tests and three skipped placeholders across two private suites.
+Reproduce the public checks with `npm ci`, `npm test`, `npm run build`, and `npm run test:e2e` after installing the Playwright Chromium build. Where the authorized research working copy is available, set `HACI_RESEARCH_ROOT` to its research directory to include the archived arithmetic cases and original-sentence checks. The public workflow omits the private inputs, so the three private-fixture test cases are reported as skips.
+
+## Audit follow-up: Organizational After evidence
+
+Before the fix, the new regression tests reproduced the missing first Z item in HRBP and organizational development. With the fix, Organizational After attributes planned Z stages below 3 to a department proposal with an authorized organization reviewer.
+
+| Profession | Expected and verified Z stages | Z coverage |
+| --- | --- | --- |
+| Occupational health nurse | 3, 3, 3 | 3/3 |
+| HR business partner | 2, 3, 4 | 3/3 |
+| Organizational development | 2, 3, 4 | 3/3 |
+
+Y still requires the worker's own confirmation. Z stages from 3 onward still require resource evidence verified by an authorized organization reviewer. All axes must have 100% eligible coverage for a 3D coordinate.
 
 ## Source and licensing review
 
