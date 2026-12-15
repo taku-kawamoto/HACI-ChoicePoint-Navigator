@@ -1,0 +1,183 @@
+.haci-trajectory {
+  --trajectory-panel: #0c1725;
+  --trajectory-border: #2a4055;
+  --trajectory-text: #e0edf7;
+  --trajectory-muted: #9db4c8;
+  --trajectory-x: #68e5da;
+  --trajectory-y: #c3aeff;
+  --trajectory-z: #ffc485;
+  min-width: 0;
+  border: 1px solid var(--trajectory-border);
+  border-radius: 14px;
+  background: var(--trajectory-panel);
+  color: var(--trajectory-text);
+  color-scheme: dark;
+}
+.haci-trajectory__header,
+.haci-trajectory__footer {
+  padding: 12px 14px;
+}
+.haci-trajectory__header {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.haci-trajectory__header h2 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: .015em;
+}
+.haci-trajectory__header p,
+.haci-trajectory__help {
+  margin: 2px 0 0;
+  color: var(--trajectory-muted);
+  font-size: .78rem;
+}
+.haci-trajectory__toolbar,
+.haci-trajectory__axes,
+.haci-trajectory__kinds,
+.haci-trajectory__select {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.haci-trajectory__toolbar {
+  gap: 4px;
+}
+.haci-trajectory__toolbar button,
+.haci-trajectory__select select {
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--trajectory-border);
+  border-radius: 7px;
+  background: #122235;
+  color: var(--trajectory-text);
+  font: inherit;
+  font-size: .79rem;
+}
+.haci-trajectory__toolbar button:hover {
+  border-color: var(--trajectory-x);
+}
+.haci-trajectory :focus-visible {
+  outline: 2px solid var(--trajectory-x);
+  outline-offset: 2px;
+}
+.haci-trajectory__viewport {
+  position: relative;
+  height: clamp(290px, 43vh, 520px);
+  overflow: hidden;
+  border-block: 1px solid var(--trajectory-border);
+  background:
+    radial-gradient(ellipse at 52% 68%, #142a3c 0%, #101f30 46%, #0a1421 84%),
+    #0a1421;
+  isolation: isolate;
+}
+.haci-trajectory__viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.haci-trajectory__viewport canvas:active {
+  cursor: grabbing;
+}
+.haci-trajectory__axis,
+.haci-trajectory__hit {
+  position: absolute;
+  visibility: hidden;
+  transform: translate(-50%, -50%);
+}
+.haci-trajectory__axis {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #0c1725d9;
+  font: 700 .78rem/1.35 system-ui, sans-serif;
+  pointer-events: none;
+}
+.haci-trajectory__axis--x,
+.haci-trajectory__key--x { color: var(--trajectory-x); }
+.haci-trajectory__axis--y,
+.haci-trajectory__key--y { color: var(--trajectory-y); }
+.haci-trajectory__axis--z,
+.haci-trajectory__key--z { color: var(--trajectory-z); }
+.haci-trajectory__hit {
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.haci-trajectory__hit[aria-pressed="true"] { z-index: 2; background: transparent; border-color: #a8dceb; }
+.haci-trajectory__hit:hover { border-color: #e6fcff; }
+.haci-trajectory__notice {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 12px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 6px 9px;
+  transform: translateX(-50%);
+  border: 1px solid var(--trajectory-border);
+  border-radius: 6px;
+  background: var(--trajectory-panel);
+  color: var(--trajectory-text);
+  font-size: .8rem;
+}
+.haci-trajectory__footer {
+  display: grid;
+  gap: 8px;
+}
+.haci-trajectory__axes,
+.haci-trajectory__kinds,
+.haci-trajectory__select {
+  font-size: .79rem;
+}
+.haci-trajectory__kinds span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--trajectory-muted);
+}
+.haci-trajectory__kinds i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--trajectory-text);
+}
+.haci-trajectory__kinds .haci-trajectory__kind--observed { border-radius: 50%; }
+.haci-trajectory__kinds .haci-trajectory__kind--planned { border-radius: 50%; }
+.haci-trajectory__kinds .haci-trajectory__kind--negotiated { transform: rotate(45deg) scale(.81); }
+.haci-trajectory__kinds .haci-trajectory__kind--conditional {
+  border: 1px solid var(--trajectory-text);
+  border-radius: 50%;
+  background: transparent;
+}
+.haci-trajectory__select select { max-width: 100%; }
+.haci-trajectory--expanded,
+.haci-trajectory:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+}
+.haci-trajectory--expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+.haci-trajectory--expanded .haci-trajectory__viewport,
+.haci-trajectory:fullscreen .haci-trajectory__viewport {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 190px;
+}
+.haci-trajectory[hidden] { display: none; }
