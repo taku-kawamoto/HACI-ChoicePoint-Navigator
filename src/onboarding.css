@@ -171,6 +171,7 @@
   .tour-panel { padding: 13px; border-radius: 11px; }
   .tour-panel > * + * { margin-top: 9px; }
   .tour-panel h2 { font-size: 1.02rem; }
+  .tour-pictures { grid-template-columns: minmax(0, 1fr); }
   .tutorial-purpose p, .tutorial-operation p { font-size: .84rem; }
   .tutorial-before-after { font-size: .8rem; }
   .tutorial-overview-scrim { padding: 10px; }
