@@ -47,12 +47,13 @@ async function capture(page, scope) {
   const locator = target(page, scope);
   await expect(locator).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  return locator.screenshot({ type: 'png', animations: 'disabled', caret: 'hide', scale: 'css' });
+  const buffer = await locator.screenshot({ type: 'png', animations: 'disabled', caret: 'hide', scale: 'css' });
+  return { buffer, capturedAt: new Date().toISOString() };
 }
 
-function imageRecord(buffer, path, alt) {
+function imageRecord({ buffer, capturedAt }, path, alt) {
   return {
-    path, alt,
+    path, alt, capturedAt,
     width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20),
     sha256: createHash('sha256').update(buffer).digest('hex'),
   };
@@ -65,6 +66,9 @@ async function captureLocale(browser, lang, source) {
     const langLabel = lang === 'ja' ? '日本語' : 'English';
     const modeLabel = lang === 'ja' ? 'ハンズオンで操作する' : 'Try it yourself';
     await page.getByTestId('language-selection').getByRole('button', { name: langLabel, exact: true }).click();
+    await expect(page.locator('[data-stage="why-how-what"]')).toBeVisible();
+    await page.getByTestId('why-start-case').click();
+    await expect(page.locator('[data-stage="case-intro"]')).toBeVisible();
     await page.getByTestId('mode-selection').getByRole('button', { name: modeLabel }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
 
@@ -78,17 +82,18 @@ async function captureLocale(browser, lang, source) {
       for (const operation of step.after) await execute(page, operation, lang);
       for (const condition of step.expect) await verify(page, condition, lang);
       const after = await capture(page, step.captureTarget);
-      if (before.equals(after)) throw new Error(`No visible change for ${lang}/${step.id}`);
+      if (before.buffer.equals(after.buffer)) throw new Error(`No visible change for ${lang}/${step.id}`);
       const beforePath = `comparisons/${lang}/${step.id}-before.png`;
       const afterPath = `comparisons/${lang}/${step.id}-after.png`;
       captures.push({
         entry: {
           id: step.id, step: step.section, locale: lang, source, caseId: 'development-demo-01',
+          mode: 'hands-on', captureTarget: step.captureTarget, actionId: step.operation.target,
           operation: step.what[lang], expectation: step.result[lang], viewport,
           before: imageRecord(before, beforePath, step.beforeAlt[lang]),
           after: imageRecord(after, afterPath, step.afterAlt[lang]),
         },
-        before, after,
+        before: before.buffer, after: after.buffer,
       });
       console.log(`Captured ${lang}/${step.id}`);
     }
@@ -108,6 +113,7 @@ async function run() {
     const response = await fetch(url.href);
     if (!response.ok) throw new Error(`Capture build unavailable at ${url.href}: ${response.status}`);
     const html = await response.text();
+    const shellSha256 = createHash('sha256').update(html).digest('hex');
     const entryPath = html.match(/<script\b[^>]*\bsrc="([^"]+\.js)"/u)?.[1];
     if (!entryPath) throw new Error('Use a Vite production build for capture (npm run build).');
     const entryResponse = await fetch(new URL(entryPath, url));
@@ -126,10 +132,11 @@ async function run() {
         await writeFile(resolve('public', item.entry.after.path), item.after);
       }
       await writeFile(resolve(output, 'manifest.json'), JSON.stringify({
-        application: 'HACI Choice Point Navigator v0.4',
+        application: 'HACI Choice Point Navigator v0.5',
         browser: `Chromium ${browser.version()}`,
-        method: 'Playwright operations followed by PNG screenshots of the same rendered panel',
+        method: 'Playwright operated the production build through the language, Golden Circle, case introduction and hands-on screens, then recorded PNG screenshots of the same rendered panel for each comparison.',
         source,
+        shellSha256,
         entries: captures.map(capture => capture.entry),
       }, null, 2) + '\n');
     } finally {

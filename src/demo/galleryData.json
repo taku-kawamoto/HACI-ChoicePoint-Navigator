@@ -1,0 +1,4014 @@
+{
+  "edition": "why-explanations-v0.5",
+  "sourceReviewDate": "2026-12-15",
+  "searchRecordCount": 74,
+  "categories": [
+    {
+      "id": "post-interview",
+      "title": {
+        "ja": "面談後の任意支援への接続",
+        "en": "Optional support after an interview"
+      }
+    },
+    {
+      "id": "work-design",
+      "title": {
+        "ja": "職場環境と仕事の再設計",
+        "en": "Workplace conditions and job design"
+      }
+    },
+    {
+      "id": "learning-access",
+      "title": {
+        "ja": "学習・支援資源への接続",
+        "en": "Access to learning and support"
+      }
+    },
+    {
+      "id": "career-exploration",
+      "title": {
+        "ja": "キャリア探索と仕事の工夫",
+        "en": "Career exploration and job crafting"
+      }
+    },
+    {
+      "id": "workplace-adjustments",
+      "title": {
+        "ja": "復職・働き続けるための配慮",
+        "en": "Return to work and ongoing adjustments"
+      }
+    },
+    {
+      "id": "time-constraints",
+      "title": {
+        "ja": "労働時間・生活上の制約",
+        "en": "Working time and life constraints"
+      }
+    }
+  ],
+  "sources": {
+    "S01": {
+      "title": "Work-focused cognitive–behavioural therapy and individual job support to increase work participation in common mental disorders: a randomised controlled multicentre trial",
+      "year": 2015,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26251065/"
+    },
+    "S02": {
+      "title": "Randomised controlled trial of integrated care to reduce disability from chronic low back pain in working and private life",
+      "year": 2010,
+      "url": "https://www.bmj.com/content/340/bmj.c1035"
+    },
+    "S03": {
+      "title": "Effects of resource-building group intervention on career management and mental health in work organizations: randomized controlled field trial",
+      "year": 2012,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21942405/"
+    },
+    "S04": {
+      "title": "Effect on Mental Health of a Participatory Intervention to Improve Psychosocial Work Environment: A Cluster Randomized Controlled Trial among Nurses",
+      "year": 2013,
+      "url": "https://www.jstage.jst.go.jp/article/joh/55/3/55_12-0228-OA/_html/-char/en"
+    },
+    "S05": {
+      "title": "Effects of a Job Crafting Intervention Program on Work Engagement Among Japanese Employees: A Randomized Controlled Trial",
+      "year": 2020,
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.00235/full",
+      "correctionUrl": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1153979/full"
+    },
+    "S06": {
+      "title": "Prevention of recurrent sickness absence in workers with common mental disorders: results of a cluster-randomised controlled trial",
+      "year": 2014,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24158311/"
+    },
+    "S07": {
+      "title": "Changing Work and Work-Family Conflict: Evidence from the Work, Family, and Health Network",
+      "year": 2014,
+      "url": "https://journals.sagepub.com/doi/10.1177/0003122414531435"
+    },
+    "S08": {
+      "title": "The impact of reduced worktime on sleep and perceived stress – a group randomized intervention study using diary data",
+      "year": 2017,
+      "url": "https://www.sjweh.fi/article/3610"
+    },
+    "S09": {
+      "title": "Enhancing late-career management among aging employees – A randomized controlled trial",
+      "year": 2019,
+      "url": "https://www.sciencedirect.com/science/article/pii/S0001879119300910"
+    },
+    "S10": {
+      "title": "The job crafting intervention: Effects on job resources, self-efficacy, and affective well-being",
+      "year": 2015,
+      "url": "https://doi.org/10.1111/joop.12128"
+    },
+    "B01": {
+      "title": "The Stress Check Program: a new national policy for monitoring and screening psychosocial stress in the workplace in Japan",
+      "year": 2016,
+      "url": "https://www.jstage.jst.go.jp/article/joh/58/1/58_15-0001-ER/_html/-char/en"
+    },
+    "B02": {
+      "title": "A Japanese Stress Check Program screening tool predicts employee long-term sickness absence: a prospective study",
+      "year": 2018,
+      "url": "https://www.jstage.jst.go.jp/article/joh/60/1/60_17-0161-OA/_html/-char/en"
+    },
+    "B03": {
+      "title": "Effect of the National Stress Check Program on mental health among workers in Japan: A 1-year retrospective cohort study",
+      "year": 2018,
+      "url": "https://www.jstage.jst.go.jp/article/joh/60/4/60_2017-0314-OA/_html/-char/en"
+    },
+    "B04": {
+      "title": "Workplace mental health screening: a systematic review and meta-analysis",
+      "year": 2023,
+      "url": "https://oem.bmj.com/content/80/8/469.full"
+    },
+    "B05": {
+      "title": "Factors influencing collaboration between occupational health nurses and human resources personnel in supporting the return to work of employees with mental health problems: a cross-sectional study",
+      "year": 2026,
+      "url": "https://academic.oup.com/joh/article/68/1/uiag039/8738468"
+    },
+    "B06": {
+      "title": "Workers’ experiences of improvements in the work environment and mental health problems: a web-based 1-year prospective study of Japanese employees",
+      "year": 2024,
+      "url": "https://www.jstage.jst.go.jp/article/joh/66/1/66_uiae054/_pdf/-char/en"
+    },
+    "B07": {
+      "title": "Effects of participatory organizational interventions on mental health and work performance: a systematic review and meta-analysis",
+      "year": 2026,
+      "url": "https://academic.oup.com/joh/article/68/1/uiag024/8659742"
+    },
+    "B08": {
+      "title": "Middle-Range Theory of Occupational Stress in Health Professionals",
+      "year": 2024,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10924540/"
+    },
+    "B09": {
+      "title": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+      "year": 2024,
+      "url": "https://www.nature.com/articles/s41562-024-02024-1"
+    },
+    "B10": {
+      "title": "Competencies required for occupational health nurses: a scoping review",
+      "year": 2026,
+      "url": "https://www.jstage.jst.go.jp/article/joh/68/1/68_uiag023/_pdf/-char/en"
+    },
+    "B11": {
+      "title": "Predicting mental health–related sick leave using stress check data: development and validation of a workplace risk model",
+      "year": 2026,
+      "url": "https://www.jstage.jst.go.jp/article/joh/68/1/68_uiag011/_pdf/-char/en"
+    },
+    "T01": {
+      "title": "Neuman Systems Model: PowerPoint Overview (revised June 2025)",
+      "year": 2025,
+      "url": "https://www.neumansystemsmodel.org/nsm-powerpoint"
+    },
+    "A01": {
+      "title": "Web-based decision aid tool for disclosure of a mental health condition in the workplace: a randomised controlled trial",
+      "year": 2019,
+      "url": "https://oem.bmj.com/content/76/9/595.full"
+    },
+    "A02": {
+      "title": "The effectiveness of bedside handovers: A multilevel, longitudinal study of effects on nurses and patients",
+      "year": 2019,
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jan.13954"
+    },
+    "A03": {
+      "title": "Effects of a Smartphone-Based Positive Reflection Diary on Work Engagement Among Japanese Workers: Randomized Controlled Trial",
+      "year": 2025,
+      "url": "https://mhealth.jmir.org/2025/1/e55664/"
+    },
+    "BCASE01": {
+      "title": "Training in Europe",
+      "year": 2004,
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1162/154247604323068041"
+    },
+    "BCASE02": {
+      "title": "Comparative Effectiveness of Training Alternatives for the EPA's Worker Protection Standard Regulation Among Immigrant Latino Farmworkers",
+      "year": 2022,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34456324/"
+    },
+    "BCASE03": {
+      "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
+      "year": 2023,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37440646/"
+    },
+    "BCASE04": {
+      "title": "A contemporary justice perspective on dual ladders for R&D professionals",
+      "year": 2016,
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/jpim.12310"
+    },
+    "BCASE05": {
+      "title": "Job shadowing adults' non-formal education programme through social-emotional learning",
+      "year": 2025,
+      "url": "https://www.frontiersin.org/journals/sociology/articles/10.3389/fsoc.2025.1524922/full"
+    },
+    "C01": {
+      "title": "Disclosure, Privacy and Workplace Accommodation of Episodic Disabilities: Organizational Perspectives on Disability Communication-Support Processes to Sustain Employment",
+      "year": 2021,
+      "url": "https://link.springer.com/article/10.1007/s10926-020-09901-2"
+    }
+  },
+  "cases": [
+    {
+      "caseId": "UC-001",
+      "category": "post-interview",
+      "title": {
+        "ja": "面談から集計の試作へつなぐ",
+        "en": "From an interview to a reporting prototype"
+      },
+      "context": {
+        "ja": "事務職。手作業の月次集計を担当し、データ分析に関心がある架空の従業員。",
+        "en": "An office employee prepares monthly reports by hand and wants to learn data analysis."
+      },
+      "workerPriority": {
+        "ja": "勤務後に勉強を増やさず、得意を増やす一歩を自分で選びたい。",
+        "en": "Choose a first experiment that fits inside the workday."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む範囲で、集計手順を再利用できる可能性を検討したい。",
+        "en": "Explore whether the reporting team could reuse a procedure, within the worker's chosen limits."
+      },
+      "intervention": {
+        "ja": "非機密のサンプル表1枚を使い、勤務内に集計テンプレートを小さく試作する。",
+        "en": "Try one small template using a nonconfidential sample table."
+      },
+      "resources": {
+        "ja": "課長が勤務内30分枠と通常業務の調整、先輩が例題と質問時間を用意。",
+        "en": "The supervisor proposes a 30-minute slot during work and adjusts duties. A colleague offers an example and time for questions."
+      },
+      "artifact": {
+        "ja": "本人が確認したテンプレートと使い方メモ。未完成の場合も学んだ点を残せる。",
+        "en": "A worker-reviewed template and how-to note, or lessons from an unfinished prototype."
+      },
+      "holdOrDecline": {
+        "ja": "時間枠が確保できなければ着手を保留。撤回後の共有を止め、未完成を低評価にしない。",
+        "en": "Hold when the slot is missing. Withdrawal stops further sharing, and unfinished work does not affect appraisal."
+      },
+      "actions": {
+        "worker": {
+          "ja": "試作・情報受領・保留から選び、共有してよい目標と試作物だけを確認する。",
+          "en": "Choose prototype, information only, or hold. Confirm only the goal and draft they might share."
+        },
+        "supervisor": {
+          "ja": "勤務内時間と確認担当を提示し、時間を実際に提供した日と未提供理由を記録する。",
+          "en": "Name the in-hours slot and reviewer. Log delivery or why the slot was unavailable."
+        },
+        "department": {
+          "ja": "非機密サンプルと相談担当を用意し、通常業務の代替担当を決める。",
+          "en": "Prepare the sample and help contact. Assign cover for ordinary work."
+        }
+      },
+      "followupCheck": {
+        "ja": "2週間後、提供時間、本人の選び直し、持ち帰り学習の有無、試作の使い道を別項目で確認。未実施なら未観測を保持。",
+        "en": "At two weeks, separately check time delivered, the worker's current choice, any work taken home, and possible uses. Unimplemented actions stay unobserved."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "月末までに、架空の表で集計の式を一つ試せたら十分です。残って勉強はできません。",
+            "en": "Trying one formula on a sample table by month-end would be enough. I can't stay late to study."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "では勤務の中で30分取れるかを先に確認します。枠がなければ今月は始めません。",
+            "en": "I'll first find out if we can set aside 30 minutes during work. Without that slot, we won't start this month."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "既存研究は希望者へのキャリア管理研修と、上司を含む勤務条件の変更を扱っている。しかし「産業保健面談で得た希望→勤務内の集計試作→部署による再利用」という接続は確認できない。勤務裁量の改善から技能や工数削減を推定せず、試作物が未完成でも本人の目的に合った試行かを別に見る。面談情報を共有しないことと辞退できることは設計要件として残す。今回は根拠の不足箇所を特定した照合完了であり、ケースの有効性実証ではない。",
+          "en": "Career training for volunteers and changes to working conditions offer context. Neither source measures the path from an occupational-health interview to an in-hours prototype and departmental reuse. Schedule control does not establish skill gains or time savings."
+        },
+        "unanswered": {
+          "ja": "面談から資源提供・本人の試行・再合意までを同じケースで追う実装研究と、本人の負担/成果物再利用の別測定が必要。",
+          "en": "Follow the same case from interview to resources, trial and renewed agreement. Measure worker burden and artifact reuse separately."
+        },
+        "links": [
+          {
+            "sourceId": "S03",
+            "relation": "context_only",
+            "scope": "abstract",
+            "locator": "PubMed Abstract Methods/Results"
+          },
+          {
+            "sourceId": "S07",
+            "relation": "indirect_support",
+            "scope": "authorManuscript",
+            "locator": "Intervention Overview pp.7–9; Tables 2–3 pp.35–38",
+            "checkedUrl": "https://stacks.cdc.gov/view/cdc/41990/cdc_41990_DS1.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Xは試作物、Yは時間・支援条件、Zは試行機会。面談時の体調を座標に変換しない。",
+          "en": "X would concern the prototype, Y time and support, and Z a usable trial opportunity. Health information from the interview does not produce a score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-002",
+      "category": "post-interview",
+      "title": {
+        "ja": "学ぶ前に優先順位を選び直す",
+        "en": "Leave room to choose a priority later"
+      },
+      "context": {
+        "ja": "複数業務を兼務し、何を学ぶかまだ決めていない架空の従業員。",
+        "en": "An employee juggles several duties and has yet to decide what to learn."
+      },
+      "workerPriority": {
+        "ja": "周囲が勧める研修に合わせず、自分が今変えたい仕事を整理したい。",
+        "en": "Work out which part of the job to change at their own pace."
+      },
+      "departmentPriority": {
+        "ja": "本人が選んだ範囲で、業務上の困りごとと支援の優先順位を共有したい。",
+        "en": "Learn which work issues the worker chooses to share so support can address their priorities."
+      },
+      "intervention": {
+        "ja": "普段の仕事を数件並べ、続けたいことと変えたいことを本人が1件ずつ選ぶ。",
+        "en": "List a few regular tasks and let the worker choose one to keep and one to change, if ready."
+      },
+      "resources": {
+        "ja": "保健師が任意の整理時間、本人が希望する場合のみ上司が業務情報を提供。",
+        "en": "The nurse offers optional reflection time. The supervisor supplies work information only at the worker's request."
+      },
+      "artifact": {
+        "ja": "本人用の仕事の整理メモと、選択肢を保留・採用した記録。",
+        "en": "A private work inventory that can show unresolved as well as chosen options."
+      },
+      "holdOrDecline": {
+        "ja": "整理で負担が増す場合は中止。未確定の希望を異動希望や評価情報として登録しない。",
+        "en": "Stop if reflection adds strain. An undecided preference has no place in appraisal or a transfer record."
+      },
+      "actions": {
+        "worker": {
+          "ja": "整理するか否かを選び、目標なし・一部保留の状態をそのまま残せる。",
+          "en": "Choose whether to make the inventory. Leave the goal blank or keep options on hold."
+        },
+        "supervisor": {
+          "ja": "本人が共有を許可した1件だけについて、支援できる資源と後回しにする業務を伝える。",
+          "en": "For the single item the worker permits, state what can be offered and what can wait."
+        },
+        "department": {
+          "ja": "研修受講・資格申込みを面談完了や支援継続の条件から外す運用を確認する。",
+          "en": "Keep courses and certification outside the criteria for completing an interview or keeping access to support."
+        }
+      },
+      "followupCheck": {
+        "ja": "3週間後は本人が希望した場合だけ。優先順位の決定より、考える負担と共有範囲の希望を先に確認する。",
+        "en": "At three weeks, follow up only by request. Check the burden of thinking it through and sharing preferences before asking about priorities."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "研修を申し込む段階ではないです。まず今の担当を並べて見たいです。",
+            "en": "I'm not ready to sign up for training. I'd like to see my current tasks side by side first."
+          }
+        },
+        {
+          "speaker": "interviewer",
+          "text": {
+            "ja": "書き出すだけでも終われます。変えたい仕事が決まらなければ、欄は空けておきましょう。",
+            "en": "We can stop after listing them. If you haven't picked a change, we'll leave that field open."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "S03はキャリア管理に取り組む希望者への集団研修であり、資格や異動を望まず、何を変えるかも決めていない本人のための保留支援とは異なる。準備性や心理資源の平均改善を根拠に、必ず一つの目標を決めさせることはできない。仕事の整理メモは本人が使いたい時だけ用い、考える負担が増える場合は終了する。照合結果は、選択肢整理という近接概念はあるものの、目標未確定を守る方式の便益と負担は未検証、というものである。",
+          "en": "S03 evaluated group career training for volunteers. It does not establish a benefit for a person who wants to keep their goal open, or justify requiring a goal based on average changes in readiness."
+        },
+        "unanswered": {
+          "ja": "目標設定を保留できる方式と通常支援の比較、本人の選択感・思考負担・不要な研修申込みの有無を確認する研究が必要。",
+          "en": "Compare usual support with a route that allows goals to remain pending. Check choice, cognitive burden and unwanted course enrollment."
+        },
+        "links": [
+          {
+            "sourceId": "S03",
+            "relation": "context_only",
+            "scope": "abstract",
+            "locator": "PubMed Abstract Methods/Results"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "目標未確定をXやZの0点にしない。本人の選択が定まるまで座標を作らない。",
+          "en": "An undecided goal stays unknown on X and Z. Wait for the worker's choice before attempting a node."
+        }
+      }
+    },
+    {
+      "caseId": "UC-003",
+      "category": "post-interview",
+      "title": {
+        "ja": "振り返りを本人だけで持つ",
+        "en": "Keep reflection private"
+      },
+      "context": {
+        "ja": "日々の働き方を整理したいが、部署への育成情報共有は望まない架空の従業員。",
+        "en": "A worker wants to think through how they work and does not want to share development information with the department."
+      },
+      "workerPriority": {
+        "ja": "説明や公開を求められず、自分に合う働き方の気づきを手元に残したい。",
+        "en": "Keep useful insights without having to explain or publish them."
+      },
+      "departmentPriority": {
+        "ja": "本人が共有を希望しないため、個別の育成成果や組織便益を求めない。",
+        "en": "Respect no sharing and leave individual training outcomes and organizational gains unrequested."
+      },
+      "intervention": {
+        "ja": "本人が選んだ仕事上の気づきだけを、本人管理の紙または私的メモに短く残す。",
+        "en": "Write one work insight in a personal note or on paper, if they wish."
+      },
+      "resources": {
+        "ja": "本人が保管先を選び、保健師が任意の記録方法のみ案内。提出先を設けない。",
+        "en": "The worker controls storage. The nurse can describe optional methods. No submission recipient is designated."
+      },
+      "artifact": {
+        "ja": "本人が保持を望む気づきメモ。存在・内容とも部署が確認できる前提にしない。",
+        "en": "A note the worker wants to keep. Its contents and its existence remain private."
+      },
+      "holdOrDecline": {
+        "ja": "共有を求められたら提供を止める。撤回後は再利用せず、削除可能範囲を本人へ説明する。",
+        "en": "Stop providing the material if sharing is demanded. Honor withdrawal, and explain what can be deleted."
+      },
+      "actions": {
+        "worker": {
+          "ja": "紙/私的メモ/記録なしを選択し、再相談時も共有する内容だけを決める。",
+          "en": "Choose paper, a private file or no record. Decide what to discuss if they return."
+        },
+        "supervisor": {
+          "ja": "記録提出、継続日数、気づきの開示を求めず、人事評価へ利用しない。",
+          "en": "Keep submissions, streaks and personal insights outside appraisal and work requirements."
+        },
+        "department": {
+          "ja": "共有許可が空の時に閲覧・転送されない運用と削除可能範囲を確認する。",
+          "en": "Check that empty permission prevents viewing and forwarding, and clarify deletion limits."
+        }
+      },
+      "followupCheck": {
+        "ja": "本人の再相談時にだけ、メモが役立ったか・負担だったか・保存希望があるかを任意で確認。定期督促なし。",
+        "en": "Only if the worker returns, ask whether the note helped, felt burdensome or should be kept. No recurring reminder."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "気づいたことは手帳に残したいですが、書いたかどうかも職場には伝えたくありません。",
+            "en": "I'd like to keep a note in my planner. I don't want work to know whether I wrote one."
+          }
+        },
+        {
+          "speaker": "interviewer",
+          "text": {
+            "ja": "手帳でも記録なしでも選べます。提出先は設けません。",
+            "en": "A planner or no record are both options. Nobody will be assigned to collect it."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "design_requirement",
+        "scope": {
+          "ja": "WEDiaryのRCTは振返りを扱う点で近いが、週目標・毎日の記入・通知・サーバー送信を含み、本人だけが必要な時に持つメモとは一致しない。エンゲージメントの結果を、非共有による安心感や負担軽減の証拠にはできない。記録しない・消す・一部分だけ相談する選択を保持し、部署がメモの存在を確認する手続も置かない。本件の非共有は効果が出た時だけ守る条件ではなく、本人の希望に基づく設計要件である。学びの推定採点も行わない。",
+          "en": "A03 tested a diary with weekly goals, daily entries, reminders and server submission. Engagement results do not support privacy or burden claims about an occasional private note. Keeping the note private is a design requirement."
+        },
+        "unanswered": {
+          "ja": "私的振返りを望む人の受容性・削除希望・記録負担を、原本収集を求めずに確かめる方法が必要。エンゲージメントとは別結果にする。",
+          "en": "Check acceptability, deletion preferences and record-keeping burden without collecting the notes themselves. Measure engagement separately if relevant."
+        },
+        "links": [
+          {
+            "sourceId": "A03",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Methods: Development/Intervention; Table 3; User Attrition"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "共有されない学びを推定採点しない。本人の私的記録を3D表示の必須根拠にしない。",
+          "en": "Private learning cannot be inferred or scored. Private records aren't required evidence for plotting."
+        }
+      }
+    },
+    {
+      "caseId": "UC-004",
+      "category": "post-interview",
+      "title": {
+        "ja": "相談の相手と間隔を選ぶ",
+        "en": "Choose who to ask and when"
+      },
+      "context": {
+        "ja": "定期面談を負担に感じるが、仕事の質問先は確保したい架空の従業員。",
+        "en": "Regular meetings feel burdensome, but the worker wants someone to ask about the job."
+      },
+      "workerPriority": {
+        "ja": "追跡される感じを避け、自分が必要と感じた時に助けを借りたい。",
+        "en": "Ask for help when it is useful without feeling monitored."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む相談経路を確保し、未解決の業務上の問いを扱えるようにしたい。",
+        "en": "Provide a usable route for questions the worker wants to raise."
+      },
+      "intervention": {
+        "ja": "確認したい仕事の問いを1件選び、本人が選んだ相談相手と短い相談を試す。",
+        "en": "Choose one question and try a short conversation with a support contact the worker picks."
+      },
+      "resources": {
+        "ja": "保健師が候補窓口を案内し、選ばれたメンターが対応可能な時間を確認。",
+        "en": "The nurse offers possible contacts, and the chosen mentor confirms availability."
+      },
+      "artifact": {
+        "ja": "本人が確認した質問と回答のメモ、次に相談できる窓口の一覧。",
+        "en": "A question-and-answer note and a list of places the worker could ask next."
+      },
+      "holdOrDecline": {
+        "ja": "相談相手との相性が合わなければ変更・終了。変更理由を元の担当者へ開示しない。",
+        "en": "Switch contacts or end the arrangement if it does not fit. The previous contact does not receive the reason."
+      },
+      "actions": {
+        "worker": {
+          "ja": "一つの問いと相談したい相手を選び、通知不要・支援なしも選択できる。",
+          "en": "Choose one question, a contact, and whether to have reminders or any support."
+        },
+        "supervisor": {
+          "ja": "選ばれた相談先へ必要な業務条件だけを渡し、本人の履歴一式を求めない。",
+          "en": "Pass on only needed work conditions to the chosen contact and avoid requesting the worker's full history."
+        },
+        "department": {
+          "ja": "回答可能範囲、窓口の稼働時間、不在時の代替を整え、本人に調整を集中させない。",
+          "en": "Set the help contact's remit, hours and backup so the worker does not carry all coordination."
+        }
+      },
+      "followupCheck": {
+        "ja": "初回相談1週後は希望がある場合に継続/相手変更/終了だけ確認。回答の有無と通知負担を混ぜない。",
+        "en": "If wanted, check one week after the first conversation whether to continue, switch or end. Track answers and reminder burden separately."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "定例にするより、帳票で迷った時に聞ける人だけ決めたいです。通知はいりません。",
+            "en": "I'd rather pick someone I can ask about the form when I'm stuck. I don't need reminders."
+          }
+        },
+        {
+          "speaker": "interviewer",
+          "text": {
+            "ja": "候補から一人選べます。合わなければ、理由を伝えずに変更や終了ができます。",
+            "en": "You can pick one person now and switch or stop later without giving them a reason."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "S06は復職後の問題解決支援を検証しているが、頻度や相談先を本人が選べることの効果を分離した研究ではない。再休業の低減を理由に、この一般就労者へ同じ定期フォローを当てはめたり、利用回数を成果にしたりできない。相談したい問いを一つにし、選んだ相手が対応できる範囲と変更・終了方法を明確にする。初回1週間後という時点は本ケースの提案であり、論文から導いた標準間隔ではない。自動通知の拒否も独立して尊重する。",
+          "en": "S06 concerns problem solving after return to work. It did not isolate choice of adviser or frequency. The proposed one-week check is a fictional design choice and contact counts are not outcomes."
+        },
+        "unanswered": {
+          "ja": "本人が選ぶ相談条件と固定条件の比較、未回答・相性・通知負担・変更や終了の経験を扱う利用者研究が必要。",
+          "en": "Compare worker-chosen and fixed support arrangements. Examine unanswered questions, fit, notification burden and ease of switching or ending."
+        },
+        "links": [
+          {
+            "sourceId": "S06",
+            "relation": "context_only",
+            "scope": "abstract",
+            "locator": "PubMed Abstract Objectives/Methods/Results"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Yは支援条件への本人の合意を扱う。利用回数が多いほど良いという順序は置かない。",
+          "en": "Y would require the worker's confirmation of support conditions. More contact does not imply a higher score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-005",
+      "category": "post-interview",
+      "title": {
+        "ja": "直属上司以外の相談先を持つ",
+        "en": "Use a contact outside the reporting line"
+      },
+      "context": {
+        "ja": "直属上司との関係を理由に、仕事の困りごとの共有先を慎重に選びたい架空の従業員。",
+        "en": "A worker is cautious about where a work concern goes because it involves their relationship with their line manager."
+      },
+      "workerPriority": {
+        "ja": "自分の立場を悪くせず、選べる相談経路と仕事上の希望を整理したい。",
+        "en": "Find an acceptable support route without risking their position."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む範囲で中立的な支援経路を整える。直属上司への報告を条件にしない。",
+        "en": "Offer an independent route where possible, without requiring a report to the direct supervisor."
+      },
+      "intervention": {
+        "ja": "中立窓口と情報範囲を確認し、本人が望む場合だけ相談用の論点を1枚にまとめる。",
+        "en": "Check the contact's role and who receives information, then draft a private issue note only if wanted."
+      },
+      "resources": {
+        "ja": "産業保健側が中立窓口を案内し、窓口責任者が秘密保持と対応範囲を説明。",
+        "en": "Occupational health identifies options. The support contact explains confidentiality and remit."
+      },
+      "artifact": {
+        "ja": "本人管理の相談論点メモ。問題の証明や他者の評価を成果物として求めない。",
+        "en": "A worker-controlled note of points to raise, with no requirement to prove the problem or evaluate anyone."
+      },
+      "holdOrDecline": {
+        "ja": "中立性や共有先を確認できなければ紹介を保留。上司への自動通知・一括転送を止める。",
+        "en": "Hold the referral if independence or recipients are unclear. Disable automatic supervisor alerts and bulk forwarding."
+      },
+      "actions": {
+        "worker": {
+          "ja": "案内のみ・本人から相談・利用しないを選び、必要なら論点の一部を本人管理メモにする。",
+          "en": "Choose information only, self-referral or no use. Keep any issue note under their control."
+        },
+        "supervisor": {
+          "ja": "中立窓口への相談の有無や理由を追及せず、本人の許可のない連絡を受け取る前提を置かない。",
+          "en": "Avoid seeking use of the service or reasons for it. Receive no unauthorized notice."
+        },
+        "department": {
+          "ja": "窓口責任者が独立性と共有先を確認し、未確認なら紹介を保留して別経路を提示する。",
+          "en": "Verify independence and recipients. Hold the referral when uncertain and offer a different route."
+        }
+      },
+      "followupCheck": {
+        "ja": "本人指定の方法で2週間後、連絡希望・望まない共有・負担増のみ任意確認。連絡拒否時は任意フォローを止める。",
+        "en": "Two weeks later, use the worker's chosen contact method if wanted. Ask about unwanted sharing or new burden, and stop optional contact if refused."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "窓口の紹介だけほしいです。利用したら直属の上司に連絡が行くか、先に知りたいです。",
+            "en": "I'd like information about the contact. Before using it, I want to know whether my line manager will be told."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "報告先と転送の条件を確認します。分からなければ紹介は保留し、別の窓口を案内します。",
+            "en": "We'll check recipients and forwarding rules. If they're unclear, we'll hold that referral and offer another contact."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "design_requirement",
+        "scope": {
+          "ja": "READYは共有するかを本人が考える支援に近いが、検証したのは意思決定葛藤であり、相談窓口の独立性や不利益防止ではない。開示した人の改善を根拠に、本人へ共有を勧める判断もしない。窓口の名称だけで中立とせず、誰へ報告する立場か、情報をどこまで保持・転送するかを確認してから本人が選ぶ。直属上司への自動通知停止、必要部分だけの共有、転送時の再同意は設計要件として維持する。利用しないことも正当な終了である。",
+          "en": "A01's disclosure decision aid measured decisional conflict. It did not establish that a contact is independent or that disclosure prevents adverse treatment. Minimum disclosure and renewed consent before forwarding are design requirements."
+        },
+        "unanswered": {
+          "ja": "中立窓口を利用した人/利用しなかった人の安全感と不利益への懸念、実際の無断転送・報復の把握方法が必要。開示率を適切な結果指標としない。",
+          "en": "Study perceived safety, unwanted forwarding and retaliation among people who use or decline the contact. Disclosure rate alone is unsuitable."
+        },
+        "links": [
+          {
+            "sourceId": "A01",
+            "relation": "context_only",
+            "scope": "authorManuscript",
+            "locator": "Author manuscript pp.5–6 Intervention; pp.11–13 Table 2/3; Discussion",
+            "checkedUrl": "https://kclpure.kcl.ac.uk/ws/portalfiles/portal/114529948/READY_decision_aid_tool_RCT_clean_v.2.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "相談の安全性と意思尊重は既存の学習資産軸だけで扱わず、別の運用評価が必要。",
+          "en": "Safety and respect for choice require operational evaluation beyond a learning-asset score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-006",
+      "category": "post-interview",
+      "title": {
+        "ja": "任意の育成支援を見送る",
+        "en": "Decline optional development"
+      },
+      "context": {
+        "ja": "産業保健の相談は続けたいが、当面の学習・キャリア支援は望まない架空の従業員。",
+        "en": "A worker wants to keep occupational-health support and does not want learning or career support at this point."
+      },
+      "workerPriority": {
+        "ja": "学習目標や成果を求められず、必要な相談だけを安心して続けたい。",
+        "en": "Continue needed consultations without a learning goal or deliverable."
+      },
+      "departmentPriority": {
+        "ja": "任意支援の不参加を尊重し、産業保健の対応と育成参加を切り離して運用したい。",
+        "en": "Protect the option to decline and keep health support separate from development participation."
+      },
+      "intervention": {
+        "ja": "本人が望む場合だけ再相談の窓口を確認。学習課題や部署向け成果物は設定しない。",
+        "en": "If wanted, confirm how to get back in touch. Leave the learning task and department deliverable unset."
+      },
+      "resources": {
+        "ja": "保健師が相談窓口を維持。通常必要な保健対応は育成不参加に左右されない。",
+        "en": "The nurse keeps the consultation route open, including usual necessary care."
+      },
+      "artifact": {
+        "ja": "今回は作成しない。成果物がないことを未達・低能力・低意欲と扱わない。",
+        "en": "No development artifact is planned. Its absence signals neither nonachievement nor low ability or motivation."
+      },
+      "holdOrDecline": {
+        "ja": "学習を支援継続の条件にされた場合は育成フローを止め、不参加の選択を保護する。",
+        "en": "Stop the development process if participation is made a condition for continuing support."
+      },
+      "actions": {
+        "worker": {
+          "ja": "育成支援を見送り、希望があれば再相談先だけ確認する。理由説明や課題提出は不要。",
+          "en": "Decline development and optionally confirm how to return. No explanation or submission is needed."
+        },
+        "supervisor": {
+          "ja": "育成不参加を低評価にせず、必要な業務調整や相談経路を継続する。",
+          "en": "Keep work adjustments and consultation routes available without appraisal penalties."
+        },
+        "department": {
+          "ja": "健康相談と育成参加の条件を分離し、辞退理由を部署へ送る処理を設けない。",
+          "en": "Separate health support and development eligibility. Do not send reasons for declining to the department."
+        }
+      },
+      "followupCheck": {
+        "ja": "育成の督促・定期再案内は行わず、本人の再開希望時のみ再合意する。産業保健の必要対応は別管理。",
+        "en": "No recurring development reminders. Revisit agreement only if the worker requests it. Needed occupational-health follow-up is managed separately."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "体調の相談は続けたいです。今は研修や課題の案内は受け取りません。",
+            "en": "I'd like to continue the health consultations. For now, I don't want training or assignments."
+          }
+        },
+        {
+          "speaker": "interviewer",
+          "text": {
+            "ja": "その希望を受け取りました。必要な相談の窓口はそのまま使えます。",
+            "en": "We'll keep that preference. You can still reach us for the support you need."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "design_requirement",
+        "scope": {
+          "ja": "希望者向け研修の有効性は、今は育成を望まない本人に学習課題を設定する理由にならない。本ケースでは成果物を作らないことが本人の選択に沿うため、育成成果や参加率の改善を目的にしない。辞退後の安心や相談継続がどれほど変わるかは、この文献群では比較検証されていない。したがって「辞退すると健康が改善する」とも述べず、不参加理由の提出不要・通常支援へのアクセス維持を設計要件として扱う。X/Y/Zの0点や失敗には変換しない。",
+          "en": "Volunteer training studies do not justify assigning tasks to someone who declines. The reviewed sources do not compare reassurance or continuity of support after declining. Maintaining access is a design requirement."
+        },
+        "unanswered": {
+          "ja": "不参加を理由とする不利益が生じないかの運用確認と、本人が希望する時に再接続できる経路の検証が必要。辞退者を追跡参加へ強制しない。",
+          "en": "Check for adverse treatment after nonparticipation and whether people can reconnect on request, without requiring follow-up participation."
+        },
+        "links": [
+          {
+            "sourceId": "S03",
+            "relation": "not_applicable",
+            "scope": "abstract",
+            "locator": "PubMed Abstract: voluntary participants, allocation and outcomes"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "不参加を3軸の0点や後退として描かない。意思の尊重と支援の維持を別枠で扱う。",
+          "en": "Declining creates no points or backward trajectory. Respect for choice and continuity of support are recorded separately."
+        }
+      }
+    },
+    {
+      "caseId": "UC-007",
+      "category": "work-design",
+      "title": {
+        "ja": "中断を減らす集中時間をつくる",
+        "en": "Protect time for focused work"
+      },
+      "context": {
+        "ja": "問い合わせ対応と資料作成を兼務し、頻繁な中断がある架空の事務チーム。",
+        "en": "An office team handles incoming questions while preparing documents, with frequent interruptions."
+      },
+      "workerPriority": {
+        "ja": "時間外へ持ち越さず、落ち着いて一つの仕事を終えられる条件をつくりたい。",
+        "en": "Finish a task during work hours under conditions that allow concentration."
+      },
+      "departmentPriority": {
+        "ja": "本人の希望とチームの対応需要を両立し、問い合わせの受け方を整えたい。",
+        "en": "Balance protected work with the team's obligation to answer requests."
+      },
+      "intervention": {
+        "ja": "チームで短い集中枠と緊急連絡の例外を決め、資料1件をその枠で作成する。",
+        "en": "Agree on a short focus block and an urgent-contact exception, then use the block for one document."
+      },
+      "resources": {
+        "ja": "上司が問い合わせ当番と仕事量を調整し、本人が試す時間帯を選ぶ。",
+        "en": "The supervisor coordinates cover and workload. The worker chooses a time to try."
+      },
+      "artifact": {
+        "ja": "資料1件と、集中枠・例外対応をまとめたチーム用の手順案。",
+        "en": "One document and a draft team procedure for focus blocks and exceptions."
+      },
+      "holdOrDecline": {
+        "ja": "代替担当へ負担が偏る場合は停止し、個人の工夫不足にせず人員・担当を再調整する。",
+        "en": "If cover work becomes concentrated on someone else, stop and revisit staffing or ownership."
+      },
+      "actions": {
+        "worker": {
+          "ja": "使いたい時間帯と作業1件を選び、試行継続/時刻変更/終了を再選択する。",
+          "en": "Choose a time and task, then decide whether to continue, change the time or stop."
+        },
+        "supervisor": {
+          "ja": "緊急性の判断と代替担当を決め、時間枠が業務上守られたかを確認する。",
+          "en": "Set the urgent-contact rule and name the backup. Verify whether the protected time was actually provided."
+        },
+        "department": {
+          "ja": "人員と問い合わせ経路を調整し、代替担当の負担が増せば集中枠の運用を止めて再調整する。",
+          "en": "Adjust staffing and intake. Pause the focus-block procedure when cover creates extra burden."
+        }
+      },
+      "followupCheck": {
+        "ja": "2週間後、予定枠と実施枠、中断、問い合わせ滞留、持ち帰り仕事を別に確認。改善/悪化/未確認を分ける。",
+        "en": "At two weeks, separate promised and usable blocks, interruption, request backlog and work taken home. Keep adverse or unknown results visible."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "相談当番から外れる20分があれば、資料の見直しができます。代わる人に全部乗るのは困ります。",
+            "en": "Twenty minutes off the inquiry rota would let me review the document. I don't want all the work to land on whoever covers."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "急ぎの連絡だけ通す条件と当番を決めます。代役の負担が増えるなら枠をいったん止めます。",
+            "en": "We'll set a route for urgent messages and name someone to cover. If that adds to their burden, we'll pause the slot."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "STARは上司と従業員が連絡・勤務慣行を変える構成を持ち、時間裁量への間接的な根拠になる。ただし集中枠だけの効果や、問い合わせが別の人へ集中しないことを証明していない。S04には改善活動の時間不足と負担増もあるため、本人の集中しやすさだけで成功にしない。緊急連絡と代替担当の容量を先に合意し、2週間の試行で本人・担当者双方を確認する。未提供の時間枠は本人の工夫不足にせず、部署の資源条件の問題として記録する。",
+          "en": "S07 gives indirect context for changing contact practices and schedule control. It did not isolate a focus block. S04 reported lack of implementation time and added burden, so the trial needs to check cover as well as concentration."
+        },
+        "unanswered": {
+          "ja": "集中枠の実施回数と中断内容、資料の使用可能性、問い合わせ待ち、代替担当の残業を同じ期間に確認する必要がある。",
+          "en": "Track delivered slots, interruptions, document usability, request waits and overtime for anyone providing cover in the same period."
+        },
+        "links": [
+          {
+            "sourceId": "S07",
+            "relation": "indirect_support",
+            "scope": "authorManuscript",
+            "locator": "Intervention Overview pp.7–9; Tables 2–3",
+            "checkedUrl": "https://stacks.cdc.gov/view/cdc/41990/cdc_41990_DS1.pdf"
+          },
+          {
+            "sourceId": "S04",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Table 3 Process evaluation"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Yは集中を支える裁量・支援条件。組織側の負担移転は3軸とは別に点検する。",
+          "en": "Y would capture conditions supporting focus. Shifts in team workload are measured separately from the axes."
+        }
+      }
+    },
+    {
+      "caseId": "UC-008",
+      "category": "work-design",
+      "title": {
+        "ja": "依頼の優先順位と完了条件をそろえる",
+        "en": "Align request priorities and completion criteria"
+      },
+      "context": {
+        "ja": "複数の管理者から同時に依頼を受ける架空のバックオフィス担当者。",
+        "en": "A back-office employee receives simultaneous requests from several managers."
+      },
+      "workerPriority": {
+        "ja": "矛盾する指示を一人で調整せず、納得できる順序で仕事を進めたい。",
+        "en": "Have a workable order without mediating contradictory instructions alone."
+      },
+      "departmentPriority": {
+        "ja": "依頼側が優先順位と完了条件をそろえ、手戻りの原因を確認したい。",
+        "en": "Give requesters common criteria and identify reasons for rework."
+      },
+      "intervention": {
+        "ja": "依頼1件の目的・期限・完了条件を一枚にし、管理者同士で優先順位の決め方を確認する。",
+        "en": "Put one request's purpose, deadline and completion criteria on one page. Have managers agree how to resolve conflicts."
+      },
+      "resources": {
+        "ja": "部署責任者が優先順位の決定権を整理し、依頼者が必要条件を記入する。",
+        "en": "The department lead assigns prioritization authority. Requesters state their requirements."
+      },
+      "artifact": {
+        "ja": "依頼確認票と、優先順位が衝突した時の相談手順。",
+        "en": "A request checklist and an escalation path for conflicting priorities."
+      },
+      "holdOrDecline": {
+        "ja": "管理者が調整責任を引き受けない場合は試行を保留。本人だけの納期遵守目標へ変えない。",
+        "en": "Hold if managers cannot take on the coordination. Avoid substituting an individual deadline target."
+      },
+      "actions": {
+        "worker": {
+          "ja": "試行する依頼1件を選び、不明点と合意した完了条件だけを確認する。",
+          "en": "Choose a test request and flag unknowns. Confirm the agreed completion criteria."
+        },
+        "supervisor": {
+          "ja": "複数の依頼者が優先順位を調整し、変更時は本人に同一版を提示して再合意する。",
+          "en": "Have requesters align priorities and obtain renewed agreement on the same version if it changes."
+        },
+        "department": {
+          "ja": "決定権限とエスカレーション先を定め、管理者が調整できなければ試行を保留する。",
+          "en": "Name the decision-maker and escalation route. Hold when the managers cannot coordinate."
+        }
+      },
+      "followupCheck": {
+        "ja": "1週間後、指示衝突の有無、解決担当の作動、承認待ち、本人に残った負担を確認。票の枚数を成果にしない。",
+        "en": "At one week, check instruction conflicts, whether an owner acted, delays and remaining burden. Count usable resolutions rather than forms."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "二人から今日中と言われています。どちらが先か、私だけで決めるのは難しいです。",
+            "en": "Two managers have asked for work by today. I can't decide their priorities on my own."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "依頼した管理者同士で順番を決めます。判断する人がいなければ、この試行は保留です。",
+            "en": "The requesters will agree the order. If nobody can make that decision, we'll hold the trial."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "mixed_or_null",
+        "scope": {
+          "ja": "役割と目標を部署で明確にする成分はS04に対応するが、依頼票による手戻り減少は測られていない。Goalsの改善と、効率・症状の結果を同じ成果にまとめない。効率は主たる群×時点比較で非有意、補助ANCOVAでは有意との記載があり、混合した結果として残す。本ケースでは管理者同士が優先順位の決定責任を担い、本人の時間管理能力へ問題を置き換えない。1週間後の確認は試行計画であり、研究が確立した有効な間隔ではない。",
+          "en": "S04 offers examples of clarifying goals and roles. Its main efficiency interaction was nonsignificant while a supplementary analysis reported significance. An effect of a request form on rework was not measured."
+        },
+        "unanswered": {
+          "ja": "合意ルールが使われた衝突例、解決までの待ち、差し戻し、票作成負担を、本人の迷いとは別に観測する必要がある。",
+          "en": "Observe actual conflict handling, delays, rework and the burden of producing the form independently of the worker's uncertainty."
+        },
+        "links": [
+          {
+            "sourceId": "S04",
+            "relation": "null_or_mixed",
+            "scope": "selectedSections",
+            "locator": "Table 4 Units A/F; Table 2; Effects of intervention"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Xは整理した手順、Yは裁量条件を扱う。指示の不整合を本人の能力不足として採点しない。",
+          "en": "X could concern the clarified process and Y discretion. Conflicting instructions are not a rating of ability."
+        }
+      }
+    },
+    {
+      "caseId": "UC-009",
+      "category": "work-design",
+      "title": {
+        "ja": "交代時の引き継ぎを一緒に整える",
+        "en": "Redesign a shift handover together"
+      },
+      "context": {
+        "ja": "交代勤務のある架空の看護チーム。患者・施設の実データは利用しない。",
+        "en": "A fictional nursing team works shifts and uses no real patient or facility records in the example."
+      },
+      "workerPriority": {
+        "ja": "勤務交代のたびに気がかりを持ち帰らず、必要な情報を確認して終業したい。",
+        "en": "Check the needed information at shift end without taking avoidable uncertainty home."
+      },
+      "departmentPriority": {
+        "ja": "チームが使える引き継ぎ方法を、本人の希望を含めて見直したい。",
+        "en": "Test a usable handover method with the worker and team."
+      },
+      "intervention": {
+        "ja": "架空の業務例を使い、職員が必要情報を整理した短い引き継ぎ様式を1種類試す。",
+        "en": "Use a fictional handover to try one short format for the information staff need."
+      },
+      "resources": {
+        "ja": "現場責任者が勤務内の話合い時間、教育担当が架空例と試行範囲を用意。",
+        "en": "The unit lead reserves paid discussion time. The educator prepares the example and trial boundary."
+      },
+      "artifact": {
+        "ja": "個人情報を含まない引き継ぎ様式と、使い方・修正理由の記録。",
+        "en": "A handover layout without personal data, instructions and reasons for changes."
+      },
+      "holdOrDecline": {
+        "ja": "既存手順と衝突する場合は導入を止めて責任者が確認。本人に無断で正式手順にしない。",
+        "en": "Stop if the draft conflicts with existing procedures. The person responsible checks it before any formal adoption."
+      },
+      "actions": {
+        "worker": {
+          "ja": "任意で架空例の必要情報を選び、様式作成への不参加を選べる。",
+          "en": "Optionally select useful information from the fictional example. Participation can be declined."
+        },
+        "supervisor": {
+          "ja": "送り手/受け手の両方と既存手順を確認し、練習用案を勝手に正式手順へ昇格させない。",
+          "en": "Check the draft with both the sender and recipient and keep it within a practice setting."
+        },
+        "department": {
+          "ja": "勤務内の話合い時間と教育担当を用意し、二重記録が生じる場合の統合責任を持つ。",
+          "en": "Provide in-hours discussion and a facilitator. Own any integration needed to avoid duplicate records."
+        }
+      },
+      "followupCheck": {
+        "ja": "2週間後、受け渡しの理解、追加確認、記録量、交代延長を確認。事故率・安全性は未測定のまま残す。",
+        "en": "At two weeks, check understanding, extra questions, documentation volume and shift overrun. Safety and incident rates stay unmeasured."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "練習用の例で、受け取る側がもう一度聞き直した項目を見たいです。",
+            "en": "In a practice example, I'd like to see which details the incoming worker still has to ask about."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "架空の引継ぎで確かめましょう。本番の手順にする前に、二重記録や交代時間も確認します。",
+            "en": "Let's use a fictional handover and check duplicate notes and shift overruns before any formal rollout."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "mixed_or_null",
+        "scope": {
+          "ja": "S04は看護師の研究というだけでは引継ぎ様式の根拠にならないため、引継ぎを直接扱うA02を追加照合した。同研究でも結果は一様でなく、患者参加と中断以外の全体効果は確認されていない。ただし本文は未入手で、効果量や実装条件は未確認である。本ケースの架空例と短い様式試行へ移せるのは、送り手・受け手の使い方を別に確認する発想まで。様式完成だけで安全性や気がかりの改善を断定せず、二重記録や交代延長も残す。",
+          "en": "A02 addressed bedside handover directly. Its abstract reported changes in participation and interruptions, with no overall effect on the other reported outcomes. Full methods, magnitudes and implementation conditions were unavailable. S04's nursing context alone does not transfer to a form design."
+        },
+        "unanswered": {
+          "ja": "A02全文で群×時点推定、分母、実装量を確認すること。別途、様式の使いやすさ・探索/追加確認・交代延長を測定する計画が必要。",
+          "en": "Obtain the full A02 report for group-by-time estimates, denominators and implementation details. Measure usability, search or clarification and overtime separately."
+        },
+        "links": [
+          {
+            "sourceId": "A02",
+            "relation": "null_or_mixed",
+            "scope": "abstract",
+            "locator": "Publisher Abstract; UGent Abstract",
+            "checkedUrl": "https://biblio.ugent.be/publication/8605466"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Xは様式を作り使う学び、Yは勤務・支援条件。安全や健康の結果は別の観測を要する。",
+          "en": "X could concern learning to prepare and use the format, and Y shift and support conditions. Safety and health outcomes require separate observation."
+        }
+      }
+    },
+    {
+      "caseId": "UC-010",
+      "category": "work-design",
+      "title": {
+        "ja": "個人を特定せず職場の課題を扱う",
+        "en": "Address workplace conditions without identifying a worker"
+      },
+      "context": {
+        "ja": "少人数の現場で、改善提案から本人が特定されることを懸念する架空の従業員。",
+        "en": "Someone in a small team worries that a proposal could reveal who raised a concern."
+      },
+      "workerPriority": {
+        "ja": "自分が問題の説明役に固定されず、職場環境の改善可能性を知りたい。",
+        "en": "Explore workplace changes without becoming the person expected to explain the problem."
+      },
+      "departmentPriority": {
+        "ja": "本人に開示を迫らず、既存の職場点検や全員参加の改善経路を整えたい。",
+        "en": "Make ordinary workplace reviews usable without pressing for individual disclosure."
+      },
+      "intervention": {
+        "ja": "個人面談の内容は渡さず、一般的な職場点検を別途実施し、チームが課題を選ぶ。",
+        "en": "Keep the individual interview private. Run a separate general workplace review and let the team choose its issues."
+      },
+      "resources": {
+        "ja": "職場改善責任者が通常の点検と改善資源を担当。保健師は個別情報を分離。",
+        "en": "A workplace improvement lead owns the routine review and resources. The nurse keeps personal information separate."
+      },
+      "artifact": {
+        "ja": "職場側が作る一般的な改善記録。本人の個別学習成果として推定登録しない。",
+        "en": "A general workplace record owned by the department. It is not individual learning evidence."
+      },
+      "holdOrDecline": {
+        "ja": "匿名化しても本人特定の恐れが高い案は共有しない。本人の説明責任へ置き換えない。",
+        "en": "Do not share an item when timing or distinctive wording could still identify the worker."
+      },
+      "actions": {
+        "worker": {
+          "ja": "個別共有なしを維持し、職場点検への追加発言や個人成果物の提出を求められない。",
+          "en": "Keep individual sharing off. No requirement to speak in a group or submit work."
+        },
+        "supervisor": {
+          "ja": "個人面談を受け取らず、通常の職場点検で得た課題だけを責任者と扱う。",
+          "en": "Work only with issues identified through the ordinary review. Receive no private interview details."
+        },
+        "department": {
+          "ja": "一般点検と資源調整を担当し、個別相談から得た情報を点検結果に見せかけない。",
+          "en": "Run an independent process and manage resources without recasting interview information as a general finding."
+        }
+      },
+      "followupCheck": {
+        "ja": "4週間後は本人が希望する場合のみ、情報境界と参加圧力を確認。部署改善の実績は別単位で記録する。",
+        "en": "At four weeks, check boundaries and participation pressure only if the worker requests. Track departmental changes as a separate unit."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "少人数なので、名前を消しても私の話だと気づかれます。面談の話は渡さないでほしいです。",
+            "en": "It's a small group. Even without my name, people might recognize my story. Please keep the interview private."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "渡しません。部署が点検するなら通常の点検として行い、今回の話や時期は持ち込みません。",
+            "en": "We will. If the department runs its ordinary workplace review, it won't use details or timing from this interview."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "design_requirement",
+        "scope": {
+          "ja": "S04の匿名回答と部署介入は、少人数現場で発言者を推測できないことの保証にはならない。個別相談から情報を渡す同意がない本ケースでは、職場点検は新しい目的と手続で行い、面談の内容・時期・特徴的表現を持ち込まない。研究が示す職場資源の変化を本人の学習成果へ割り当てることもできない。非共有と観測単位の分離を設計要件とし、本人が再確認を望まなければ個別フォローを要求しない。秘密保持の有効性は未検証のまま残す。",
+          "en": "S04's anonymous responses and department intervention do not guarantee that a person cannot be inferred in a small team. An independent review and separate units of observation are privacy design requirements."
+        },
+        "unanswered": {
+          "ja": "一般点検の内容・時期・小集団の人数から相談者を推測されないか、本人に説明役が集中しないかを別に検証する方法が必要。",
+          "en": "Check identification risk from timing, group size or content. Also check whether someone is pushed into the role of spokesperson."
+        },
+        "links": [
+          {
+            "sourceId": "S04",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Subjects and Methods: Study design and setting; Statistical analysis/ethics"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "職場全体の改善を一人のX・Y・Zに割り当てない。個人と組織の観測単位を分ける。",
+          "en": "A workplace-level change cannot be assigned to one worker's X, Y and Z."
+        }
+      }
+    },
+    {
+      "caseId": "UC-011",
+      "category": "work-design",
+      "title": {
+        "ja": "使いづらい設備と手順を調整する",
+        "en": "Adjust tools and working procedures"
+      },
+      "context": {
+        "ja": "業務端末や作業設備の使いづらさを感じる架空の現場担当者。",
+        "en": "A frontline employee finds a workstation or task equipment difficult to use."
+      },
+      "workerPriority": {
+        "ja": "自分に合う道具と手順で、無理を重ねず仕事を続けたい。",
+        "en": "Keep working with tools and procedures that suit them without added strain."
+      },
+      "departmentPriority": {
+        "ja": "必要な設備条件を確認し、使用可能な手順を部署として整えたい。",
+        "en": "Identify workable equipment conditions and an approved procedure."
+      },
+      "intervention": {
+        "ja": "既存の許可された作業1件で、代替の入力方法や配置案を専門担当と確認する。",
+        "en": "Review a different input method or layout for one authorized task with the responsible specialist."
+      },
+      "resources": {
+        "ja": "設備責任者が調整可能範囲と予算、担当専門職が安全な試行条件を確認。",
+        "en": "The equipment owner checks budget and possible modifications. A specialist defines safe trial conditions."
+      },
+      "artifact": {
+        "ja": "本人が確認した操作手順と、使える条件・使いにくい条件をまとめたメモ。",
+        "en": "A worker-reviewed procedure and notes on conditions that do and do not work."
+      },
+      "holdOrDecline": {
+        "ja": "安全な条件や予算が未確認なら試行を保留。本人の努力や私費で穴埋めしない。",
+        "en": "Hold without confirmed safety or funding. Extra personal effort or spending does not fill the gap."
+      },
+      "actions": {
+        "worker": {
+          "ja": "困る操作と試したい条件を伝え、試さない・元に戻す選択を保持する。",
+          "en": "Identify the difficult operation and preferred conditions. Choose to try, decline or revert."
+        },
+        "supervisor": {
+          "ja": "安全に許可された作業範囲と支援時間を確保し、調整を本人の努力目標へ置き換えない。",
+          "en": "Protect time and the range of approved work. Avoid turning equipment adjustments into an effort target."
+        },
+        "department": {
+          "ja": "設備責任者が予算・調達・保守を確認し、未確認なら着手を保留する。本人の私費で代替しない。",
+          "en": "Verify procurement, maintenance and funding before starting. Keep personal expenditure optional and outside the solution."
+        }
+      },
+      "followupCheck": {
+        "ja": "調整後1週間、本人の使用継続希望、操作条件、追加負担、保守の未解決事項を確認。作業成績は別観測。",
+        "en": "One week after an adjustment, check willingness to continue, use conditions, added burden and maintenance. Study work performance separately."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "入力するたびに手順を戻る操作が必要です。別の方法を安全に試せますか。",
+            "en": "Every new entry makes me backtrack through the procedure. Can we safely try another way?"
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "調達費と使える範囲を設備担当に確認します。条件がそろわなければ着手しません。",
+            "en": "We'll check approved configurations and cost with the equipment owner. We'll hold until those conditions are clear."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "S02の本人・上司・作業療法士による障壁整理と合意は、この設備調整の進め方に間接的に対応する。一方、試験は慢性腰痛で休業した人への統合支援であり、一般端末の変更だけで使いやすさや就業希望が改善する証拠ではない。復職と痛みの結果が異なる点も残し、症状や作業速度を本人の納得の代用にしない。設備責任者が安全・費用・保守条件を確認した後だけ試し、学習成果提出や私費購入を調整の条件にしない。",
+          "en": "S02's worker, supervisor and occupational therapist process informs joint barrier assessment indirectly. It concerned sick leave for chronic low back pain and combined support. It does not establish effects from changing a general workstation."
+        },
+        "unanswered": {
+          "ja": "端末・配置の具体的な調整について、使いやすさ、実使用、追加説明の負担、費用分担を評価する一次研究と現場での確認計画が必要。",
+          "en": "Check usability in real work, added explanation, cost responsibility and maintenance for the proposed setup."
+        },
+        "links": [
+          {
+            "sourceId": "S02",
+            "relation": "indirect_support",
+            "scope": "selectedSections",
+            "locator": "Official publisher PDF p.2 protocol box; p.4 Primary outcome; p.5 Table 3/Limitations",
+            "checkedUrl": "https://www.bmj.com/content/bmj/340/bmj.c1035.full.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Yは設備・支援条件との整合を扱う。症状や身体機能を能力・機会の点数へ変換しない。",
+          "en": "Y could concern fit with equipment and support. Symptoms and physical function do not generate ability or opportunity scores."
+        }
+      }
+    },
+    {
+      "caseId": "UC-012",
+      "category": "work-design",
+      "title": {
+        "ja": "会議への参加条件を整える",
+        "en": "Make hybrid meetings accessible"
+      },
+      "context": {
+        "ja": "在宅と出社が混在するチームで、情報の受取り方に差がある架空の従業員。",
+        "en": "An employee on a hybrid team receives different information depending on where they attend."
+      },
+      "workerPriority": {
+        "ja": "参加場所に左右されず、必要な説明を理解し、自分の意見を伝えたい。",
+        "en": "Understand decisions and have a way to contribute from either location."
+      },
+      "departmentPriority": {
+        "ja": "会議の決定事項と次の仕事をチーム内で共有できる条件を整えたい。",
+        "en": "Let the whole team receive decisions and next actions."
+      },
+      "intervention": {
+        "ja": "会議1件で事前資料と決定事項の短い記録を用意し、口頭以外の質問経路も試す。",
+        "en": "Pilot advance materials, a short decision record and a nonverbal question route in one meeting."
+      },
+      "resources": {
+        "ja": "会議主催者が資料・記録の担当を分担し、IT担当がアクセス条件を確認。",
+        "en": "The organizer distributes document and response duties. IT verifies access."
+      },
+      "artifact": {
+        "ja": "個人情報を除いた会議の要点様式と、本人が使える質問・確認の手順。",
+        "en": "A decision-note format without personal details and an accessible way to ask and confirm."
+      },
+      "holdOrDecline": {
+        "ja": "本人の参加条件が公開の場で詮索される場合は個別共有へ変更し、試行を止める選択も残す。",
+        "en": "Switch to private coordination or stop if the worker's reasons for needing access are publicly questioned."
+      },
+      "actions": {
+        "worker": {
+          "ja": "参加場所と発言/質問の方法を選び、使いにくい条件を任意で伝える。",
+          "en": "Choose where to attend and how to ask questions. Optionally flag conditions that do not work."
+        },
+        "supervisor": {
+          "ja": "会議主催者が資料・決定記録・質問対応を分担し、合意した参加条件を同一版で確認する。",
+          "en": "The organizer assigns materials, decisions and question handling and checks the agreed version."
+        },
+        "department": {
+          "ja": "IT担当が閲覧権限と利用環境を確認し、会議後の追加作業が一部の人に偏らないよう調整する。",
+          "en": "IT checks access. Redistribute any post-meeting work that would otherwise fall to one person."
+        }
+      },
+      "followupCheck": {
+        "ja": "3週間後、必要情報への到達、認識違い、追加説明、準備/記録時間を確認。参加条件の公開を望まなければ共有方法を変更する。",
+        "en": "At three weeks, check access, misunderstandings, extra explanations and preparation or recording time. Change sharing if requested."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "在宅の日は決まったことが後から分かります。会議中にも文章で質問できると助かります。",
+            "en": "When I'm remote, I find out about decisions later. It would help to ask a question in writing during the meeting."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "次の1回で資料と決定メモを用意します。閲覧できたかと記録担当の負担を両方見ます。",
+            "en": "For the next meeting, we'll provide materials and a decision note. We'll check access and the burden on whoever writes it."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "遠隔参加を支える会議・連絡慣行はSTARに含まれ、会議時間や議事録の変更もS04に例がある。このため運用をチームで調整する構成には間接的な根拠がある。ただし、事前資料や非口頭質問が理解や発言機会をどれだけ改善するかは確認されていない。出席回数・発言量・出社頻度を成果とせず、本人が必要な説明に届いたか、記録係の負担が増していないかを確認する。本人の参加条件の理由は、チーム向けの運用情報と分離する。",
+          "en": "S07 included practices for remote participation and S04 included adjustments to meetings and minutes. Those components offer indirect guidance and do not quantify effects on understanding or access to speaking opportunities."
+        },
+        "unanswered": {
+          "ja": "同一会議での理解・追加説明・アクセス不能・記録工数を区別した測定と、本人の参加方法選択が保たれるかの検証が必要。",
+          "en": "Measure understanding, clarification, failed access and writing time separately and check that participants retain a choice of method."
+        },
+        "links": [
+          {
+            "sourceId": "S07",
+            "relation": "indirect_support",
+            "scope": "authorManuscript",
+            "locator": "Intervention Overview pp.7–9; Tables 2–3",
+            "checkedUrl": "https://stacks.cdc.gov/view/cdc/41990/cdc_41990_DS1.pdf"
+          },
+          {
+            "sourceId": "S04",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Table 4 Units D/E; Discussion limitations"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Zは実際に使える情報・参加機会。出社頻度や発言量を機会への適合度として採点しない。",
+          "en": "Z could concern usable access to information and participation. Attendance location and speaking volume do not determine a score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-013",
+      "category": "learning-access",
+      "title": {
+        "ja": "勤務内の学習枠を実際に確保する",
+        "en": "Make protected learning time usable"
+      },
+      "context": {
+        "ja": "研修利用は認められているが、通常業務で毎回時間が失われる架空の従業員。",
+        "en": "Course access is allowed, but a worker repeatedly loses the promised slot to ordinary duties."
+      },
+      "workerPriority": {
+        "ja": "約束だけの学習支援でなく、生活を圧迫しない時間と仕事量で学びたい。",
+        "en": "Learn within manageable hours and workload, using time that is really available."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む学びを、使える資料や業務の改善案へつなぐ条件を整えたい。",
+        "en": "Set conditions for turning chosen learning into a usable note or improvement idea."
+      },
+      "intervention": {
+        "ja": "既存業務を一つ調整し、勤務内の短い枠で教材1単元と小さな適用メモを試す。",
+        "en": "Adjust one ordinary task and use a brief workday slot for one learning unit and application note."
+      },
+      "resources": {
+        "ja": "上司が学習時間と減らす業務を確約し、教育担当が教材・質問先を用意。",
+        "en": "The supervisor protects the slot and names work to remove. The educator provides a unit and question route."
+      },
+      "artifact": {
+        "ja": "本人が選んだ教材の要点と、業務で試したい使い方をまとめた短いメモ。",
+        "en": "A short note on the unit and one application the worker would like to try."
+      },
+      "holdOrDecline": {
+        "ja": "学習枠が繰り返し消える場合は計画を保留。未受講を本人の意欲不足と記録しない。",
+        "en": "Hold when protected time keeps disappearing. An unstarted unit does not indicate low motivation."
+      },
+      "actions": {
+        "worker": {
+          "ja": "学びたい1単元と使える時間の上限を選び、枠が使えなければ保留を選ぶ。",
+          "en": "Choose one unit and a time cap. Hold when the slot is unusable."
+        },
+        "supervisor": {
+          "ja": "学習枠と減らす作業を具体化し、枠が取り消された理由と再合意を残す。",
+          "en": "Specify the slot and task to remove. Record cancellations and any renewed agreement."
+        },
+        "department": {
+          "ja": "教育担当が教材・質問先を用意し、業務調整担当が引継ぎ先の容量を確認する。",
+          "en": "Provide materials and a help contact. Check the capacity of whoever takes over the ordinary task."
+        }
+      },
+      "followupCheck": {
+        "ja": "2週間後、本人・上司が予定枠と実利用、勤務外への流出、本人と同僚の負担を確認。未実施理由と再選択を記録する。",
+        "en": "At two weeks, check scheduled versus delivered time, spillover outside work and burden on worker and coworkers. Record why any promise was missed and what to choose next."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "受講の許可はありますが、その時間にいつも問合せが入ってしまいます。",
+            "en": "The course is approved, but I'm always assigned inquiries during the slot."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "枠と当番交代を一緒に決めます。時間が実際に取れなければ受講は保留にしましょう。",
+            "en": "We'll pair the slot with rota cover. If the time never becomes available, let's hold the course."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "S03では勤務時間の提供が研修の実施条件に含まれ、S04の過程評価には時間不足と負担増が記録されている。したがって、教材の配布だけで支援済みとせず、枠の消失や仕事の集中を確認する設計には参考になる。一方、減らす業務を合意した短い学習枠と教材提供のみを比べた効果は、今回の原典では測られていない。通常業務を減らさず研修時間だけを置いた状態も区別し、2週間で枠が実現しなければ保留する。未受講を本人の意欲やXの低さへ置き換えない。",
+          "en": "S03 included work time in its training arrangement and S04 documented limited implementation time and added burden. Neither compared a protected slot with workload reduction against materials alone."
+        },
+        "unanswered": {
+          "ja": "業務調整付き学習時間と教材のみを比較し、実行、勤務外学習、本人・同僚負担を同時測定した就労者研究。",
+          "en": "Compare protected time plus work adjustment against materials alone. Measure take-up, work outside hours and worker and coworker burden."
+        },
+        "links": [
+          {
+            "sourceId": "S03",
+            "relation": "context_only",
+            "scope": "authorManuscript",
+            "locator": "Methods: organizational participation and group training; Discussion: organizational arrangements"
+          },
+          {
+            "sourceId": "S04",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Official J-STAGE full text, Table 3"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Zは教材の存在だけでなく利用条件の確認を要する。枠未提供を本人のXへ転嫁しない。",
+          "en": "Missed coverage leaves the support condition unconfirmed. Nonattendance does not turn into a low X score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-014",
+      "category": "learning-access",
+      "title": {
+        "ja": "雇用形態にかかわらず入口を確かめる",
+        "en": "Check learning access across contract types"
+      },
+      "context": {
+        "ja": "有期契約・短時間勤務などで社内教材の利用範囲が不明な架空の従業員。",
+        "en": "A worker on a fixed-term or part-time contract is unsure which internal courses they can access."
+      },
+      "workerPriority": {
+        "ja": "制度の対象かを自分で推測せず、使える学習資源と選択肢を知りたい。",
+        "en": "Get a concrete answer about resources and choices without guessing eligibility."
+      },
+      "departmentPriority": {
+        "ja": "提供可能な資源と責任者を明確にし、実務で使える知識への接続を整えたい。",
+        "en": "Make eligibility and ownership clear and connect authorized resources to real work."
+      },
+      "intervention": {
+        "ja": "人事が利用条件を確認し、利用可能な教材一つで実務の確認メモを作る試行を選ぶ。",
+        "en": "Confirm eligibility and propose a small work note using one available learning resource."
+      },
+      "resources": {
+        "ja": "人事が対象条件、ITがアカウント権限、上司が勤務内時間を確認する。",
+        "en": "HR checks the terms, IT checks account access, and the supervisor verifies paid time."
+      },
+      "artifact": {
+        "ja": "許可された教材に基づく本人確認済みの業務メモと、使える支援窓口の一覧。",
+        "en": "A worker-reviewed note based on authorized materials and a list of usable contacts."
+      },
+      "holdOrDecline": {
+        "ja": "利用権限や有給の時間が未確定なら着手しない。権限不足を学習失敗として登録しない。",
+        "en": "Wait for access and paid time to be confirmed. Missing permissions do not indicate learning failure."
+      },
+      "actions": {
+        "worker": {
+          "ja": "利用を希望する教材と勤務条件を選び、条件不明なら開始せず問い合わせ先を確認する。",
+          "en": "Choose the material and work conditions. If access is unclear, wait and identify whom to ask."
+        },
+        "supervisor": {
+          "ja": "受講可能な勤務内時間を示し、雇用区分を能力評価に使わない。",
+          "en": "Identify available paid time. Employment category is not an ability measure."
+        },
+        "department": {
+          "ja": "人事が利用対象と根拠を回答し、ITがアカウントを確認。未整備の場合は担当部署と次の確認を決める。",
+          "en": "Have HR explain eligibility and IT confirm the account. Name an owner and next check where support is missing."
+        }
+      },
+      "followupCheck": {
+        "ja": "権限確認から2週間後、実際のアクセス、教材理解の前提、時間・費用・問い合わせ負担を本人へ確認する。",
+        "en": "Two weeks after verifying access, check whether it actually works, prerequisites, time, cost and the effort of seeking help."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "この勤務契約で教材を開けるのか分かりません。まず利用できるか教えてください。",
+            "en": "I don't know whether my contract gives me access to the course. Can you check first?"
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "人事が対象条件、ITがアカウントを確認します。勤務内の時間も取れるまで開始しません。",
+            "en": "HR will check eligibility and IT will verify access. We will also confirm paid time before starting."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "契約や労働時間と研修参加の関係を調べたBCASE01は、このケースの障壁を問う背景になる。ただし関連は国や性別で異なり、パートタイムの関連が有意でなかった国も多い。週15時間未満は対象外であり、すべての短時間就労者が利用できないとはいえない。さらに、案内・アカウント・有給時間の確認を組み合わせた支援の効果は未検証である。本人の契約から能力や意欲を推測せず、利用可能な条件を一つずつ確認する。権限が得られない場合は試行前の保留として記録する。",
+          "en": "BCASE01 found varying associations between employment arrangements and training across countries and by sex, with no consistent part-time finding. It excluded workers below 15 hours per week and did not test a package of guidance, account access and paid time."
+        },
+        "unanswered": {
+          "ja": "雇用形態別に、利用案内・権限付与・時間保障の介入がアクセス実現と問い合わせ負担に及ぼす研究。",
+          "en": "Compare actual access and help-seeking burden after an eligibility, account and paid-time intervention across employment types."
+        },
+        "links": [
+          {
+            "sourceId": "BCASE01",
+            "relation": "context_only",
+            "scope": "workingPaper",
+            "locator": "Published abstract; ISER 2003-23 working paper Methods pp.2–5, Results pp.7–9, Tables 2/3",
+            "checkedUrl": "https://www.iser.essex.ac.uk/wp-content/uploads/files/working-papers/iser/2003-23.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Zのアクセス条件を優先して確認。雇用形態や利用可否からXの能力を推定しない。",
+          "en": "Z requires an opportunity the worker can actually use. Unclear eligibility does not imply lack of skill or motivation."
+        }
+      }
+    },
+    {
+      "caseId": "UC-015",
+      "category": "learning-access",
+      "title": {
+        "ja": "経験を使える言葉の教材につなぐ",
+        "en": "Teach relevant terms in an accessible format"
+      },
+      "context": {
+        "ja": "業務経験はあるが、職場の専門用語や日本語教材の読解が負担となる架空の従業員。",
+        "en": "An experienced employee finds workplace jargon or Japanese-language materials hard to use."
+      },
+      "workerPriority": {
+        "ja": "経験を生かしつつ、自分に理解しやすい言葉で必要な手順を学びたい。",
+        "en": "Use existing experience while learning procedures in words and formats they understand."
+      },
+      "departmentPriority": {
+        "ja": "説明方法を整え、本人が担当業務の条件を確認できるようにしたい。",
+        "en": "Make explanations usable so the worker can verify job requirements."
+      },
+      "intervention": {
+        "ja": "本人が選ぶ業務1件の用語を、図・平易な文章・利用可能な言語で確認する。",
+        "en": "Review terms for one chosen task with diagrams, plain language or an available language."
+      },
+      "resources": {
+        "ja": "教育担当が教材調整、業務に詳しい支援者が内容確認、上司が時間を確保。",
+        "en": "The educator adapts material, a subject specialist checks accuracy, and the supervisor protects time."
+      },
+      "artifact": {
+        "ja": "本人が利用を希望する業務用語集、図解、手順の確認メモ。",
+        "en": "A worker-selected glossary, diagram or short procedure note."
+      },
+      "holdOrDecline": {
+        "ja": "訳や図が不正確なら使用を止め、専門担当が修正。理解の遅れを能力順位へ反映しない。",
+        "en": "Stop using a misleading translation or diagram until corrected. Reading speed does not become an ability ranking."
+      },
+      "actions": {
+        "worker": {
+          "ja": "確認したい業務1件と使いたい表現・説明方法を選び、不明箇所を示す。",
+          "en": "Select a task and usable format. Point out unclear parts if desired."
+        },
+        "supervisor": {
+          "ja": "教材確認の勤務時間を確保し、本人へ通訳・翻訳業務を自動追加しない。",
+          "en": "Reserve in-hours time without assigning translation work to the worker."
+        },
+        "department": {
+          "ja": "教育担当と業務専門家が図・訳・用語の正確さを確認し、未承認サービスへ機密を送らない条件を整える。",
+          "en": "Have education and subject leads check clarity and accuracy, and keep confidential material away from unapproved services."
+        }
+      },
+      "followupCheck": {
+        "ja": "2週間後、本人が選ぶ説明方法で理解しにくい箇所、質問負担、教材の誤りを確認。誤りがあれば利用を止めて改訂する。",
+        "en": "After two weeks, check what remains unclear, the burden of asking, and errors in the materials. Stop using and revise inaccurate materials."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "手順は知っていますが、「仮締め」と「本締め」の教材だと違いが分かりにくいです。",
+            "en": "I know the job, but the manual doesn't make the two tightening steps clear."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "図と平易な説明を作業担当が確認します。分かりやすい方を選べますし、翻訳をお願いすることはありません。",
+            "en": "A task specialist will check a diagram and plain-language version. You can choose what helps without being asked to translate."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "BCASE02は、使える言葉と就労文脈に合わせ、進行役が説明する研修の構成要素を間接的に支持する。比較した農薬研修はいずれもスペイン語であり、「母語を選べること」だけの効果ではない。農業の安全教育から、日本語の専門用語を含む任意の業務学習へは内容・対象の違いがある。知識と自己報告行動は測ったが、質問のしやすさ、本人の翻訳役負担、実際の曝露低下は確認していない。本人が希望する表現と説明し返す方法を選び、誤訳は専門担当が修正する試行として残す。",
+          "en": "BCASE02 gives indirect support for facilitated training adapted to a work context. All arms of the agricultural safety comparison used Spanish. It did not isolate language choice, or establish effects on question burden, translation work or actual exposure."
+        },
+        "unanswered": {
+          "ja": "多言語・平易化教材を使う一般就労者について、理解と実務適用、質問行動、翻訳負担を分けて測る比較研究。",
+          "en": "Compare accessible materials in ordinary work and distinguish understanding, practical use, asking questions and translation burden."
+        },
+        "links": [
+          {
+            "sourceId": "BCASE02",
+            "relation": "indirect_support",
+            "scope": "selectedSections",
+            "locator": "CDC publisher PDF pp.140–145: Methods, Results, Limitations",
+            "checkedUrl": "https://stacks.cdc.gov/view/cdc/226461/cdc_226461_DS1.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Xは確認できた学びだけを扱う。言語表現の流暢さを経験や技能の代理指標にしない。",
+          "en": "X could concern a reviewed learning artifact. Language proficiency and unverified material do not generate a score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-016",
+      "category": "learning-access",
+      "title": {
+        "ja": "評価から距離のあるメンターを選ぶ",
+        "en": "Choose a mentor outside the appraisal chain"
+      },
+      "context": {
+        "ja": "新しい部署で質問先がなく、直属の評価者には初歩的な質問をためらう架空の従業員。",
+        "en": "A worker new to a department hesitates to ask basic questions of the person who rates their work."
+      },
+      "workerPriority": {
+        "ja": "分からないことを安心して確かめ、無理に一人で仕事を抱えずに学びたい。",
+        "en": "Ask for help and learn without carrying every unresolved task alone."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む役割への移行を、実際に質問できる支援で支えたい。",
+        "en": "Give the worker access to actual guidance in a role they want to explore."
+      },
+      "intervention": {
+        "ja": "本人が候補者から相談相手を選び、業務上の質問1件を短い面談で確認する。",
+        "en": "Let them choose a contact and discuss one work question in a short meeting."
+      },
+      "resources": {
+        "ja": "教育担当が候補者と守秘範囲、上司が相談時間、メンターが対応可能量を確認。",
+        "en": "The educator verifies roles and confidentiality, the supervisor protects time, and the mentor states capacity."
+      },
+      "artifact": {
+        "ja": "本人が残す回答メモと、業務で再利用できる確認手順。",
+        "en": "A private response note and a reusable way to confirm a procedure."
+      },
+      "holdOrDecline": {
+        "ja": "相談内容が評価へ無断転送された場合は共有を停止し、別の相談経路へ変更できる。",
+        "en": "Stop sharing if a consultation is forwarded to appraisal without permission. Offer a different route."
+      },
+      "actions": {
+        "worker": {
+          "ja": "相談相手と質問1件を選ぶ。回答を自分の記録へ残すか、相談を続けるかを判断する。",
+          "en": "Pick a mentor and one question. Decide whether to retain the answer or continue."
+        },
+        "supervisor": {
+          "ja": "相談用の勤務時間を確保し、内容の報告を求めず、別経路への変更を受け入れる。",
+          "en": "Allow work time for questions and accept contact changes without demanding a report."
+        },
+        "department": {
+          "ja": "教育担当が候補者の役割と守秘範囲を確認し、メンターが受け持てる件数・時間を設定する。",
+          "en": "Confirm confidentiality and mentor roles, with workable limits on cases and time."
+        }
+      },
+      "followupCheck": {
+        "ja": "初回から2週間後、本人が継続希望と境界の遵守を確認。無断転送があれば共有停止・相談経路変更を記録する。",
+        "en": "Two weeks after the first meeting, check continuation and whether confidentiality was respected. If a message was forwarded without authorization, stop sharing and change the route."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "評価面談とは別の人に、基本操作の質問を一つだけしたいです。",
+            "en": "I'd like to ask one basic question of someone other than the person doing my review."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "候補の役割と守秘範囲を確認します。相談の内容を評価へ渡さない経路を選べます。",
+            "en": "We'll check the candidate contacts and their confidentiality rules. You can choose a route that keeps that conversation out of appraisal."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "S03の支援ネットワークやグループ学習は、相談相手を確かめる背景にはなるが、このケースの「評価者と距離のある相手を本人が選ぶ」という介入を検証していない。限定探索で見つかった医療系教員の長期グループメンタリングも、一般従業員の初回の短い相談とは対象・介入が異なるため直接根拠に採らない。守秘と評価の境界は、研修の平均効果から導ける結果ではなく、相談開始前の条件である。相談の継続、相手の変更、停止を本人が選べる計画とし、質問数の増加を成功条件にはしない。",
+          "en": "S03's group learning and networks inform the question. Neither that trial nor the different long-term faculty mentoring located in the search establishes effects of choosing a non-evaluator for one short work consultation."
+        },
+        "unanswered": {
+          "ja": "非評価者を選べる個別メンタリングを比較し、質問行動・心理的安全・守秘逸脱・双方の時間負担を測る就労者研究。",
+          "en": "Compare the option of a non-evaluating mentor and examine asking for help, psychological safety, confidentiality and time for both parties."
+        },
+        "links": [
+          {
+            "sourceId": "S03",
+            "relation": "not_applicable",
+            "scope": "authorManuscript",
+            "locator": "Methods: group training components and facilitators"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Zは名目上の担当者でなく実際に使える支援を扱う。相談回数を能力に換算しない。",
+          "en": "A listed mentor does not establish a usable support condition. Confirm availability and boundaries before scoring a node."
+        }
+      }
+    },
+    {
+      "caseId": "UC-017",
+      "category": "learning-access",
+      "title": {
+        "ja": "仲間と学ぶ場への参加を選ぶ",
+        "en": "Choose whether to learn with peers"
+      },
+      "context": {
+        "ja": "仕事の選択肢を広げたいが、他者へ私生活や健康の話をしたくない架空の従業員。",
+        "en": "A worker wants to learn how others approach work without telling the group about health or private life."
+      },
+      "workerPriority": {
+        "ja": "他の人の工夫を知り、自分の次の一歩を考えたい。個人的な話の開示は選びたい。",
+        "en": "Explore a next step while deciding whether to disclose anything personal."
+      },
+      "departmentPriority": {
+        "ja": "希望する従業員が学習資源と相談先を知る機会をつくりたい。",
+        "en": "Help interested workers learn what resources and contacts are available."
+      },
+      "intervention": {
+        "ja": "架空の仕事の場面で資源の探し方を学び、本人は持ち帰る行動を一つだけ選ぶ。",
+        "en": "Explore routes to support using a fictional scenario. Each participant can choose one thing to take away or leave the choice open."
+      },
+      "resources": {
+        "ja": "人材開発が勤務内の短い枠と進行役、産業保健が参加の任意性を説明する。",
+        "en": "Learning and development provides a facilitator and a short paid slot. Occupational health explains that it is optional."
+      },
+      "artifact": {
+        "ja": "本人用の資源マップと、選んだ行動・保留した選択肢のメモ。",
+        "en": "A worker-held resource map with chosen or pending actions."
+      },
+      "holdOrDecline": {
+        "ja": "個人的な開示を求める進行になれば退出できる。欠席・退出理由を部署へ報告しない。",
+        "en": "Leave if pressured to disclose. Absence and reasons for leaving stay with the worker."
+      },
+      "actions": {
+        "worker": {
+          "ja": "参加・見学・個別教材・辞退から選び、持ち帰る行動または保留を一つ記録する。",
+          "en": "Choose participation, observation, individual materials or decline. Optionally note a next action or keep it on hold."
+        },
+        "supervisor": {
+          "ja": "勤務内の参加枠を確保し、出欠や発言内容を人事評価へ転用しない。",
+          "en": "Protect in-hours time and exclude attendance and remarks from appraisal."
+        },
+        "department": {
+          "ja": "人材開発が進行役と資源案内を準備し、産業保健が任意性と共有範囲を説明する。",
+          "en": "Prepare the facilitator and guidance. Explain voluntary participation and sharing boundaries."
+        }
+      },
+      "followupCheck": {
+        "ja": "3週間後、本人が選んだ確認相手が、試したい行動の有無と参加方法の納得を任意回答で確認する。",
+        "en": "At three weeks, the worker's chosen contact can optionally ask about any next action and how the worker felt about the format."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "見学なら参加してみたいです。家のことや健康のことは話したくありません。",
+            "en": "I'd be willing to observe. I don't want to talk about my health or home life."
+          }
+        },
+        {
+          "speaker": "interviewer",
+          "text": {
+            "ja": "架空の仕事例だけ扱います。発言せずに見学するか、個別教材を選ぶこともできます。",
+            "en": "We'll use only a fictional work example. You can observe quietly or choose individual materials."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "S03とS09は、仲間と資源を探し、本人の目標・行動を考える集団支援の構成を間接的に支える。S09には個人的経験の共有を任意とし、守秘を確認する記述もある。ただし研究は16〜20時間の複合研修で、架空場面だけの短時間版や、見学・個別教材・辞退の選択肢を比較していない。情報拡散や同調圧力が減ったという測定結果もない。参加・発言・前向きな目標表明を本人の能力や意欲の指標にせず、3週間後も選んだ行動の有無だけを本人指定の相手が確認する設計とする。",
+          "en": "S03 and S09 give indirect support for finding resources and exploring goals with peers. Their 16–20-hour packages did not test a brief fictional exercise, observation or individual alternatives, or reductions in disclosure risk and peer pressure."
+        },
+        "unanswered": {
+          "ja": "短時間・架空事例・開示不要のグループ学習を、個別教材や参加しない選択と比較した研究。プライバシーと同調負担も必要。",
+          "en": "Compare short group sessions that need no disclosure with individual materials and nonparticipation. Check privacy and conformity pressure as well."
+        },
+        "links": [
+          {
+            "sourceId": "S03",
+            "relation": "indirect_support",
+            "scope": "authorManuscript",
+            "locator": "Methods: group training; Results/Table 4"
+          },
+          {
+            "sourceId": "S09",
+            "relation": "indirect_support",
+            "scope": "authorManuscript",
+            "locator": "Accepted manuscript Methods: group intervention and confidentiality"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Xは本人が確認した学び、Zは選べる資源。発言量や参加回数を成果に置き換えない。",
+          "en": "Attendance and public goal statements are not evidence of learning or motivation. Keep the worker's choice separate."
+        }
+      }
+    },
+    {
+      "caseId": "UC-018",
+      "category": "learning-access",
+      "title": {
+        "ja": "AIを使う範囲を本人が決める",
+        "en": "Let the worker set the boundaries for AI use"
+      },
+      "context": {
+        "ja": "仕事の整理にAIを試したいが、記録の送信先や自動共有を懸念する架空の従業員。",
+        "en": "A worker is interested in help organizing tasks and concerned about where notes are stored or automatically shared."
+      },
+      "workerPriority": {
+        "ja": "便利さと訂正の手間を確かめ、納得した範囲だけ支援にAIを使いたい。",
+        "en": "Try the assistance only on terms they accept, including the time needed for checking."
+      },
+      "departmentPriority": {
+        "ja": "許可された用途に限り、本人が使える手順作成の支援方法を検討したい。",
+        "en": "Explore an authorized way to support work instructions, with a human alternative."
+      },
+      "intervention": {
+        "ja": "非機密の架空業務メモ1件で整理を試し、本人が出力を直して使うか判断する。",
+        "en": "Consider organizing one nonconfidential fictional note, then have the worker decide how to revise or use a mock result."
+      },
+      "resources": {
+        "ja": "IT責任者が許可環境と保存条件、メンターが人による代替支援、上司が時間を用意。",
+        "en": "IT checks approved tools and retention. A mentor offers human support. The supervisor provides review time."
+      },
+      "artifact": {
+        "ja": "本人が確認・修正した手順案と、残した判断理由。未確認のAI出力は学習実績にしない。",
+        "en": "A worker-corrected procedure sketch and a record of the decisions they choose to keep."
+      },
+      "holdOrDecline": {
+        "ja": "誤った属性推定や未承認保存が生じたら利用を停止。撤回後の再利用と自動共有を止める。",
+        "en": "Stop for unauthorized retention or false attribute inference. Withdrawal stops new sharing and reuse."
+      },
+      "actions": {
+        "worker": {
+          "ja": "非機密の架空メモと利用範囲を選び、出力を確認・修正し、人による支援へ切り替えるか決める。",
+          "en": "Choose an example and scope, check or correct the output, and choose human assistance if preferred."
+        },
+        "supervisor": {
+          "ja": "確認と訂正に必要な時間を確保し、AI利用履歴や不利用を評価へ転用しない。",
+          "en": "Protect review and correction time. Keep AI participation and usage logs outside appraisal."
+        },
+        "department": {
+          "ja": "IT責任者が許可環境・保存・削除条件を確認し、メンターが人の代替支援を準備する。現行デモの外部接続は行わない。",
+          "en": "Check the approved environment, storage and deletion limits. Prepare a human alternative. This demo makes no external inference call."
+        }
+      },
+      "followupCheck": {
+        "ja": "試行後1週間の確認を計画。本人が修正箇所、確認時間、納得、監視感を振り返り、未承認保存や属性推定があれば停止する。",
+        "en": "Plan an optional check one week after trial. Review corrections, time, acceptability and perceived monitoring. Stop on unauthorized storage or inference."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "架空のメモなら試せます。保存先を選べないなら、人に相談する方にします。",
+            "en": "I'd try it on a fictional note. If I can't choose where it is stored, I'd rather ask a person."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "保存と削除の条件を先に確認します。このデモでは外部へ送らず、人の支援を選ぶ道も残します。",
+            "en": "We'll check the storage and deletion terms first. This demo sends nothing to an external AI and keeps a human route available."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "design_requirement",
+        "scope": {
+          "ja": "BCASE03は短い文章課題での平均的な時間と品質を調べた研究であり、本人がAIと人の支援を選べること、保存範囲を決めること、撤回できることの効果は測っていない。事実の精確さや社内固有の文脈を強く要しない課題という限界もある。したがって、このケースの中心は実証済みの学習支援ではなく、利用範囲・確認責任・代替手段を具体化する設計要件である。現行の架空データ・実LLM未接続の境界を保持し、出力や処理速度だけを学習実績とせず、誤りと確認負担を含む未実施の試行として扱う。",
+          "en": "BCASE03 measured speed and output quality on brief writing tasks for professionals. It did not evaluate learning, worker control over retention, withdrawal or availability of human help. These remain design requirements."
+        },
+        "unanswered": {
+          "ja": "本人による範囲選択と人の代替がある職場AI支援を比較し、学習、訂正負担、監視感、撤回の実効性を測る研究。",
+          "en": "Evaluate learning, correction burden, perceived surveillance and effective withdrawal when workers can set scope and use a human alternative."
+        },
+        "links": [
+          {
+            "sourceId": "BCASE03",
+            "relation": "context_only",
+            "scope": "authorManuscript",
+            "locator": "Published abstract; author-hosted 453-participant manuscript: experimental design and limitations"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "AI利用量をXにしない。学び・条件整合・機会は人が確認した根拠だけで別々に評価する。",
+          "en": "An unchecked output never establishes a confirmed learning artifact or supports a plot."
+        }
+      }
+    },
+    {
+      "caseId": "UC-019",
+      "category": "career-exploration",
+      "title": {
+        "ja": "得意を別の仕事で小さく試す",
+        "en": "Try a transferable skill on a small task"
+      },
+      "context": {
+        "ja": "在庫確認の経験があり、品質改善の仕事にも関心を持つ架空の現場担当者。",
+        "en": "An inventory worker also wants to explore quality improvement."
+      },
+      "workerPriority": {
+        "ja": "いきなり異動せず、自分の得意が別の場面でも使えるか確かめたい。",
+        "en": "See whether existing knowledge fits another task before considering a move."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む範囲で、現場経験を品質確認の手順づくりへ接続したい。",
+        "en": "Connect useful frontline knowledge to quality checks in a way the worker chooses."
+      },
+      "intervention": {
+        "ja": "許可された架空の作業例で確認票を1枚作り、品質担当者と使える条件を振り返る。",
+        "en": "Draft one checklist on an authorized fictional example and review workable uses with a quality specialist."
+      },
+      "resources": {
+        "ja": "上司が勤務内の試行時間、品質担当者が例題とレビュー枠を用意する。",
+        "en": "The supervisor adjusts time and current duties. The quality team offers an example and review slot."
+      },
+      "artifact": {
+        "ja": "品質確認票の草案と、現場経験をどう用いたかの本人確認済みメモ。",
+        "en": "A draft quality checklist and a worker-reviewed note on the experience used."
+      },
+      "holdOrDecline": {
+        "ja": "元業務との両立条件が整わなければ保留。試行からの退出を異動適性の否定にしない。",
+        "en": "Hold when the trial competes with existing work. Leaving the trial does not decide the worker's suitability for a transfer."
+      },
+      "actions": {
+        "worker": {
+          "ja": "試したい経験と架空作業例を選び、確認票1枚と使った知識のメモを作るか判断する。",
+          "en": "Choose one experience and one example, and decide whether to draft the checklist."
+        },
+        "supervisor": {
+          "ja": "勤務内の試行時間と元業務の調整を明示し、退出を異動適性の否定として扱わない。",
+          "en": "Arrange paid trial time and rebalance the original duties. Preserve the choice to stop."
+        },
+        "department": {
+          "ja": "品質担当が例題・レビュー枠・正式運用までの条件を用意し、草案の無断利用を防ぐ。",
+          "en": "Provide an example, reviewer and formal adoption conditions. Prevent reuse of an unauthorized draft."
+        }
+      },
+      "followupCheck": {
+        "ja": "3週間後、本人と品質担当が役立った経験・未確認の技能・続けたい条件を確認。二重負担なら保留・縮小を選ぶ。",
+        "en": "At three weeks, check relevant experience, unknown skills, interest and workload. Hold or reduce scope if both jobs are landing on the worker."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "棚卸しで使う確認順が、品質チェックにも使えるか、架空の作業で試したいです。",
+            "en": "I'd like to see whether my inventory check sequence could help with quality checks, using a practice item."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "試せる枠と元の仕事の代替を先に決めましょう。チェック票は専門担当が見てから扱いを決めます。",
+            "en": "Let's first agree on time and cover for your regular work. A specialist can review the draft before anyone uses it."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "S10の本人が選ぶ小さな目標と振返りは、このケースの試行方法に近い。ただし警察のジョブ・クラフティング研究であり、在庫管理の経験を品質業務へ移す技能転移や、確認票の専門的妥当性を検証したものではない。比較群との変化も有意ではなく、介入群内の改善を転用できない。作例が完成しても品質能力や異動適性が確認されたとは扱わず、品質担当が利用可能な条件を確かめる必要がある。元の業務と二重に抱える場合は保留し、3週間後には本人の関心と負担も再確認する。",
+          "en": "S10 used worker-selected goals in one Dutch police context. The between-group changes were nonsignificant; within-group changes do not establish transfer of inventory skills or the validity of a quality checklist."
+        },
+        "unanswered": {
+          "ja": "他部門の限定課題と専門家フィードバックが、技能転移・再利用・本人/受入側の負担に与える比較研究。",
+          "en": "Compare a limited cross-department task with expert feedback and examine skill transfer, reuse and the burden on both teams."
+        },
+        "links": [
+          {
+            "sourceId": "S10",
+            "relation": "null_or_mixed",
+            "scope": "authorManuscript",
+            "locator": "Methods: self-set goals and four-week action; Results/Table 2; Limitations"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Xは経験の別文脈への適用、Zは試行機会。試行を異動・昇進確率の代理値にしない。",
+          "en": "A draft and specialist-reviewed material are different evidence stages. Neither rates transfer suitability."
+        }
+      }
+    },
+    {
+      "caseId": "UC-020",
+      "category": "career-exploration",
+      "title": {
+        "ja": "希望する役割を見学して確かめる",
+        "en": "Observe a role before deciding whether to apply"
+      },
+      "context": {
+        "ja": "他部署の企画・分析業務に関心があるが、仕事の実際を知らない架空の従業員。",
+        "en": "A worker is interested in planning or analysis in another department and wants to understand how the work is done."
+      },
+      "workerPriority": {
+        "ja": "応募を急がず、仕事の進め方や求められる条件が自分に合うか知りたい。",
+        "en": "Find out what fits before committing to an application."
+      },
+      "departmentPriority": {
+        "ja": "本人が希望する場合に、部署の仕事と参加条件を具体的に説明したい。",
+        "en": "Explain the work and participation conditions if the worker wants to explore."
+      },
+      "intervention": {
+        "ja": "非機密の会議や業務説明を一度見学し、架空課題で疑問を一つ整理する。",
+        "en": "Observe one nonconfidential meeting or briefing and use a fictional task to frame one question."
+      },
+      "resources": {
+        "ja": "受入責任者が見学範囲・案内担当、現上司が参加時間を確保する。",
+        "en": "The host names a guide and observation limits. The current supervisor provides time."
+      },
+      "artifact": {
+        "ja": "役割の理解メモと、本人が残したい質問・参加条件の一覧。",
+        "en": "A private understanding of the role and any questions or conditions the worker wants to retain."
+      },
+      "holdOrDecline": {
+        "ja": "見学が無告知の評価・選考になった場合は停止。見学記録の人材評価への転用を認めない。",
+        "en": "Stop if observation turns into unannounced selection. Keep the record outside appraisal."
+      },
+      "actions": {
+        "worker": {
+          "ja": "見たい役割と疑問1件を選び、魅力と合わない条件の両方を残す。",
+          "en": "Choose a role and one question. Record attractive features and unsuitable conditions as desired."
+        },
+        "supervisor": {
+          "ja": "参加時間を確保し、見学理由や忠誠心を詮索せず、応募を求めない。",
+          "en": "Provide time without probing motives or requiring an application."
+        },
+        "department": {
+          "ja": "受入責任者が非機密の見学範囲と案内者を定め、選考に転用しない記録範囲を合意する。",
+          "en": "Agree on a guide, nonconfidential scope and restrictions on using notes for selection."
+        }
+      },
+      "followupCheck": {
+        "ja": "見学後1週間、本人が役割理解、残る疑問、応募圧力、続けたい探索を確認。暗黙の選考があれば停止する。",
+        "en": "At one week, check understanding, open questions, pressure to apply and whether to explore further. Stop if the visit became implicit selection."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "企画の打合せを一度見てみたいです。今の段階では応募は考えていません。",
+            "en": "I'd like to observe one planning meeting. I'm not considering an application right now."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "見学の範囲と案内役だけ決めます。応募や選考には使わない条件で進めましょう。",
+            "en": "We'll agree on the scope and a host. The visit will stay outside applications and selection."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "BCASE05は成人の役割観察を扱う原著だが、選抜した64人へ12か月のシャドーイング、学習、メンタリング、相談を組み合わせた単群研究である。経時的な自己報告の上昇は、一度の見学の効果や選択の適切さを示さない。このケースで重要な「魅力と合わない条件を知ること」「選考と分けること」も直接測定されていない。見学は応募・異動の約束とせず、非機密の範囲と評価への不使用を受入側と事前確認する。1週間後、本人が残したい質問と参加条件を整理する計画として扱う。",
+          "en": "BCASE05 followed 64 selected adults in an uncontrolled, 12-month package of shadowing, teaching, mentoring and consultation. Its self-reports cannot establish a benefit from a one-off internal visit or separation from selection."
+        },
+        "unanswered": {
+          "ja": "一般従業員の単回の社内見学について、役割理解・希望との適合・応募圧力・現部署と受入側負担を測る比較研究。",
+          "en": "Compare one-off visits on role understanding, perceived fit, pressure to apply, and burden on sending and host teams."
+        },
+        "links": [
+          {
+            "sourceId": "BCASE05",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Methods: purposive selection, programme duration; Results/Table 6; Limitations"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "見学はZの接続状況の一つ。役割への正式参画や能力確認と同じ段階には置かない。",
+          "en": "Observation is a possible access opportunity. It is separate from application, selection and agreement to move."
+        }
+      }
+    },
+    {
+      "caseId": "UC-021",
+      "category": "career-exploration",
+      "title": {
+        "ja": "管理職以外の成長経路を描く",
+        "en": "Explore a specialist path outside management"
+      },
+      "context": {
+        "ja": "専門業務を深めたい一方、管理職への昇進は希望していない架空の従業員。",
+        "en": "A worker wants to deepen technical expertise without moving into management."
+      },
+      "workerPriority": {
+        "ja": "望まない役割を目標にせず、専門性を深める成長の道を持ちたい。",
+        "en": "Pursue a specialist path that reflects their own interests."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む専門知識の蓄積と、部署で利用できる相談資源を育てたい。",
+        "en": "Support expertise the worker wants to develop and a usable contact within the team."
+      },
+      "intervention": {
+        "ja": "本人が選ぶ専門課題1件を短くまとめ、同領域の担当者から内容の確認を受ける。",
+        "en": "Prepare one small specialist brief and, if wanted, ask someone in that field to review it."
+      },
+      "resources": {
+        "ja": "人事が実在する専門職経路を確認し、上司が時間、専門担当者がレビューを提供。",
+        "en": "HR checks which career paths exist. The supervisor protects time. A specialist offers review."
+      },
+      "artifact": {
+        "ja": "本人が選んだ専門課題の要点資料と、レビューを踏まえた修正記録。",
+        "en": "A short technical brief and the worker's revisions after review."
+      },
+      "holdOrDecline": {
+        "ja": "専門経路が未整備ならその事実を示して計画を再検討。本人を管理職候補へ自動登録しない。",
+        "en": "If a specialist path does not exist, state that and revisit the plan without registering the worker for management."
+      },
+      "actions": {
+        "worker": {
+          "ja": "望む専門性と課題1件を選び、管理職以外の希望や保留を自分の言葉で示す。",
+          "en": "Identify the desired specialty and one question. Keep management and other options open or declined as chosen."
+        },
+        "supervisor": {
+          "ja": "勤務内の検討時間を確保し、課題作成を新たな恒常業務や管理職候補登録に自動転換しない。",
+          "en": "Protect review time. Avoid converting a brief into permanent extra duties or management candidacy."
+        },
+        "department": {
+          "ja": "人事が実在する経路・役割・処遇の確認先を示し、専門担当が対応可能なレビュー枠を確保する。",
+          "en": "Verify real job paths, conditions and contacts, and confirm a workable review slot."
+        }
+      },
+      "followupCheck": {
+        "ja": "4週間後、本人が課題の修正と経路の適合を確認。制度未整備、専門担当の負担、無償追加業務があれば計画を見直す。",
+        "en": "At four weeks, check revisions and whether a real path fits. Revisit if the path is missing or review becomes extra or unpaid work."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "管理職より検査の技術を深めたいです。この部署に専門職の道はありますか。",
+            "en": "I'd like to deepen my inspection expertise rather than manage a team. Is there a specialist path here?"
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "人事に役割と条件を確認します。道がなければそのまま伝え、管理職候補へは登録しません。",
+            "en": "We'll check roles and terms with HR. If there is no path, we'll say so and won't put you forward for management."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "BCASE04は、専門職と管理職の経路が同等で透明だと認知されることと、満足などの関連を報告している。実在する経路を確認する背景にはなるが、観察研究の抄録のみで、交絡調整や効果量を評価できていない。専門課題1件の作成とレビューを行えば成長の納得や処遇が改善するという根拠ではない。本人の希望を管理職へ置き換えず、人事が役割・条件・相談先を具体的に確認する。経路が未整備ならその事実を示し、4週間の課題成果から昇進や新たな責務を約束しない。",
+          "en": "BCASE04's abstract reports associations between perceptions of transparent, comparable technical and management paths and satisfaction. Full methods and magnitudes were unavailable, and it does not test the effect of a briefing and peer review."
+        },
+        "unanswered": {
+          "ja": "当該原著の本文取得と方法評価。加えて専門経路の案内・専門家レビューを比較した介入研究、無償の役割拡大の測定。",
+          "en": "Retrieve and assess full methods. Compare specialist-path information and expert review while measuring unpaid role expansion."
+        },
+        "links": [
+          {
+            "sourceId": "BCASE04",
+            "relation": "context_only",
+            "scope": "abstract",
+            "locator": "Publisher abstract and bibliography only"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Zは本人の選んだ役割との接続。管理職への接近を全員共通の上位段階にしない。",
+          "en": "Z requires a path that exists and can be used. A draft does not demonstrate a promotion or new role."
+        }
+      }
+    },
+    {
+      "caseId": "UC-022",
+      "category": "career-exploration",
+      "title": {
+        "ja": "後期キャリアの経験を再編集する",
+        "en": "Choose how to reuse late-career experience"
+      },
+      "context": {
+        "ja": "今後の働き方を考え、蓄積した経験の使い道を選びたい架空の後期キャリアの従業員。",
+        "en": "A later-career worker is considering how to use accumulated expertise and what to learn next."
+      },
+      "workerPriority": {
+        "ja": "年齢で役割を決められず、自分が続けたい仕事と新しく学びたいことを選びたい。",
+        "en": "Choose work and learning without being assigned a role based on age."
+      },
+      "departmentPriority": {
+        "ja": "本人が希望する範囲で、経験を再利用できる形と次の役割の条件を検討したい。",
+        "en": "Explore reusable expertise and suitable next roles where the worker is interested."
+      },
+      "intervention": {
+        "ja": "本人が選んだ経験1件を再利用できる手順にまとめ、使いたい場面を一つ選ぶ。",
+        "en": "Turn one selected experience into a procedure and identify one setting where it might help."
+      },
+      "resources": {
+        "ja": "上司が作成時間、教育担当が編集支援、希望する受け手が確認の場を用意する。",
+        "en": "The supervisor protects writing time. An educator helps edit, and a willing recipient checks it."
+      },
+      "artifact": {
+        "ja": "本人確認済みの事例メモ・手順案と、次に試したい仕事の条件。",
+        "en": "A reusable procedure and the worker's preferences about sharing, mentoring and new learning."
+      },
+      "holdOrDecline": {
+        "ja": "指導役を当然視された場合は計画を再検討。共有を断った経験を聞き取りで埋めない。",
+        "en": "Revisit if mentoring is treated as automatic. Do not solicit experiences the person declines to share."
+      },
+      "actions": {
+        "worker": {
+          "ja": "共有したい経験1件、使いたい場面、受け手を選び、共有しない経験は残さない。",
+          "en": "Choose what to document, whether to share it and whether to mentor or learn something new."
+        },
+        "supervisor": {
+          "ja": "作成時間を確保し、年齢を理由に指導役・退職準備・就業延長を割り当てない。",
+          "en": "Set time and review scope. Avoid assigning a teaching role by default."
+        },
+        "department": {
+          "ja": "教育担当が編集を支援し、本人が希望した受け手が利用条件と内容の確認機会を用意する。",
+          "en": "Provide editing and a reviewer and confirm reuse permission and recipient needs."
+        }
+      },
+      "followupCheck": {
+        "ja": "4週間後、本人が経験の再利用、尊重された感覚、次の学習への関心、後輩対応の負担を確認し、共有範囲を選び直す。",
+        "en": "At four weeks, check whether the experience was useful, whether the worker felt respected, interest in new learning and the burden of mentoring. Reconfirm sharing preferences."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "点検で覚えたことは一つ手順にできますが、指導役まで引き受けるかはまだ決めていません。",
+            "en": "I can write down one inspection procedure, but I haven't decided if I want to teach it."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "手順の共有、指導役、新しい学びは別々に選べます。指導役は保留のままにしましょう。",
+            "en": "You can decide separately about sharing the note, teaching and learning something new. We'll leave teaching open."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "S09は、後期キャリアの経験や強みを本人が整理し、今後の目標と資源を考える構成を間接的に支持する。ただし16時間の集団研修であり、経験1件の手順化と受け手による確認が4週間で有効かは測っていない。著者も実際の差別行為を調査しておらず、差別認知の低下を職場の差別解消へ読み替えられない。年齢から指導役や就業延長を決めず、本人が使いたい経験と受け手を選ぶ。受理稿の母数不整合も残し、共有の見送りや新たな学習への関心を含めて確認する。",
+          "en": "S09 offers indirect support from a 16-hour group intervention. It did not test a four-week rewrite of a single procedure. Changes in perceived discrimination do not measure actual discrimination. Denominators in the accepted manuscript need confirmation."
+        },
+        "unanswered": {
+          "ja": "最終刊行版の母数確認。短期の経験再編集が知識の再利用、本人の選択感、指導負担、新たな学習機会に及ぼす比較研究。",
+          "en": "Verify the final publication denominators and compare experience reuse, autonomy, teaching load and access to new learning."
+        },
+        "links": [
+          {
+            "sourceId": "S09",
+            "relation": "indirect_support",
+            "scope": "authorManuscript",
+            "locator": "Accepted manuscript Methods; Tables 4–6; Limitations p.36"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "年齢は座標の入力にしない。本人の希望条件と選んだ学習・機会の根拠で確認する。",
+          "en": "Age contributes no coordinates. Artifact reuse and opportunity require evidence on their own."
+        }
+      }
+    },
+    {
+      "caseId": "UC-023",
+      "category": "career-exploration",
+      "title": {
+        "ja": "社外でも説明できる学習成果をつくる",
+        "en": "Create a learning artifact that can travel"
+      },
+      "context": {
+        "ja": "身につけた技能を自分でも説明したいが、業務成果には機密が含まれる架空の従業員。",
+        "en": "A worker wants to explain their skills, but normal work products contain confidential material."
+      },
+      "workerPriority": {
+        "ja": "会社の資料を持ち出さず、自分が何を学んだか説明できる成果を手元に持ちたい。",
+        "en": "Describe what they learned without taking company material outside."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む学びの整理を支え、許可範囲で汎用的な知識を蓄積したい。",
+        "en": "Support a record of learning and reuse only what is authorized."
+      },
+      "intervention": {
+        "ja": "公開利用条件を確認した題材か架空例で、身につけた手順を小さな作例にまとめる。",
+        "en": "Use a fictional example or one with confirmed terms to illustrate the method."
+      },
+      "resources": {
+        "ja": "上司が勤務内時間、情報管理担当が持出し・公開条件、メンターが題材を確認。",
+        "en": "The supervisor supplies paid time. An information owner checks permissions. A mentor checks the example."
+      },
+      "artifact": {
+        "ja": "権利と機密を確認した作例、説明メモ、利用許可範囲の記録。",
+        "en": "A worker-reviewed learning sample with its permitted uses and revision history."
+      },
+      "holdOrDecline": {
+        "ja": "権利・機密の判断が未確定なら公開しない。本人の非公開希望を無断で広報へ変えない。",
+        "en": "Leave it private if rights are unclear or if the worker chooses not to publish."
+      },
+      "actions": {
+        "worker": {
+          "ja": "架空または公開条件が明確な題材を選び、学んだ手順と説明メモを確認する。公開するかは別に決める。",
+          "en": "Choose a skill and safe example. Decide separately about keeping, sharing internally and publishing."
+        },
+        "supervisor": {
+          "ja": "勤務内時間を確保し、公開や採用広報への提供を求めない。",
+          "en": "Protect time and avoid turning a private sample into a publicity obligation."
+        },
+        "department": {
+          "ja": "情報管理担当が所有・持出し・保存・公開条件を確認し、メンターが機密のない題材と説明範囲を支援する。",
+          "en": "Check ownership, confidentiality and permitted external use. Keep unresolved rights visible."
+        }
+      },
+      "followupCheck": {
+        "ja": "3週間後、本人の説明、権利・機密確認、保有/利用条件を確認。未確定の公開は保留し、非公開希望を保持する。",
+        "en": "At three weeks, check who may use the sample, what the worker wants to explain and unresolved rights. Keep it private if the terms or preference do not allow sharing."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "作った資料は持ち出せませんが、覚えた手順なら架空の題材で説明したいです。",
+            "en": "I can't take the work documents with me, but I could explain the method using a fictional example."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "題材と利用条件を確認します。作る許可とは別に、公開するかは後から選べます。",
+            "en": "We'll check the example and its terms. You can decide later whether to publish it, separately from making it."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "S03には技能を見つけて伝える練習があるが、成果物の所有や社外持出し、公開許可を確認する介入ではない。限定探索で見つかった学習ポートフォリオ研究も、教育上の振返りと、このケースの権利・機密を保った社外利用を同一視できないため直接根拠にしていない。作例ができたことを公開許可や技能証明に変換せず、許可された題材・本人の説明・利用条件を別に確認する。3週間後も条件が未確定なら非公開で保留し、本人が公開しない選択を部署や採用広報へ無断転用しない。",
+          "en": "S03 includes communicating skills in career training. It does not evaluate portable artifacts with confidentiality checks or the worker's choice of publication."
+        },
+        "unanswered": {
+          "ja": "就労者の持ち運べる学習成果について、権利・機密確認と本人の公開選択を組み込み、学習・説明力・負担を検証した原著。",
+          "en": "Find workplace research that checks learning, ability to explain, and burden while preserving rights and voluntary publication."
+        },
+        "links": [
+          {
+            "sourceId": "S03",
+            "relation": "not_applicable",
+            "scope": "authorManuscript",
+            "locator": "Methods: identifying and communicating skills; Discussion"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Xは本人が説明・再利用できる学び。公開件数や社外評価を必須の段階要件にしない。",
+          "en": "A use decision and permission to publish are separate. A confidential draft cannot establish a public artifact."
+        }
+      }
+    },
+    {
+      "caseId": "UC-024",
+      "category": "career-exploration",
+      "title": {
+        "ja": "仕事の一部を本人から組み替える",
+        "en": "Reshape one part of the job"
+      },
+      "context": {
+        "ja": "依頼処理の仕事の一部を、分かりやすい資料づくりへ変えたい架空の従業員。",
+        "en": "A worker answering requests wants to spend part of the role making explanations other people can use."
+      },
+      "workerPriority": {
+        "ja": "担当を全部変えず、自分に合う工夫を仕事に取り入れて続けたい。",
+        "en": "Make a sustainable improvement without changing the entire job."
+      },
+      "departmentPriority": {
+        "ja": "本人が望む範囲で、繰り返される問い合わせを扱う方法を検討したい。",
+        "en": "Explore another way to handle recurring questions within existing work."
+      },
+      "intervention": {
+        "ja": "既存の依頼処理を一部調整し、よくある質問1件の説明資料を作る試行を行う。",
+        "en": "Adjust one responsibility and try making one answer to a frequent question."
+      },
+      "resources": {
+        "ja": "上司が減らす業務と担当境界を調整し、同僚が資料の受け手として確認する。",
+        "en": "The supervisor coordinates removed tasks and boundaries. A coworker volunteers to review the material as a user."
+      },
+      "artifact": {
+        "ja": "説明資料と、仕事の変え方・戻し方を記した試行記録。",
+        "en": "A one-question guide and an agreed record of added, removed and reversible work."
+      },
+      "holdOrDecline": {
+        "ja": "同僚負担や担当境界の問題が出たら元へ戻す。本人の提案失敗として人事評価に使わない。",
+        "en": "Revert when boundaries or coworker load become a problem. Keep the outcome outside individual appraisal."
+      },
+      "actions": {
+        "worker": {
+          "ja": "説明資料1件の試行範囲を選び、続ける・戻す・別案へ変える条件を示す。",
+          "en": "Choose the work adjustment and whether to continue or revert after trying it."
+        },
+        "supervisor": {
+          "ja": "減らす仕事と担当境界を同一版で承認し、影響を受ける担当者の条件も確認する。",
+          "en": "Agree the work added, removed and restoration conditions in one version."
+        },
+        "department": {
+          "ja": "受け手の同僚が資料の利用場面を確認し、公式手順との整合・更新責任・負担移転を調整する。",
+          "en": "Arrange a user check and ensure carryover tasks do not create hidden burden for coworkers."
+        }
+      },
+      "followupCheck": {
+        "ja": "4週間後、本人・上司・影響を受ける担当者が利用/不利用、納得、仕事の集中を確認。効果なしや元へ戻す選択も記録する。",
+        "en": "At four weeks, check guide use, worker preference, boundaries and coworker load separately before deciding whether to retain or revert."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "同じ質問への回答を1枚にしたいです。今の仕事にそのまま足すのは難しいです。",
+            "en": "I'd like to make a one-page answer to a recurring question. It will be difficult if it is simply added to my workload."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "減らせる担当を先に決めましょう。同僚の負担が増えるなら、元に戻せる形にします。",
+            "en": "Let's agree which duty can be removed first. We can reverse the trial if it adds to a coworker's burden."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "mixed_or_null",
+        "scope": {
+          "ja": "S05は訂正後も全標本のエンゲージメントとJCに有意な群間改善を示さず、S10も群と時点の比較は有意でない。どちらも本人の目標と試行・振返りを含むが、減らす業務と担当境界の共同合意、FAQの再利用、同僚負担を直接検証していない。したがって「本人発の工夫なら改善する」とせず、効果なし・未実施・元へ戻す結果を残す。4週間の計画では、本人の納得、資料が使われた場面、残った仕事の集中を別々に確認し、低JC下位群の所見や研究平均から本人の成果・XYZを生成しない。",
+          "en": "S05 found no significant overall between-group improvement in engagement or job crafting after correction. S10's within-group changes did not establish a between-group benefit either. Neither demonstrates that a small guide reduces workload or helps the whole team."
+        },
+        "unanswered": {
+          "ja": "担当境界と業務削減の共同合意を含むJCについて、客観的な成果物利用と本人/同僚の負担を同時に測る比較研究。",
+          "en": "Compare jointly agreed responsibility boundaries and removed tasks, with actual use of the output and worker and coworker burden."
+        },
+        "links": [
+          {
+            "sourceId": "S05",
+            "relation": "null_or_mixed",
+            "scope": "selectedSections",
+            "locator": "2020 updated article Methods/Results Tables 2/3; 2023 corrigendum Tables 2/3/4b"
+          },
+          {
+            "sourceId": "S10",
+            "relation": "null_or_mixed",
+            "scope": "authorManuscript",
+            "locator": "Methods; Results/Table 2; Limitations"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "X・Y・Zを別々に確認し、一方の変化から他軸の改善を推定しない。効果なしも残す。",
+          "en": "A learning artifact and changed working conditions need separate confirmation. The ability to revert needs an agreed resource."
+        }
+      }
+    },
+    {
+      "caseId": "UC-025",
+      "category": "workplace-adjustments",
+      "title": {
+        "ja": "復職後の小さな仕事を確かめる",
+        "en": "Check one task after returning to work"
+      },
+      "context": {
+        "ja": "合意された復職計画のもとで業務を再開する架空の従業員。診断名は設定しない。",
+        "en": "A worker has resumed duties under an agreed return-to-work plan. The fictional example has no diagnosis."
+      },
+      "workerPriority": {
+        "ja": "回復の証明を求められず、今の条件でできる仕事を自分のペースで確かめたい。",
+        "en": "Explore what feels manageable at their own pace without being asked to prove recovery."
+      },
+      "departmentPriority": {
+        "ja": "合意済みの就業条件を守り、本人が希望する場合の学びを無理なく支えたい。",
+        "en": "Keep work conditions in place and offer optional reflection if wanted."
+      },
+      "intervention": {
+        "ja": "既存の復職計画に沿う通常業務1件を確認し、本人が望む場合のみ短い振り返りを行う。",
+        "en": "Review one ordinary task within the agreed plan and offer a brief check-in only if requested."
+      },
+      "resources": {
+        "ja": "上司が合意済みの業務量と支援者、産業保健側が就業条件の確認経路を維持。",
+        "en": "The supervisor keeps the agreed workload and designated help contact. Occupational health maintains the confirmation route."
+      },
+      "artifact": {
+        "ja": "本人が希望する場合の作業確認メモ。記録しない選択もあり、必須成果物は置かない。",
+        "en": "An optional task note for the worker. No required output or progress report."
+      },
+      "holdOrDecline": {
+        "ja": "合意条件が守られない場合は任意育成を止めて条件を再確認。停止を復職失敗と扱わない。",
+        "en": "Pause optional development if agreed conditions are breached, without declaring return to work a failure."
+      },
+      "actions": {
+        "worker": {
+          "ja": "合意範囲の仕事と、振返りを希望するかを選ぶ。",
+          "en": "Choose work within the agreed plan and decide whether to reflect on it."
+        },
+        "supervisor": {
+          "ja": "復職計画内の業務量を守り、支援者を確保する。",
+          "en": "Keep task volume within the plan and ensure the named support person is available."
+        },
+        "department": {
+          "ja": "産業保健との確認経路を維持し、育成課題を上乗せしない。",
+          "en": "Keep a route to occupational health and avoid adding a development requirement."
+        }
+      },
+      "followupCheck": {
+        "ja": "開始1週後を候補に既存フォローへ合わせ、条件実施、負担、本人の継続/変更/休止を確認する。研究由来の標準間隔ではない。",
+        "en": "Align an optional week-one check with usual follow-up. Verify conditions delivered, burden and whether the worker wants to continue, change or pause."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "復職計画の範囲なら、午前に一件ずつ確認したいです。報告書はまだ作りたくありません。",
+            "en": "Within my agreed plan, I'd like to check one item at a time in the morning. I'm not ready to write a report."
+          }
+        },
+        {
+          "speaker": "interviewer",
+          "text": {
+            "ja": "いつもの確認経路は使えます。業務量と支援担当を先に確認し、振り返りメモは希望がある時だけにしましょう。",
+            "en": "The usual contact stays available. We'll check workload and cover first, and only use a reflection note if you want one."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "就業目標と支援を結ぶ部分に間接根拠がある。S01は1193人、12か月の調整確率差0.062［0.005–0.118］だが、CMDへのCBTを含み、通常業務1件と任意振返りの効果は分からない。既存の就業条件を守り、学びを希望しない場合も復職支援が続く候補として保持する。",
+          "en": "S01's 1,193-person trial estimated a 12-month adjusted difference of 0.062 (95% CI 0.005–0.118) in work participation for combined CBT and job support. It does not isolate a small task or optional reflection. The proposed interval comes from the fictional plan."
+        },
+        "unanswered": {
+          "ja": "復職後の任意振返りが二重面談や提出圧力を生まないか、本人・支援者双方の負担の確認が必要。",
+          "en": "Check whether optional reflection repeats interviews, adds pressure to submit work or adds burden for the worker or supporters."
+        },
+        "links": [
+          {
+            "sourceId": "S01",
+            "relation": "indirect_support",
+            "scope": "selectedSections",
+            "locator": "Methods: Interventions/Outcomes; Results; Table 2"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "復職・回復と育成の基準を分離する必要がある。育成の3軸から健康・就業可否を判断しない。",
+          "en": "Work on an agreed task is not a recovery assessment. Review actual work conditions separately from optional notes."
+        }
+      }
+    },
+    {
+      "caseId": "UC-026",
+      "category": "workplace-adjustments",
+      "title": {
+        "ja": "体の負担に合う作業条件を探す",
+        "en": "Identify workable physical conditions"
+      },
+      "context": {
+        "ja": "身体的負担に配慮した作業条件を相談する架空の従業員。病名や治療法は設定しない。",
+        "en": "A worker wants to discuss physical task conditions. The fictional example gives no diagnosis or treatment."
+      },
+      "workerPriority": {
+        "ja": "痛みやつらさを我慢する実績を求められず、続けられる仕事の条件を知りたい。",
+        "en": "Find sustainable conditions without being asked to demonstrate tolerating pain or strain."
+      },
+      "departmentPriority": {
+        "ja": "必要な配慮条件と提供できる設備・担当範囲を明確にしたい。",
+        "en": "Identify needed conditions and the equipment and staffing the department can provide."
+      },
+      "intervention": {
+        "ja": "関係専門職が確認した範囲で作業1件の条件を検討し、本人が望む場合だけ手順を試す。",
+        "en": "Consider one task within a specialist-confirmed scope. Try it only if the worker chooses."
+      },
+      "resources": {
+        "ja": "設備責任者が補助設備と配置、上司が担当量、専門職が許容される試行範囲を確認。",
+        "en": "The equipment lead checks aids and positioning, the supervisor adjusts volume, and a specialist confirms trial limits."
+      },
+      "artifact": {
+        "ja": "本人が希望した場合の作業条件メモ。身体機能や痛みの情報を技能記録へ転記しない。",
+        "en": "An optional conditions note without copying symptoms or physical function into a skill record."
+      },
+      "holdOrDecline": {
+        "ja": "安全な条件を確認できない場合は試行しない。本人の自主訓練や追加努力で代替しない。",
+        "en": "No trial without confirmed safe conditions. Extra effort or self-training cannot substitute for equipment and staffing."
+      },
+      "actions": {
+        "worker": {
+          "ja": "負担と望む条件を伝え、試行・中止・別案を選ぶ。",
+          "en": "State the burden and preferred conditions. Choose a trial, stopping, or a different option."
+        },
+        "supervisor": {
+          "ja": "担当量と応援体制を調整し、我慢で補わせない。",
+          "en": "Adjust task volume and cover and respect the choice to stop."
+        },
+        "department": {
+          "ja": "設備責任者と専門職が確認済み条件・資源を用意する。",
+          "en": "Have the equipment lead and specialist verify suitable resources and limits before starting."
+        }
+      },
+      "followupCheck": {
+        "ja": "調整1週後を候補に本人と専門職の計画へ合わせ、実施条件、負担移転、継続可否を確認。",
+        "en": "Align a possible one-week check with the worker and specialist. Check delivered conditions, burden on others and whether continuing is appropriate."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "長く同じ姿勢で作業するのは難しいです。実際に使う台の高さを先に見たいです。",
+            "en": "It's hard to keep the same posture for long periods. I'd like to check the actual workbench height first."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "設備担当と専門職に使える条件を確認します。合う条件が見つかるまで試行は始めません。",
+            "en": "We'll verify usable conditions with equipment staff and the specialist. The trial stays on hold until the setup is suitable."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "mixed_or_null",
+        "scope": {
+          "ja": "S02は134人の慢性腰痛・休業者を対象に、12か月で復職HR 1.90［1.18–2.76］を報告した一方、痛みの差は非有意だった。本人・上司・専門職の障壁合意は対応するが、設備単独や病名未設定の身体負担への効果ではない。症状の我慢を試行条件にせず、職場条件と本人の負担を別々に確認する。",
+          "en": "S02 included 134 sick-listed workers with chronic low back pain. At 12 months it reported a return-to-work hazard ratio of 1.90 (95% CI 1.18–2.76), while pain differences were nonsignificant. Agreement on barriers informs design without isolating equipment effects or applying to all physical demands."
+        },
+        "unanswered": {
+          "ja": "当該作業・設備の適合、安全確認、同僚への負担移転を示す固有の情報が未確認。",
+          "en": "Confirm this task and equipment can be used safely. Check possible transfer of work and the limits of current information."
+        },
+        "links": [
+          {
+            "sourceId": "S02",
+            "relation": "indirect_support",
+            "scope": "selectedSections",
+            "locator": "PDF p.2 protocol box; p.4 Primary outcome",
+            "checkedUrl": "https://www.bmj.com/content/bmj/340/bmj.c1035.full.pdf"
+          },
+          {
+            "sourceId": "S02",
+            "relation": "null_or_mixed",
+            "scope": "selectedSections",
+            "locator": "PDF p.5 Table 3",
+            "checkedUrl": "https://www.bmj.com/content/bmj/340/bmj.c1035.full.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "作業配慮の適切さは専門的確認を別枠で扱う。健康状態からX・Y・Zを採点しない。",
+          "en": "X and Z cannot be inferred from symptoms. Y would require conditions and worker confirmation, independently of any pain outcome."
+        }
+      }
+    },
+    {
+      "caseId": "UC-027",
+      "category": "workplace-adjustments",
+      "title": {
+        "ja": "通院と継続できる役割を合わせる",
+        "en": "Fit working conditions around appointments"
+      },
+      "context": {
+        "ja": "定期的な通院があり、勤務時間の一部を調整したい架空の従業員。",
+        "en": "Regular healthcare appointments affect when a fictional employee can work."
+      },
+      "workerPriority": {
+        "ja": "必要な予定を守りながら、自分で選んだ役割と学びを続けたい。",
+        "en": "Keep appointments and choose a sustainable role or learning activity."
+      },
+      "departmentPriority": {
+        "ja": "本人の希望する勤務条件を確認し、仕事の受け渡しと代替体制を整えたい。",
+        "en": "Make handoff and cover workable based on agreed time conditions."
+      },
+      "intervention": {
+        "ja": "仕事に使える時間帯だけを確認し、その範囲で完結する小さな資料更新を一つ選ぶ。",
+        "en": "Define usable hours, then optionally select one small document update that fits those hours."
+      },
+      "resources": {
+        "ja": "上司が代替担当と期限、教育担当が短い学習素材、人事が利用可能な制度を確認。",
+        "en": "The supervisor assigns backup and deadline. Training staff find a short resource, and HR checks available arrangements."
+      },
+      "artifact": {
+        "ja": "本人確認済みの資料更新と、必要な時に使える短い引継ぎ手順。",
+        "en": "An optional updated document and short work handoff note reviewed by the worker."
+      },
+      "holdOrDecline": {
+        "ja": "予定変更で試行が難しければ休止。健康情報の追加開示を再開の条件にしない。",
+        "en": "Pause if appointments change. Additional health disclosure is not needed to reconsider a plan."
+      },
+      "actions": {
+        "worker": {
+          "ja": "共有できる時間条件と、学習/維持/休止の希望を選ぶ。",
+          "en": "Choose which hours can be shared and whether to learn, maintain duties or pause."
+        },
+        "supervisor": {
+          "ja": "代替担当・期限を調整し、通院内容を参加条件にしない。",
+          "en": "Adjust deadline and cover without requiring appointment details."
+        },
+        "department": {
+          "ja": "人事と教育担当が制度利用と勤務内の素材・枠を確認する。",
+          "en": "Confirm policy eligibility and provide in-hours time and suitable material where wanted."
+        }
+      },
+      "followupCheck": {
+        "ja": "3週後を候補に、時間内で完結したか、予定変更時の引継ぎ、共有範囲と本人の再選択を確認。",
+        "en": "Around three weeks later, check whether the task fit the workday, handoff after any schedule change, sharing scope and the worker's next choice."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "午後の一部は使えません。理由は伝えず、午前に終えられる担当だけ相談したいです。",
+            "en": "I am unavailable for part of the afternoon. I want to discuss work I can finish in the morning without explaining why."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "使える時間と引継ぎ先だけで組み直せるか確認します。受診の内容は必要ありません。",
+            "en": "We'll check whether hours and backup are enough to rearrange it. We do not need appointment details."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "design_requirement",
+        "scope": {
+          "ja": "健康情報の最小共有と実施情報の明確化は設計要件として保持する。C01の27人面接は、秘密保持と調整に必要な情報・資源の両立の難しさを示すが、通院中の本人への学習支援効果を測っていない。通院内容を開示しない選択と、使える時間・代替担当・期限を合意する手続を分ける。",
+          "en": "C01's 27 interviews describe tensions between privacy, accommodation and information needed to arrange support. They did not measure learning outcomes in workers attending appointments. Minimal disclosure is a design requirement."
+        },
+        "unanswered": {
+          "ja": "最小情報で調整が成立するか、開示圧力、埋合せ残業、代替担当の負担を本人側からも確認する必要がある。",
+          "en": "Verify whether minimum details support coordination, whether sharing pressure arises, and whether catch-up overtime or cover shifts the burden."
+        },
+        "links": [
+          {
+            "sourceId": "C01",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Methods; Results Themes 2–5; Discussion"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Yは時間・支援条件との整合。通院回数や診断情報をWellbeingの得点に変換しない。",
+          "en": "Only permitted time and resources could inform an assessment. Appointment content is not evidence for a score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-028",
+      "category": "workplace-adjustments",
+      "title": {
+        "ja": "復職先の役割を選び直す",
+        "en": "Reconsider a role after returning to work"
+      },
+      "context": {
+        "ja": "以前の担当と別の担当の双方を検討する架空の復職予定者。",
+        "en": "A worker preparing to return is exploring their previous role and another possible role."
+      },
+      "workerPriority": {
+        "ja": "早く結論を求められず、希望と提供条件を確認して働き方を選びたい。",
+        "en": "See their options and actual conditions without being rushed into a choice."
+      },
+      "departmentPriority": {
+        "ja": "本人の希望を確かめ、実際に提供できる役割・支援・担当範囲を明確にしたい。",
+        "en": "State what each role, assignment and support arrangement can realistically offer."
+      },
+      "intervention": {
+        "ja": "確認済みの就業条件に沿って役割案を比較し、本人が望む場合に説明・見学を一度行う。",
+        "en": "Compare roles within confirmed work conditions and offer an optional briefing or visit."
+      },
+      "resources": {
+        "ja": "人事が役割と処遇条件、部署が受入資源、産業保健側が就業条件の確認経路を用意。",
+        "en": "HR supplies role and employment terms, the department checks capacity, and occupational health keeps a work-conditions route open."
+      },
+      "artifact": {
+        "ja": "本人用の役割比較メモと、確認済み・未確認の参加条件一覧。",
+        "en": "A private comparison that identifies confirmed and open conditions."
+      },
+      "holdOrDecline": {
+        "ja": "処遇や受入条件に未確認事項があれば合意を保留。返答の遅れを同意と見なさない。",
+        "en": "Hold agreement if terms or department resources are unclear. Silence or delay does not convey agreement."
+      },
+      "actions": {
+        "worker": {
+          "ja": "希望と避けたい条件を選び、説明・見学・保留を決める。",
+          "en": "Choose desired and unsuitable conditions, and decide whether to hear more, visit or hold."
+        },
+        "supervisor": {
+          "ja": "受入側が提供できる仕事と支援を具体化する。",
+          "en": "State duties and support the receiving team can actually provide."
+        },
+        "department": {
+          "ja": "人事が処遇と選択肢、専門職が就業条件の確認経路を用意する。",
+          "en": "Confirm terms and options through HR and how specialists can verify work conditions."
+        }
+      },
+      "followupCheck": {
+        "ja": "説明/見学後2週を候補に既存復職計画へ合わせ、不明な条件、本人の判断、受入資源を再確認。",
+        "en": "In line with the return plan, consider checking two weeks after a briefing or visit. Revisit open conditions, the worker's preference and delivered resources."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "前の担当と別の案を比べたいです。見学だけで決まってしまうのは困ります。",
+            "en": "I'd like to compare my old role with the other option. I don't want a visit to commit me to moving."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "見学と配置同意は別の確認です。業務量と支援内容、処遇も同じ書式で出します。",
+            "en": "A visit and agreement to move are separate. We'll show workload, support and employment terms in the same format."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "S01は本人の選好を重視する就労支援を含むが、役割比較や見学自体の効果は分離できない。1193人の12か月就業参加の調整差0.062［0.005–0.118］を、特定の配置案の成功率へ移さない。役割案を条件付きで比較し、元の役割、別案、保留を選べる候補として保持する。",
+          "en": "S01 includes preference-sensitive job support within combined care. The adjusted 12-month work-participation difference is not a success rate for either proposed placement. Effects of role comparison or observation were not isolated."
+        },
+        "unanswered": {
+          "ja": "本人が条件を理解し、望まない役割変更の圧力なく比較できるかは未検証。",
+          "en": "Check comprehension of employment terms and ability to choose without pressure to accept a different role."
+        },
+        "links": [
+          {
+            "sourceId": "S01",
+            "relation": "indirect_support",
+            "scope": "selectedSections",
+            "locator": "Methods: Interventions; Results: Implementation; Table 2"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Zは本人が希望し条件を確認した役割への接続。復職先の名称や待遇で能力順位を作らない。",
+          "en": "An offer to visit, an available role and agreement to move are separate. Delayed replies remain unconfirmed."
+        }
+      }
+    },
+    {
+      "caseId": "UC-029",
+      "category": "workplace-adjustments",
+      "title": {
+        "ja": "復職後の障壁を一つずつ見直す",
+        "en": "Revisit a barrier after return to work"
+      },
+      "context": {
+        "ja": "復職直後の支援期間を過ぎ、仕事の困りごとが再び現れた架空の従業員。",
+        "en": "A work barrier resurfaces after the initial return-to-work support period."
+      },
+      "workerPriority": {
+        "ja": "再び困った時に失敗扱いされず、条件を変えながら仕事を続けたい。",
+        "en": "Change conditions without being treated as having failed at returning."
+      },
+      "departmentPriority": {
+        "ja": "合意した支援を一度きりにせず、実際の業務条件の変化へ対応したい。",
+        "en": "Check whether agreed support still matches changes in everyday work."
+      },
+      "intervention": {
+        "ja": "本人が優先する仕事上の障壁を一つ選び、必要な資源と変えられる条件を確認する。",
+        "en": "Choose one barrier to address and identify what can change and who can provide resources."
+      },
+      "resources": {
+        "ja": "上司が調整担当と代替案、産業保健側が相談経路、本人が希望する支援者が確認枠を用意。",
+        "en": "The supervisor names a coordination owner and alternative, and occupational health keeps contact open."
+      },
+      "artifact": {
+        "ja": "本人が希望する場合の障壁・選択肢・試した条件のメモ。",
+        "en": "An optional note of the priority barrier, available choices and any conditions tried."
+      },
+      "holdOrDecline": {
+        "ja": "支援が監視や出勤圧力として使われたら任意部分を停止し、共有先と目的を再確認する。",
+        "en": "Stop optional steps if they turn into attendance pressure or monitoring. Review who receives what and why."
+      },
+      "actions": {
+        "worker": {
+          "ja": "最優先の障壁と、支援/相談のみ/任意育成休止を選ぶ。",
+          "en": "Choose the most important barrier and whether to request support, guidance only, or a pause."
+        },
+        "supervisor": {
+          "ja": "変えられる条件と代替案を提示し、実施責任を引き受ける。",
+          "en": "Offer achievable changes and a backup. Own implementation."
+        },
+        "department": {
+          "ja": "再相談窓口と代替資源を維持し、個人の対処だけへ戻さない。",
+          "en": "Keep a contact route and alternative resources so the worker does not have to adapt alone."
+        }
+      },
+      "followupCheck": {
+        "ja": "2週後、希望があれば6週後に、条件変更の実施、未実施理由、負担、本人の再合意を確認。",
+        "en": "At two weeks, and optionally six, separately review delivery, missed conditions, burden and renewed agreement. These are proposed intervals."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "前に調整した担当が戻ってきました。また相談すると失敗と思われそうです。",
+            "en": "A task we removed earlier has come back. I worry that asking again will make it look as if I failed."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "担当の変更を確認します。今できる調整の責任者と、代替案を改めて決めましょう。",
+            "en": "We'll check what changed and identify who can act on the conditions now, with a backup if needed."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "mixed_or_null",
+        "scope": {
+          "ja": "S06は158人で再休業の縦断OR 0.40［0.20–0.81］を示す一方、12か月単独ORと精神症状・仕事機能は一貫した改善を示さない。支援開始も復職直後であり、遅い時期の再相談を直接検証していない。本人の障壁を選び直し部署の条件実施を追う構成を参照し、出勤圧力や監視化を評価する。",
+          "en": "S06's trial of 158 workers estimated a longitudinal odds ratio of 0.40 (95% CI 0.20–0.81) for recurrent absence. The stand-alone 12-month estimate, symptoms and work functioning did not consistently improve. Support began after return, not in this example's later context."
+        },
+        "unanswered": {
+          "ja": "復職後の経過時期、本人が望む頻度、部署調整の実施と相談負担の関係が未確認。",
+          "en": "Check timing, worker choice of frequency, actual adjustments, and whether monitoring or burden changes."
+        },
+        "links": [
+          {
+            "sourceId": "S06",
+            "relation": "indirect_support",
+            "scope": "mirror",
+            "locator": "Online First pp.2–3 Interventions; p.5 Results; p.6 Table 3"
+          },
+          {
+            "sourceId": "S06",
+            "relation": "null_or_mixed",
+            "scope": "mirror",
+            "locator": "Online First p.6 Table 3; p.7 Discussion"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "就業継続や再休業は育成座標とは別の結果として扱う。予測や診断を3Dへ持ち込まない。",
+          "en": "Track recurrence, burden, work barriers and resources as distinct outcomes. They do not generate an inferred trajectory."
+        }
+      }
+    },
+    {
+      "caseId": "UC-030",
+      "category": "workplace-adjustments",
+      "title": {
+        "ja": "自分に合う指示の受け方を試す",
+        "en": "Choose a usable way to receive instructions"
+      },
+      "context": {
+        "ja": "口頭の連続指示や頻繁な切替えが負担で、説明方法を調整したい架空の従業員。",
+        "en": "Fast spoken instructions and frequent switches are a burden for a fictional worker."
+      },
+      "workerPriority": {
+        "ja": "理由の診断を求められず、理解しやすい方法で仕事を進めたい。",
+        "en": "Use instructions they can understand without having to provide a diagnosis."
+      },
+      "departmentPriority": {
+        "ja": "本人が利用できる指示方法を確認し、仕事の受け渡しを整えたい。",
+        "en": "Improve work handoffs by checking which format actually works."
+      },
+      "intervention": {
+        "ja": "業務1件で指示を短い文章と優先順位で渡し、本人が確認しやすい形式を選ぶ。",
+        "en": "Try short written instructions with priorities for one task. Offer spoken, visual or combined alternatives."
+      },
+      "resources": {
+        "ja": "上司が指示の窓口と順序、教育担当が見やすい様式、本人が好む確認方法を提示。",
+        "en": "The supervisor identifies one contact and priority order. The educator offers clear formats."
+      },
+      "artifact": {
+        "ja": "本人確認済みの指示様式と、自分に合う確認手順のメモ。",
+        "en": "A worker-reviewed instruction format and a personal way to confirm details."
+      },
+      "holdOrDecline": {
+        "ja": "説明方法の希望から診断を推測して広めた場合は共有を停止。本人の希望形式へ戻す。",
+        "en": "Stop sharing if anyone infers a diagnosis from a format preference. Restore a format the worker chooses."
+      },
+      "actions": {
+        "worker": {
+          "ja": "使いやすい形式と確認方法を選び、合わなければ変更する。",
+          "en": "Choose a format and way to check details, and change it if needed."
+        },
+        "supervisor": {
+          "ja": "指示窓口と優先順位を整理し、診断理由を要求しない。",
+          "en": "Coordinate priorities and who gives instructions without asking for diagnosis."
+        },
+        "department": {
+          "ja": "教育担当が選択できる様式と修正窓口を整える。",
+          "en": "Prepare selectable formats and a route to correct issues."
+        }
+      },
+      "followupCheck": {
+        "ja": "2週後に本人が望む形式、食い違い、確認負担、指示側負担を確認し、変更/終了を選ぶ。",
+        "en": "After two weeks, check preferred format, mismatches and effort for both worker and supervisor. Choose change or stop if useful."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "まとめて口頭で受けると順番を見失います。この一件は優先順も短く書いてもらえますか。",
+            "en": "I lose track of the order when everything is said at once. Could this one task have a short written priority list?"
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "連絡先と優先順を1枚にします。合わなければ図や口頭との併用へ変更できます。",
+            "en": "We'll put the contact and order on one page. If it doesn't suit you, we can try a diagram or a combination with spoken guidance."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "今回の限定探索では、診断を求めず本人が指示形式を選ぶ方法を、理解や双方の負担で比較した一致する原著を確認できなかった。C01の27人面接は支援側の思い込みを考える背景にとどまる。説明形式の希望を診断や能力へ変換せず、小さな業務で使いやすさを確認する未検証候補として残す。",
+          "en": "The limited search found no matching primary comparison of choosing a format without a diagnosis and measuring understanding and burden for both sides. C01 provides qualitative context about assumptions in accommodation."
+        },
+        "unanswered": {
+          "ja": "理解の食い違い、確認し直す負担、指示側作業量、選択変更のしやすさを測る原著・利用者確認が必要。",
+          "en": "Find primary studies and user feedback on misunderstandings, repeated clarification, effort for instruction givers and ability to switch."
+        },
+        "links": [
+          {
+            "sourceId": "C01",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Results Themes 4 and 7; Discussion"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Yは伝達・支援条件との整合。表現形式の好みから認知能力や健康状態を推定しない。",
+          "en": "A method preference cannot be used to infer diagnosis or ability. Check an acceptable support condition separately."
+        }
+      }
+    },
+    {
+      "caseId": "UC-031",
+      "category": "time-constraints",
+      "title": {
+        "ja": "育児の時間に合う学びを選ぶ",
+        "en": "Choose learning that fits childcare commitments"
+      },
+      "context": {
+        "ja": "保育施設等への迎えがあり、終業時刻を延ばせない架空の従業員。",
+        "en": "A worker must leave on time for childcare pickup."
+      },
+      "workerPriority": {
+        "ja": "育児の時間を守りながら、学習や次の役割を諦めずに選びたい。",
+        "en": "Keep childcare time while retaining control over learning or future roles."
+      },
+      "departmentPriority": {
+        "ja": "本人の希望する学びに、勤務時間内で利用できる経路を整えたい。",
+        "en": "Make desired learning accessible during paid work time."
+      },
+      "intervention": {
+        "ja": "勤務内の短い教材か時間帯を選び、業務で使える確認メモを一つ作る。",
+        "en": "Choose a brief resource or slot within the workday and optionally make a short job note."
+      },
+      "resources": {
+        "ja": "上司が時間枠と業務量、教育担当が同内容の別時間帯・非同期教材を用意。",
+        "en": "The supervisor provides time and adjusts duties. The educator offers equivalent asynchronous or alternative sessions."
+      },
+      "artifact": {
+        "ja": "本人が選んだ内容の短い業務メモと、利用できた学習経路の記録。",
+        "en": "A short worker-selected work note and a record of usable learning routes."
+      },
+      "holdOrDecline": {
+        "ja": "迎えに間に合わない設計なら試行を止める。研修不参加を意欲不足と記録しない。",
+        "en": "Stop if the arrangement interferes with pickup. Nonattendance does not indicate lack of motivation."
+      },
+      "actions": {
+        "worker": {
+          "ja": "教材、時間帯、見送りから選び、家庭詳細を説明せず時間条件を伝える。",
+          "en": "Choose a resource, slot or no participation. Share timing conditions without family details."
+        },
+        "supervisor": {
+          "ja": "終業時刻と学習枠を守り、通常業務量を調整する。",
+          "en": "Protect the end time and learning block, adjusting ordinary work to fit."
+        },
+        "department": {
+          "ja": "教育担当が別時間帯や非同期素材と勤務内の質問先を提供する。",
+          "en": "Offer equivalent alternative or asynchronous materials and an in-hours contact."
+        }
+      },
+      "followupCheck": {
+        "ja": "3週後に資源提供、時間内完結、家庭への持越し、本人の継続/変更/見送りを確認。",
+        "en": "At three weeks, check delivery, ability to finish in work time, spillover into family time, and whether to continue or change."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "17時には出たいです。同じ教材を午前の枠で見られるなら参加したいです。",
+            "en": "I need to leave at five. I'd join if the same material is available in a morning slot."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "終業はそのままにして、午前の枠と外す業務を決められるか確認します。",
+            "en": "We'll keep the end time and check whether we can reserve a morning slot and remove another task."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "S07の694人・56群の6か月結果は勤務裁量b=0.231（SE 0.041）を示し、時間制約に合わせた上司支援を検討する間接根拠になる。ただし非同期教材や勤務内学習の効果は測っていない。終業時刻を守る資源を先に確保し、参加できないことを意欲不足と扱わない候補として保持する。",
+          "en": "S07's 694 workers across 56 groups showed a six-month schedule-control coefficient of 0.231 (SE 0.041). Its bundled workplace intervention informs scheduling indirectly and did not test asynchronous materials or in-hours learning."
+        },
+        "unanswered": {
+          "ja": "実際に学習へ届いた割合、勤務内完結、本人の希望と代替担当負担を別々に確認する必要がある。",
+          "en": "Check actual access, completion within work, the worker's preferences and the burden on people providing cover separately."
+        },
+        "links": [
+          {
+            "sourceId": "S07",
+            "relation": "indirect_support",
+            "scope": "authorManuscript",
+            "locator": "CDC著者稿 pp.7–8; Tables 2–3, pp.35–38",
+            "checkedUrl": "https://stacks.cdc.gov/view/cdc/41990/cdc_41990_DS1.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Yは本人の時間条件、Zは使える学習経路。家族構成を能力や意欲の点数にしない。",
+          "en": "Learning opportunity depends on usable work time. Family commitments do not determine ability or a score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-032",
+      "category": "time-constraints",
+      "title": {
+        "ja": "介護予定の変化に備えて学ぶ",
+        "en": "Allow pauses when caring schedules change"
+      },
+      "context": {
+        "ja": "家族の支援予定が変わりやすく、固定日程の参加が難しい架空の従業員。",
+        "en": "Changing family care demands make fixed attendance difficult for a fictional worker."
+      },
+      "workerPriority": {
+        "ja": "事情を毎回説明せず、予定が変わっても中断・再開できる形で学びたい。",
+        "en": "Pause or resume learning without repeatedly explaining personal circumstances."
+      },
+      "departmentPriority": {
+        "ja": "本人の希望を保ちながら、担当の引継ぎと期限変更を扱える条件を整えたい。",
+        "en": "Make deadline changes and handoffs workable while preserving the worker's choice."
+      },
+      "intervention": {
+        "ja": "小さな教材と作業を区切り、途中で止めても引き継げる業務メモを一つ作る。",
+        "en": "Split an optional task into short units and prepare a work note that can be handed over if interrupted."
+      },
+      "resources": {
+        "ja": "上司が代替担当と可変期限、教育担当が再開しやすい教材、本人が連絡方法を選ぶ。",
+        "en": "The supervisor lines up cover and flexible dates. The educator prepares material that is easy to resume."
+      },
+      "artifact": {
+        "ja": "途中から再開できる本人用メモと、代替担当へ渡せる業務上の必要事項。",
+        "en": "A private restart note and the limited work facts needed by a backup."
+      },
+      "holdOrDecline": {
+        "ja": "急な事情で休止した場合は督促を止める。再開には本人の新しい意思を確認し、旧同意を流用しない。",
+        "en": "Stop reminders if the worker pauses. Confirm a fresh choice before restarting instead of carrying consent forward."
+      },
+      "actions": {
+        "worker": {
+          "ja": "可能な連絡方法と、休止/再開/終了を選ぶ。",
+          "en": "Choose a way to be contacted and whether to pause, resume or end."
+        },
+        "supervisor": {
+          "ja": "可変期限と代替担当を確保し、急な休止時に督促を止める。",
+          "en": "Name cover, set a flexible deadline and stop reminders on an unexpected pause."
+        },
+        "department": {
+          "ja": "教育担当が途中から再開できる素材、人事が利用経路を用意する。",
+          "en": "Provide restartable material, access guidance and a backup handoff."
+        }
+      },
+      "followupCheck": {
+        "ja": "本人が可能とする3週後を候補にし、生活上の事情で延期可。引継ぎ、負担、本人の新しい意思を確認。",
+        "en": "Consider checking at three weeks if workable for the worker. Allow postponement and check handoff, burden and current wishes."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "家族の予定が直前に変わります。中断した時に督促が来ない形にできますか。",
+            "en": "Family plans can change at short notice. Can we set it up so I don't get reminders if I pause?"
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "休止を選んだら督促を止め、代替担当へ業務だけ引き継げるようにします。再開は希望を改めて確認します。",
+            "en": "We'll stop reminders on pause and pass only work details to the backup. We'll check your choice again before restarting."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "介護に伴う学習の休止・再開を直接確かめた根拠は今回確認できない。S07の成人ケアのみ95人では、6か月の仕事→家庭葛藤差b=−0.257、p=.172で、全体の勤務裁量改善をそのまま介護者の学習効果にできない。小さな教材と可変期限は設計仮説として残し、休止後の督促停止と本人の再選択を優先する。",
+          "en": "No reviewed source directly tested pausing and resuming learning around care. In S07's adult-care-only subgroup (95 workers), the six-month work-to-family conflict contrast was nonsignificant (b −0.257, p .172). The overall schedule-control result does not establish a learning benefit for carers."
+        },
+        "unanswered": {
+          "ja": "介護予定の変動に応じた実際の引継ぎ・再開負担と、周囲への負担移転の一次研究が不足。",
+          "en": "Study handoff, restart burden and workload transfer when care schedules change."
+        },
+        "links": [
+          {
+            "sourceId": "S07",
+            "relation": "null_or_mixed",
+            "scope": "authorManuscript",
+            "locator": "CDC著者稿 Appendix B, pp.41–42; Table 3",
+            "checkedUrl": "https://stacks.cdc.gov/view/cdc/41990/cdc_41990_DS1.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "中断期間を能力や意欲の低下とみなさない。Y・Zの条件変化を時点別に確認する。",
+          "en": "A pause does not carry agreement into a new version. An unobserved restart does not yield coordinates."
+        }
+      }
+    },
+    {
+      "caseId": "UC-033",
+      "category": "time-constraints",
+      "title": {
+        "ja": "交代勤務でも学習機会へ届く",
+        "en": "Make learning reachable on rotating shifts"
+      },
+      "context": {
+        "ja": "夜勤や交代勤務があり、日中だけの研修へ参加しづらい架空の従業員。",
+        "en": "A worker on night or rotating shifts cannot easily attend daytime-only training."
+      },
+      "workerPriority": {
+        "ja": "勤務と休息の時間を守りながら、他の勤務帯と同じ内容を学ぶ機会を持ちたい。",
+        "en": "Access the same learning as other shifts while keeping work and rest boundaries."
+      },
+      "departmentPriority": {
+        "ja": "勤務帯による学習機会の偏りを確かめ、業務上の知識共有を支えたい。",
+        "en": "Check for unequal access across shifts and support shared skills."
+      },
+      "intervention": {
+        "ja": "勤務帯に合う短い教材と質問枠を用意し、勤務中に手順の確認を一つ行う。",
+        "en": "Offer one short module and question slot during the worker's own shift."
+      },
+      "resources": {
+        "ja": "勤務管理者が交代要員と時間枠、教育担当が同内容の教材と質問窓口を提供。",
+        "en": "Rota managers arrange cover and time. The educator offers equivalent materials and contact access."
+      },
+      "artifact": {
+        "ja": "本人が確認した手順メモと、勤務帯をまたいで再利用できる質問と回答。",
+        "en": "A worker-reviewed procedure note and shareable questions and answers across shifts."
+      },
+      "holdOrDecline": {
+        "ja": "必要要員や休息条件を満たせなければ延期。夜勤者の欠席を学習意欲の不足にしない。",
+        "en": "Postpone when staffing or rest conditions are missing. Night shift absence does not indicate low motivation."
+      },
+      "actions": {
+        "worker": {
+          "ja": "勤務帯と休息に合う形式、参加/見送りを選ぶ。",
+          "en": "Choose a format and whether to participate, consistent with the shift and rest period."
+        },
+        "supervisor": {
+          "ja": "交代要員と勤務内枠を確保し、不足時は延期する。",
+          "en": "Confirm replacement staff and an in-hours slot. Postpone if staffing cannot support it."
+        },
+        "department": {
+          "ja": "教育担当が同等の内容と勤務帯に届く質問対応を用意する。",
+          "en": "Provide equivalent content and question support reachable during each shift."
+        }
+      },
+      "followupCheck": {
+        "ja": "勤務周期を踏まえた3週後に、実アクセス、質問対応、休息侵食、要員と担当者負担を確認。",
+        "en": "Around three weeks, accounting for the rota, check access, response, rest, staffing and educator burden."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "夜勤明けに残る研修は難しいですが、夜勤中に同じ内容へアクセスできるなら使いたいです。",
+            "en": "Training after a night shift is difficult. I'd use the same content if I could reach it during my shift."
+          }
+        },
+        {
+          "speaker": "department",
+          "text": {
+            "ja": "夜勤の質問先と交代要員をセットで確認します。休息や要員の条件が守れなければ延期です。",
+            "en": "We'll check who can answer questions at night and who can cover. We'll defer if staffing or rest can't be protected."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "evidence_gap",
+        "scope": {
+          "ja": "交代勤務に合わせた学習機会の効果は今回の限定探索で未確認。S08は580人中168人が交代勤務だが、給与維持・増員を伴う時短の9/18か月結果であり、教材や質問窓口の試験ではない。休息と必要要員を守る前提を明示し、勤務帯ごとの実アクセスと実務利用を将来確かめる候補とする。",
+          "en": "S08 included 168 shift workers among 580 analyzed in a paid, staffed worktime reduction study. Its 9- and 18-month findings do not test training materials or question routes for night and rotating shifts."
+        },
+        "unanswered": {
+          "ja": "夜勤・交代勤務での学習到達、知識利用、休息と教育担当負担を同時に追う原著が必要。",
+          "en": "Measure access by shift, knowledge use, rest and educator burden in the same study."
+        },
+        "links": [
+          {
+            "sourceId": "S08",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Methods Study sample/Table 1; Results/Table 4"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Zは勤務帯ごとの実アクセス。休息や勤務周期はYの条件であり健康スコアにはしない。",
+          "en": "Z requires evidence that the opportunity was usable on the actual shift. Course listings don't show access."
+        }
+      }
+    },
+    {
+      "caseId": "UC-034",
+      "category": "time-constraints",
+      "title": {
+        "ja": "短い勤務時間でも仕事量を整える",
+        "en": "Match workload to shorter hours"
+      },
+      "context": {
+        "ja": "勤務時間を短くする制度・試行を検討し、学習も続けたい架空の従業員。",
+        "en": "A worker is considering shorter hours and may want to continue learning."
+      },
+      "workerPriority": {
+        "ja": "勤務を短くしても仕事密度を上げすぎず、生活と選んだ学びを両立したい。",
+        "en": "Protect personal time and chosen learning without compressing the same workload into fewer hours."
+      },
+      "departmentPriority": {
+        "ja": "実施可能な勤務条件と仕事量を明確にし、チーム全体の担当を組み直したい。",
+        "en": "Clarify workable terms and redistribute team duties where needed."
+      },
+      "intervention": {
+        "ja": "時間・仕事量・処遇条件を先に確認し、余裕が確保された場合だけ短い学習課題を選ぶ。",
+        "en": "Agree on hours, pay and tasks removed before optionally selecting a short learning task."
+      },
+      "resources": {
+        "ja": "人事が制度と給与条件、上司が削減業務と代替資源、教育担当が短い教材を確認。",
+        "en": "HR explains terms, the supervisor identifies work to remove and backup, and the educator offers a short resource."
+      },
+      "artifact": {
+        "ja": "本人が希望し条件が整った場合の学習メモ。学習しない時は成果物を要求しない。",
+        "en": "An optional learning note if conditions are workable and the worker wants it."
+      },
+      "holdOrDecline": {
+        "ja": "給与や仕事量が未確定なら計画を保留。本人に短時間で同量をこなす試行を要求しない。",
+        "en": "Hold if pay or workload is unclear. Do not ask the worker to produce the same volume in less time."
+      },
+      "actions": {
+        "worker": {
+          "ja": "勤務条件への希望と、学習するかを別々に選ぶ。",
+          "en": "Choose preferences about working terms independently of whether to learn."
+        },
+        "supervisor": {
+          "ja": "削減業務と代替資源を確定し、同量の仕事を圧縮しない。",
+          "en": "Specify duties to remove and who will cover them. Check for work compression."
+        },
+        "department": {
+          "ja": "人事が処遇を説明し、部署が要員/業務配分を決定する。",
+          "en": "Confirm terms and team capacity. Confirm which tasks are redistributed and who owns the change."
+        }
+      },
+      "followupCheck": {
+        "ja": "変更2週後に給与・業務削減の実施、残業、仕事密度、同僚負担、本人の再選択を確認。",
+        "en": "At two weeks, check pay, actual work reductions, overtime, work density, coworker burden and the worker's next choice."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "時間は短くできますが、件数が同じなら学ぶ時間は取れません。",
+            "en": "I can reduce my hours, but I won't have time to learn if the number of cases stays the same."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "給与条件と、減らす仕事と代替要員を先に確認します。学ぶかどうかはその後で選べます。",
+            "en": "We'll first check pay, tasks to remove and backup staffing. You can decide about learning after that."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "S08は給与維持と追加人員資金を伴う時短で、9/18か月の仕事日ストレスに小さい改善を示す。ただし当初919人から遵守・回答等で580人を選んだ解析で、休日睡眠時間は非有意。時間短縮だけの効果へ分解せず、処遇と削減業務・代替資源を先に確認する。学習時間や生産性の増加は推定しない。",
+          "en": "S08's intervention retained pay and funded staffing. It found small workday stress changes at nine and 18 months. The 580 analyzed of 919 initial workers were selected on adherence and responses, and nonwork-day sleep duration was nonsignificant. The package does not establish productivity or learning gains from shorter hours alone."
+        },
+        "unanswered": {
+          "ja": "対象部署で負担を移さず実施できる資源、本人が選ぶ時間用途、処遇を含む受容性が未確認。",
+          "en": "Assess workspace-specific resources, acceptable terms, chosen uses of time and whether work is pushed onto others."
+        },
+        "links": [
+          {
+            "sourceId": "S08",
+            "relation": "indirect_support",
+            "scope": "selectedSections",
+            "locator": "Design and procedure; Study sample; Table 4; Limitations"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "時間制度と組織負担の評価は別枠が必要。学習量や健康状態で勤務条件の良否を代用しない。",
+          "en": "Scheduling, real workload and usable support all need confirmation. Fewer hours alone do not produce a score."
+        }
+      }
+    },
+    {
+      "caseId": "UC-035",
+      "category": "time-constraints",
+      "title": {
+        "ja": "働く場所と学習の境界を決める",
+        "en": "Set boundaries for location and learning"
+      },
+      "context": {
+        "ja": "通勤時間が長く、在宅勤務を含む働き方を検討する架空の従業員。",
+        "en": "A long-commuting worker is considering a schedule that includes remote work."
+      },
+      "workerPriority": {
+        "ja": "移動や時間の使い方を自分に合わせつつ、学習を私生活へ持ち込まずに続けたい。",
+        "en": "Choose usable work locations without extending learning into personal time."
+      },
+      "departmentPriority": {
+        "ja": "本人が利用できる場所・時間・支援条件を整え、必要な連携を保ちたい。",
+        "en": "Maintain communication while making the workplace, timing and support accessible."
+      },
+      "intervention": {
+        "ja": "許可された業務1件を選び、在宅日の勤務内枠で短い手順改善を試す。",
+        "en": "Select one permitted task and optionally improve a small procedure within an in-hours remote slot."
+      },
+      "resources": {
+        "ja": "上司が担当と連絡時間、ITが許可端末・アクセス、教育担当が勤務内の質問先を用意。",
+        "en": "The supervisor sets duties and contact hours. IT provides approved access. Training staff are reachable during work."
+      },
+      "artifact": {
+        "ja": "本人確認済みの手順改善案と、場所を変えても使える相談・連携の方法。",
+        "en": "A worker-reviewed procedure and a handoff and consultation path that work across locations."
+      },
+      "holdOrDecline": {
+        "ja": "許可設備や勤務境界が守れなければ試行を止める。在宅不適合を本人の能力の問題にしない。",
+        "en": "Pause if equipment or time boundaries cannot be honored. Remote-work suitability does not rate ability."
+      },
+      "actions": {
+        "worker": {
+          "ja": "在宅/出社/併用/見送りと、自分に合う境界条件を選ぶ。",
+          "en": "Choose remote, onsite, hybrid or no trial, and identify useful boundaries."
+        },
+        "supervisor": {
+          "ja": "担当・連絡時間を整え、勤務内の質問と引継ぎを確保する。",
+          "en": "Agree contact hours, work ownership and in-hours questions and handoff."
+        },
+        "department": {
+          "ja": "ITが許可設備とアクセス、教育担当が勤務内素材を用意する。",
+          "en": "Check approved equipment and access and provide resources usable within paid time."
+        }
+      },
+      "followupCheck": {
+        "ja": "3週後に境界、時間外連絡、相談しやすさ、設備費用、成果物受渡しと本人の再選択を確認。",
+        "en": "At three weeks, review boundaries, late contact, consultation, equipment expenses, handoffs and the worker's next choice."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "在宅の日に手順を見直したいです。ただ、夕方以降の質問対応はできません。",
+            "en": "I'd like to review a procedure on a remote day, but I can't answer questions in the evening."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "使える端末と勤務内の連絡時間を決めます。その条件が守れなければ止められます。",
+            "en": "We'll agree on approved equipment and in-hours contact. You can stop the trial if those limits cannot be met."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "indirect_support",
+        "scope": {
+          "ja": "S07の694人・56群の6か月結果は、勤務裁量と上司支援を一緒に整える構成に対応する。場所変更単独や長距離通勤者の学習を試した研究ではなく、労働時間・要求の非有意差も境界負担がない証明ではない。在宅可否に加え、連絡時間・設備・勤務内学習枠を確認する未検証の運用を保持する。",
+          "en": "S07's six-month 694-person, 56-group results inform joint schedule control and supervisor support. They do not isolate location changes or examine remote learning for long commuters. Nonsignificant hours and demands findings do not rule out boundary burden."
+        },
+        "unanswered": {
+          "ja": "本人の通勤負担、孤立、時間外連絡、私費設備、家庭への負担と学習アクセスの同時評価が必要。",
+          "en": "Check commuting burden, isolation, contact outside hours, private equipment costs, household burden and learning access together."
+        },
+        "links": [
+          {
+            "sourceId": "S07",
+            "relation": "indirect_support",
+            "scope": "authorManuscript",
+            "locator": "CDC著者稿 pp.7–8; Tables 2–3 pp.35–38",
+            "checkedUrl": "https://stacks.cdc.gov/view/cdc/41990/cdc_41990_DS1.pdf"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "Yは場所・時間・支援条件の本人確認。通勤距離やオンライン時間で価値を採点しない。",
+          "en": "Having remote access is distinct from being able to use it under workable agreed conditions."
+        }
+      }
+    },
+    {
+      "caseId": "UC-036",
+      "category": "time-constraints",
+      "title": {
+        "ja": "繁忙期に育成計画を止め直す",
+        "en": "Pause a development plan during a busy period"
+      },
+      "context": {
+        "ja": "合意していた学習時間が繁忙期の業務で失われた架空の従業員。",
+        "en": "A busy period displaced a worker's agreed learning time."
+      },
+      "workerPriority": {
+        "ja": "以前に同意したことを理由に無理を続けず、今の状況に合わせて止め直したい。",
+        "en": "Reconsider commitments as conditions change, even after agreeing earlier."
+      },
+      "departmentPriority": {
+        "ja": "提供条件を守れない計画を継続扱いにせず、仕事量と学習の約束を整えたい。",
+        "en": "Bring workload and development commitments back into line when a promised resource disappears."
+      },
+      "intervention": {
+        "ja": "失われた時間枠と仕事量を確認し、任意課題を休止。再開を望む時に小さな課題を作り直す。",
+        "en": "Record the missed time and workload and pause optional tasks. Rework a smaller option only on renewed request."
+      },
+      "resources": {
+        "ja": "上司が通常業務の削減・要員・枠を再調整し、教育担当が提出期限と督促を停止。",
+        "en": "The supervisor revisits ordinary duties, staffing and time. Training staff stop deadlines and reminders."
+      },
+      "artifact": {
+        "ja": "本人が保持を望む途中成果と、変更した条件の記録。未完了のまま終了してよい。",
+        "en": "Only work in progress the worker wants to retain, plus a record of changed conditions. It may end unfinished."
+      },
+      "holdOrDecline": {
+        "ja": "撤回後は新規共有と督促を止める。既に渡した情報の回収・削除可能範囲を確認し説明する。",
+        "en": "On withdrawal, stop new sharing and reminders. Explain what can be recovered or deleted from previous sharing."
+      },
+      "actions": {
+        "worker": {
+          "ja": "休止/縮小/終了を選び、再開を希望する時に改めて伝える。",
+          "en": "Choose pause, narrower scope or end. Confirm a new preference only when ready."
+        },
+        "supervisor": {
+          "ja": "督促を止め、通常業務の削減と要員・時間枠を組み直す。",
+          "en": "Stop reminders and revisit duties, staffing and usable schedule."
+        },
+        "department": {
+          "ja": "教育担当が期限/督促を停止し、部署が失われた資源と変更責任を記録する。",
+          "en": "Training staff stop deadlines. The department records the missing resource and who can make changes."
+        }
+      },
+      "followupCheck": {
+        "ja": "業務条件が整い本人が再開を希望した時に、新版資源・同意・承認を確認する。定期督促で再開を迫らない。",
+        "en": "If conditions are ready and the worker requests a restart, confirm the new resources, approvals and consent. Avoid recurring reminders pressuring a restart."
+      },
+      "explanationStatus": "explanation_reviewed",
+      "dialogue": [
+        {
+          "speaker": "worker",
+          "text": {
+            "ja": "合意した学習枠が繁忙対応で無くなりました。今は課題を止めたいです。",
+            "en": "The learning slot we agreed was taken up by urgent work. I want to stop the assignment for now."
+          }
+        },
+        {
+          "speaker": "supervisor",
+          "text": {
+            "ja": "枠を提供できなかったことを部署側で記録し、督促と新規共有を止めます。再開時は条件と意思を確認し直します。",
+            "en": "We'll record the missed slot on the department side and stop reminders and new sharing. A restart would need fresh checks and your choice."
+          }
+        }
+      ],
+      "research": {
+        "firstPassReviewed": true,
+        "fullCaseClaimGateClosed": false,
+        "verdict": "design_requirement",
+        "scope": {
+          "ja": "旧承認の失効、休止、再開時の再合意は設計要件として維持する。S08は33職場中1職場が採用困難で対照にしか参加できず、資源の重要性を示す実装文脈になるが、承認更新や学習休止の効果を測っていない。組織側の未提供を本人の未達と混ぜず、任意課題の督促と新規共有を止める。",
+          "en": "In S08 one of 33 workplaces could join only the control arm because it could not recruit cover, illustrating a resource constraint. It does not establish effects of versioned approval or pauses. Withdrawal, ending reminders and revision are design requirements."
+        },
+        "unanswered": {
+          "ja": "資源変更の検出、督促停止、共有停止、再開時の旧同意流用防止が機能するか別途検証が必要。",
+          "en": "Verify detection of withdrawn resources, reminders and sharing stops, and fresh agreement without carrying old consent into a restart."
+        },
+        "links": [
+          {
+            "sourceId": "S08",
+            "relation": "context_only",
+            "scope": "selectedSections",
+            "locator": "Design and procedure; Strengths and limitations"
+          }
+        ]
+      },
+      "plot": {
+        "status": "held",
+        "frameCompatibility": "unmapped",
+        "plotReady": false,
+        "x": null,
+        "y": null,
+        "z": null,
+        "nextCheck": {
+          "ja": "休止を座標の後退として描かない。条件・承認・同意の変更は時系列の状態として別途扱う。",
+          "en": "A lost resource opens a new check. Old approvals and unknown new conditions cannot support a confirmed node."
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import type { ApprovalEvent, FootholdInput } from '../domain/foothold';
 import type { AccessRecord, Purpose, Recipient, ShareField, ShareGrant, ViewerRole } from '../domain/access';
 import type { Language, Localized, ScenarioRole } from '../services/questions';
-import { caseId, managerId, sampleProposal, scenarios, supportCatalog, workerId, type Conditions, type Support } from './scenarios';
+import { managerId, sampleProposal, scenarios, supportCatalog, workerId, type Conditions, type Support } from './scenarios';
 
 export const recipientIds: Record<ViewerRole, string> = {
   worker: workerId, manager: managerId, hr: 'hr-demo', nurse: 'nurse-demo',
@@ -60,14 +60,14 @@ export function setSupport(state: PlanState, choices: Support[], at: string, rea
 }
 
 export function recordDecision(state: PlanState, role: 'worker' | 'organization', action: ApprovalEvent['action']): PlanState {
-  const { version } = state.proposal;
+  const { caseId, version } = state.proposal;
   return { ...state, events: [...state.events, {
     caseId, version, actorId: role === 'worker' ? workerId : managerId, action, role,
   }] };
 }
 
 export function recordGrant(state: PlanState, recipient: Recipient, purpose: Purpose, fields: ShareField[], status: ShareGrant['status']) {
-  const { version } = state.proposal;
+  const { caseId, version } = state.proposal;
   return { ...state, grants: [...state.grants, {
     caseId, version, recipientId: recipient.id, recipientRole: recipient.role, purpose, status, fields,
   }] };
@@ -75,6 +75,7 @@ export function recordGrant(state: PlanState, recipient: Recipient, purpose: Pur
 
 export function accessRecords(state: PlanState, role: ScenarioRole, language: Language): AccessRecord[] {
   const { proposal, supports } = state;
+  const { caseId } = proposal;
   const scenario = scenarios[role];
   const records: AccessRecord[] = [
     ['goal', proposal.personalGoal === scenario.personal.ja ? scenario.personal[language] : proposal.personalGoal],

@@ -177,7 +177,6 @@ export function proposeFoothold(input: FootholdInput): FootholdEvaluation {
 export function approveVersion(input: FootholdInput, events: readonly ApprovalEvent[]): ApprovalResult {
   const { status, reasons } = proposeFoothold(input);
   const notApproved = { status, reasons, workerApproved: false, organizationApproved: false };
-  if (status !== 'ready_for_approval') return notApproved;
 
   let workerApproved = false;
   let organizationApproved = false;
@@ -193,6 +192,7 @@ export function approveVersion(input: FootholdInput, events: readonly ApprovalEv
       }
       continue;
     }
+    if (status !== 'ready_for_approval') continue;
     if (isWorker) workerApproved = true;
     if (isOrganization) organizationApproved = true;
   }

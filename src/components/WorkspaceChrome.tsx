@@ -10,9 +10,9 @@ const actionLabels = {
 };
 
 export function WorkspaceChrome({
-  lang, onLanguage, onReset, onModes, guided = false, tab, onTab, left, graph, inspector, comparison, guide, mode = 'workbench',
+  lang, onLanguage, onReset, onModes, onRecap, preface, guided = false, tab, onTab, left, graph, inspector, comparison, guide, mode = 'workbench',
 }: {
-  lang: Language; onLanguage: (language: Language) => void; onReset: () => void; onModes: () => void; guided?: boolean; guide?: ReactNode;
+  lang: Language; onLanguage: (language: Language) => void; onReset: () => void; onModes: () => void; onRecap?: () => void; guided?: boolean; guide?: ReactNode; preface?: ReactNode;
   tab: InspectorTab; onTab: (tab: InspectorTab) => void; left: ReactNode; graph: ReactNode;
   inspector: ReactNode; comparison: ReactNode; mode?: 'workbench' | 'preview';
 }) {
@@ -33,10 +33,14 @@ export function WorkspaceChrome({
           <button type="button" aria-pressed={ja} onClick={() => onLanguage('ja')}>日本語</button>
           <button type="button" aria-pressed={!ja} onClick={() => onLanguage('en')}>EN</button>
         </div>
+        {onRecap && <button type="button" className="primary" data-testid="case-recap" onClick={onRecap}>
+          {ja ? 'このケースを振り返る' : 'Review this case'}
+        </button>}
         <button type="button" className="quiet" onClick={onModes}>{ja ? 'モード選択' : 'Mode selection'}</button>
         <button type="button" className="quiet reset" onClick={onReset}>{ja ? 'デモをリセット' : 'Reset demo'}</button></>}
       </div>
     </header>
+    {preface}
     <main id="main" className={'application ' + mode}>
       {mode === 'workbench' ? <>
         <aside className="workspace surface" data-demo-target="goals" aria-label={ja ? '目標と質問' : 'Goals and questions'}>{left}</aside>
@@ -63,7 +67,7 @@ export function WorkspaceChrome({
       {mode === 'workbench' && <section className="comparison surface" data-demo-target="comparison" aria-label={ja ? '比較と分布' : 'Comparison and distributions'}>{comparison}</section>}
       {guide}
     </main>
-    <footer className="app-footer"><span>HACI · Choice Point Navigator v0.4</span><span>
+    <footer className="app-footer"><span>HACI · Choice Point Navigator v0.5</span><span>
       {ja ? '暫定インデックス・未校正。実在する人物・企業の情報を入力しないでください。' :
         'Provisional, uncalibrated indices. Use fictional people and organizations only.'}
     </span></footer>

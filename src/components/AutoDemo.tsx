@@ -6,6 +6,7 @@ import { comparisonUrl, tourTarget, workspaceAdapter } from '../demo/tourDOM';
 import { tutorialContent, tutorialOverview, tutorialPanes } from '../demo/tutorialContent';
 import type { Language } from '../services/questions';
 import { Workspace } from '../Workspace';
+import type { CaseSession } from '../demo/caseRecap';
 
 type Tour = Playback<TourOperation, TourStep>;
 const waiting: PlaybackSnapshot = { status: 'ready', phase: 'idle', index: 0, target: null, error: null, locale: 'ja' };
@@ -18,7 +19,7 @@ const strings = {
     hands: 'ハンズオンへ', modes: 'モード選択', action: '何を選ぶか', why: 'なぜ選ぶか', choices: '他の選択肢', result: '画面の変化', judge: '誰が判断するか',
     pair: '収録した架空ケースの操作前後', before: '操作前', after: '操作後', open: '原寸画像を開く',
     running: '操作を実演中', paused: '停止中', completed: '完了', error: '確認エラー',
-    completedText: '案内はここまでです。次は、本人の希望や共有範囲をハンズオンで試せます。',
+    completedText: '案内はここまでです。今の計画、支援の選択、共有範囲を振り返れます。',
     errorText: 'この手順の画面を確認できませんでした。この手順を再試行できます。',
     imageError: '比較画像を読み込めませんでした。', targetError: '案内の対象が画面に見つかりませんでした。',
     stateError: '操作後の画面が期待した状態と一致しませんでした。',
@@ -30,14 +31,14 @@ const strings = {
     readerNote: '「操作を見る」で実演し、結果で止まります。読み終えたら「次へ」。',
     autoplayNote: '自動再生も選べます。いつでも一時停止できます。',
     input: '入力', selection: '選択', output: '出力', boundary: 'DEMO · 架空データ · 模擬AI · 未検証',
-    reader: '1操作ずつ', auto: '自動再生', waiting: 'あなたの操作待ち', finish: 'ハンズオンで試す',
+    reader: '1操作ずつ', auto: '自動再生', waiting: 'あなたの操作待ち', finish: 'このケースを振り返る', close: '説明を閉じる', reopen: '説明を再表示',
   },
   en: {
     title: 'Interactive walkthrough', guide: 'A simulated walkthrough of a fictional case', pause: 'Pause', resume: 'Resume', previous: 'Previous', next: 'Next', restart: 'Start over',
     hands: 'Switch to hands-on', modes: 'Mode selection', action: 'What is selected', why: 'Why this choice', choices: 'Other options', result: 'What changes on screen', judge: 'Who decides',
     pair: 'Recorded before and after screens from the fictional case', before: 'Before', after: 'After', open: 'Open full-size image',
     running: 'Showing the action', paused: 'Paused', completed: 'Complete', error: 'Verification error',
-    completedText: 'You have reached the end. Try the worker’s goals or sharing limits in hands-on mode.',
+    completedText: 'The tour is complete. Review the current plan, support choices and sharing limits.',
     errorText: 'The screen could not be verified for this step. You can retry this step.',
     imageError: 'The comparison images could not be loaded.', targetError: 'The highlighted control could not be found.',
     stateError: 'The screen after the action did not match the expected state.',
@@ -49,7 +50,7 @@ const strings = {
     readerNote: 'Choose “Show the action”. The demo stops at the result. Read it, then choose “Next”.',
     autoplayNote: 'You can also choose autoplay and pause at any time.',
     input: 'Input', selection: 'Choice', output: 'Output', boundary: 'DEMO · Synthetic data · Mock AI · Unvalidated',
-    reader: 'One action at a time', auto: 'Autoplay', waiting: 'Waiting for you', finish: 'Try it yourself',
+    reader: 'One action at a time', auto: 'Autoplay', waiting: 'Waiting for you', finish: 'Review this case', close: 'Close explanation', reopen: 'Show explanation again',
   },
 };
 
@@ -155,11 +156,14 @@ function containFocus(event: ReactKeyboardEvent<HTMLElement>) {
   else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
 }
 
-export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
+export function AutoDemo({ lang, onLanguage, onModes, onHandsOn, captureSession, onRecap }: {
   lang: Language; onLanguage: (lang: Language) => void; onModes: () => void; onHandsOn: () => void;
+  captureSession: RefObject<CaseSession | null>; onRecap: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null); const toolbar = useRef<HTMLDivElement>(null); const panel = useRef<HTMLElement>(null);
   const startButton = useRef<HTMLButtonElement>(null); const continueButton = useRef<HTMLButtonElement>(null);
+  const reopenButton = useRef<HTMLButtonElement>(null);
+  const [coachClosed, setCoachClosed] = useState(false);
   const entranceLanguage = useRef(lang);
   const [barHeight, setBarHeight] = useState(72);
   const [session, newSession] = useState(0);
@@ -175,8 +179,8 @@ export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
     snapshot.error === 'Target did not appear' ? t.targetError : snapshot.error === 'Expected state did not appear' ? t.stateError : null;
   const comparison = !errored && snapshot.phase === 'comparison' && snapshot.locale === lang;
   const prompt = snapshot.phase === 'prompt';
-  const activeTarget = errored || overviewOpen ? null : comparison ? resultTargets[step.id] : snapshot.target;
-  const layout = useCoachPosition(root, toolbar, panel, activeTarget, !overviewOpen, `${snapshot.index}:${snapshot.phase}:${lang}:${session}`);
+  const activeTarget = errored || overviewOpen || coachClosed ? null : comparison ? resultTargets[step.id] : snapshot.target;
+  const layout = useCoachPosition(root, toolbar, panel, activeTarget, !overviewOpen && !coachClosed, `${snapshot.index}:${snapshot.phase}:${lang}:${session}:${barHeight}`);
 
   useEffect(() => {
     const adapter = workspaceAdapter(() => root.current, () => toolbar.current, signal => {
@@ -184,9 +188,19 @@ export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
     });
     const playback = new Playback(tourSteps, adapter, { locale: entranceLanguage.current, promptMs: 1700, compareMs: 8500, manualAdvance: true });
     setEngine(playback);
-    const keyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') playback.pause(); };
+    const keyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') playback.pause();
+    };
+    const pauseForScroll = () => { if (playback.getSnapshot().phase === 'positioning') playback.pause(); };
     window.addEventListener('keydown', keyDown);
-    return () => { window.removeEventListener('keydown', keyDown); playback.dispose(); };
+    window.addEventListener('wheel', pauseForScroll, { passive: true });
+    window.addEventListener('touchmove', pauseForScroll, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', keyDown);
+      window.removeEventListener('wheel', pauseForScroll);
+      window.removeEventListener('touchmove', pauseForScroll);
+      playback.dispose();
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -208,9 +222,10 @@ export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
   }, [snapshot.index, comparison, lang, activeTarget]);
 
   useEffect(() => {
-    if (overviewOpen) startButton.current?.focus({ preventScroll: true });
+    if (coachClosed) reopenButton.current?.focus({ preventScroll: true });
+    else if (overviewOpen) startButton.current?.focus({ preventScroll: true });
     else if (mode === 'reader' && paused && (prompt || comparison)) continueButton.current?.focus({ preventScroll: true });
-  }, [overviewOpen, engine, mode, paused, prompt, comparison]);
+  }, [overviewOpen, coachClosed, engine, mode, paused, prompt, comparison]);
 
   useLayoutEffect(() => {
     for (const item of tutorialPanes) {
@@ -229,9 +244,15 @@ export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
     setMode(nextMode); setOverviewOpen(false); engine.setManualAdvance(nextMode === 'reader');
     if (engine.getSnapshot().status === 'ready') engine.start(); else engine.restart();
   }
-  function showOverview() { engine?.pause(); setOverviewOpen(true); }
+  function showOverview() { engine?.pause(); setCoachClosed(false); setOverviewOpen(true); }
+  function closeCoach() { engine?.pause(); setOverviewOpen(false); setCoachClosed(true); }
+  function reopenCoach() {
+    setCoachClosed(false);
+    if (snapshot.status === 'ready') setOverviewOpen(true);
+  }
+  function review() { engine?.pause(); onRecap(); }
   function continueStep() {
-    if (comparison) { if (lastStep) leave(onHandsOn); else engine?.next(); }
+    if (comparison) { if (lastStep) review(); else engine?.next(); }
     else if (paused) engine?.resume();
   }
   function openRoleGuide() {
@@ -243,13 +264,16 @@ export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
       <div className="tour-heading"><strong>{t.title}</strong><span className="tour-count">{snapshot.index + 1} / {tourSteps.length}</span></div>
       <nav aria-label={lang === 'ja' ? '自動デモの操作' : 'Demo playback controls'}>
         <button type="button" onClick={() => engine?.previous()} disabled={!engine || overviewOpen || snapshot.index === 0}>{t.previous}</button>
-        <button type="button" disabled={!engine || overviewOpen || completed || errored || snapshot.status === 'ready'}
+        <button type="button" disabled={!engine || overviewOpen || coachClosed || completed || errored || snapshot.status === 'ready'}
           onClick={() => paused ? engine?.resume() : engine?.pause()}>{paused ? t.resume : t.pause}</button>
-        <button type="button" onClick={() => engine?.next()} disabled={!engine || overviewOpen || lastStep || (mode === 'reader' && !comparison)}>{t.next}</button>
+        <button type="button" onClick={() => engine?.next()} disabled={!engine || overviewOpen || coachClosed || lastStep || (mode === 'reader' && !comparison)}>{t.next}</button>
         <button type="button" onClick={() => engine?.restart()} disabled={!engine || overviewOpen}>{t.restart}</button>
         <button type="button" onClick={() => leave(onHandsOn)}>{t.hands}</button>
       </nav>
       <div className="tour-utilities">
+        <button className="quiet" type="button" style={{ visibility: overviewOpen ? 'hidden' : undefined }}
+          data-testid={overviewOpen ? undefined : 'case-recap'} onClick={review}>{lang === 'ja' ? '振り返り' : 'Review case'}</button>
+        {coachClosed && <button ref={reopenButton} type="button" data-testid="tutorial-reopen" onClick={reopenCoach}>{t.reopen}</button>}
         <button className="quiet" type="button" onClick={showOverview}>{t.overview}</button>
         <div className="segmented" aria-label={lang === 'ja' ? '表示言語' : 'Language'}>
           <button type="button" aria-pressed={lang === 'ja'} onClick={() => switchLanguage('ja')}>日本語</button>
@@ -263,7 +287,7 @@ export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
       onClickCapture={event => { if (event.nativeEvent.isTrusted) { event.preventDefault(); event.stopPropagation(); } }}
       onKeyDownCapture={event => { if (event.key !== 'Tab' && event.key !== 'Escape') event.preventDefault(); }}
       onChangeCapture={event => { if (event.nativeEvent.isTrusted) { event.preventDefault(); event.stopPropagation(); } }}>
-      <Workspace key={session} guided lang={lang} onLanguage={switchLanguage} onModes={onModes} />
+      <Workspace key={session} guided lang={lang} onLanguage={switchLanguage} onModes={onModes} captureSession={captureSession} />
     </div>
 
     {overviewOpen ? <div className="tutorial-overview-scrim">
@@ -276,6 +300,9 @@ export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
         </div>
         <h2 id="tutorial-overview-heading">{tutorialOverview.title[lang]}</h2>
         <p className="tutorial-intro">{tutorialOverview.purpose[lang]}</p>
+        <p className="tutorial-first-choice">
+          {lang === 'ja' ? '最初の判断 · いま、何を大切にしたいですか？' : 'First decision · What matters most right now?'}
+        </p>
         <ol className="tutorial-data-flow" aria-label={lang === 'ja' ? 'データの流れ' : 'Data flow'}>
           {(['input', 'operation', 'output'] as const).map((part, index) => <li key={part}>
             <span>{index === 0 ? t.input : index === 1 ? t.selection : t.output}</span><strong>{tutorialOverview.flow[part][lang]}</strong>
@@ -292,14 +319,19 @@ export function AutoDemo({ lang, onLanguage, onModes, onHandsOn }: {
           <div><button ref={startButton} className="primary" type="button" data-testid="tutorial-start" disabled={!engine} onClick={() => begin('reader')}>{t.start}</button><p>{t.readerNote}</p></div>
           <div><button type="button" data-testid="tutorial-autoplay" disabled={!engine} onClick={() => begin('autoplay')}>{t.autoplay}</button><p>{t.autoplayNote}</p></div>
         </div>
-        <button className="quiet" type="button" onClick={() => leave(onModes)}>{t.modes}</button>
+        <div className="actions">
+          <button className="quiet" type="button" onClick={() => leave(onModes)}>{t.modes}</button>
+          <button className="quiet" type="button" data-testid="case-recap" onClick={review}>{t.finish}</button>
+          <button className="quiet" type="button" onClick={closeCoach}>{t.close}</button>
+        </div>
       </section>
-    </div> : <>
+    </div> : !coachClosed && <>
       {layout.box && activeTarget && <div className="tutorial-spotlight" data-testid="tutorial-spotlight" data-target={activeTarget} data-pane={copy.pane} aria-hidden="true" style={layout.box} />}
       {snapshot.target && !comparison && !errored && <GuideArrow root={root} toolbar={toolbar} target={snapshot.target} />}
       <aside ref={panel} className="tour-panel surface" aria-labelledby="tour-step-heading" data-testid="guide-panel" style={layout.popup}>
         <p className="kicker"><span>{snapshot.index + 1} / {tourSteps.length} · {mode === 'reader' ? t.reader : t.auto}</span>
           <span className={paused ? 'tour-state paused' : 'tour-state'}>{errored ? t.error : completed ? t.completed : paused ? (mode === 'reader' ? t.waiting : t.paused) : t.running}</span></p>
+        <button className="quiet tutorial-close" data-testid="tutorial-close" type="button" onClick={closeCoach}>{t.close}</button>
         <h2 id="tour-step-heading">{step.title[lang]}</h2>
         <p className="tutorial-pane-label">{pane.title[lang]}</p>
         <ol className="tutorial-phases" aria-label={lang === 'ja' ? '手順の流れ' : 'Step flow'}>

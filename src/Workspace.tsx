@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useState, type RefObject } from 'react';
+import { useLayoutEffect, useMemo, useState, type ReactNode, type RefObject } from 'react';
 import { WorkspaceChrome, type InspectorTab } from './components/WorkspaceChrome';
 import { GoalPanel } from './components/GoalPanel';
 import { MapPanel } from './components/MapPanel';
@@ -8,11 +8,15 @@ import { buildSharePreview, resetRoleState, serializeSharePreview,
   type Purpose, type Recipient, type ShareField, type ViewerRole } from './domain/access';
 import { approveVersion, proposeFoothold } from './domain/foothold';
 import { buildQuestionSet, defaultGoals, type Goal, type Language, type ScenarioRole } from './services/questions';
-import { scenarioTrajectory, type Horizon } from './demo/trajectoryModel';
-import { caseId, scenarioRoles, scenarios, workerId } from './demo/scenarios';
+import { scenarioTrajectory, stageLabels, type Horizon } from './demo/trajectoryModel';
+import { scenarioRoles, scenarios, workerId } from './demo/scenarios';
 import { accessRecords, editOrganization, newPlan, recipientIds, recordDecision, recordGrant, setConditions, setSupport, updatePlan,
   type PlanState } from './demo/plan';
 import { RoleGuide } from './components/RoleGuide';
+import { HandsOnCoach } from './components/HandsOnCoach';
+import { decisionLabels } from './components/CaseRecap';
+import { checkComparable } from './domain/axis';
+import type { CaseSession, ShareSelection } from './demo/caseRecap';
 
 const defaultFields: ShareField[] = ['goal', 'milestone', 'reviewDate'];
 const initialPlans = () => ({ nurse: newPlan('nurse'), hrbp: newPlan('hrbp'), development: newPlan('development') });
@@ -28,7 +32,13 @@ function saveFile(text: string, format: 'json' | 'markdown') {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export type RememberedWorkspace = { active: ScenarioRole; goals: Goal[]; plans: ReturnType<typeof initialPlans> };
+export type RememberedWorkspace = {
+  sessionId: string;
+  active: ScenarioRole;
+  goals: Goal[];
+  plans: ReturnType<typeof initialPlans>;
+  selection: ShareSelection;
+};
 
 export interface WorkspaceProps {
   lang: Language;
@@ -36,9 +46,12 @@ export interface WorkspaceProps {
   onModes: () => void;
   guided?: boolean;
   remember?: RefObject<RememberedWorkspace | undefined>;
+  captureSession: RefObject<CaseSession | null>;
+  onRecap?: () => void;
 }
 
-export function Workspace({ lang, onLanguage, onModes, guided = false, remember }: WorkspaceProps) {
+export function Workspace({ lang, onLanguage, onModes, guided = false, remember, captureSession, onRecap }: WorkspaceProps) {
+  const [sessionId, setSessionId] = useState(() => remember?.current?.sessionId ?? crypto.randomUUID());
   const [viewer, setViewer] = useState<ViewerRole>('worker');
   const [active, setActive] = useState<ScenarioRole>(() => remember?.current?.active ?? 'nurse');
   const [visibleRoles, setVisibleRoles] = useState<ScenarioRole[]>(['nurse', 'hrbp', 'development']);
@@ -50,23 +63,30 @@ export function Workspace({ lang, onLanguage, onModes, guided = false, remember 
   const [compareB, setCompareB] = useState('');
   const [webgl, setWebgl] = useState(true);
   const [tab, setTab] = useState<InspectorTab>('evidence');
-  const [recipient, setRecipient] = useState<Recipient | null>(null);
-  const [purpose, setPurpose] = useState<Purpose>('development');
+  const [recipient, setRecipient] = useState<Recipient | null>(() => remember?.current?.selection.recipient ?? null);
+  const [purpose, setPurpose] = useState<Purpose>(() => remember?.current?.selection.purpose ?? 'development');
   const [viewPurpose, setViewPurpose] = useState<Purpose>('development');
-  const [selectedFields, setSelectedFields] = useState(defaultFields);
+  const [selectedFields, setSelectedFields] = useState(() => remember?.current?.selection.selectedFields ?? defaultFields);
   const [workspaceKey, setWorkspaceKey] = useState(0);
 
   useLayoutEffect(() => {
-    if (remember) remember.current = { active, goals, plans };
-  }, [active, goals, plans, remember]);
+    if (remember) remember.current = { sessionId, active, goals, plans, selection: { recipient, purpose, selectedFields } };
+  }, [sessionId, active, goals, plans, remember, recipient, purpose, selectedFields]);
 
   const state = plans[active];
   const proposal = state.proposal;
+
+  useLayoutEffect(() => {
+    captureSession.current = {
+      sessionId, mode: guided ? 'auto' : 'hands-on', role: active, state, goals, webgl,
+      selection: { recipient, purpose, selectedFields },
+    };
+  }, [sessionId, captureSession, guided, active, state, goals, webgl, recipient, purpose, selectedFields]);
   const scenario = scenarios[active];
   const gate = proposeFoothold(proposal);
   const approval = approveVersion(proposal, state.events);
   const approved = approval.status === 'approved';
-  const plan = { caseId, workerId, version: proposal.version, approved };
+  const plan = { caseId: proposal.caseId, workerId: proposal.policy.workerId, version: proposal.version, approved };
   const records = accessRecords(state, active, lang);
   const query = { plan, recipient, purpose, grants: state.grants, selectedFields };
   const preview = buildSharePreview(records, query);
@@ -123,6 +143,7 @@ export function Workspace({ lang, onLanguage, onModes, guided = false, remember 
   }
 
   function reset() {
+    setSessionId(crypto.randomUUID());
     setViewer('worker');
     setActive('nurse');
     setVisibleRoles(['nurse', 'hrbp', 'development']);
@@ -189,7 +210,7 @@ export function Workspace({ lang, onLanguage, onModes, guided = false, remember 
           if (!guided && exportText) saveFile(exportText, format);
         }} />;
 
-  return <WorkspaceChrome lang={lang} onLanguage={onLanguage} onModes={onModes} guided={guided} onReset={reset} tab={tab} onTab={setTab}
+  const workbench = (preface?: ReactNode) => <WorkspaceChrome preface={preface} lang={lang} onLanguage={onLanguage} onModes={onModes} guided={guided} onReset={reset} onRecap={onRecap} tab={tab} onTab={setTab}
     left={<GoalPanel key={workspaceKey} lang={lang} goals={goals} questions={questions} updateGoals={updated => {
       setGoals(updated);
       setPlans(current => ({
@@ -216,4 +237,13 @@ export function Workspace({ lang, onLanguage, onModes, guided = false, remember 
     comparison={<ComparisonPanel lang={lang} rows={trajectory} a={comparisonA} b={comparisonB} selectA={setCompareA}
       selectB={setCompareB} onInspect={selectNode} webgl={webgl} />}
   />;
+  if (guided) return workbench();
+  const allowDelta = checkComparable(comparisonA.context, comparisonB.context).allowDelta;
+  return <HandsOnCoach lang={lang} onTab={setTab} results={[
+    questions[0].prompt[lang],
+    `v${proposal.version} · ${decisionLabels[approval.status][lang]}`,
+    preview.status === 'ready' ? Object.keys(preview.fields).join(', ') : (languageIsJapanese ? '共有項目なし' : 'No shared fields'),
+    `${horizon} · ${stageLabels[evidence.context.stage][lang]}`,
+    allowDelta ? (languageIsJapanese ? '段階を比較可能' : 'Comparable stages') : (languageIsJapanese ? '並置のみ' : 'Side by side only'),
+  ]}>{workbench}</HandsOnCoach>;
 }

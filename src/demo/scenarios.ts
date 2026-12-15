@@ -56,7 +56,7 @@ export const scenarios = {
 } satisfies Record<ScenarioRole, Record<string, Localized>>;
 
 export const supportCatalog = {
-  self: { label: t('自己管理', 'Self-management'), work: t('週末に試作メモを読み返し、次の工夫を1点記録。', 'Review the pilot notes weekly and record one next adjustment.'), resource: t('本人用の振り返りテンプレート', 'Private reflection checklist') },
+  self: { label: t('自己管理', 'Self-management'), work: t('勤務内の振り返り時間に試作メモを読み返し、次の工夫を1点記録。', 'Review the pilot notes during protected work time and record one next adjustment.'), resource: t('本人用の振り返りテンプレート', 'Private reflection checklist') },
   personal_ai: { label: t('Personal AI', 'Personal AI'), work: t('本人が選んだ承認済みマイルストーンで質問を整理する想定。', 'Simulate organizing questions using a selected, approved milestone.'), resource: t('持出可能と確認された計画項目', 'Plan fields verified for portability') },
   internal_ai: { label: t('社内・部署AI', 'Internal / Department AI'), work: t('部署のサンプル教材・手順を整理し、学習候補を示す。', 'Organize sample department materials and suggest learning options.'), resource: t('社内教材と非機密の業務手順', 'Internal training and non-sensitive process notes') },
   nurse: { label: t('産業保健師', 'Occupational health nurse'), work: t('本人の希望に沿い、任意の面談で作業負荷の条件を見直す。', 'Review workload conditions in a voluntary conversation if the worker chooses.'), resource: t('任意の振り返り面談枠', 'Optional follow-up slot') },

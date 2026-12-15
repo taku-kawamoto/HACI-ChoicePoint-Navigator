@@ -15,6 +15,24 @@ flowchart LR
   V -- "Optional support choices" --> N["Versioned follow-up actions"]
 ```
 
+## v0.5 journey and state boundaries
+
+```mermaid
+flowchart LR
+  L["Language"] --> G["WHY / HOW / WHAT"]
+  G --> C["Representative case"]
+  C --> A["Guided session"]
+  C --> H["Hands-on session"]
+  A --> R["Current case, session and revision recap"]
+  H --> R
+  R --> E["36 candidate explanations"]
+  E --> W["Why follow up"]
+```
+
+The guided mode uses the ordinary workspace actions and checks their results before describing a change. The recap reads the current session’s choices, plan revision and role-scoped projection. Gallery navigation uses explanation records with stable research IDs. Opening a candidate leaves active workspace approvals and consent in their original session. Gallery descriptions do not enter the evidence and score pipeline. A candidate would need case-specific materialized evidence, a compatible reference frame and the existing runtime eligibility gate before plotting. [Gallery correspondence](case-gallery.md)
+
+The follow-up example in the final screen is a fixed fictional illustration. Its missed department resource is separate from the session’s choices and from any later workplace measurement. [Background and evaluation](why.md)
+
 ## Decisions
 
 - **Domain first.** The six functions in `src/domain` accept explicit inputs and have no UI, storage, clock, randomness or network dependency. Separate schema-level checks cover duplicate items, invalid scores, source version, SHA-256, Unicode spans, date and claim type.

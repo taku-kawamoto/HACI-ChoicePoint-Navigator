@@ -1,5 +1,39 @@
 # Validation
 
+## v0.5 WHY demo
+
+### Verified locally on 15 December 2026 JST
+
+| Check | Local result |
+| --- | --- |
+| `npm test` with public inputs | 99 passed, three private-fixture tests skipped |
+| `HACI_RESEARCH_ROOT=<authorized-working-research-dir> npm test` | 113 passed, including the archived numerical and annotated-sentence fixtures |
+| `npm run build` after capture | TypeScript and Vite passed. The existing separately loaded Three.js chunk still triggers the size advisory. |
+| `npm run test:e2e` against the final production preview | 32 passed in 2.8 minutes. All 25 prior scenarios and seven v0.5 scenarios ran. Separate smoke checks passed in Japanese at 1380 px and English at 390 px. |
+| Targeted Chromium probes | Four keyboard step targets at 390 px and hands-on Escape after focus dropped passed. All 36 candidate details opened in Japanese on desktop and in English at mobile width. |
+| v0.5 comparison capture | 18 pairs, nine per language, recorded from 22:36:49 through 22:37:08 JST. All 36 PNG hashes match the manifest and the final build copy. |
+
+The recorder used entry-bundle SHA-256 `e122322da7095b6fc14791a883317f3fc82205a2709f637d490e98c0cdb8e197` and recorded the matching HTML, each action, and each capture’s timestamp, locale, viewport, target and image hash. The four JA/EN role-preview PNGs were recaptured and byte-identical to their prior versions, so Git shows only their new provenance. [Comparison pairs](demo.md#主要な操作前後--four-recorded-decisions) · [Capture manifest](../public/comparisons/manifest.json)
+
+The first integrated browser run identified a mobile guide overlay that covered a target and an Escape shortcut that missed focus after a control disappeared. The targeted checks above were repeated after fixing both issues. The public Pages workflow uses the public test configuration. Private fixtures were verified in a separate local run and remain outside the public tree. [GitHub Pages runs](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/workflows/pages.yml)
+
+### Acceptance coverage
+
+| Requirement | Verification target |
+| --- | --- |
+| WD-01–WD-03 | Bilingual three-choice entry, both modes, the four-pane tutorial, playback and reopen controls, keyboard, 390 px and reduced motion. The main journey uses fixed choices, fictional conversations and local assets. |
+| WD-04 and WD-08 | The representative action and the resulting case/session/revision agree. Hold, decline, missing resources, withdrawn permission and no sharing stay visible. An independent fictional follow-up example retains the department’s delivery gap. |
+| WD-05 | Priority and question, resource eligibility, one-sided versus two-sided approval, and recipient/purpose-scoped sharing are shown in live state and in actual JA/EN screenshots. The capture manifest links each image to the built app and capture context. |
+| WD-06 and WD-07 | The handoff’s 36 stable candidate IDs and source links are mapped to the public gallery. All 36 have explanation data and first-pass primary-source checks. Full-case approvals and plot readiness are both 0. Existing coverage and WebGL fallback tests still cover the three demo scenarios. [Crosswalk](case-gallery.md) |
+| WD-09 | The bilingual content distinguishes existing research, a design hypothesis, fictional records, observed UI state and the unrun four-condition study. [Background and evaluation](why.md) |
+| WD-10 | The tested revision, test counts, capture manifest, CI and Pages runs, and public browser confirmation are reported separately from v0.4 history. |
+
+### Human and field verification
+
+- **AT-10 — first-time human understanding: not run.** Browser automation checks whether controls and expected state work. It cannot establish whether a first-time visitor understands the WHY.
+- A human session would ask the visitor to explain the purpose, the unconfirmed learning-time gate, same-revision approval, recipient limits, missing coordinates, the difference between planning and fictional observations, choices to decline or withdraw, and the value of follow-up. Record path, language, answers and misunderstandings.
+- The four-condition evaluation and the 30-day verified departmental delivery rate are future research. No real-world learning, wellbeing, workload or operational effect was measured for this release. [Future evaluation](why.md#future-evaluation)
+
 ## Reader-paced tutorial — 15 December 2026
 
 The tutorial now explains the four panes and follows **purpose → action → verified result**. Its default mode waits before the primary action and again after its result. Continuous autoplay remains an explicit choice. The tested implementation is [`f72eb70`](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/f72eb70d848d4d9765a43648ad22d09250b33d2a).

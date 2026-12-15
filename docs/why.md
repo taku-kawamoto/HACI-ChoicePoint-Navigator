@@ -1,0 +1,52 @@
+# Why HACI follows up after an occupational health consultation
+
+[日本語](#日本語) · [English](#english) · [Web demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/)
+
+## 日本語
+
+1. **日本の産業保健師面談の現場と課題。** 相談・保健指導、職場と人事との連携、支援内容の評価は既存の実務です。産業看護職の能力を扱うスコーピングレビューでは、31研究を基に連携や業務管理を含む4領域を整理しました。復職支援に限定した別の横断調査では、国内の産業看護職3,049人への依頼から528人を解析し、人事との連携尺度は平均3.58／5（SD 0.79）でした。後者は回答した看護職から見た連携であり、全ての面談で調整が実施された割合や介入効果は測っていません。HACIが問うのは、調整の必要確認から合意、部署の実行、本人との再確認までのどこで、何が滞るかです。 [Yoshikawaらのレビュー](https://pubmed.ncbi.nlm.nih.gov/41995282/) · [Muronoらの横断調査](https://academic.oup.com/joh/article/68/1/uiag039/8738468)
+2. **ベティ・ニューマンのシステムモデル。** 個人の状態を対人関係や職場環境と関連づけ、本人と目標を調整し、介入後に結果を評価する考え方を設計に取り入れます。人内・対人・人外はストレッサーの位置を指し、一次・二次・三次予防は介入の時点と状態を指します。以前の構想が参照したマーガレット・ニューマンの「拡張する意識としての健康」は別の理論です。 [NeumanとFawcettの公式概要、スライド3–7・16–17](https://www.neumansystemsmodel.org/nsm-powerpoint) · [Margaret Newmanの文献記録](https://ndlsearch.ndl.go.jp/en/books/R100000136-I1970586434858985101)
+3. **AIによる継続フォロー。** 担当者、期限、資源などの約束と実績を照合し、未実施理由と次回の確認事項を整理するのがHACIの設計仮説です。人とAIの協働に関する74論文・106実験・370効果量のレビューでは、協働の平均成績が、人単独とAI単独のうち成績が良い方を下回りました。比較課題の結果であり、長期の健康・学習成果やHACIの効果を測った研究ではありません。 [Vaccaroらのメタ分析](https://www.nature.com/articles/s41562-024-02024-1)
+4. **人材開発とウェルビーイング。** 希望する本人が勤務内で学び、上司が優先順位と引継ぎを調整し、部署が学習時間や代替担当を確保する場合に、どんな便益と負担が生じるかを確かめます。参加型の組織介入のレビューでは14件のクラスター無作為化試験が採択され、統合した8件で精神健康不調の平均効果はSMD −0.04（95% CI −0.10–0.03）でした。対象や実施内容の異なる介入をまとめた値なので、個別の調整の効果は現場で検討します。 [Sakurayaらのメタ分析](https://academic.oup.com/joh/article/68/1/uiag024/8659742)
+5. **HACI。** 架空の月次集計ケースを使い、目的、担当、実行条件、双方の承認、本人が許可する共有範囲、再確認することを結びつけます。本人が練習を実施しても部署の学習枠が未提供なら、その差を残します。面談者が本人と続行・改版・保留・中止を検討するのと並行して、部署は繰り返し止まる業務条件を見直し、責任者が確認した改善を次のケースに還元します。 [デモ手順](demo.md)
+
+### 今後の検証
+
+通常支援、通常支援に本人向けAIフォローを追加、AIなしの構造化された部署調整、同じ部署調整にAIフォローを追加、の4条件を比較する構想です。全群で通常の産業保健支援と必要な業務調整への経路を維持します。調整必要と**割付前に**確認した全ケースを主分母とし、その確認日から30日以内に部署が実行し、実施を確認できたケースを分子にします。合意成立のみの率は別指標とし、実施日と確認日、未実施と未確認をそれぞれ記録します。本人との再合意、勤務内学習、再利用できる成果物、ウェルビーイング、本人・上司・保健職の負担も個別に検討します。
+
+健康相談、任意の育成支援、研究参加はそれぞれ目的と参加・共有の意思を確認します。育成を選ばない場合も必要な健康支援や業務調整への経路を保ちます。架空ケースの承認や3D の変化は画面の操作結果で、現場での効果や実行率は未測定です。 [検証の範囲](validation.md)
+
+## English
+
+1. **Occupational health consultations in Japan.** Consultation, guidance, coordination with workplaces and HR, and evaluation are established practice. A scoping review mapped 31 studies into four occupational health nursing competency domains, including coordination and management. A separate cross-sectional study of return-to-work support invited 3,049 Japanese occupational health nurses and analyzed 528 responses. It reported a mean nurse–HR collaboration score of 3.58 out of 5 (SD 0.79). That study reflects participating nurses’ views in return-to-work support. It does not measure overall adjustment delivery or intervention effects. HACI asks what interrupts the path from identifying a need to agreement, departmental delivery and review with the worker. [Yoshikawa et al.](https://pubmed.ncbi.nlm.nih.gov/41995282/) · [Murono et al.](https://academic.oup.com/joh/article/68/1/uiag039/8738468)
+2. **Betty Neuman’s Systems Model.** The design draws on relating the worker’s circumstances to relationships and workplace conditions, negotiating goals with the worker and evaluating after intervention. Intrapersonal, interpersonal and extrapersonal refer to where stressors occur. Primary, secondary and tertiary prevention describe timing and circumstances for intervention. Earlier HACI documents drew on a separate theory, Margaret Newman’s *Health as Expanding Consciousness*. [Neuman and Fawcett’s official overview, slides 3–7 and 16–17](https://www.neumansystemsmodel.org/nsm-powerpoint) · [Margaret Newman bibliographic record](https://ndlsearch.ndl.go.jp/en/books/R100000136-I1970586434858985101)
+3. **AI-supported follow-up.** HACI proposes that AI could check commitments about owners, deadlines and resources against delivery, then organize reasons for gaps and questions for review. A review of 74 papers covering 106 experiments and 370 effect sizes reported lower average performance for human–AI combinations when compared with the better of human or AI performance alone. These tasks do not measure long-term learning or health outcomes in a HACI workflow. [Vaccaro et al.](https://www.nature.com/articles/s41562-024-02024-1)
+4. **Talent development and wellbeing.** Evaluate the benefits and burdens when a worker chooses to learn during paid work, a supervisor coordinates priorities and coverage, and a department supplies time and resources. A review of participatory organizational interventions included 14 cluster-randomized trials and pooled eight. The mental ill-health estimate was SMD −0.04 (95% CI −0.10 to 0.03). The interventions and settings varied. Any local adjustment and its outcomes would need evaluation in context. [Sakuraya et al.](https://academic.oup.com/joh/article/68/1/uiag024/8659742)
+5. **HACI.** The fictional monthly-reporting case brings together purpose, owners, conditions, two-sided approvals, sharing authorized by the worker and review questions. The example retains the gap when the worker practiced but the department did not provide learning time. The interviewer and worker can consider continuing, revising, pausing or stopping the plan. The department examines recurring barriers and applies agreed operational changes to future cases. [Demo walkthrough](demo.md)
+
+### Future evaluation
+
+The proposed comparison would examine four conditions: usual support, usual support plus worker-facing AI, structured departmental coordination without AI and the same departmental coordination plus AI. Every group retains usual occupational health support and access to necessary workplace adjustments. The primary denominator is all cases identified as needing an adjustment **before assignment**. The numerator is cases with verified delivery by the department within 30 days of the date the need was identified. A rate among cases with an agreement is a separate measure. Dates of delivery and verification, and non-delivery and unverified delivery, are tracked individually. Worker decisions at review, learning during paid hours, reusable work products, wellbeing and burdens on workers, supervisors and occupational health staff would also be evaluated separately.
+
+Health consultation, optional development support and research participation each have their own purpose and choices about participation and sharing. Declining development leaves access to needed support and adjustments in place. The fictional approvals and 3D transitions show the behavior of the interface. Delivery rates and effects in a workplace remain unmeasured. [Validation scope](validation.md)
+
+## Source scope / 出典の範囲
+
+The background handoff identified **11 peer-reviewed papers** and the official Neuman slides. It recorded the portions checked and limits for each source. This was a focused background check. The 36 gallery cards have their own source-to-claim mapping and do not treat these 11 papers as 11 independent intervention trials. / 背景資料は**査読論文11報**とNeuman公式スライドについて確認箇所と限界を記録しています。ギャラリー36件は別に出典と主張を対応づけています。11報にはレビュー・観察研究・理論構築を含み、全件が介入試験という意味ではありません。
+
+| ID | Source | Portion checked in the supplied review |
+| --- | --- | --- |
+| B01 | [Kawakami & Tsutsumi, 2016](https://www.jstage.jst.go.jp/article/joh/58/1/58_15-0001-ER/_html/-char/en) | Abstract and introduction for policy background at introduction of the program |
+| B02 | [Tsutsumi et al., 2018](https://www.jstage.jst.go.jp/article/joh/60/1/60_17-0161-OA/_html/-char/en) | Methods, Table 1 and Results. 14,718 responses and 14,686 people followed in one company. Prediction and staff interviews have a separate scope from intervention effects and national coverage. |
+| B03 | [Imamura et al., 2018](https://www.jstage.jst.go.jp/article/joh/60/4/60_2017-0314-OA/_html/-char/en) | Tables 2–3 and Limitations. Retrospective self-reports, 2,492 people analyzed. Nonsignificant overall group–time interaction and a pairwise comparison of both activities versus neither. |
+| B04 | [Strudwick et al., 2023](https://oem.bmj.com/content/80/8/469.full) | Abstract and portions of the publisher’s text. Eight trials, 2,940 people. Advice/referral and access to treatment came from different trials with separate controls. |
+| B05 | [Murono et al., 2026](https://academic.oup.com/joh/article/68/1/uiag039/8738468) | Portions of the publisher’s text. Cross-sectional, return-to-work context and reported by occupational health nurses. |
+| B06 | [Izawa et al., 2024](https://www.jstage.jst.go.jp/article/joh/66/1/66_uiae054/_pdf/-char/en) | Methods, tables and Discussion. 20,000 initial respondents. Outcome-specific analyzed counts are 7,970 (K6), 7,442 (HPQ) and 7,852 (BJSQ). Observational, with attrition and self-report. |
+| B07 | [Sakuraya et al., 2026](https://academic.oup.com/joh/article/68/1/uiag024/8659742) | Portions of the publisher’s text. Fourteen cluster trials reviewed, eight pooled. Intervention content and delivery vary. |
+| B08 | [Almino et al., 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC10924540/) | Methods, Results and Conclusions. Theory construction uses 138 included publications. Categories of stress antecedents are counts of types. |
+| B09 | [Vaccaro et al., 2024](https://www.nature.com/articles/s41562-024-02024-1) | Portions of the publisher’s text. Human–AI performance compared with a human alone and with the strongest of human or AI alone are two separate comparisons. |
+| B10 | [Yoshikawa et al., 2026](https://pubmed.ncbi.nlm.nih.gov/41995282/) | Abstract, Methods, Results and Limitations. Thirty-one studies on professional competencies. |
+| B11 | [Inoue et al., 2026](https://www.jstage.jst.go.jp/article/joh/68/1/68_uiag011/_pdf/-char/en) | Abstract, Methods, Tables 3–4 and Limitations. Temporal validation in the same corporate group covered 22,158 workers and 57 events. Comparison of operating points across tables still needs clarification. |
+| T01 | [Neuman & Fawcett, revised 2025](https://www.neumansystemsmodel.org/nsm-powerpoint) | Slides 3–7 and 16–17. Official theory overview. Application to AI follow-up and parallel workplace actions is a HACI design hypothesis. |
+
+Text is paraphrased with links to the original publications. The public demo uses no external scale items, model diagrams or raw research documents. The registry’s literature counts describe the review inventory and may include related records. [Case-by-case correspondence](case-gallery.md)

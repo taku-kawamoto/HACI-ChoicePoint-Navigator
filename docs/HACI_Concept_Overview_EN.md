@@ -3,13 +3,13 @@
 **Human–AI Coordination Infrastructure**  
 **Healthcare × Human Capital × AI Governance**  
 Proposed by Taku Kawamoto | Registered Nurse and Public Health Nurse (Japan)  
-15 December 2026 | Career portfolio — v0.4 published prototype edition
+15 December 2026 | Career portfolio — v0.5 WHY demo edition
 
 ## 1. Start with the working prototype and its practical value
 
-HACI is a proposed human–AI coordination framework that connects employee learning goals with organizational business needs to form mutually agreed development plans. Its first prototype, **Choice Point Navigator v0.4**, is now published as an interactive bilingual web application. Starting from occupational health, it demonstrates employee choice, organizational opportunities, resource commitments, two-sided decisions, and purpose-limited information sharing in a single workflow.
+HACI is a proposed human–AI coordination framework that connects employee learning goals with organizational business needs to form mutually agreed development plans. **Choice Point Navigator v0.5** presents the purpose of the proposal before asking visitors to explore a fictional case. Starting from occupational health, it links worker choice, resource commitments, decisions on the same plan revision, limited sharing and review after a work adjustment.
 
-[Open the web demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [Three-minute walkthrough](demo.md) · [Source code](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator) · [v0.4 before-and-after screenshots](../public/comparisons/manifest.json) · [日本語](HACI_Concept_Overview_JA.md)
+[Open the web demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [Three-minute walkthrough](demo.md) · [Source code](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator) · [v0.5 before-and-after screenshots](../public/comparisons/manifest.json) · [日本語](HACI_Concept_Overview_JA.md)
 
 **Illustrative use case:** An employee wants to learn data analysis, while a department needs to improve monthly reporting. They explore creating a reusable reporting template with non-confidential sample data during working hours.
 
@@ -28,17 +28,23 @@ HACI is a proposed framework for designing human–AI collaboration to enhance t
 
 Alongside operational efficiency and economic return on investment, HACI treats learning capital, capability development, wellbeing, and human agency as distinct dimensions of AI investment outcomes. It does not assume that these non-financial outcomes can already be converted into monetary returns.
 
-HACI builds on existing occupational health functions, including statutory health management, preventive guidance, and health consultations. Where employees choose to participate, it connects preventive support with opportunities for capability development.
+Japanese occupational health practice already includes consultation, workplace coordination and evaluation. HACI asks when an adjustment identified through a consultation is actually carried out by a department and reviewed with the worker. [Occupational health nursing competency review](https://pubmed.ncbi.nlm.nih.gov/41995282/)
 
-The conceptual background is Margaret Newman's nursing theory, *Health as Expanding Consciousness*, particularly its emphasis on pattern recognition. Through reflection on experience and relationships with their environment, an employee may identify new possibilities for action. HACI calls such an emerging decision opportunity a **Choice Point**. This is a proposed application of nursing theory, not a validated clinical scale or competency measurement instrument.
+**Betty Neuman’s Systems Model** is the central design reference for v0.5. It connects the worker’s circumstances, interpersonal relationships and working conditions, and informs goal negotiation and evaluation following intervention. The earlier concept cited Margaret Newman’s separate theory, *Health as Expanding Consciousness*, as a historical influence on reflection and the definition of a **Choice Point**, a moment when a new action becomes possible. [Neuman and Fawcett’s official overview](https://www.neumansystemsmodel.org/nsm-powerpoint)
 
-Optional development support following a consultation would help employees identify opportunities to expand their capabilities, self-concept, and career choices. Statutory health management and voluntary development planning remain separate in purpose, information handling, and access authority.
+The proposed AI follow-up organizes what people agreed to, compares deadlines and resources with actual delivery, and prepares questions for review. The worker can choose whether to take part and what to share. The supervisor coordinates priorities and coverage. The department provides resources and reviews recurring operational barriers. The interviewer helps the worker review their goals and decide what to do next.
+
+Voluntary development support would connect learning chosen by the worker with suitable working conditions and a practical opportunity, while examining wellbeing, capability, self-concept and career options. Statutory health management, optional development and research participation have independent purposes, participation choices and information permissions.
+
+HACI brings this proposed workflow into a prototype. The conceptual application of nursing theory, parallel workplace actions and AI follow-up inform hypotheses about the design. [Research background and original sources](why.md#english)
 
 ## 3. Choice Point Navigator design
 
 Choice Point Navigator is the first published prototype within HACI. It compares in-house scenarios across three professional roles: occupational health nurse, HR business partner (HRBP), and organization and talent development consultant.
 
-Visitors choose a language, then select the AI-guided demo or the hands-on workspace. The guided mode runs a fictional case and uses nine before-and-after screenshot pairs per language to explain each choice, what changes on screen, and who decides. Visitors can pause, resume, move between steps, or switch to hands-on. Simulated approvals and sharing consent stay separate from hands-on state. The role guide explains what each person receives and reviews, what AI may suggest, and which decisions require human approval.
+Visitors choose a language and read the WHY, HOW and WHAT. They then use a guided or hands-on version of the same representative case. A four-pane tutorial presents the purpose, action and verified result. Visitors can pause, reopen the explanation, move between steps or switch modes. Guided and hands-on sessions maintain separate approvals and consent. The role guide explains what each person receives and reviews, what simulated AI can suggest and which decisions people make.
+
+The Golden Circle recap reflects the active case, session and revision. It can show a hold, declined support and no sharing, and keeps the fixed follow-up example separate from current choices. Visitors can then open the 36 explanation candidates and read why further follow-up matters, including an example where a worker practiced and the department failed to provide the time it had promised. [Three-minute walkthrough](demo.md)
 
 - Employees select their own goals and priorities. A simulated AI generates reflective questions.
 - The system distinguishes the current state (Before), personal aspirations (Personal After), organizational proposals (Organizational After), the agreed plan (Negotiated After), fictional observations (Observed After), and conditional future possibilities (Beyond).
@@ -53,6 +59,8 @@ Employees can develop capabilities through selected learning and work opportunit
 
 An in-house pilot would examine agreement execution, actual resource provision, reuse of learning assets and work products, employee-reported acceptability, operational workload, and AI's contribution to exploration and convergence, including the cost of corrections and rework.
 
+The research proposal compares usual support, worker-facing AI follow-up, structured departmental coordination without AI, and the same coordination plus AI. All four conditions retain usual occupational health support and pathways for needed adjustments. The primary measure counts verified departmental delivery by 30 days from the day the need was identified, among all cases confirmed to need an adjustment before assignment. Cases without an agreement remain in the denominator. The pilot would track resource delivery, burdens and outcomes separately. [Proposed evaluation](why.md#future-evaluation)
+
 Subject to demonstrated feasibility and effectiveness, the workflow, methodology, software, and evaluation framework could be packaged as a **Human Capital Enhancement Solution** for external consulting and implementation services.
 
 ## 5. Governance, individual contribution, and current status
@@ -61,13 +69,13 @@ Confidential health consultation information is separated from development infor
 
 **Individual contribution:** I defined the problem and business hypothesis drawing on my nursing and public health nursing background, the Choice Point and reciprocal negotiation structure, information-sharing boundaries, demonstration scope, and publication decisions. I used AI (including ChatGPT, Gemini, and Codex) for requirements, research, design review, code generation, and test implementation. The CTO and CAE labels refer to internal AI review roles, not an external audit or independent certification.
 
-**Published v0.4 implementation**
+**v0.5 implementation**
 
-The React, TypeScript, Vite and Three.js web demo includes Japanese and English language selection, guided and hands-on modes, three fictional role scenarios, evidence review, resource and constraint checks, same-revision two-sided approval, optional follow-up, role-scoped sharing previews, individual consent and withdrawal, and manual JSON/Markdown exports. GitHub hosts the source, tests, screenshots, bilingual READMEs, and design documentation.
+The React, TypeScript, Vite and Three.js demo includes a bilingual purpose-first journey, the four-pane tutorial and actual-state recap. It retains the three fictional profession scenarios, evidence review, resource checks, same-revision approval, optional follow-up and role-scoped consent, withdrawal and hands-on JSON/Markdown export. The 36 gallery explanations have first-pass source checks, with zero full case gates and zero plot-ready candidates. The earlier three-role sandbox can still render gated coordinates or the non-WebGL comparison.
 
 **Verification scope**
 
-The [validation report](validation.md) and [acceptance report](acceptance-report.md) distinguish public CI from local verification with authorized private research fixtures. At the audited commit, public CI passed 83 unit and domain tests and 20 browser tests, with three private-fixture skips. After the audit fix, the local run in public configuration passed 86 tests with three skips. The local run with authorized private research fixtures passed 100 tests, and all 20 browser tests passed against the corrected build. First-time visitor comprehension (AT-10) remains unrun pending a human session. The demo uses fictional data and deterministic simulated AI. Production identity and authorization, live LLMs, real data, persistence, employment assessment, general-purpose NLP accuracy, clinical validity, legal compliance, effectiveness, and commercial viability are unimplemented or unestablished.
+The [validation report](validation.md) distinguishes public automation, local verification with any authorized private fixtures and human first-time visitor comprehension. AT-10 remains unrun pending a human session. The demo uses fictional data and simulated AI. The four-condition study and workplace effects remain unmeasured. Production identity, authorization, persistence, real data, live LLMs and employment assessment are outside the prototype.
 
 ## 6. Longer-term research and strategic development
 
@@ -75,4 +83,4 @@ Once an external solution business has been established, a subsequent research d
 
 Following qualification as a Certified Social Insurance and Labor Consultant in Japan, I also intend to investigate and publish research on AI delegation authority, employer responsibility, employee agency, ownership and formation of AI learning assets, and potential remuneration for contributions to those assets through salary supplements, bonuses, or retirement benefits. This could help the company establish a technical and institutional leadership position in AI orchestration. These are research questions, not established legal entitlements or implemented capabilities.
 
-This is a revised portfolio-level concept overview. Proprietary algorithms, internal specifications, the full research archive, and real employee or company information are not disclosed. The original concept is preserved while the presentation and implementation status have been updated. [Original concept document (revision history)](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/blob/999044c7217d0ec3ffd73e3e666b366da1907d51/docs/HACI_Concept_Overview_EN.md) · [v0.3 published prototype edition](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/blob/ae77b503c16e88d28ba9fbcfb9cf9f16d5c763ea/docs/HACI_Concept_Overview_EN.md)
+This is a revised portfolio-level concept overview. Proprietary algorithms, internal specifications, the full research archive, and real employee or company information are not disclosed. The original concept is preserved while the presentation and implementation status have been updated. [Original concept document (revision history)](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/blob/999044c7217d0ec3ffd73e3e666b366da1907d51/docs/HACI_Concept_Overview_EN.md) · [v0.3 published prototype edition](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/blob/ae77b503c16e88d28ba9fbcfb9cf9f16d5c763ea/docs/HACI_Concept_Overview_EN.md) · [v0.4 published prototype edition](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/blob/72b84bf6e37d57f4b9e7735ab34685011a248697/docs/HACI_Concept_Overview_EN.md)

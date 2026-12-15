@@ -3,7 +3,7 @@ import type { Language, Localized } from '../services/questions';
 import './RoleGuide.css';
 
 type RoleNote = {
-  role: ViewerRole;
+  role: ViewerRole | 'department';
   label: Localized;
   receive: Localized;
   decide: Localized;
@@ -45,18 +45,34 @@ const roleNotes: readonly RoleNote[] = [
   },
   {
     role: 'manager',
-    label: { ja: '直属上司・部署の権限者', en: 'Direct manager / authorized department lead' },
+    label: { ja: '直属上司', en: 'Direct supervisor' },
     receive: {
-      ja: '同意がある宛先として許可された項目を読みます。部署自身の提案フォームは、本人から共有された項目と別に表示します。',
-      en: 'Reads fields authorized for the manager as the specific recipient. The department’s own proposal form is separate from what the worker shares.',
+      ja: '上司宛てに許可された項目を読みます。この例の共有プレビューは目標・マイルストーン・振り返り日です。',
+      en: 'Reads fields authorized specifically for the supervisor. The example preview covers the goal, milestone and review date.',
     },
     decide: {
-      ja: '部署が提供できる学習時間・教材・レビュー担当・期限と成果物を決め、権限者として本人と同じ版を承認します。',
-      en: 'Decides what time, materials and reviewer the department can provide, defines the deliverable and deadline, and approves the same revision as the worker.',
+      ja: '作業の優先順位、引継ぎ担当、相談窓口を本人とすり合わせ、調整が必要な条件を部署に確認します。',
+      en: 'Coordinates work priorities, handover and the point of contact with the worker, then checks conditions with the department.',
     },
     review: {
-      ja: '例では、約束した週2時間を確保できた回数、テンプレートの試作・レビュー・引き継ぎを確認します。',
-      en: 'Checks how often the promised two hours were provided and whether the template was drafted, reviewed and handed over.',
+      ja: '合意した引継ぎや日程が機能したか、未調整の条件が残っているかを確認します。',
+      en: 'Checks whether the agreed handover and schedule worked and which conditions still need coordination.',
+    },
+  },
+  {
+    role: 'department',
+    label: { ja: '部署の権限者', en: 'Authorized department lead' },
+    receive: {
+      ja: '部署が提示した業務・資源・期限を確認します。本人の情報を受け取るには、宛先と目的に対応した本人の共有同意が必要です。',
+      en: 'Checks the department’s proposed work, resources and deadlines. Receiving a worker’s information requires their consent for the recipient and purpose.',
+    },
+    decide: {
+      ja: '提供できる学習時間・教材・レビュー担当を決め、権限者として本人と同じ版を承認するか判断します。このデモでは直属上司の画面から権限者の折衝を実演します。',
+      en: 'Decides which time, materials and reviewer the department can provide and whether to approve the same revision as the worker. The demo uses the supervisor view to illustrate authorized department negotiation.',
+    },
+    review: {
+      ja: '約束した週2時間の提供、成果物の試作・レビュー・引継ぎをそれぞれ確認します。繰り返し障壁になった業務配分や担当を見直します。',
+      en: 'Reviews delivery of the promised two hours, prototyping, review and handover separately. Revisits workload allocation and ownership when barriers recur.',
     },
   },
   {

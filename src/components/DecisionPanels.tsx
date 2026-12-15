@@ -57,7 +57,8 @@ export function FootholdPanel({
         (ja ? '本人として承認' : 'Approve as worker')}</button>}
       {status === 'ready_for_approval' && <button type="button" data-demo-target="open-organization" onClick={onViewOrg}>{ja ? '組織の折衝画面を開く' : 'Open organization workspace'}</button>}
       {status === 'approved' && <button type="button" onClick={() => onDecision('revoke')}>{ja ? '合意を撤回' : 'Withdraw agreement'}</button>}
-      {status === 'ready_for_approval' && (['hold', 'reject', 'revise'] as const).map((action, i) =>
+      {(['ready_for_approval', 'conditional_missing_resource', 'invalid_conflict'] as const).some(value => status === value) &&
+        (['hold', 'reject', 'revise'] as const).map((action, i) =>
         <button type="button" className="quiet" key={action} onClick={() => onDecision(action)}>
           {(ja ? ['保留', '却下', '修正を求める'] : ['Hold', 'Reject', 'Request revision'])[i]}
         </button>)}

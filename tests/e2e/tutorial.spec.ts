@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { tutorialContent, tutorialOverview, tutorialPanes } from '../../src/demo/tutorialContent';
-import { modeName, selectLanguage } from './entry';
+import { modeName, selectLanguage, startRepresentativeCase } from './entry';
 
 type Language = 'ja' | 'en';
 const controls = (page: Page) => page.getByTestId('guide-controls');
@@ -11,6 +11,7 @@ const proceed = (page: Page) => page.getByTestId('tutorial-continue');
 async function openReaderOverview(page: Page, lang: Language = 'ja') {
   await page.goto('/');
   await selectLanguage(page, lang);
+  await startRepresentativeCase(page);
   // Deliberately bypass enterMode: its legacy test path opts into continuous playback.
   await page.getByTestId('mode-selection').getByRole('button', { name: modeName[lang].guided }).click();
   await expect(page.getByTestId('tutorial-overview')).toBeVisible();
@@ -170,6 +171,7 @@ test('tutorial keyboard flow keeps a distant control and its result uncovered at
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await activateByTab(page, page.getByTestId('language-selection').getByRole('button', { name: 'English', exact: true }));
+  await activateByTab(page, page.getByTestId('why-start-case'));
   await activateByTab(page, page.getByTestId('mode-selection').getByRole('button', { name: modeName.en.guided }));
   await expect(page.getByTestId('tutorial-overview')).toBeVisible();
   await activateByTab(page, page.getByTestId('tutorial-start'));

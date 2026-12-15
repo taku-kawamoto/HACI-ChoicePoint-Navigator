@@ -1,24 +1,20 @@
-# HACI — Choice Point Navigator v0.4
+# HACI — Choice Point Navigator v0.5
 
-**A research prototype for reciprocal development planning.** HACI connects a worker's chosen learning goals with organizational opportunities that have a named owner, resources and a review date. The demo makes it possible to inspect the evidence, identify a feasible assignment, and agree on the same plan revision before sharing selected non-clinical fields.
-
-[Open the web demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [English concept overview](docs/HACI_Concept_Overview_EN.md) · [日本語の構想概要](docs/HACI_Concept_Overview_JA.md) · [日本語 README](README_JA.md) · [Three-minute interview demo](docs/demo.md)
-
-Start with Japanese or English, then choose **Watch the AI-guided demo** or **Try it yourself**. The guided mode first explains the four panes. Its default tutorial follows **purpose → operation → verified result**: read the purpose, ask the guide to perform the action, inspect the change, then choose the next step. A spotlight shows the relevant control. Continuous autoplay is also available. Both use a separate fictional session with recorded before/after screens. [Tutorial design](docs/tutorial.md) · [v0.4 acceptance report](docs/acceptance-report.md)
+[Open the web demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [日本語 README](README_JA.md) · [English concept](docs/HACI_Concept_Overview_EN.md) · [日本語の構想](docs/HACI_Concept_Overview_JA.md) · [Three-minute walkthrough](docs/demo.md)
 
 ## Executive summary
 
-For employers, the opportunity is to turn a development conversation into a small, reviewable work assignment. For workers, the application preserves their priorities, shows which conditions an organization can provide, and supports a choice of follow-up. The portfolio prototype compares fictional occupational health, HR business partner, and organization development paths for the same worker. The first scenario pairs a worker's goal of learning data analysis with a department's need for a reusable monthly reporting template.
+HACI explores how an occupational health consultation can lead to a concrete workplace adjustment and a later decision with the worker. Occupational health nurses already consult, coordinate and evaluate support. The research question is which conditions allow a department to deliver what it agreed to and how the worker can decide what to do next.
 
-The revised concept overviews preserve the original December 2026 concept and present the published prototype first; links to the original revision are included. They set out potential business value, a future in-house pilot, and longer-term research. The implementation and verification status for this repository is recorded separately. [Validation and limits](docs/validation.md)
+Betty Neuman’s Systems Model informs how the proposal considers the worker, relationships and workplace conditions together. The proposed AI follow-up compares commitments with delivery and organizes questions for review. Workers who choose development support can connect a learning goal to paid time and resources. The prototype brings these ideas into a fictional decision path and displays the conditions, approvals and sharing choices it can verify. [Research background and proposed evaluation](docs/why.md#english)
 
 ## What the demo implements
 
-- Japanese and English research console with priorities, dynamic mock questions, and an evidence inspector.
-- X (Learning Capital), Y (Wellbeing Alignment) and Z (Career Opportunity) with ordinal item profiles, an uncalibrated 3D visualization proxy, and an accessible comparison table. Time is a separate timeline.
-- Before, Choice Point, Personal and Organizational After, Foothold, Negotiated After, Observed After, and conditional Beyond.
-- Two-sided decisions, resource and constraint checks, versioned approval, optional follow-up with six support choices, and consent-scoped JSON and Markdown exports.
-- A simulated role preview for the worker, manager, HR, nurse, and two AI support roles, with a separate allowlisted view of the demo data.
+- Choose Japanese or English, read **WHY / HOW / WHAT**, then try one representative monthly-reporting case. The four-pane tutorial guides **purpose → action → verified result** and supports pausing, reopening and switching to hands-on. The guided and hands-on sessions keep separate state.
+- Check priorities and evidence, confirm resources and constraints, and decide whether to approve the same plan revision on both sides. Optional support and the worker’s purpose-limited sharing choice are separate. The viewer can proceed after holding, declining or withholding sharing.
+- Review the active case, session and revision in the Golden Circle recap. Later fictional observations and real-world effects do not enter the current result.
+- Browse **36 fictional candidate explanations**, all with a first-pass source check. **0** meet the full case gate and **0** have plot-ready coordinates. Each explanation states why plotting is on hold. The original three-role sandbox retains its evidence-gated 3D proxy and non-WebGL table.
+- Finish by reviewing why follow-up matters. The worker may have completed a step even when the department has not delivered the promised learning time. The demo shows what each party can review and describes a future four-condition study. [Case gallery and source mapping](docs/case-gallery.md) · [Bilingual before/after images and provenance](public/comparisons/manifest.json)
 
 ## Run locally
 
@@ -26,20 +22,18 @@ Use Node.js 24 as in CI, or Node.js 22.12 or later.
 
 ```sh
 npm ci
-npm test
 npm run dev
 ```
 
-Open the address printed by Vite. First-time installation uses the npm registry. The running demo uses local assets and synthetic data and needs no API credentials. For a production-style local check, run `npm run build` then `npm run preview`.
+Open the address printed by Vite. The running demo uses local assets and fictional data. It needs no API credentials.
 
 ```sh
+npm test
 npm run build
 npx playwright install chromium
 npm run test:e2e
 ```
 
-## Boundaries
+## Scope and verification
 
-**Demo / simulated AI / synthetic data / uncalibrated indices.** The browser role switch demonstrates disclosure rules and has no production identity or security protections. Use fictional inputs only. Health consultation, real LLMs, telemetry, persistent storage, production authorization, employment assessment, and pay integration are outside this version. The coordinate display supports inspecting a fictional scenario. It provides no calibrated clinical, employment, or effectiveness measure.
-
-[Architecture and design decisions](docs/architecture.md) · [Validation](docs/validation.md) · [Desktop screenshot](assets/desktop.png) · [Mobile screenshot](assets/mobile.png)
+The demo uses simulated AI and uncalibrated indices. The role preview demonstrates sharing rules inside a browser. The research scenario concerns optional, non-clinical development planning. Health consultation, recording, speech analysis, new free-text input, live LLMs, production authentication and authorization, telemetry, persistence, employment assessment and payroll are outside this release. Workplace effects and first-time human comprehension (AT-10) remain unverified. [Architecture](docs/architecture.md) · [Validation and limits](docs/validation.md)

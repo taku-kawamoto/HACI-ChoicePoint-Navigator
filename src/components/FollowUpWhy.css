@@ -1,0 +1,74 @@
+.why-background,
+.follow-up-why .surface {
+  padding: clamp(14px, 2.5vw, 24px);
+}
+
+.why-background {
+  margin-top: 12px;
+}
+
+.why-background summary {
+  cursor: pointer;
+  color: var(--mint);
+  font-weight: 700;
+}
+
+.why-background ol,
+.follow-up-study ol {
+  margin: 10px 0 0;
+  padding-inline-start: 1.5rem;
+}
+
+.why-background > p,
+.why-background li + li,
+.follow-up-next > p,
+.follow-up-study > p,
+.follow-up-example > p {
+  margin-top: 8px;
+}
+
+.why-background li p,
+.follow-up-why > p,
+.follow-up-roles p,
+.follow-up-next p,
+.follow-up-study p {
+  line-height: 1.7;
+}
+
+.follow-up-why {
+  display: grid;
+  gap: 16px;
+  margin-block-end: 20px;
+}
+
+.follow-up-example-note {
+  font-size: .88rem;
+  color: var(--muted);
+}
+
+.follow-up-example .follow-up-gap {
+  margin-top: 16px;
+  padding: 9px 12px;
+  border-inline-start: 3px solid var(--amber);
+  background: #2b271f;
+}
+
+.follow-up-roles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.follow-up-roles h3 {
+  color: #b1ffe8;
+  margin-block-end: 4px;
+}
+
+@media (max-width: 600px) {
+  .follow-up-roles {
+    grid-template-columns: 1fr;
+  }
+}

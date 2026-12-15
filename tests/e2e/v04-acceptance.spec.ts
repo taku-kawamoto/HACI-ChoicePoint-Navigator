@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { enterMode, languageName, modeName, selectLanguage } from './entry';
+import { enterMode, languageName, modeName, selectLanguage, startRepresentativeCase } from './entry';
 import { tourSteps } from '../../src/demo/tourScript';
 
 type Language = 'ja' | 'en';
@@ -78,12 +78,15 @@ for (const lang of ['ja', 'en'] as const) {
     await expect(modes).toHaveCount(0);
     await expect(page.getByRole('heading', { name: copy[lang].map })).toHaveCount(0);
     await selectLanguage(page, lang);
+    await expect(modes).toHaveCount(0);
+    await startRepresentativeCase(page);
     await expect(modes.getByRole('button', { name: modeName[lang].guided })).toBeVisible();
     await expect(modes.getByRole('button', { name: modeName[lang].hands })).toBeVisible();
-    await expect(modes).toContainText(lang === 'ja' ? '架空ケース' : 'fictional case');
+    await expect(modes).toContainText(lang === 'ja' ? '架空ケース' : /fictional case/i);
     await modes.getByRole('button', { name: modeName[lang].languageBack }).click();
     await expect(language.getByRole('button', { name: languageName[lang], ...exact })).toBeVisible();
     await selectLanguage(page, lang);
+    await startRepresentativeCase(page);
     await modes.getByRole('button', { name: modeName[lang].hands }).click();
     await expect(page.getByRole('heading', { name: copy[lang].map })).toBeVisible();
     await expect(controls(page)).toHaveCount(0);
@@ -280,6 +283,7 @@ test('AT-08 keyboard-only through all comparison steps at 390 px without WebGL',
   });
   await page.goto('/');
   await activateByTab(page, page.getByTestId('language-selection').getByRole('button', { name: 'English', ...exact }));
+  await activateByTab(page, page.getByTestId('why-start-case'));
   await activateByTab(page, page.getByTestId('mode-selection').getByRole('button', { name: modeName.en.guided }));
   await activateByTab(page, page.getByTestId('tutorial-autoplay'));
   await expectComparison(page, 'en', tourSteps[0]);

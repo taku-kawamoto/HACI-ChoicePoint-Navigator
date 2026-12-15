@@ -1,3 +1,22 @@
+# Acceptance report
+
+## v0.5 WHY demo — 15 December 2026
+
+The implementation starts from the latest reviewed v0.4 main revision, [`72b84bf`](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/72b84bf6e37d57f4b9e7735ab34685011a248697). Its established suite is the baseline of 89 passing unit, domain and playback tests, three private-fixture skips and 25 passing Chromium scenarios. The baseline belongs to the reader-paced tutorial update. [Baseline verification](validation.md#reader-paced-tutorial--15-december-2026)
+
+| ID | Where to verify v0.5 |
+| --- | --- |
+| WD-01–WD-02 | Start from a fresh page in Japanese and English and complete the WHY → case → recap → gallery → follow-up path with the predefined controls. The E2E journey checks same-origin GET traffic and reaches the end without the visitor providing personal data. Scope review covers the absence of microphone and speech-analysis features. |
+| WD-03 | Observe the four-pane purpose/action/result prompts on desktop and at 390 px. Exercise Escape, reopen, step controls, keyboard focus and reduced motion. |
+| WD-04 | Open the fixed representative dialogue and compare the follow-up explanation with the current session. Hold and non-sharing can proceed to recap. |
+| WD-05 | Compare live changes with the recorded bilingual pairs for priority, resource feasibility, approval and sharing. Run the asset checks for timestamp, case/mode, action, viewport, entry-bundle SHA-256 and 36 PNG hashes. [Comparison pairs](demo.md#主要な操作前後--four-recorded-decisions) · [Manifest](../public/comparisons/manifest.json) |
+| WD-06–WD-07 | Check all 36 stable candidate IDs against the sanitized handoff mapping and confirm their first-pass review and explanation content. Zero candidates pass the full case gate and zero are plot ready. The existing representative 3D and fallback logic remains tested. [Crosswalk](case-gallery.md) |
+| WD-08 | Compare the current case/session/revision and inspect pending, held, rejected, revised and withdrawn states, scoped sharing, a support-driven revision and guided/hands-on separation. Confirm that the final fictional example preserves the difference between the worker’s effort and missing departmental time. |
+| WD-09 | Read the research basis and future study, then verify the unmeasured effects and the 30-day denominator in English and Japanese. [Background and future research](why.md) |
+| WD-10 | Use the v0.5 validation record for local results and Pages confirmation. The GitHub workflow runs tests, build and E2E before deploying. [Validation](validation.md#v05-why-demo) · [Pages workflow](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/workflows/pages.yml) |
+
+**AT-10: not run.** No first-time human participant took part in this verification. Automated checks cover operating the interface and seeing the intended state, while the human check asks whether someone can explain the WHY and the meaning of the choices. The proposed four-condition study and workplace effects are untested. [Questions for a future human session](validation.md#human-and-field-verification)
+
 # v0.4 acceptance report
 
 The later reader-paced tutorial and its 25 passing browser scenarios are recorded in [the tutorial verification update](validation.md#reader-paced-tutorial--15-december-2026). The following sections preserve the original v0.4 release and v0.3 acceptance history.

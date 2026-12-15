@@ -1,12 +1,23 @@
 import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import { tourSteps } from '../../src/demo/tourScript';
-import { languageName, modeName } from './entry';
+import { modeName, selectLanguage, startRepresentativeCase } from './entry';
 
 test('AT-07 bilingual recording manifest covers all 36 matched PNG files', async ({ request }) => {
   const manifestResponse = await request.get('/comparisons/manifest.json');
   expect(manifestResponse.ok()).toBeTruthy();
   const manifest = await manifestResponse.json();
+  const app = await request.get('/');
+  expect(app.ok()).toBeTruthy();
+  const html = await app.text();
+  expect(manifest.shellSha256).toBe(createHash('sha256').update(html).digest('hex'));
+  const entryPath = html.match(/<script\b[^>]*\bsrc="([^"]+\.js)"/u)?.[1];
+  expect(entryPath).toBeDefined();
+  const script = await request.get(entryPath!);
+  expect(script.ok()).toBeTruthy();
+  const expectedSource = `built-entry-sha256:${createHash('sha256').update(await script.body()).digest('hex')}`;
+  expect(manifest.application).toBe('HACI Choice Point Navigator v0.5');
+  expect(manifest.source).toBe(expectedSource);
   expect(manifest.entries).toHaveLength(tourSteps.length * 2);
   const groups = new Set<string>();
 
@@ -14,8 +25,12 @@ test('AT-07 bilingual recording manifest covers all 36 matched PNG files', async
     const step = tourSteps.find(step => step.id === entry.id);
     expect(step).toBeDefined();
     expect(entry.step).toBe(step?.section);
-    expect(entry.source).toMatch(/^built-entry-sha256:[a-f0-9]{64}$/u);
+    expect(entry.source).toBe(expectedSource);
     expect(entry.caseId).toBe('development-demo-01');
+    expect(entry.mode).toBe('hands-on');
+    expect(entry.captureTarget).toBe(step?.captureTarget);
+    expect(entry.actionId).toBe(step?.operation.target);
+    expect(Date.parse(entry.after.capturedAt)).toBeGreaterThanOrEqual(Date.parse(entry.before.capturedAt));
     expect(entry.viewport.width).toBeGreaterThanOrEqual(620);
     expect(entry.operation).not.toBe('');
     expect(entry.expectation).not.toBe('');
@@ -25,6 +40,7 @@ test('AT-07 bilingual recording manifest covers all 36 matched PNG files', async
 
     for (const phase of ['before', 'after'] as const) {
       const asset = entry[phase];
+      expect(new Date(asset.capturedAt).toISOString()).toBe(asset.capturedAt);
       expect(asset.alt).not.toBe('');
       expect(asset.path).toBe(`comparisons/${entry.locale}/${entry.id}-${phase}.png`);
       const response = await request.get('/' + asset.path);
@@ -57,7 +73,8 @@ test('AT-08 guide images and other assets retain the Pages subpath', async ({ pa
     await route.fulfill({ response: await route.fetch({ url: url.href }) });
   });
   await page.goto(origin + subpath);
-  await page.getByTestId('language-selection').getByRole('button', { name: languageName.en, exact: true }).click();
+  await selectLanguage(page, 'en');
+  await startRepresentativeCase(page);
   await page.getByTestId('mode-selection').getByRole('button', { name: modeName.en.guided }).click();
   await page.getByTestId('tutorial-autoplay').click();
   await expect(page.getByTestId('guide-comparison').getByRole('img')).toHaveCount(2);
