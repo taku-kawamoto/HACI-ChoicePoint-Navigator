@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
+import { enterMode } from './entry';
 
 const exact = { exact: true } as const;
 
@@ -20,7 +21,7 @@ async function selectFields(page: Page, names: readonly string[]) {
 }
 
 async function approveBoth(page: Page) {
-  await page.goto('/');
+  await enterMode(page);
   await step(page, '根拠を見る').click();
   await expect(page.getByRole('heading', { name: '架空データの根拠', ...exact })).toBeVisible();
   await step(page, '足場を比較').click();

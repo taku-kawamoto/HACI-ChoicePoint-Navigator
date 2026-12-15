@@ -10,9 +10,9 @@ const actionLabels = {
 };
 
 export function WorkspaceChrome({
-  lang, onLanguage, onReset, tab, onTab, left, graph, inspector, comparison, mode = 'workbench',
+  lang, onLanguage, onReset, onModes, guided = false, tab, onTab, left, graph, inspector, comparison, guide, mode = 'workbench',
 }: {
-  lang: Language; onLanguage: (language: Language) => void; onReset: () => void;
+  lang: Language; onLanguage: (language: Language) => void; onReset: () => void; onModes: () => void; guided?: boolean; guide?: ReactNode;
   tab: InspectorTab; onTab: (tab: InspectorTab) => void; left: ReactNode; graph: ReactNode;
   inspector: ReactNode; comparison: ReactNode; mode?: 'workbench' | 'preview';
 }) {
@@ -29,16 +29,17 @@ export function WorkspaceChrome({
           <span className="pill"><span className="signal" aria-hidden="true" />DEMO</span>
           <span className="pill muted-pill">{ja ? '架空データ / 模擬AI' : 'Synthetic data / Mock AI'}</span>
         </div>
-        <div className="segmented" aria-label={ja ? '表示言語' : 'Language'}>
+        {!guided && <><div className="segmented" aria-label={ja ? '表示言語' : 'Language'}>
           <button type="button" aria-pressed={ja} onClick={() => onLanguage('ja')}>日本語</button>
           <button type="button" aria-pressed={!ja} onClick={() => onLanguage('en')}>EN</button>
         </div>
-        <button type="button" className="quiet reset" onClick={onReset}>{ja ? 'デモをリセット' : 'Reset demo'}</button>
+        <button type="button" className="quiet" onClick={onModes}>{ja ? 'モード選択' : 'Mode selection'}</button>
+        <button type="button" className="quiet reset" onClick={onReset}>{ja ? 'デモをリセット' : 'Reset demo'}</button></>}
       </div>
     </header>
     <main id="main" className={'application ' + mode}>
       {mode === 'workbench' ? <>
-        <aside className="workspace surface" aria-label={ja ? '目標と質問' : 'Goals and questions'}>{left}</aside>
+        <aside className="workspace surface" data-demo-target="goals" aria-label={ja ? '目標と質問' : 'Goals and questions'}>{left}</aside>
         <section className="center" aria-label={ja ? 'キャリア軌道' : 'Career trajectory'}>
           <div className="map-head">
             <div className="kicker">CAREER TRAJECTORY</div>
@@ -48,20 +49,21 @@ export function WorkspaceChrome({
           {graph}
         </section>
       </> : null}
-      <section className="inspector surface" aria-labelledby="inspector-heading">
+      <section className="inspector surface" data-demo-target="inspector" aria-labelledby="inspector-heading">
         <div className="inspector-head">
           <div className="kicker">INSPECTOR</div>
           <h2 id="inspector-heading">{ja ? '根拠と意思決定' : 'Evidence & decisions'}</h2>
         </div>
         {mode === 'workbench' && <nav className="inspector-tabs" aria-label={ja ? 'デモ操作' : 'Demo steps'}>
-          {Object.entries(actionLabels).map(([id, label]) => <button type="button" key={id} aria-pressed={id === tab}
+          {Object.entries(actionLabels).map(([id, label]) => <button type="button" key={id} aria-pressed={id === tab} data-demo-target={`tab-${id}`}
             onClick={() => onTab(id as InspectorTab)}>{label[lang]}</button>)}
         </nav>}
         <div className="inspector-body">{inspector}</div>
       </section>
-      {mode === 'workbench' && <section className="comparison surface" aria-label={ja ? '比較と分布' : 'Comparison and distributions'}>{comparison}</section>}
+      {mode === 'workbench' && <section className="comparison surface" data-demo-target="comparison" aria-label={ja ? '比較と分布' : 'Comparison and distributions'}>{comparison}</section>}
+      {guide}
     </main>
-    <footer className="app-footer"><span>HACI · Choice Point Navigator v0.3</span><span>
+    <footer className="app-footer"><span>HACI · Choice Point Navigator v0.4</span><span>
       {ja ? '暫定インデックス・未校正。実在する人物・企業の情報を入力しないでください。' :
         'Provisional, uncalibrated indices. Use fictional people and organizations only.'}
     </span></footer>

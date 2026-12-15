@@ -1,0 +1,49 @@
+.role-guide {
+  grid-column: 1 / -1;
+  padding: clamp(16px, 3vw, 28px);
+}
+
+.role-guide > * + * {
+  margin-block-start: 12px;
+}
+
+.role-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+  gap: 12px;
+}
+
+.role-guide .well {
+  padding: 14px;
+}
+
+.role-guide dl {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+
+.role-guide dl dt {
+  margin-block-start: 8px;
+  color: #b7cad7;
+  font-weight: 680;
+}
+
+.role-guide-review dl {
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.role-guide-review dl dt {
+  margin: 0;
+}
+
+@media (max-width: 540px) {
+  .role-guide-review dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .role-guide-review dl dt {
+    margin-block-start: 8px;
+  }
+}

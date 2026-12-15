@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Goal, Language, Question } from '../services/questions';
+import { sampleResponseSummaryEN } from '../demo/evidenceEnglish';
 import { analyzeResponse, confirmResponse, sampleResponse } from '../services/evidence';
 
 export function GoalPanel({ lang, goals, questions, updateGoals }: {
@@ -45,7 +46,7 @@ export function GoalPanel({ lang, goals, questions, updateGoals }: {
             /> <span>{goal.label[lang]}</span>
           </label>
           {goal.selected && <div className="icon-buttons">
-            <button type="button" aria-label={(ja ? '優先度を上げる ' : 'Move up ') + goal.label[lang]} disabled={index === 0}
+            <button type="button" data-demo-target={`goal-up-${goal.id}`} aria-label={(ja ? '優先度を上げる ' : 'Move up ') + goal.label[lang]} disabled={index === 0}
               onClick={() => reorder(index, -1)}>↑</button>
             <button type="button" aria-label={(ja ? '優先度を下げる ' : 'Move down ') + goal.label[lang]} disabled={index === goals.length - 1}
               onClick={() => reorder(index, 1)}>↓</button>
@@ -68,7 +69,7 @@ export function GoalPanel({ lang, goals, questions, updateGoals }: {
         <button type="submit">{ja ? '追加' : 'Add'}</button>
       </form>}
     </div>
-    <div className="question-panel">
+    <div className="question-panel" data-demo-target="reflection">
       <div className="kicker">{ja ? '模擬AIの質問' : 'MOCK AI QUESTIONS'}</div>
       <h3>{ja ? '振り返り' : 'Reflection'}</h3>
       <label className="field">
@@ -80,13 +81,13 @@ export function GoalPanel({ lang, goals, questions, updateGoals }: {
           {questions.map((item, index) => <option key={item.id} value={item.id}>{index + 1}. {item.prompt[lang]}</option>)}
         </select>
       </label>
-      {question && <div className="question">
+      {question && <div className="question" data-demo-target="question-current" data-goal={question.goalId}>
         <strong>{question.prompt[lang]}</strong>
         <p>{question.reason[lang]}</p>
         <small>{ja ? '目標' : 'Goal'} · {question.goalId}</small>
       </div>}
       <div className="actions">
-        <button type="button" onClick={() => updateAnswer(sampleResponse)}>{ja ? '架空の例文' : 'Use sample answer'}</button>
+        <button type="button" data-demo-target="load-sample" onClick={() => updateAnswer(sampleResponse)}>{ja ? '架空の例文' : 'Use sample answer'}</button>
         <button type="button" className="quiet" onClick={() => {
           const index = questions.findIndex(item => item.id === question?.id);
           selectQuestion(questions[(index + 1) % questions.length]?.id ?? '');
@@ -97,24 +98,25 @@ export function GoalPanel({ lang, goals, questions, updateGoals }: {
         {ja ? '架空の回答' : 'Fictional answer'}
         <textarea rows={3} maxLength={500} value={answer} onChange={event => updateAnswer(event.target.value)} />
       </label>
-      <button type="button" disabled={!answer.trim()} onClick={() => setAnalysis(analyzeResponse(answer, '1'))}>
+      {!ja && answer === sampleResponse && <p className="question"><strong>English summary</strong><br />{sampleResponseSummaryEN}</p>}
+      <button type="button" data-demo-target="extract-candidate" disabled={!answer.trim()} onClick={() => setAnalysis(analyzeResponse(answer, '1'))}>
         {ja ? '根拠候補を抽出' : 'Find evidence candidate'}
       </button>
       {analysis && <div className="question">
-        <p>{analysis.itemId === null ? (ja ? '未分類・採点なし' : 'Unclassified · no stage') :
+        <p data-demo-target="candidate-type" data-kind={analysis.itemId === null ? 'unclassified' : 'candidate'}>{analysis.itemId === null ? (ja ? '未分類・採点なし' : 'Unclassified · no stage') :
           `${analysis.itemId} · ${ja ? '候補' : 'Candidate'} ${analysis.candidateStage ?? '—'}`}</p>
-        <q>{analysis.quote}</q>
+        {!ja && answer === sampleResponse && <span>Japanese source: </span>}<q lang={!ja && answer === sampleResponse ? 'ja' : undefined}>{analysis.quote}</q>
         {analysis.itemId?.startsWith('X') && analysis.candidateStage !== null && <>
           <label className="field">
             {ja ? '根拠タグを選ぶ' : 'Select evidence tag'}
-            <select value={tag} onChange={event => { setTag(event.target.value); setConfirmed(null); }}>
+            <select data-demo-target="candidate-tag" value={tag} onChange={event => { setTag(event.target.value); setConfirmed(null); }}>
               <option value="">{ja ? '未選択' : 'None'}</option><option>{analysis.itemId}</option>
             </select>
           </label>
-          <button type="button" disabled={tag !== analysis.itemId} onClick={() => setConfirmed(confirmResponse(analysis, {
+          <button type="button" data-demo-target="confirm-sample" disabled={tag !== analysis.itemId} onClick={() => setConfirmed(confirmResponse(analysis, {
             sourceHash: analysis.sourceHash, sourceVersion: analysis.sourceVersion, annotationVersion: analysis.annotationVersion, itemId: tag, stage: analysis.candidateStage, reviewer: 'person',
           }))}>{ja ? '本人として例文を確認' : 'Confirm this sample as worker'}</button>
-          {confirmed !== null && <p role="status">{ja ? '確認済みの例文' : 'Sample confirmed'} · {confirmed}</p>}
+          {confirmed !== null && <p role="status" data-demo-target="sample-confirmed">{ja ? '確認済みの例文' : 'Sample confirmed'} · {confirmed}</p>}
         </>}
       </div>}
     </div>

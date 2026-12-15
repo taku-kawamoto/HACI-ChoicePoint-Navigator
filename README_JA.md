@@ -1,8 +1,10 @@
-# HACI — Choice Point Navigator
+# HACI — Choice Point Navigator v0.4
 
 HACIは、本人が選んだ学習目標と部署が提供できる機会を、期限・責任者・成果物のある小さな実践につなぐ研究プロトタイプです。産業保健師・HRBP・組織開発の3職種を、同一の架空ケースで比較します。
 
 [Webデモを開く](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [日本語の構想概要](docs/HACI_Concept_Overview_JA.md) · [English concept overview](docs/HACI_Concept_Overview_EN.md) · [English README](README.md)
+
+最初に日本語か英語を選び、AI自動デモとハンズオンを切り替えます。自動デモは独立した架空ケースを操作し、実画面の前後、判断主体、選択理由を表示します。途中で停止・再開、前後移動、ハンズオンへの切替ができます。 [公開デモ](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [v0.4受入結果](docs/acceptance-report.md)
 
 ## 実演できること
 

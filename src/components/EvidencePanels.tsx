@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { formatProxy, checkComparable } from '../domain/axis';
 import { stageLabels, type DemoNode } from '../demo/trajectoryModel';
 import type { Language } from '../services/questions';
+import { evidenceSummaryEN } from '../demo/evidenceEnglish';
 import { referenceFrame } from '../domain/referenceFrame';
 
 const kindLabels = {
@@ -21,7 +22,7 @@ export function EvidencePanel({ lang, node, aspiration, demand, onBefore }: {
       <span className="badge green">{kindLabels[node.context.valueKind][lang]}</span>
       <span className="badge">{ja ? '未校正' : 'Uncalibrated'} · {node.context.frame.version}</span>
     </div>
-    <h3>{stageLabels[node.context.stage][lang]}</h3>
+    <h3 data-demo-target="evidence-stage" data-stage={node.context.stage}>{stageLabels[node.context.stage][lang]}</h3>
     <dl className="well">
       <dt>{ja ? '記録・計画時点' : 'Record / plan date'}</dt><dd>{node.context.horizon === 'beyond' ? '—' : node.context.asOf}</dd>
       <dt>{ja ? '本人の希望' : 'Personal aim'}</dt><dd>{aspiration}</dd>
@@ -37,11 +38,13 @@ export function EvidencePanel({ lang, node, aspiration, demand, onBefore }: {
             {node.evidence.map((source, index) => <option key={source.id} value={index}>{source.sourceId.split(/(?=[XYZ]-)/).at(-1)}</option>)}
           </select>
         </label>
-        <blockquote>{item.span}</blockquote>
+        {!ja && <p><strong>English summary</strong> · {evidenceSummaryEN(item, node)}</p>}
+        {!ja && <small className="muted">Japanese source span</small>}
+        <blockquote lang="ja">{item.span}</blockquote>
         <small className="muted">{ja ? '確認主体' : 'Reviewer'} · {item.reviewerRole}</small>
-        <details>
-          <summary>{ja ? '原文と確認情報' : 'Source and verification'}</summary>
-          <p>{item.sourceText}</p>
+        <details data-demo-target="evidence-source-record">
+          <summary data-demo-target="evidence-source">{ja ? '原文と確認情報' : 'Source and verification'}</summary>
+          <p lang="ja">{item.sourceText}</p>
           <p className="mono">{item.sourceId} / v{item.sourceVersion} / [{item.start}, {item.end})</p>
           <p className="mono">{item.documentHash}</p>
         </details>
@@ -72,22 +75,22 @@ export function ComparisonPanel({
     <h2>{ja ? '項目別比較・分布' : 'Item comparison and distributions'}</h2>
     {!webgl && <p className="well" role="status">{ja ? '3D表示を利用できないため、比較表と分布を表示します。' : '3D is unavailable. Compare the table and ordinal distribution instead.'}</p>}
     <div className="compare-inputs">
-      <label className="field">{ja ? '比較対象 A' : 'Compare A'}<select value={a.id} onChange={event => selectA(event.target.value)}>
+      <label className="field">{ja ? '比較対象 A' : 'Compare A'}<select data-demo-target="compare-a" value={a.id} onChange={event => selectA(event.target.value)}>
         {rows.map(node => <option key={node.id} value={node.id}>{stageLabels[node.context.stage][lang]}</option>)}
       </select></label>
-      <label className="field">{ja ? '比較対象 B' : 'Compare B'}<select value={b.id} onChange={event => selectB(event.target.value)}>
+      <label className="field">{ja ? '比較対象 B' : 'Compare B'}<select data-demo-target="compare-b" value={b.id} onChange={event => selectB(event.target.value)}>
         {rows.map(node => <option key={node.id} value={node.id}>{stageLabels[node.context.stage][lang]}</option>)}
       </select></label>
     </div>
     <div className="chips">
-      <span className={comparison.allowDelta ? 'badge green' : 'badge amber'}>{comparison.allowDelta
+      <span data-demo-target="comparison-kind" data-comparable={comparison.allowDelta} className={comparison.allowDelta ? 'badge green' : 'badge amber'}>{comparison.allowDelta
         ? (ja ? '同一時点・値種別のシナリオ比較' : 'Comparable scenario, date and value kind')
         : (ja ? '並置のみ' : 'Side by side only')}</span>
       {!comparison.allowDelta && <span className="muted">{ja ? '値種別・時点・参照枠が一致する場合に段階差を確認できます。' :
         'Stage transitions require matching value kinds, dates and reference frames.'}</span>}
     </div>
     <div className="detail-table"><table aria-label={ja ? '項目別段階' : 'Item stages'}>
-      <thead><tr><th>{ja ? '項目' : 'Item'}</th><th>A · {kindLabels[a.context.valueKind][lang]}</th><th>B · {kindLabels[b.context.valueKind][lang]}</th></tr></thead>
+      <thead><tr><th>{ja ? '項目' : 'Item'}</th><th>A · {kindLabels[a.context.valueKind][lang]}</th><th data-demo-target="comparison-b-kind" data-kind={b.context.valueKind}>B · {kindLabels[b.context.valueKind][lang]}</th></tr></thead>
       <tbody>{a.view.rows.flatMap((axis, index) => axis.items.map((entry, i) => {
         const item = referenceFrame.axes[axis.axis][i];
         const other = b.view.rows[index].items[i];
@@ -103,7 +106,7 @@ export function ComparisonPanel({
       ))}</tbody>
     </table></div>
     <div className="chips" aria-label={ja ? 'キーボードでノードを選択' : 'Keyboard-accessible node list'}>
-      {rows.map(node => <button type="button" key={node.id} onClick={() => onInspect(node.id)}>{stageLabels[node.context.stage][lang]}</button>)}
+      {rows.map(node => <button type="button" key={node.id} data-demo-target={`inspect-${node.id}`} onClick={() => onInspect(node.id)}>{stageLabels[node.context.stage][lang]}</button>)}
     </div>
   </>;
 }

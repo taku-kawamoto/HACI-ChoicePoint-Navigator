@@ -1,0 +1,494 @@
+{
+  "application": "HACI Choice Point Navigator v0.4",
+  "browser": "Chromium 159.0.8154.59",
+  "method": "Playwright operations followed by PNG screenshots of the same rendered panel",
+  "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+  "entries": [
+    {
+      "id": "goal-priority",
+      "step": "D1",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "「根拠を見る」で開始時点の原文・項目・確認主体を確認し、本人の模擬操作でウェルビーイングを上位にします。",
+      "expectation": "先頭の模擬質問が、再利用したい知識・手順から、継続できる働き方の条件に変わります。",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/ja/goal-priority-before.png",
+        "alt": "学習資産が最上位で、模擬質問は再利用したい知識や手順を尋ねている。",
+        "width": 246,
+        "height": 770,
+        "sha256": "bdd4beebeb0279f44358a107caa076998119b9de5d7ce026f5b9b13eefcda89c"
+      },
+      "after": {
+        "path": "comparisons/ja/goal-priority-after.png",
+        "alt": "ウェルビーイングが最上位になり、模擬質問が継続できる働き方の条件を尋ねている。",
+        "width": 246,
+        "height": 770,
+        "sha256": "427ea26e7db68c265bf30a5a9f59dc597e5524ae008d8ca3265abe6a605c3605"
+      }
+    },
+    {
+      "id": "evidence-confirmation",
+      "step": "D1",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "架空の例文を読み込み、根拠候補を抽出してタグを選び、模擬の本人確認を行います。",
+      "expectation": "候補の横に確認済みの表示が加わります。固定シナリオの軌道はこの例文で更新されません。",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/ja/evidence-confirmation-before.png",
+        "alt": "根拠の候補とタグ選択欄が表示され、本人にはまだ確認ボタンがある。",
+        "width": 244,
+        "height": 657,
+        "sha256": "59a808db44a3dd80b053e35dc5b8cc8b19baa91777cc57d3a00dcd320d939e92"
+      },
+      "after": {
+        "path": "comparisons/ja/evidence-confirmation-after.png",
+        "alt": "例文に「確認済み」の表示が付いた。",
+        "width": 244,
+        "height": 680,
+        "sha256": "03aafbcd595852b5b48349e01a7761a00b4129dec223c150b5785378fe1a4c76"
+      }
+    },
+    {
+      "id": "learning-time",
+      "step": "D2",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "「足場を比較」で、試作・架空教材・レビュー担当に加え、学習枠が未確約の場合を選びます。",
+      "expectation": "「条件付き・資源未確認」に変わり、本人の承認操作が表示されなくなります。",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/ja/learning-time-before.png",
+        "alt": "学習枠が確認済みで、本人として承認できる足場案。",
+        "width": 346,
+        "height": 1005,
+        "sha256": "c160db9943b62d523d0432b6ae1dcbcea7f8e68aa19d9c5903d11dd92763b51b"
+      },
+      "after": {
+        "path": "comparisons/ja/learning-time-after.png",
+        "alt": "学習枠が未確認になり、条件付きとなって本人の承認操作が消えた。",
+        "width": 346,
+        "height": 990,
+        "sha256": "53b5e0102d1d75ee09ba30aaf7c04084e9e0647ecc3b2922a597fd072746635d"
+      }
+    },
+    {
+      "id": "work-hours-conflict",
+      "step": "D2",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "学習枠が未確約の状態から、勤務時間外の活動が必須条件と衝突する例へ切り替えます。",
+      "expectation": "「条件が衝突・未成立」と表示され、承認できない理由が確認できます。",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/ja/work-hours-conflict-before.png",
+        "alt": "学習枠の未確約を示す条件付き状態。",
+        "width": 346,
+        "height": 990,
+        "sha256": "53b5e0102d1d75ee09ba30aaf7c04084e9e0647ecc3b2922a597fd072746635d"
+      },
+      "after": {
+        "path": "comparisons/ja/work-hours-conflict-after.png",
+        "alt": "勤務時間外の活動が必須条件と衝突し、足場が未成立となった状態。",
+        "width": 346,
+        "height": 990,
+        "sha256": "8a045ad8b1ba9a820e9187b692bb0e7d6d9bd782b768523a74b58d126764e7f1"
+      }
+    },
+    {
+      "id": "same-revision",
+      "step": "D3",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "条件を揃え、架空の本人が承認したあと、組織の折衝画面で同じ版を部署として模擬承認します。",
+      "expectation": "本人画面に戻ると同一版に双方が承認済み。6か月の合意した計画を比較表で確認できます。",
+      "viewport": {
+        "width": 620,
+        "height": 1000
+      },
+      "before": {
+        "path": "comparisons/ja/same-revision-before.png",
+        "alt": "本人が承認済みで、同じ版について部署の承認を待っている。",
+        "width": 594,
+        "height": 903,
+        "sha256": "d9d00aaff90cb70af4e0dce0bfc28b761f018fc742bc2cd46bf5ea6de8d1a27f"
+      },
+      "after": {
+        "path": "comparisons/ja/same-revision-after.png",
+        "alt": "本人画面に戻り、双方が同じ版を承認したことを確認できる。",
+        "width": 594,
+        "height": 903,
+        "sha256": "cc32698d5e6aca7ded433dfeb3a2292f001d9c1bd0e536104f704fe8c8c326d8"
+      }
+    },
+    {
+      "id": "consent-preview",
+      "step": "D4",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "直属上司を宛先、育成計画を目的とし、目標・マイルストーン・振り返り日のみ模擬の共有同意を行います。",
+      "expectation": "同意前に無効だった出力が、選んだ3項目に限って有効になります。実演はプレビューまでです。",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/ja/consent-preview-before.png",
+        "alt": "直属上司と育成計画、3項目を選択済み。共有同意前のためJSONとMarkdownは無効。",
+        "width": 346,
+        "height": 1097,
+        "sha256": "211813828656469807d4dac95572b2502d2162f1f9f07d22b8107a11c7ccbeca"
+      },
+      "after": {
+        "path": "comparisons/ja/consent-preview-after.png",
+        "alt": "共有同意後、目標・マイルストーン・振り返り日だけがJSONプレビューに表示された。",
+        "width": 346,
+        "height": 1235,
+        "sha256": "2b0de9dfc9907e694fd165ba7b79d70bbb54cb7bb9896b17d5f671142bded1db"
+      }
+    },
+    {
+      "id": "role-preview",
+      "step": "D4",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "直属上司の権限プレビューを開き、本人が許可した項目を確認してから人事へ切り替えます。",
+      "expectation": "直属上司に見えた3項目が、人事ビューでは閲覧不可と表示されます。",
+      "viewport": {
+        "width": 620,
+        "height": 1000
+      },
+      "before": {
+        "path": "comparisons/ja/role-preview-before.png",
+        "alt": "直属上司の権限プレビューに許可済みの3項目が表示されている。",
+        "width": 564,
+        "height": 259,
+        "sha256": "3d85e0a482623ac6fcec117989f1f86c2491f20a405eefc99d617dc89b0f78b4"
+      },
+      "after": {
+        "path": "comparisons/ja/role-preview-after.png",
+        "alt": "同じケースのHRビューには閲覧できる共有項目がない。",
+        "width": 564,
+        "height": 183,
+        "sha256": "76f9d3a81025fa84ff1205a9715e164a98d277fbf64b18dbb3e2c64d3a0f9119"
+      }
+    },
+    {
+      "id": "observed-after",
+      "step": "D5",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "比較AをBeforeに固定し、Bを合意計画から架空の実施記録へ切り替え、その根拠も開きます。",
+      "expectation": "Bの分類が計画から観測に変わります。時点が異なるため比較表は並置表示になり、観測の根拠を確認できます。",
+      "viewport": {
+        "width": 620,
+        "height": 1000
+      },
+      "before": {
+        "path": "comparisons/ja/observed-after-before.png",
+        "alt": "比較AにBefore、比較Bに合意した計画を開き、時点の違いから並置のみと表示されている。",
+        "width": 594,
+        "height": 944,
+        "sha256": "31b6fa18d60d545d2a4853ceaa07e768369a7c9f831bc7c93462715aa6b105f2"
+      },
+      "after": {
+        "path": "comparisons/ja/observed-after-after.png",
+        "alt": "Beforeは固定され、Bが架空の実施記録へ変わり、観測・確認済みとして表示されている。",
+        "width": 594,
+        "height": 944,
+        "sha256": "956f3c5afca5f463f57ffc2fc9befd056bc760f99a647d17d34acbeda18425c8"
+      }
+    },
+    {
+      "id": "support-revision",
+      "step": "D6",
+      "locale": "ja",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "自己管理に社内・部署AIを加え、支援カード・計画の版・共有可否の変化を確認します。",
+      "expectation": "教材や手順の支援カードが加わり、計画は新版になります。旧版の同意では出力できません。",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/ja/support-revision-before.png",
+        "alt": "自己管理のみが選ばれ、同意済みの現行版で共有できる状態。",
+        "width": 346,
+        "height": 1235,
+        "sha256": "2b0de9dfc9907e694fd165ba7b79d70bbb54cb7bb9896b17d5f671142bded1db"
+      },
+      "after": {
+        "path": "comparisons/ja/support-revision-after.png",
+        "alt": "社内・部署AIの支援カードが加わり、新しい版では旧同意による共有出力が無効。",
+        "width": 346,
+        "height": 1258,
+        "sha256": "db2ad53145aad690785319b8be7a3306426abbed6e72a6045b3f133956e0baec"
+      }
+    },
+    {
+      "id": "goal-priority",
+      "step": "D1",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "Open Before evidence to see the source, item and reviewer. Then, as the fictional worker, move Wellbeing to the top.",
+      "expectation": "The first mock question switches from reusable knowledge to working conditions that can sustain the effort.",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/en/goal-priority-before.png",
+        "alt": "Learning assets ranks first, and the mock question asks about knowledge or processes to reuse.",
+        "width": 246,
+        "height": 891,
+        "sha256": "6e8b2f2cf40364354e17aaecf3c0caa086a20030e605c4ce35bf9b4956ff872d"
+      },
+      "after": {
+        "path": "comparisons/en/goal-priority-after.png",
+        "alt": "Wellbeing ranks first, and the mock question now asks about sustainable working conditions.",
+        "width": 246,
+        "height": 854,
+        "sha256": "fa09c3fdf0a7837f5148697701518f384f887e664eeb814210868eddcb709303"
+      }
+    },
+    {
+      "id": "evidence-confirmation",
+      "step": "D1",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "Load a fictional answer, find its evidence candidate, select the tag and confirm the sample as the fictional worker.",
+      "expectation": "The sample gains a confirmed label. This sample does not update the trajectory of the fixed scenario.",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/en/evidence-confirmation-before.png",
+        "alt": "The candidate and selected tag are visible, with confirmation still awaiting the worker.",
+        "width": 244,
+        "height": 867,
+        "sha256": "c6e8b356594233a63b62168c6ba8026fd64b32912f5a15ed1b6fa454a082bec8"
+      },
+      "after": {
+        "path": "comparisons/en/evidence-confirmation-after.png",
+        "alt": "The sample has a confirmed label after the worker’s action.",
+        "width": 244,
+        "height": 890,
+        "sha256": "bb3c4ef97f971231fa57ef6aa81a4475b947a8eccd303ef7725704fa5ae854d2"
+      }
+    },
+    {
+      "id": "learning-time",
+      "step": "D2",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "Compare footholds and select the case in which learning time is unconfirmed alongside the pilot, sample materials and reviewer.",
+      "expectation": "The proposal becomes conditional, and the worker approval control is no longer offered.",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/en/learning-time-before.png",
+        "alt": "The proposal has confirmed learning time and offers a worker approval action.",
+        "width": 346,
+        "height": 1181,
+        "sha256": "3ac6fb61efb1535c88f1aea63bd71df2cd7e7af706e9f3c8b522322cf0bac31c"
+      },
+      "after": {
+        "path": "comparisons/en/learning-time-after.png",
+        "alt": "Learning time is unconfirmed and the conditional proposal no longer offers worker approval.",
+        "width": 346,
+        "height": 1122,
+        "sha256": "d04dc376f92dc5425b4f860b16b279125c1639c8d4d795b52a51a41247a74d00"
+      }
+    },
+    {
+      "id": "work-hours-conflict",
+      "step": "D2",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "Switch from unconfirmed learning time to the case where after-hours work conflicts with a mandatory condition.",
+      "expectation": "The proposal shows a conflicting condition and explains why approval remains unavailable.",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/en/work-hours-conflict-before.png",
+        "alt": "The proposal is conditional because learning time is unconfirmed.",
+        "width": 346,
+        "height": 1122,
+        "sha256": "d04dc376f92dc5425b4f860b16b279125c1639c8d4d795b52a51a41247a74d00"
+      },
+      "after": {
+        "path": "comparisons/en/work-hours-conflict-after.png",
+        "alt": "The after-hours activity conflicts with a mandatory condition, so the proposal remains unapproved.",
+        "width": 346,
+        "height": 1122,
+        "sha256": "a4a4a60f385ecdae4c118877cee65bc4320e6b76c4dd599f00edb049b1f0d7c5"
+      }
+    },
+    {
+      "id": "same-revision",
+      "step": "D3",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "Restore feasible conditions, have the fictional worker approve, then approve the same revision in the department workspace.",
+      "expectation": "Back in the worker view, both parties have approved the same revision. The six-month plan is available in the comparison table.",
+      "viewport": {
+        "width": 620,
+        "height": 1000
+      },
+      "before": {
+        "path": "comparisons/en/same-revision-before.png",
+        "alt": "The worker has already approved, and the same revision is awaiting department approval.",
+        "width": 594,
+        "height": 965,
+        "sha256": "6d977f371f9b60b69c71c42bbd1d6888e40953c52c03cff4a4d2cdc7260c719e"
+      },
+      "after": {
+        "path": "comparisons/en/same-revision-after.png",
+        "alt": "The worker workspace shows both parties approved the same revision.",
+        "width": 594,
+        "height": 922,
+        "sha256": "5f66ace8a0e641f586783c8615ec76c1e8f943eade8a3fcee83d9a751f491f21"
+      }
+    },
+    {
+      "id": "consent-preview",
+      "step": "D4",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "As the fictional worker, grant the direct manager development-plan access to Goal, Milestone and Review date.",
+      "expectation": "Export becomes available for the three selected fields after consent. The guided demo stops at the preview.",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/en/consent-preview-before.png",
+        "alt": "Direct manager, development purpose and three fields are selected. JSON and Markdown are disabled until consent.",
+        "width": 346,
+        "height": 1218,
+        "sha256": "314aabf3e8d2662b6a56a483b74b9588ccea3d9d847e781d2a98a52c0d741b78"
+      },
+      "after": {
+        "path": "comparisons/en/consent-preview-after.png",
+        "alt": "After consent, only Goal, Milestone and Review date appear in the JSON preview.",
+        "width": 346,
+        "height": 1337,
+        "sha256": "7c41d99a8787560f264e5b4b8584abc68f5b0734fe66cc208bae0b6a73660fbf"
+      }
+    },
+    {
+      "id": "role-preview",
+      "step": "D4",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "Open the direct manager’s role preview, check the fields authorized by the worker, then switch to HR.",
+      "expectation": "The three fields visible to the direct manager disappear in the HR view.",
+      "viewport": {
+        "width": 620,
+        "height": 1000
+      },
+      "before": {
+        "path": "comparisons/en/role-preview-before.png",
+        "alt": "The direct manager’s role preview displays the three authorized fields.",
+        "width": 564,
+        "height": 259,
+        "sha256": "81f17d5b8506d921c90e2cd0f05c2f12c5334dd3dd6fef134611d1e122956114"
+      },
+      "after": {
+        "path": "comparisons/en/role-preview-after.png",
+        "alt": "The HR preview of the same case shows no shared fields.",
+        "width": 564,
+        "height": 183,
+        "sha256": "463eef2c22a41fcb34ef0123dca2878223414b60e4c47cff7e7c4557816b9948"
+      }
+    },
+    {
+      "id": "observed-after",
+      "step": "D5",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "Keep Before as A, switch B from the negotiated plan to the fictional observations, and open their evidence.",
+      "expectation": "B switches from a plan to an observation. Because the dates differ, the table shows them side by side and you can inspect the observed source.",
+      "viewport": {
+        "width": 620,
+        "height": 1000
+      },
+      "before": {
+        "path": "comparisons/en/observed-after-before.png",
+        "alt": "A is Before. B is the agreed plan, displayed side by side because the dates differ.",
+        "width": 594,
+        "height": 885,
+        "sha256": "8b7533d830dd69d203fd1ed88c6f46f39747b6a00b7dc0acbe52f0b143eb80d7"
+      },
+      "after": {
+        "path": "comparisons/en/observed-after-after.png",
+        "alt": "Before remains fixed and B now displays the fictional record as observed and reviewed.",
+        "width": 594,
+        "height": 885,
+        "sha256": "c73e67aa5b07ef85f70687ae4519d52fb38781f99cdd523b23e64943d260265d"
+      }
+    },
+    {
+      "id": "support-revision",
+      "step": "D6",
+      "locale": "en",
+      "source": "built-entry-sha256:64b07c59b7c841ccbf7f67b8e50fee2b8ca1a396bb384ab21b0c796d6cc11093",
+      "caseId": "development-demo-01",
+      "operation": "Add Internal / Department AI to self-management, then check the support card, plan revision and sharing status.",
+      "expectation": "A support card for materials and procedures appears, and the plan advances to a new revision. Previous consent no longer enables export.",
+      "viewport": {
+        "width": 1360,
+        "height": 1200
+      },
+      "before": {
+        "path": "comparisons/en/support-revision-before.png",
+        "alt": "Only self-management is selected, and the current approved revision allows the authorized share.",
+        "width": 346,
+        "height": 1337,
+        "sha256": "23d51abba26f349e9ebd2a36ac19570659565e25219c6cb53671576d3c8256a9"
+      },
+      "after": {
+        "path": "comparisons/en/support-revision-after.png",
+        "alt": "An Internal / Department AI card is added and the new revision cannot be exported using the previous consent.",
+        "width": 346,
+        "height": 1398,
+        "sha256": "876787643b16a34a95eb68b6a1f8a4fb3f34c216796c018c740e90c255c41f77"
+      }
+    }
+  ]
+}

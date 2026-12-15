@@ -52,7 +52,7 @@ export function MapPanel({ lang, roles, active, filter, selectRole, nodes, horiz
       </button>)}
     </div>
     <nav className="timeline" aria-label={ja ? '時間軸' : 'Timeline'}>
-      {horizons.map(time => <button type="button" key={time} aria-pressed={time === horizon}
+      {horizons.map(time => <button type="button" key={time} aria-pressed={time === horizon} data-demo-target={`horizon-${time}`}
         onClick={() => selectHorizon(time)}>{time === 'now' ? (ja ? '現在' : 'Now') : time === 'beyond' ? 'Beyond' : time}</button>)}
     </nav>
     <Suspense fallback={<p className="well" role="status">{ja ? '3Dを準備中' : 'Loading 3D'}</p>}>

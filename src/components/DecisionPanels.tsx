@@ -25,8 +25,8 @@ export function FootholdPanel({
     ({ revoked: ja ? '撤回済み' : 'Revoked', held: ja ? '保留' : 'On hold', rejected: ja ? '却下' : 'Rejected',
       revision_requested: ja ? '修正提案あり' : 'Revision requested' })[status];
   return <div className="inspector-stack">
-    <div className="chips"><span className={status === 'approved' ? 'badge green' : 'badge amber'}>{banner}</span>
-      <span className="badge">v{proposal.version}</span></div>
+    <div className="chips"><span data-demo-target="foothold-status" data-status={status} className={status === 'approved' ? 'badge green' : 'badge amber'}>{banner}</span>
+      <span className="badge" data-demo-target="foothold-version">v{proposal.version}</span></div>
     <h3>{ja ? '本人の希望と部署提案' : 'Personal aim and department proposal'}</h3>
     <div className="plan-values">
       <div className="well"><strong>Personal After</strong><p>{personal}</p><p className="muted">{personalValue}</p></div>
@@ -43,7 +43,7 @@ export function FootholdPanel({
         : (ja ? '部署のレビュー担当者' : 'Department reviewer')} · {resource.confirmedBy ? (ja ? '確認済み' : 'Confirmed') : (ja ? '未確認' : 'Unconfirmed')}</li>)}</ul>
       {gate.reasons.length > 0 && <p className="muted">{gate.reasons.join(' / ')}</p>}
       <label className="field">{ja ? '対照シナリオを選択' : 'Compare condition examples'}
-        <select value={state.variant} onChange={event => onConditions(event.target.value as Conditions)}>
+        <select data-demo-target="conditions" value={state.variant} onChange={event => onConditions(event.target.value as Conditions)}>
           <option value="ready">{ja ? 'すべて確認済み' : 'All conditions confirmed'}</option>
           <option value="missing">{ja ? '学習枠の確約なし' : 'Learning time unconfirmed'}</option>
           <option value="conflict">{ja ? '勤務時間外の活動と衝突' : 'Conflicts with work-hours condition'}</option>
@@ -52,10 +52,10 @@ export function FootholdPanel({
     </div>
     <p className="muted"><strong>Beyond</strong> · {beyond}</p>
     <div className="actions">
-      {status === 'ready_for_approval' && <button type="button" className="primary" disabled={approval.workerApproved}
+      {status === 'ready_for_approval' && <button type="button" className="primary" data-demo-target="worker-approve" disabled={approval.workerApproved}
         onClick={() => onDecision('approve')}>{approval.workerApproved ? (ja ? '本人承認済み' : 'Worker approved') :
         (ja ? '本人として承認' : 'Approve as worker')}</button>}
-      {status === 'ready_for_approval' && <button type="button" onClick={onViewOrg}>{ja ? '組織の折衝画面を開く' : 'Open organization workspace'}</button>}
+      {status === 'ready_for_approval' && <button type="button" data-demo-target="open-organization" onClick={onViewOrg}>{ja ? '組織の折衝画面を開く' : 'Open organization workspace'}</button>}
       {status === 'approved' && <button type="button" onClick={() => onDecision('revoke')}>{ja ? '合意を撤回' : 'Withdraw agreement'}</button>}
       {status === 'ready_for_approval' && (['hold', 'reject', 'revise'] as const).map((action, i) =>
         <button type="button" className="quiet" key={action} onClick={() => onDecision(action)}>
@@ -85,59 +85,59 @@ export function SharingPanel({
   const ja = lang === 'ja';
   const [supportReason, setSupportReason] = useState('');
   return <div className="inspector-stack">
-    <h3>{ja ? '選択型フォローアップ' : 'Choose follow-up support'}</h3>
+    <div className="chips"><h3>{ja ? '選択型フォローアップ' : 'Choose follow-up support'}</h3><span className="badge" data-demo-target="share-version" data-testid="sharing-revision">v{state.proposal.version}</span></div>
     <p className="muted">{ja ? '支援の変更は新しい計画版に記録します。指標の値や本人の目標には加算しません。' :
       'Support changes version the plan. They leave goal priorities and index values intact.'}</p>
     <label className="field">{ja ? '変更理由（任意）' : 'Reason for changes (optional)'}
       <input value={supportReason} onChange={event => setSupportReason(event.target.value)} maxLength={120} />
     </label>
     <div className="checkbox-grid">{(Object.keys(supportCatalog) as Support[]).map(id => <label key={id}>
-      <input type="checkbox" checked={state.supports.includes(id)} onChange={() =>
+      <input type="checkbox" data-demo-target={`support-${id}`} checked={state.supports.includes(id)} onChange={() =>
         onSupport(state.supports.includes(id) ? state.supports.filter(support => support !== id) : [...state.supports, id],
           supportReason || null)} />{supportCatalog[id].label[lang]}
     </label>)}</div>
     <button type="button" className="quiet" onClick={() => onSupport([], supportReason || null)}>
       {ja ? '追加支援を使わない' : 'Decline additional support'}
     </button>
-    {state.supports.map(support => <div className="well" key={support}>
+    {state.supports.map(support => <div className="well" key={support} data-demo-target={`support-card-${support}`}>
       <strong>{supportCatalog[support].label[lang]}</strong><p>{supportCatalog[support].work[lang]}</p>
       <p className="muted">{supportCatalog[support].resource[lang]}</p>
     </div>)}
-    <h3>{ja ? '同意と共有のプレビュー' : 'Consent and share preview'}</h3>
+    <h3 data-demo-target="sharing-heading">{ja ? '同意と共有のプレビュー' : 'Consent and share preview'}</h3>
     <p className="muted">{ja ? '宛先・利用目的・計画版・選んだ項目で共有を制限します。健康相談データは対象外です。' :
       'Sharing is scoped to a recipient, purpose, version and selected fields. Health consultation data is outside this workspace.'}</p>
     <label className="field">{ja ? '共有相手' : 'Recipient'}
-      <select value={recipient?.role ?? ''} onChange={event => onRecipient(event.target.value as ViewerRole || null)}>
+      <select data-demo-target="share-recipient" value={recipient?.role ?? ''} onChange={event => onRecipient(event.target.value as ViewerRole || null)}>
         <option value="">{ja ? '宛先未選択' : 'No recipient selected'}</option>
         {(Object.keys(recipientLabels) as ViewerRole[]).filter(role => role !== 'worker').map(role =>
           <option key={role} value={role}>{recipientLabels[role][lang]}</option>)}
       </select>
     </label>
     <label className="field">{ja ? '目的' : 'Purpose'}
-      <select value={purpose} onChange={event => onPurpose(event.target.value as Purpose)}>
+      <select data-demo-target="share-purpose" value={purpose} onChange={event => onPurpose(event.target.value as Purpose)}>
         <option value="development">{ja ? '育成計画' : 'Development plan'}</option>
         <option value="follow_up">{ja ? 'フォローアップ' : 'Follow-up'}</option>
       </select>
     </label>
-    <div className="checkbox-grid" role="group" aria-label={ja ? '共有項目' : 'Share fields'}>{shareFields.map(field =>
+    <div data-demo-target="share-fields" data-selected={selected.join(',')} className="checkbox-grid" role="group" aria-label={ja ? '共有項目' : 'Share fields'}>{shareFields.map(field =>
       <label key={field}><input type="checkbox" checked={selected.includes(field)} onChange={() =>
         onFields(selected.includes(field) ? selected.filter(item => item !== field) : [...selected, field])} />{fieldLabels[field][ja ? 0 : 1]}</label>
     )}</div>
     <div className="actions">
-      <button type="button" disabled={!approved || !recipient || selected.length === 0} onClick={() => onGrant('approved')}>
+      <button type="button" data-demo-target="grant-share" disabled={!approved || !recipient || selected.length === 0} onClick={() => onGrant('approved')}>
         {ja ? 'この項目の共有に同意' : 'Grant consent for selected fields'}
       </button>
       <button type="button" disabled={!recipient} onClick={() => onGrant('revoked')}>{ja ? '共有を撤回' : 'Revoke sharing'}</button>
     </div>
-    <div className="well" aria-label={ja ? '共有JSONの確認' : 'Share JSON preview'}>
+    <div className="well" data-demo-target="share-json" data-fields={Object.keys(shareView.fields).join(',')} aria-label={ja ? '共有JSONの確認' : 'Share JSON preview'}>
       {reason ? <p>{!recipient ? (ja ? '共有相手を選んでください。' : 'Choose a recipient.') :
         (ja ? '要件を満たす共有承認がありません。' : 'There is no sharing authorization for these fields.')}</p>
         : <pre>{JSON.stringify(shareView.fields, null, 2)}</pre>}
     </div>
     <div className="actions">
-      <button type="button" disabled={!!reason} onClick={() => onExport('json')}>JSON</button>
-      <button type="button" disabled={!!reason} onClick={() => onExport('markdown')}>Markdown</button>
-      <button type="button" disabled={!recipient} onClick={() => recipient && onView(recipient.role)}>
+      <button type="button" data-demo-target="download-json" disabled={!!reason} onClick={() => onExport('json')}>JSON</button>
+      <button type="button" data-demo-target="download-markdown" disabled={!!reason} onClick={() => onExport('markdown')}>Markdown</button>
+      <button type="button" data-demo-target="open-role-preview" disabled={!recipient} onClick={() => recipient && onView(recipient.role)}>
         {ja ? '権限プレビューを開く' : 'Open role preview'}
       </button>
     </div>
@@ -154,17 +154,21 @@ export function RoleWorkspace({ lang, role, fields, proposal, approved, onRole, 
 }) {
   const ja = lang === 'ja';
   return <div className="inspector-stack">
+    <div className="inspector-stack" data-demo-target="role-capture">
     <label className="field">{ja ? '権限プレビュー' : 'Role preview'}
-      <select value={role} onChange={event => onRole(event.target.value as ViewerRole)}>
+      <select data-demo-target="role-select" value={role} onChange={event => onRole(event.target.value as ViewerRole)}>
         {(Object.keys(recipientLabels) as ViewerRole[]).map(id => <option value={id} key={id}>{recipientLabels[id][lang]}</option>)}
       </select>
     </label>
     <p className="muted">{ja ? '架空ケースで許可された項目を表示しています。' : 'This fictional view presents authorized fields.'}</p>
-    <button type="button" className="quiet" onClick={() => onRole('worker')}>{ja ? '本人に戻る' : 'Return to worker'}</button>
-    {Object.keys(fields).length > 0 ? <pre className="well" aria-label={ja ? '許可済みフィールド' : 'Authorized fields'}>{JSON.stringify(fields, null, 2)}</pre> :
-      <p className="well">{ja ? '閲覧できる共有項目はありません。' : 'No shared fields are available.'}</p>}
+    <button type="button" className="quiet" data-demo-target="return-worker" onClick={() => onRole('worker')}>{ja ? '本人に戻る' : 'Return to worker'}</button>
+    <div data-demo-target="role-fields" data-fields={Object.keys(fields).join(',')}>
+      {Object.keys(fields).length > 0 ? <pre className="well" aria-label={ja ? '許可済みフィールド' : 'Authorized fields'}>{JSON.stringify(fields, null, 2)}</pre> :
+        <p className="well" data-demo-target="role-no-fields">{ja ? '閲覧できる共有項目はありません。' : 'No shared fields are available.'}</p>}
+    </div>
+    </div>
     {proposal && role === 'manager' && <>
-      <h3>{ja ? '部署の折衝' : 'Department negotiation'}</h3>
+      <div className="chips"><h3>{ja ? '部署の折衝' : 'Department negotiation'}</h3><span data-demo-target="role-revision" className="badge">v{proposal.version}</span></div>
       <form className="well" key={proposal.version} onSubmit={event => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
@@ -186,7 +190,7 @@ export function RoleWorkspace({ lang, role, fields, proposal, approved, onRole, 
           {ja ? '勤務時間外の活動を求める' : 'Participation outside work hours is required'}</label>
         <button type="submit">{ja ? '新しい提案版に保存' : 'Save as new revision'}</button>
       </form>
-      <button className="primary" type="button" disabled={approved || !canApprove} onClick={onApprove}>
+      <button className="primary" type="button" data-demo-target="organization-approve" disabled={approved || !canApprove} onClick={onApprove}>
         {approved ? (ja ? '部署承認済み' : 'Department approved') : (ja ? '部署としてこの版を承認' : 'Approve this revision as department')}
       </button>
     </>}

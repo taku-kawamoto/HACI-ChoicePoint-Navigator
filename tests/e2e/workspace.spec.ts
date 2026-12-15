@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { enterMode } from './entry';
 
 test('the three-step portfolio tour, supported 3D and bilingual scenarios', async ({ page }) => {
   const appOrigin = 'http://127.0.0.1:4183';
@@ -8,7 +9,7 @@ test('the three-step portfolio tour, supported 3D and bilingual scenarios', asyn
     if (request.url().startsWith('http') && !request.url().startsWith(appOrigin + '/')) external.push(request.url());
   });
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/');
+  await enterMode(page);
   await expect(page.getByRole('heading', { name: 'キャリア軌道マップ' })).toBeVisible();
   const camera = page.getByRole('group', { name: 'カメラ操作' });
   await expect(camera).toBeVisible();
@@ -38,7 +39,7 @@ test('the three-step portfolio tour, supported 3D and bilingual scenarios', asyn
 });
 
 test('T17 keeps an edited answer separate from confirmed structured evidence', async ({ page }) => {
-  await page.goto('/');
+  await enterMode(page);
   await page.getByRole('button', { name: '架空の例文' }).click();
   await page.getByRole('button', { name: '根拠候補を抽出' }).click();
   await expect(page.getByText('X-META-02 · 候補 1')).toBeVisible();
@@ -58,7 +59,7 @@ test('T18 uses item table and a 3×5 ordinal distribution with WebGL unavailable
       return id.startsWith('webgl') ? null : readContext.call(this, id);
     }});
   });
-  await page.goto('/');
+  await enterMode(page);
   await expect(page.getByText('3D表示を利用できないため、比較表と分布を表示します。')).toBeVisible();
   await expect(page.getByRole('table', { name: '項目別段階' })).toBeVisible();
   const distribution = page.getByRole('table', { name: '3×5段階分布' });
@@ -71,7 +72,7 @@ test('T18 uses item table and a 3×5 ordinal distribution with WebGL unavailable
 });
 
 test('department edits create a new revision and require a concrete resource commitment', async ({ page }) => {
-  await page.goto('/');
+  await enterMode(page);
   await page.getByRole('button', { name: '足場を比較' }).click();
   await page.getByRole('button', { name: '本人として承認' }).click();
   await page.getByRole('button', { name: '組織の折衝画面を開く' }).click();
