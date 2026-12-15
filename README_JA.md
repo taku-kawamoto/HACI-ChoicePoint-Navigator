@@ -2,7 +2,7 @@
 
 HACIは、本人が選んだ学習目標と部署が提供できる機会を、期限・責任者・成果物のある小さな実践につなぐ研究プロトタイプです。産業保健師・HRBP・組織開発の3職種を、同一の架空ケースで比較します。
 
-[日本語の構想概要](docs/HACI_Concept_Overview_JA.md) · [English concept overview](docs/HACI_Concept_Overview_EN.md) · [English README](README.md)
+[Webデモを開く](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [日本語の構想概要](docs/HACI_Concept_Overview_JA.md) · [English concept overview](docs/HACI_Concept_Overview_EN.md) · [English README](README.md)
 
 ## 実演できること
 
@@ -15,4 +15,4 @@ HACIは、本人が選んだ学習目標と部署が提供できる機会を、�
 
 Node.js 22.12以上で `npm ci`、`npm run dev` を実行します。操作は[面接用3分デモ](docs/demo.md)に沿って確認できます。
 
-本デモは架空データ・模擬AIに限定しています。ロール切替はブラウザ内の権限デモです。本番認証、実データ、医療判断、人事査定、報酬連動は未実装です。日英の概念概要は構想原本であり、実装と検証の現状は[検証結果](docs/validation.md)に記載します。
+本デモは架空データ・模擬AIに限定しています。ロール切替はブラウザ内の権限デモです。本番認証、実データ、医療判断、人事査定、報酬連動は未実装です。日英の概念概要は当初の構想を維持し、公開実装を先に示す改訂版です。原本への履歴リンクも掲載しています。実装と検証の詳細は[検証結果](docs/validation.md)に記載します。
