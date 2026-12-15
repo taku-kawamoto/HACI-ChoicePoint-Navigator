@@ -1,5 +1,7 @@
 # v0.4 acceptance report
 
+The later reader-paced tutorial and its 25 passing browser scenarios are recorded in [the tutorial verification update](validation.md#reader-paced-tutorial--15-december-2026). The following sections preserve the original v0.4 release and v0.3 acceptance history.
+
 The owner requested implementation and replacement of the existing Pages deployment in the same repository on 15 December 2026 JST. The requirements and seven v0.3 comparison images were reviewed. The specification's baseline was `999044c`. The release branch starts at `ae77b50`, which preserves four later documentation commits. No source changes were present between those commits.
 
 ## Acceptance coverage

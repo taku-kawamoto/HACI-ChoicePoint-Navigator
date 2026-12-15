@@ -1,5 +1,21 @@
 # Validation
 
+## Reader-paced tutorial — 15 December 2026
+
+The tutorial now explains the four panes and follows **purpose → action → verified result**. Its default mode waits before the primary action and again after its result. Continuous autoplay remains an explicit choice. The tested implementation is [`f72eb70`](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/f72eb70d848d4d9765a43648ad22d09250b33d2a).
+
+| Check | Verified result |
+| --- | --- |
+| [Public GitHub Actions run](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/runs/49485873174) | Successful |
+| Unit, domain and playback tests | 89 passed; three private-fixture cases skipped |
+| Production build | TypeScript and Vite passed |
+| Chromium browser tests | 25 passed: all 20 existing scenarios and five new tutorial scenarios |
+| First-time human comprehension, AT-10 | Not run; remains a separate human check |
+
+The new browser scenarios verify Japanese and English pane explanations, explicit action and result gates, actual question/sample/approval changes, language and Escape behavior, previous-step reconstruction, mode re-entry, 390 px keyboard use, non-overlapping targets and popups, and image-error recovery. The initial candidate exposed a mobile comparison-image layout regression; the corrected run above verifies that the images stack vertically again. Existing assertions were retained; the old autoplay tests now explicitly select autoplay at entry.
+
+The 36 recorded comparison images and their capture provenance are preserved. They document the synthetic hands-on case; the current tutorial verifies its live UI result separately. No private research fixtures were available in this workspace, and the historical private-fixture results below were not rerun for this change. The Pages workflow checks the public tests and production build again before deployment. [Tutorial requirements](tutorial.md)
+
 ## v0.4 acceptance results
 
 The public GitHub Actions workflow installs from the lockfile, runs the public tests, builds the app and runs Chromium against that build. The separate local run evaluates the original research fixtures from the authorized private working copy. The local verification environment used Node.js 24, TypeScript 5.9, Vitest 5 and Chrome on macOS.
