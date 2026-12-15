@@ -2,13 +2,13 @@
 
 **A research prototype for reciprocal development planning.** HACI connects a worker's chosen learning goals with organizational opportunities that have a named owner, resources and a review date. The demo makes it possible to inspect the evidence, identify a feasible assignment, and agree on the same plan revision before sharing selected non-clinical fields.
 
-[English concept overview](docs/HACI_Concept_Overview_EN.md) · [日本語の構想概要](docs/HACI_Concept_Overview_JA.md) · [日本語 README](README_JA.md) · [Three-minute interview demo](docs/demo.md)
+[Open the web demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [English concept overview](docs/HACI_Concept_Overview_EN.md) · [日本語の構想概要](docs/HACI_Concept_Overview_JA.md) · [日本語 README](README_JA.md) · [Three-minute interview demo](docs/demo.md)
 
 ## Executive summary
 
 For employers, the opportunity is to turn a development conversation into a small, reviewable work assignment. For workers, the application preserves their priorities, shows which conditions an organization can provide, and supports a choice of follow-up. The portfolio prototype compares fictional occupational health, HR business partner, and organization development paths for the same worker. The first scenario pairs a worker's goal of learning data analysis with a department's need for a reusable monthly reporting template.
 
-The concept overviews are the original December 2026 portfolio documents. They set out potential business value, a future in-house pilot, and longer-term research. The implementation and verification status for this repository is recorded separately. [Validation and limits](docs/validation.md)
+The revised concept overviews preserve the original December 2026 concept and present the published prototype first; links to the original revision are included. They set out potential business value, a future in-house pilot, and longer-term research. The implementation and verification status for this repository is recorded separately. [Validation and limits](docs/validation.md)
 
 ## What the demo implements
 
