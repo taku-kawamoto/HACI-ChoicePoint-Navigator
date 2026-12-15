@@ -5,13 +5,13 @@ export type WorkMode = 'auto' | 'hands-on';
 const descriptions = {
   ja: {
     purpose: '本人が学びたいことと部署の仕事をつなぎ、試せる育成計画を考えるデモです。条件を確かめ、誰に何を共有するかを選べます。',
-    auto: '模擬AIが架空ケースを操作し、選択の理由、操作前後の画面、誰が何を判断するかを案内します。',
+    auto: '模擬AIが架空ケースを実演します。4つの画面の役割から、目的 → 操作 → 結果を一手ずつ確認できます。連続再生も選べます。',
     handsOn: '目標、部署との折衝、支援、権限プレビューを自分のペースで試せます。',
     boundaries: '架空データ · 模擬AI · 暫定指標／未校正',
   },
   en: {
     purpose: 'Explore a development plan that connects what a worker wants to learn with what their department needs. Check what makes it feasible and choose what each recipient can see.',
-    auto: 'A mock AI guide runs a fictional case and shows why each choice matters, what changes on screen, and who makes each decision.',
+    auto: 'Learn what each pane does, then follow a fictional case one step at a time: purpose → action → result. A mock AI guide performs the controls. Continuous autoplay is also available.',
     handsOn: 'Explore goals, department negotiation, support options, and role previews at your own pace.',
     boundaries: 'Synthetic data · Mock AI · Provisional, uncalibrated indices',
   },

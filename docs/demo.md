@@ -6,7 +6,11 @@
 
 ## AI自動デモ
 
-最初に「日本語」または「English」を選び、次に「AI自動デモを見る」を選びます。ポップアップと矢印が、選択した操作、理由、別の選択肢、期待する画面変化、判断主体を案内します。確認を通過した手順では、収録済みの前後画像を既定で8秒以上表示します。操作バーから停止・再開・前後移動・最初からを選べます。Escでも一時停止できます。再生中の言語変更は現在位置で停止し、案内と画像が選択言語に変わります。
+最初に「日本語」または「English」を選び、次に「AI自動デモを見る」を選びます。最初のポップアップは、本人の目標、キャリア軌道マップ、根拠と意思決定、項目別比較・分布の4画面の役割を説明します。
+
+標準のチュートリアルでは、**目的を読む → 操作の実演を選ぶ → 確認済みの結果を見る → 次へ**と進みます。操作する場所へスクロールし、スポットライトと矢印で具体的なボタンや選択欄を示します。操作前と操作後の説明、短い「入力 → 操作 → 出力」が、何が変わったかを伝えます。読み終わる前に次へ進むことはありません。詳しい理由・判断主体と、収録済みの前後画像は展開して読めます。[チュートリアルの要件](tutorial.md)
+
+連続自動再生を選ぶと、従来どおり自動で実演し、確認を通過した手順の比較表示を8秒以上維持します。操作バーから停止・再開・前後移動・最初からを選べます。Escでも一時停止できます。再生中の言語変更は現在位置で停止し、案内と画像が選択言語に変わります。
 
 | 手順 | 実演する操作 | 主な確認点 |
 | --- | --- | --- |
@@ -31,7 +35,7 @@ X・Y・Zは架空ケースの可視化用の暫定指標で、時点は別に�
 
 ## English walkthrough
 
-Choose **English**, then **Watch the AI-guided demo** or **Try it yourself**. The guided demo highlights controls, explains which person decides and shows recorded before/after screens. Use **Pause**, **Resume**, **Previous**, **Next**, **Start over**, or **Switch to hands-on**. Press Escape to pause.
+Choose **English**, then **Watch the AI-guided demo** or **Try it yourself**. The guided mode first explains the four panes, then walks through **purpose → operation → verified result**. In its default tutorial, choose when to watch an action and when to move on. A spotlight identifies the relevant control. Reasons and recorded before/after screens can be expanded separately. Continuous autoplay is also available. Use **Pause**, **Resume**, **Previous**, **Next**, **Start over**, or **Switch to hands-on**. Press Escape to pause.
 
 For a three-minute interview, show the **Before** evidence and move **Wellbeing** up to change the mock question. In **Compare footholds**, show why unconfirmed learning time blocks approval. Restore the resources and have the worker and authorized department representative approve the same revision. In **Support & sharing**, grant consent to the direct manager for **Goal**, **Milestone**, and **Review date**. Compare the manager and HR views. The agreed plan and the later fictional observation remain separate. Browser role previews demonstrate the prototype’s sharing logic for synthetic data.
 

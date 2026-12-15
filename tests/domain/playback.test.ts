@@ -16,7 +16,7 @@ const steps: Step[] = [
   { id: 'share', prepare: [], operation: { target: 'grant-share' }, after: [] },
 ];
 
-function setup(overrides: Partial<PlaybackAdapter<Action, Step>> = {}) {
+function setup(overrides: Partial<PlaybackAdapter<Action, Step>> = {}, options: { manualAdvance?: boolean } = {}) {
   const operations: string[] = [];
   const adapter: PlaybackAdapter<Action, Step> = {
     reset: vi.fn(() => { operations.length = 0; }),
@@ -28,7 +28,7 @@ function setup(overrides: Partial<PlaybackAdapter<Action, Step>> = {}) {
     compare: vi.fn(),
     ...overrides,
   };
-  return { playback: new Playback(steps, adapter, { locale: 'ja', promptMs: 400 }), adapter, operations };
+  return { playback: new Playback(steps, adapter, { locale: 'ja', promptMs: 400, ...options }), adapter, operations };
 }
 
 const tick = (ms = 0) => vi.advanceTimersByTimeAsync(ms);
@@ -229,6 +229,81 @@ describe('v0.4 playback control', () => {
     playback.next();
     await tick(1000);
     expect(playback.getSnapshot().status).toBe('completed');
+    playback.dispose();
+  });
+});
+
+describe('reader-paced tutorial gates', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  it('waits for explicit action and result acknowledgement at each checkpoint', async () => {
+    const { playback, adapter, operations } = setup({}, { manualAdvance: true });
+    playback.start();
+    await tick(30_000);
+    expect(playback.getSnapshot()).toMatchObject({ status: 'paused', phase: 'prompt', index: 0 });
+    expect(operations).toEqual(['goal-open']);
+    expect(adapter.compare).not.toHaveBeenCalled();
+
+    playback.resume();
+    // A repeated click cannot authorize or execute the same operation twice.
+    playback.resume();
+    await tick(30_000);
+    expect(playback.getSnapshot()).toMatchObject({ status: 'paused', phase: 'comparison', index: 0 });
+    expect(operations).toEqual(['goal-open', 'goal-order']);
+
+    playback.next();
+    await tick(30_000);
+    expect(playback.getSnapshot()).toMatchObject({ status: 'paused', phase: 'prompt', index: 1 });
+    expect(operations).toEqual(['goal-open', 'goal-order', 'worker-approve']);
+    playback.resume();
+    await tick(30_000);
+    expect(playback.getSnapshot()).toMatchObject({ status: 'paused', phase: 'comparison', index: 1 });
+    expect(operations).toEqual(['goal-open', 'goal-order', 'worker-approve', 'manager-approve', 'worker-view']);
+    playback.dispose();
+  });
+
+  it('does not expose a reader result until the real action and comparison have been verified', async () => {
+    const pendingVerification = heldCall();
+    const pendingImages = heldCall();
+    const { playback, adapter, operations } = setup({
+      verify: vi.fn(() => pendingVerification.waiting),
+      compare: vi.fn(() => pendingImages.waiting),
+    }, { manualAdvance: true });
+    playback.start();
+    await tick();
+    playback.resume();
+    await tick(30_000);
+    expect(playback.getSnapshot()).toMatchObject({ status: 'running', phase: 'verifying', index: 0 });
+    expect(operations).toEqual(['goal-open', 'goal-order']);
+    expect(adapter.compare).not.toHaveBeenCalled();
+
+    pendingVerification.finish();
+    await tick();
+    expect(playback.getSnapshot()).toMatchObject({ phase: 'loading-images', index: 0 });
+    pendingImages.finish();
+    await tick(30_000);
+    expect(playback.getSnapshot()).toMatchObject({ status: 'paused', phase: 'comparison', index: 0 });
+    expect(operations).toEqual(['goal-open', 'goal-order']);
+    playback.dispose();
+  });
+
+  it('keeps an unexecuted action gated when its language changes or an earlier step is revisited', async () => {
+    const { playback, operations } = setup({}, { manualAdvance: true });
+    playback.start();
+    await tick();
+    playback.changeLanguage('en');
+    await tick(30_000);
+    expect(playback.getSnapshot()).toMatchObject({ status: 'paused', phase: 'prompt', locale: 'en', index: 0 });
+    expect(operations).toEqual(['goal-open']);
+    playback.resume();
+    await tick();
+    playback.next();
+    await tick();
+    playback.previous();
+    await tick(30_000);
+    expect(playback.getSnapshot()).toMatchObject({ status: 'paused', phase: 'prompt', locale: 'en', index: 0 });
+    expect(operations).toEqual(['goal-open']);
     playback.dispose();
   });
 });

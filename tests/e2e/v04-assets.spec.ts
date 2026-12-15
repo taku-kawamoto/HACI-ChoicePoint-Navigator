@@ -59,6 +59,7 @@ test('AT-08 guide images and other assets retain the Pages subpath', async ({ pa
   await page.goto(origin + subpath);
   await page.getByTestId('language-selection').getByRole('button', { name: languageName.en, exact: true }).click();
   await page.getByTestId('mode-selection').getByRole('button', { name: modeName.en.guided }).click();
+  await page.getByTestId('tutorial-autoplay').click();
   await expect(page.getByTestId('guide-comparison').getByRole('img')).toHaveCount(2);
   expect(visited.filter(path => path.endsWith('.png')).length).toBeGreaterThanOrEqual(2);
   expect(outside).toEqual([]);

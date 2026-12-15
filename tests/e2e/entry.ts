@@ -15,4 +15,7 @@ export async function enterMode(page: Page, lang: keyof typeof languageName = 'j
   await page.goto('/');
   await selectLanguage(page, lang);
   await page.getByTestId('mode-selection').getByRole('button', { name: modeName[lang][mode] }).click();
+  // Existing acceptance tests exercise continuous playback. Reader-paced guidance
+  // has its own direct-entry tests and remains the default presented to visitors.
+  if (mode === 'guided') await page.getByTestId('tutorial-autoplay').click();
 }

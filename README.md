@@ -4,7 +4,7 @@
 
 [Open the web demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [English concept overview](docs/HACI_Concept_Overview_EN.md) · [日本語の構想概要](docs/HACI_Concept_Overview_JA.md) · [日本語 README](README_JA.md) · [Three-minute interview demo](docs/demo.md)
 
-Start with Japanese or English, then choose **Watch the AI-guided demo** or **Try it yourself**. The guided mode runs the fictional case in a separate session, with bilingual recorded before/after screens and pause, step and restart controls. [Open the live demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [v0.4 acceptance report](docs/acceptance-report.md)
+Start with Japanese or English, then choose **Watch the AI-guided demo** or **Try it yourself**. The guided mode first explains the four panes. Its default tutorial follows **purpose → operation → verified result**: read the purpose, ask the guide to perform the action, inspect the change, then choose the next step. A spotlight shows the relevant control. Continuous autoplay is also available. Both use a separate fictional session with recorded before/after screens. [Tutorial design](docs/tutorial.md) · [v0.4 acceptance report](docs/acceptance-report.md)
 
 ## Executive summary
 

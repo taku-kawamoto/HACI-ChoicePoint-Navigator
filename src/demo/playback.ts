@@ -47,6 +47,8 @@ interface PlaybackOptions {
   locale: PlaybackLocale;
   promptMs?: number;
   compareMs?: number;
+  /** Wait for the reader before the primary action and after its verified result. */
+  manualAdvance?: boolean;
 }
 
 interface Run {
@@ -57,6 +59,7 @@ interface Run {
 interface Progress {
   cursor: number;
   committed: boolean;
+  actionAuthorized: boolean;
   verified: boolean;
   showingComparison: boolean;
   comparisonRemaining: number;
@@ -94,6 +97,7 @@ export class Playback<Action extends PlaybackAction, Step extends PlaybackStep<A
   private readonly listeners = new Set<() => void>();
   private readonly promptMs: number;
   private readonly compareMs: number;
+  private manualAdvance: boolean;
   private controller: AbortController | null = null;
   private generation = 0;
   private disposed = false;
@@ -111,6 +115,7 @@ export class Playback<Action extends PlaybackAction, Step extends PlaybackStep<A
   ) {
     this.promptMs = Math.max(0, options.promptMs ?? 1200);
     this.compareMs = Math.max(comparisonMinimum, options.compareMs ?? comparisonMinimum);
+    this.manualAdvance = options.manualAdvance ?? false;
     this.progress = this.newProgress();
     this.snapshot = { status: 'ready', phase: 'idle', index: 0, target: null, error: null, locale: options.locale };
   }
@@ -126,6 +131,10 @@ export class Playback<Action extends PlaybackAction, Step extends PlaybackStep<A
     if (this.snapshot.status === 'ready') this.rebuild(0, false);
   }
 
+  setManualAdvance(value: boolean) {
+    this.manualAdvance = value;
+  }
+
   pause() {
     if (this.snapshot.status !== 'running' && this.snapshot.status !== 'paused') return;
     this.interrupt();
@@ -134,6 +143,12 @@ export class Playback<Action extends PlaybackAction, Step extends PlaybackStep<A
 
   resume() {
     if (this.snapshot.status !== 'paused' || this.disposed) return;
+    if (this.manualAdvance && this.snapshot.phase === 'comparison' && this.progress.verified) {
+      if (this.snapshot.index + 1 < this.steps.length) this.next();
+      else this.publish({ status: 'completed' });
+      return;
+    }
+    if (this.manualAdvance && this.snapshot.phase === 'prompt') this.progress.actionAuthorized = true;
     this.interrupt();
     const generation = this.generation;
     this.publish({ status: 'running' });
@@ -194,7 +209,7 @@ export class Playback<Action extends PlaybackAction, Step extends PlaybackStep<A
   }
 
   private newProgress(): Progress {
-    return { cursor: 0, committed: false, verified: false, showingComparison: false, comparisonRemaining: this.compareMs };
+    return { cursor: 0, committed: false, actionAuthorized: false, verified: false, showingComparison: false, comparisonRemaining: this.compareMs };
   }
 
   private publish(change: Partial<PlaybackSnapshot>) {
@@ -256,12 +271,13 @@ export class Playback<Action extends PlaybackAction, Step extends PlaybackStep<A
     while (this.stepIndex < this.steps.length) {
       const step = this.steps[this.stepIndex];
       const show = this.replayTarget === null || this.stepIndex === this.replayTarget;
-      await this.executeStep(step, show, run);
+      const finished = await this.executeStep(step, show, run);
       this.guard(run);
+      if (!finished) return;
 
       if (show) {
         this.replayTarget = null;
-        if (this.stopAtComparison) {
+        if (this.stopAtComparison || this.manualAdvance) {
           this.stopAtComparison = false;
           this.publish({ status: 'paused' });
           return;
@@ -303,7 +319,11 @@ export class Playback<Action extends PlaybackAction, Step extends PlaybackStep<A
           await this.adapter.position(element, run.signal);
           this.guard(run);
           this.publish({ phase: 'prompt' });
-          if (!this.stopAtComparison) await delay(this.promptMs, run.signal);
+          if (this.manualAdvance && !progress.actionAuthorized) {
+            this.publish({ status: 'paused' });
+            return false;
+          }
+          if (!this.manualAdvance && !this.stopAtComparison) await delay(this.promptMs, run.signal);
           this.guard(run);
           if (element.isConnected === false) {
             element = await this.adapter.find(action.target, run.signal);
@@ -333,6 +353,7 @@ export class Playback<Action extends PlaybackAction, Step extends PlaybackStep<A
     }
 
     if (show && !progress.showingComparison) await this.loadComparison(step, run);
+    return true;
   }
 
   private async loadComparison(step: Step, run: Run) {

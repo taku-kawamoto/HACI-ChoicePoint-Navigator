@@ -211,6 +211,7 @@ test('AT-04 guided agreement and consent are isolated while hands-on plans persi
 
   await button(page, modeName.ja.modeBack).click();
   await page.getByTestId('mode-selection').getByRole('button', { name: modeName.ja.guided }).click();
+  await page.getByTestId('tutorial-autoplay').click();
   await expectComparison(page, 'ja', tourSteps[0]);
   await control(page, 'ja', 'pause').click();
   for (let index = 1; index <= 5; index++) await nextComparison(page, 'ja', index);
@@ -280,6 +281,7 @@ test('AT-08 keyboard-only through all comparison steps at 390 px without WebGL',
   await page.goto('/');
   await activateByTab(page, page.getByTestId('language-selection').getByRole('button', { name: 'English', ...exact }));
   await activateByTab(page, page.getByTestId('mode-selection').getByRole('button', { name: modeName.en.guided }));
+  await activateByTab(page, page.getByTestId('tutorial-autoplay'));
   await expectComparison(page, 'en', tourSteps[0]);
   await page.keyboard.press('Escape');
   await expect(controls(page)).toHaveAttribute('data-status', 'paused');

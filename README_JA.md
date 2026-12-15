@@ -4,7 +4,7 @@ HACIは、本人が選んだ学習目標と部署が提供できる機会を、�
 
 [Webデモを開く](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [日本語の構想概要](docs/HACI_Concept_Overview_JA.md) · [English concept overview](docs/HACI_Concept_Overview_EN.md) · [English README](README.md)
 
-最初に日本語か英語を選び、AI自動デモとハンズオンを切り替えます。自動デモは独立した架空ケースを操作し、実画面の前後、判断主体、選択理由を表示します。途中で停止・再開、前後移動、ハンズオンへの切替ができます。 [公開デモ](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [v0.4受入結果](docs/acceptance-report.md)
+最初に日本語か英語を選び、AI自動デモとハンズオンを切り替えます。案内は4つの画面の役割から始まり、標準のチュートリアルでは **目的を読む → 操作を見る → 確認済みの結果を見る → 次へ** と自分のペースで進めます。操作する場所をスポットライトで示し、実際の画面変化を確認してから結果を表示します。連続自動再生も選べます。どちらも独立した架空ケースを使い、収録済みの前後画面を参照できます。 [チュートリアルの要件](docs/tutorial.md) · [v0.4受入結果](docs/acceptance-report.md)
 
 ## 実演できること
 
