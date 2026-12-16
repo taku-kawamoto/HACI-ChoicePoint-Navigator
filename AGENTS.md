@@ -1,3 +1,5 @@
+**Next UX implementation: [PRODUCT_EXPERIENCE_v1.0.md](docs/circle-model/PRODUCT_EXPERIENCE_v1.0.md) and [CODEX_PRODUCT_PASS_PROMPT.md](docs/circle-model/CODEX_PRODUCT_PASS_PROMPT.md). These supersede v0.9 only for first-use product experience and demonstration sequencing; preserve its domain/governance contracts. No new functionality or reuse-rate target.**
+
 # HACI Circle Model — Alter development
 
 This branch is the alternative Circle Model development line. Read `docs/circle-model/README.md`, then **`REQUIREMENTS_v0.9.md`**, **`REUSE_POLICY.md` v2**, and **`CODEX_PROMPT.md`** in that directory.
