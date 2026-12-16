@@ -1,0 +1,159 @@
+
+> haci-choice-point-navigator@0.5.0 test:e2e
+> playwright test
+
+
+Running 60 tests using 2 workers
+
+(node:55406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:55405) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/circle-followup-history.spec.ts:73:3 › CM-13/14/15 en keeps each shared observation with its own report and hides newer private observations (7.3s)
+  ✓   2 [chromium] › tests/e2e/circle-autoplay.spec.ts:108:3 › Circle ja automatically demonstrates purpose, operation and result through the circle and fictional follow-up (8.8s)
+  ✓   3 [chromium] › tests/e2e/circle-followup-history.spec.ts:73:3 › CM-13/14/15 ja keeps each shared observation with its own report and hides newer private observations (4.2s)
+  ✓   5 [chromium] › tests/e2e/circle-model.spec.ts:55:1 › CM-03–07 UC-008 keeps an early-report request separate from decision authority and response deadline (3.0s)
+  ✓   4 [chromium] › tests/e2e/circle-autoplay.spec.ts:108:3 › Circle en automatically demonstrates purpose, operation and result through the circle and fictional follow-up (6.6s)
+  ✓   6 [chromium] › tests/e2e/circle-model.spec.ts:97:3 › CM-09 UC-003 can finish a private path without a department agreement (1.4s)
+  ✓   7 [chromium] › tests/e2e/circle-autoplay.spec.ts:180:1 › Circle autoplay freezes pending actions, resumes, replays previous steps and cancels before hands-on (1.5s)
+  ✓   8 [chromium] › tests/e2e/circle-model.spec.ts:97:3 › CM-09 UC-006 can finish a private path without a department agreement (1.7s)
+  ✓  10 [chromium] › tests/e2e/circle-model.spec.ts:97:3 › CM-09 UC-010 can finish a private path without a department agreement (1.5s)
+  ✓   9 [chromium] › tests/e2e/circle-product.spec.ts:7:3 › PX-01–04/08–11 ja 390: UC-013 keeps wishes, owners, consent and later reports distinct (4.7s)
+  ✓  11 [chromium] › tests/e2e/circle-model.spec.ts:122:1 › CM-02/07/11–15 UC-034 keeps a possible alternative and contradictory follow-up observations distinct (5.2s)
+  ✓  13 [chromium] › tests/e2e/circle-model.spec.ts:187:1 › CM-07/10/16 UC-036 can stop using the keyboard at 390px with reduced motion (2.2s)
+  ✓  12 [chromium] › tests/e2e/circle-product.spec.ts:7:3 › PX-01–04/08–11 ja 1280: UC-013 keeps wishes, owners, consent and later reports distinct (7.3s)
+  ✓  14 [chromium] › tests/e2e/circle-model.spec.ts:234:1 › CM-01/10 guided and hands-on sessions do not share choices, and switching cases clears recorded state (4.0s)
+  ✓  15 [chromium] › tests/e2e/circle-product.spec.ts:7:3 › PX-01–04/08–11 en 390: UC-013 keeps wishes, owners, consent and later reports distinct (5.7s)
+  ✓  16 [chromium] › tests/e2e/circle-model.spec.ts:281:1 › CM-05/08/14/15 UC-008 uses explicit conditions and separate plan and follow-up scopes (7.1s)
+  ✓  18 [chromium] › tests/e2e/circle-selection.spec.ts:37:3 › CM-07 ja: UC-003 can replace writing with a no-record goal (1.8s)
+  ✓  17 [chromium] › tests/e2e/circle-product.spec.ts:7:3 › PX-01–04/08–11 en 1280: UC-013 keeps wishes, owners, consent and later reports distinct (7.4s)
+  ✓  20 [chromium] › tests/e2e/circle-ui.spec.ts:11:1 › UI-01/03/05 keeps the light palette separate from the request, the department and its consent (2.3s)
+  ✓  19 [chromium] › tests/e2e/circle-selection.spec.ts:63:3 › CM-07/08 ja: UC-034 defers learning in both the circle and shared plan (5.3s)
+  ✓  21 [chromium] › tests/e2e/circle-ui.spec.ts:65:3 › UI-04/08 keeps the ja concentric diagram and long notes readable at 390 px and 200% zoom (1.4s)
+  ✓  22 [chromium] › tests/e2e/circle-selection.spec.ts:37:3 › CM-07 en: UC-003 can replace writing with a no-record goal (1.8s)
+  ✓  23 [chromium] › tests/e2e/circle-ui.spec.ts:65:3 › UI-04/08 keeps the en concentric diagram and long notes readable at 390 px and 200% zoom (1.4s)
+  ✓  24 [chromium] › tests/e2e/circle-selection.spec.ts:63:3 › CM-07/08 en: UC-034 defers learning in both the circle and shared plan (5.0s)
+  ✓  25 [chromium] › tests/e2e/governance.spec.ts:62:1 › T14 unregistered worker evidence remains out of role views and downloaded JSON and Markdown (4.8s)
+  ✓  26 [chromium] › tests/e2e/circle-selection.spec.ts:112:3 › CM-07: hold keeps a goal as a candidate without adopting its actions (1.5s)
+  ✓  28 [chromium] › tests/e2e/circle-selection.spec.ts:112:3 › CM-07: stop keeps a goal as a candidate without adopting its actions (1.4s)
+  ✓  29 [chromium] › tests/e2e/circle-selection.spec.ts:112:3 › CM-07: change keeps a goal as a candidate without adopting its actions (1.5s)
+  ✓  30 [chromium] › tests/e2e/circle-selection.spec.ts:112:3 › CM-07: alternative keeps a goal as a candidate without adopting its actions (1.7s)
+  ✓  27 [chromium] › tests/e2e/governance.spec.ts:97:1 › T15 no output for an unset recipient, mismatched purpose, revoked grant or stale plan revision (6.5s)
+  ✓  32 [chromium] › tests/e2e/governance.spec.ts:131:1 › T16 worker inspector, private answer, selection and export preview reset across role changes (5.1s)
+  ✓  33 [chromium] › tests/e2e/v04-acceptance.spec.ts:72:3 › AT-01 ja requires an explicit language and then an explicit mode (791ms)
+  ✓  31 [chromium] › tests/e2e/tutorial.spec.ts:85:3 › tutorial ja explains four panes and waits for each purpose → operation → result transition (23.7s)
+  ✓  35 [chromium] › tests/e2e/tutorial.spec.ts:85:3 › tutorial en explains four panes and waits for each purpose → operation → result transition (12.3s)
+  ✘  34 [chromium] › tests/e2e/v04-acceptance.spec.ts:98:3 › AT-02/07 ja guided playback changes the live UI and presents nine verified comparison pairs (35.8s)
+(node:56695) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  36 [chromium] › tests/e2e/tutorial.spec.ts:142:1 › tutorial retains explicit action gates across Escape, language, previous step and mode re-entry (8.6s)
+  ✓  37 [chromium] › tests/e2e/v04-acceptance.spec.ts:72:3 › AT-01 en requires an explicit language and then an explicit mode (2.6s)
+  ✓  38 [chromium] › tests/e2e/tutorial.spec.ts:168:1 › tutorial keyboard flow keeps a distant control and its result uncovered at 390 px (6.3s)
+  ✓  40 [chromium] › tests/e2e/tutorial.spec.ts:194:1 › tutorial never labels an unverified comparison as a result and retry requires another explicit action (5.1s)
+  ✓  41 [chromium] › tests/e2e/v04-assets.spec.ts:6:1 › AT-07 bilingual recording manifest covers all 36 matched PNG files (171ms)
+  ✓  42 [chromium] › tests/e2e/v04-assets.spec.ts:61:1 › AT-08 guide images and other assets retain the Pages subpath (4.6s)
+  ✓  43 [chromium] › tests/e2e/v05-why.spec.ts:49:3 › WD-01/02/04/06/07/09 ja journey and on-hold candidate explanations (4.6s)
+  ✓  44 [chromium] › tests/e2e/v05-why.spec.ts:49:3 › WD-01/02/04/06/07/09 en journey and on-hold candidate explanations (5.0s)
+  ✘  39 [chromium] › tests/e2e/v04-acceptance.spec.ts:98:3 › AT-02/07 en guided playback changes the live UI and presents nine verified comparison pairs (54.1s)
+(node:57369) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  45 [chromium] › tests/e2e/v05-why.spec.ts:149:1 › WD-03/08 guided Escape and reopen preserve the choice boundary, and the recap stays isolated from hands-on (31.2s)
+  ✓  47 [chromium] › tests/e2e/v05-why.spec.ts:201:3 › WD-08 recap accurately displays missing and keeps gallery available (2.3s)
+  ✓  48 [chromium] › tests/e2e/v05-why.spec.ts:201:3 › WD-08 recap accurately displays rejected and keeps gallery available (1.9s)
+  ✓  49 [chromium] › tests/e2e/v05-why.spec.ts:201:3 › WD-08 recap accurately displays revoked and keeps gallery available (3.1s)
+  ✓  50 [chromium] › tests/e2e/v05-why.spec.ts:228:1 › WD-05/08 support changes create a new revision, reset approval, and invalidate scoped sharing (6.4s)
+  ✓  51 [chromium] › tests/e2e/workspace.spec.ts:4:1 › the three-step portfolio tour, supported 3D and bilingual scenarios (3.3s)
+  ✓  52 [chromium] › tests/e2e/workspace.spec.ts:41:1 › T17 keeps an edited answer separate from confirmed structured evidence (1.1s)
+  ✓  53 [chromium] › tests/e2e/workspace.spec.ts:55:1 › T18 uses item table and a 3×5 ordinal distribution with WebGL unavailable (1.4s)
+  ✓  54 [chromium] › tests/e2e/workspace.spec.ts:74:1 › department edits create a new revision and require a concrete resource commitment (2.1s)
+  ✓  46 [chromium] › tests/e2e/v04-acceptance.spec.ts:169:1 › AT-03 pause stops a prompt and comparison; replay, locale changes and restart stay isolated (28.1s)
+  ✓  55 [chromium] › tests/e2e/v04-acceptance.spec.ts:208:1 › AT-04 guided agreement and consent are isolated while hands-on plans persist between modes (20.7s)
+  ✓  56 [chromium] › tests/e2e/v04-acceptance.spec.ts:233:1 › AT-06 valid Personal AI consent never includes non-portable department resources (2.3s)
+  ✓  57 [chromium] › tests/e2e/v04-acceptance.spec.ts:260:1 › AT-07 a missing comparison stops at the verified step and Retry recovers (6.0s)
+  ✓  58 [chromium] › tests/e2e/v04-acceptance.spec.ts:274:1 › AT-08 keyboard-only through all comparison steps at 390 px without WebGL (15.8s)
+  ✓  59 [chromium] › tests/e2e/v04-acceptance.spec.ts:307:1 › AT-07 an unavailable operation target stops with the current workspace unchanged and can be retried (9.3s)
+  ✓  60 [chromium] › tests/e2e/v04-acceptance.spec.ts:329:1 › AT-03 Escape cancels animated scrolling in progress (6.8s)
+
+
+  1) [chromium] › tests/e2e/v04-acceptance.spec.ts:98:3 › AT-02/07 ja guided playback changes the live UI and presents nine verified comparison pairs 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('guide-controls')
+    Expected: "comparison"
+    Received: "loading-images"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('guide-controls') with timeout 5000ms
+      - waiting for getByTestId('guide-controls')
+        5 × locator resolved to <div class="tour-toolbar" data-mode="autoplay" data-status="running" data-phase="rebuilding" data-testid="guide-controls" data-step="support-revision">…</div>
+          - unexpected value "rebuilding"
+        - locator resolved to <div class="tour-toolbar" data-mode="autoplay" data-status="running" data-phase="loading-images" data-testid="guide-controls" data-step="support-revision">…</div>
+        - unexpected value "loading-images"
+
+
+      30 | async function expectComparison(page: Page, lang: Language, step: typeof tourSteps[number]) {
+      31 |   await expect(controls(page)).toHaveAttribute('data-step', step.id);
+    > 32 |   await expect(controls(page)).toHaveAttribute('data-phase', 'comparison');
+         |                                ^
+      33 |   await expect(guide(page)).toContainText(step.targetLabel[lang]);
+      34 |   for (const detail of [step.what, step.why, step.alternatives, step.result, step.judge]) {
+      35 |     await expect(guide(page)).toContainText(detail[lang]);
+        at expectComparison (<repo>/tests/e2e/v04-acceptance.spec.ts:32:32)
+        at nextComparison (<repo>/tests/e2e/v04-acceptance.spec.ts:56:3)
+        at <repo>/tests/e2e/v04-acceptance.spec.ts:163:5
+
+    Error Context: test-results/v04-acceptance-AT-02-07-ja-628c5-e-verified-comparison-pairs-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/v04-acceptance-AT-02-07-ja-628c5-e-verified-comparison-pairs-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/v04-acceptance-AT-02-07-ja-628c5-e-verified-comparison-pairs-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/e2e/v04-acceptance.spec.ts:98:3 › AT-02/07 en guided playback changes the live UI and presents nine verified comparison pairs 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByTestId('guide-controls')
+    Expected: "comparison"
+    Received: "loading-images"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByTestId('guide-controls') with timeout 5000ms
+      - waiting for getByTestId('guide-controls')
+        6 × locator resolved to <div class="tour-toolbar" data-mode="autoplay" data-status="running" data-phase="rebuilding" data-testid="guide-controls" data-step="support-revision">…</div>
+          - unexpected value "rebuilding"
+        - locator resolved to <div class="tour-toolbar" data-mode="autoplay" data-status="running" data-phase="loading-images" data-testid="guide-controls" data-step="support-revision">…</div>
+        - unexpected value "loading-images"
+
+
+      30 | async function expectComparison(page: Page, lang: Language, step: typeof tourSteps[number]) {
+      31 |   await expect(controls(page)).toHaveAttribute('data-step', step.id);
+    > 32 |   await expect(controls(page)).toHaveAttribute('data-phase', 'comparison');
+         |                                ^
+      33 |   await expect(guide(page)).toContainText(step.targetLabel[lang]);
+      34 |   for (const detail of [step.what, step.why, step.alternatives, step.result, step.judge]) {
+      35 |     await expect(guide(page)).toContainText(detail[lang]);
+        at expectComparison (<repo>/tests/e2e/v04-acceptance.spec.ts:32:32)
+        at nextComparison (<repo>/tests/e2e/v04-acceptance.spec.ts:56:3)
+        at <repo>/tests/e2e/v04-acceptance.spec.ts:163:5
+
+    Error Context: test-results/v04-acceptance-AT-02-07-en-7385e-e-verified-comparison-pairs-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/v04-acceptance-AT-02-07-en-7385e-e-verified-comparison-pairs-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/v04-acceptance-AT-02-07-en-7385e-e-verified-comparison-pairs-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests/e2e/v04-acceptance.spec.ts:98:3 › AT-02/07 ja guided playback changes the live UI and presents nine verified comparison pairs 
+    [chromium] › tests/e2e/v04-acceptance.spec.ts:98:3 › AT-02/07 en guided playback changes the live UI and presents nine verified comparison pairs 
+  58 passed (4.2m)

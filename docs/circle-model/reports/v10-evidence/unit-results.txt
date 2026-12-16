@@ -1,0 +1,13 @@
+
+> haci-choice-point-navigator@0.5.0 test
+> vitest run
+
+
+ RUN  v5.1.2 <repo>
+
+
+ Test Files  12 passed | 2 skipped (14)
+      Tests  121 passed | 3 skipped (124)
+   Start at  22:23:45
+   Duration  1.13s (import 45%, tests 28%, transform 23%, worker 4%)
+

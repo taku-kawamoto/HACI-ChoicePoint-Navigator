@@ -1,0 +1,253 @@
+{
+  "case": "UC-013",
+  "before": "7b5155d (v0.9 UI)",
+  "after": "96fc13969eecbb3c156b443039393f2b96a34b5a",
+  "tone": "teal",
+  "language": "ja",
+  "reducedMotion": "reduce",
+  "images": [
+    {
+      "file": "v09-1280-entry.png",
+      "width": 1280,
+      "state": "entry",
+      "sha256": "cdbba4f251866de612559caedd8de9d91df08123b47619a54d13dfa5e71681a9"
+    },
+    {
+      "file": "v09-1280-proposal.png",
+      "width": 1280,
+      "state": "proposal",
+      "sha256": "fa303f19af9352867edb6398515fe53bb66912ce1e17d97d91c97d397e0b7073"
+    },
+    {
+      "file": "v09-1280-organization-reply.png",
+      "width": 1280,
+      "state": "organization-reply",
+      "sha256": "57b75aaeb3de32550a686ffe87f2c0d8ec9f3d91ff52e55da317a121c0f2e88c"
+    },
+    {
+      "file": "v09-1280-circle.png",
+      "width": 1280,
+      "state": "circle",
+      "sha256": "dc50234084ea44fcd26a2b3072c01fc9d6ca57037e8eaa064018dbd1027499ad"
+    },
+    {
+      "file": "v09-1280-circle-artifact.png",
+      "width": 1280,
+      "state": "circle (artifact; old collapsed circle opened for this crop only)",
+      "sha256": "effad93dd3be445845371657a9362b2212b59b5719f5f1bca00a6bd2323aa5f6"
+    },
+    {
+      "file": "v09-1280-follow-up.png",
+      "width": 1280,
+      "state": "follow-up",
+      "sha256": "486652c1f924ea2fff6aba449edd9cd9ef97b26df9931003bc631b7af9fa0be2"
+    },
+    {
+      "file": "v09-1280-follow-up-artifact.png",
+      "width": 1280,
+      "state": "follow-up (artifact; old collapsed circle opened for this crop only)",
+      "sha256": "1e013bdbd856db6e5c6b9862e9a254a9a476ad824fc0f47c84a17983b395dea8"
+    },
+    {
+      "file": "v10-1280-entry.png",
+      "width": 1280,
+      "state": "entry",
+      "sha256": "e9d37edffc4906421bd609d118f0e5da0832d91e330122e8e33098cb46355af2"
+    },
+    {
+      "file": "v10-1280-proposal.png",
+      "width": 1280,
+      "state": "proposal",
+      "sha256": "acb39d60f0d83f84b790e50b1f565c825de28939cf1216c0f0c245df8ac7822e"
+    },
+    {
+      "file": "v10-1280-organization-reply.png",
+      "width": 1280,
+      "state": "organization-reply",
+      "sha256": "e85c48c7f80585cbedd9f29569ac6a5b180c7d222fbaee8e21787487abae4a2f"
+    },
+    {
+      "file": "v10-1280-circle.png",
+      "width": 1280,
+      "state": "circle",
+      "sha256": "8be1add0dd7016b6bbafd2a6ffaf033d4faaa4cf03dea4dbdfe27d71725bdab4"
+    },
+    {
+      "file": "v10-1280-circle-artifact.png",
+      "width": 1280,
+      "state": "circle (artifact; old collapsed circle opened for this crop only)",
+      "sha256": "8f02ec4872fd9ad8796cfa55a27ae676d55e8617da6e4bdfc2cd84239af66589"
+    },
+    {
+      "file": "v10-1280-follow-up.png",
+      "width": 1280,
+      "state": "follow-up",
+      "sha256": "d05234cf6ae08d93457aeb9c29a20d3850018d74d47734bb87232b257ea9602f"
+    },
+    {
+      "file": "v10-1280-follow-up-artifact.png",
+      "width": 1280,
+      "state": "follow-up (artifact; old collapsed circle opened for this crop only)",
+      "sha256": "24cc75de6549e65c82e7e13cce296d6af800c4b81b0a7c1ccf9720ceb961f670"
+    },
+    {
+      "file": "v09-390-entry.png",
+      "width": 390,
+      "state": "entry",
+      "sha256": "eb099ef38c2299b4b24fb6a9ecb0daa82bff08cdfcfe2ee965a14976818253b3"
+    },
+    {
+      "file": "v09-390-proposal.png",
+      "width": 390,
+      "state": "proposal",
+      "sha256": "1c0c2f416633b407e0a16568bbc8dd867d90849ee8b488570ba09d6e36c8bf67"
+    },
+    {
+      "file": "v09-390-organization-reply.png",
+      "width": 390,
+      "state": "organization-reply",
+      "sha256": "9f843af6e053ace7c8a2546c995b546e20b73fc154e38d43755b267852e88dd2"
+    },
+    {
+      "file": "v09-390-circle.png",
+      "width": 390,
+      "state": "circle",
+      "sha256": "af4c02be6d166a2334c102ba2d7b7c8d228c2ad28d220891f849307110bc040f"
+    },
+    {
+      "file": "v09-390-circle-artifact.png",
+      "width": 390,
+      "state": "circle (artifact; old collapsed circle opened for this crop only)",
+      "sha256": "f8d02817aa7aed235b467012b6543014da1a173f4d0d5ff84cabfb0e9b2bd6d0"
+    },
+    {
+      "file": "v09-390-follow-up.png",
+      "width": 390,
+      "state": "follow-up",
+      "sha256": "86e7ec78d7284a3e8046fe6fb6ea81cec37c71c94383d3904c55f252214c55db"
+    },
+    {
+      "file": "v09-390-follow-up-artifact.png",
+      "width": 390,
+      "state": "follow-up (artifact; old collapsed circle opened for this crop only)",
+      "sha256": "6eab37113e9f1c8278b8a5a121b691694f5dcd735a741d84543343f730a78d8c"
+    },
+    {
+      "file": "v10-390-entry.png",
+      "width": 390,
+      "state": "entry",
+      "sha256": "0f655f80fe8f9f31c54d2ccbf42675a3a27c9d891c76d3c377a914b260de5568"
+    },
+    {
+      "file": "v10-390-proposal.png",
+      "width": 390,
+      "state": "proposal",
+      "sha256": "153a0dc907f8f05f3674adf92047d880d31e97de035f05846ad0899c4d11c798"
+    },
+    {
+      "file": "v10-390-organization-reply.png",
+      "width": 390,
+      "state": "organization-reply",
+      "sha256": "6392c5d5ca2d9192c51607b80a96e563ea8979541df29bfecf34f236345561e9"
+    },
+    {
+      "file": "v10-390-circle.png",
+      "width": 390,
+      "state": "circle",
+      "sha256": "01ece21b69a9e11da545b3a77e6dd148d824f90feeb64198cc0159f58b6bba61"
+    },
+    {
+      "file": "v10-390-circle-artifact.png",
+      "width": 390,
+      "state": "circle (artifact; old collapsed circle opened for this crop only)",
+      "sha256": "1d8ef35da448200b6813a8a4f4a17370a94390170cff72afe607249d2c3a6d13"
+    },
+    {
+      "file": "v10-390-follow-up.png",
+      "width": 390,
+      "state": "follow-up",
+      "sha256": "2b51cc2c614fde3eca9bae16732453cb8901e9bcd234ecf18b447ff3a470cadb"
+    },
+    {
+      "file": "v10-390-follow-up-artifact.png",
+      "width": 390,
+      "state": "follow-up (artifact; old collapsed circle opened for this crop only)",
+      "sha256": "16852ec33c3507d3fe2157115574d17b70106a10e50e68e57c9d52af55eb5809"
+    }
+  ],
+  "buildSha256": {
+    "CircleApp-CzZFfqrJ.js": "4f0a428a60dca7edc17f7040bf362990d45527f56f528e199e5a6a93b6589a37",
+    "CircleApp-Bvn1aQdt.css": "b47fa7ede2a3072bc8e1fc14a5a5e32c74c305de6455288f0e2ed9eb59b0c1c5"
+  },
+  "recordedAt": "2026-12-16T13:25:32.808155+00:00",
+  "timezone": "Asia/Tokyo",
+  "browser": "Google Chrome 159.0.8154.60",
+  "additionalImages": [
+    {
+      "file": "autodemo-en-diagram.png",
+      "width": 390,
+      "height": 3481,
+      "sha256": "68a45ee3a6ba0e2f6043fa1d21c7d3e05b5ef4f7840ab2dc422c6fc66f59dc54"
+    },
+    {
+      "file": "autodemo-en-follow-up.png",
+      "width": 390,
+      "height": 5468,
+      "sha256": "05b3d72f50bad370adba7765ddadf91a86da3314a945cfaa2e39d5cdb312497b"
+    },
+    {
+      "file": "autodemo-ja-diagram.png",
+      "width": 1280,
+      "height": 2178,
+      "sha256": "027b73e20da223576cfbdb6f30f4427b84da32b927ac25ca9f1e88b082f56476"
+    },
+    {
+      "file": "autodemo-ja-follow-up.png",
+      "width": 1280,
+      "height": 3423,
+      "sha256": "6fd71f8268252dc9a967579d266dd9e8b6ade6a9a0a47c2944fa5b77ee03e9fe"
+    },
+    {
+      "file": "product-en-1280-zoom200.png",
+      "width": 1280,
+      "height": 8588,
+      "sha256": "a6c98587e2055a6f6434c5fae7d5e4dd5c0c952539b84d8e273e97a0f2379576"
+    },
+    {
+      "file": "product-en-390-zoom200.png",
+      "width": 390,
+      "height": 22615,
+      "sha256": "1b8dfe02207be1ee224460deef6bccbcbce7fdbed1c6996fd2980151cb2d2eb3"
+    },
+    {
+      "file": "product-ja-1280-zoom200.png",
+      "width": 1280,
+      "height": 7891,
+      "sha256": "3ac1205c9b656887790c2dfffc295eca44212228abe7227983862d5736ea5b13"
+    },
+    {
+      "file": "product-ja-390-zoom200.png",
+      "width": 390,
+      "height": 17670,
+      "sha256": "e3e1a238a3cc416bcfc2b249022a1bb8cf96bdf18331a9edd062e82d5dccadb5"
+    },
+    {
+      "file": "uc008-conditions-specified.png",
+      "width": 1280,
+      "height": 2333,
+      "sha256": "0a474ab9bd7be02ac0c4553fdd9d0770872f449ab72d20cf35c9e71ec3b0ed2e"
+    },
+    {
+      "file": "uc008-conditions-unconfirmed.png",
+      "width": 1280,
+      "height": 2009,
+      "sha256": "a13e049133283e3d482d9a81ab2035ed1dd74364262a6bbd40bd934bfee04942"
+    },
+    {
+      "file": "uc034-follow-up-reports.png",
+      "width": 1280,
+      "height": 5225,
+      "sha256": "852d567f4e1b3b1da7f85d3ec92492bf676a284c57b13b59b6fa4160cf20ccf9"
+    }
+  ]
+}

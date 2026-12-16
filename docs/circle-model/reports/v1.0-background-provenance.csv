@@ -1,0 +1,8 @@
+source,source_path,disposition,connection,reason,evidence
+main-v05;circle-v09,src/domain/access.ts,unchanged,src/circle/model.ts#projectCircle;Sharing.tsx,相手・目的・版・項目ごとの投影と撤回を維持,tests/domain/access.test.ts;tests/e2e/circle-followup-history.spec.ts
+main-v05;circle-v09,src/domain/foothold.ts;src/domain/revisionEvents.ts,unchanged,src/circle/model.ts#evaluatePlan;decidePlan,同じ目的文と計画版の独立した双方承認を維持,tests/domain/foothold.test.ts;tests/e2e/circle-product.spec.ts
+circle-v09,src/circle/model.ts,adapted,FollowUp.tsx;ProductReview.tsx,比較条件に計画版・組織状況版・観察順序・共有範囲を追加し不適切な差分を防止,tests/domain/circle-model.test.ts PX-10
+circle-v09;prototype-v07,src/circle/catalog.ts;src/demo/gallery.ts,unchanged,CircleApp.tsx,36IDと原典・研究上の不足を保持し既存UC-013を使用,tests/domain/circle-catalog.test.ts
+main-v05,src/demo/playback.ts,unchanged,CircleGuide.tsx,停止・再開・前へ・破棄は既存再生エンジンを再利用,tests/domain/playback.test.ts;tests/e2e/circle-autoplay.spec.ts
+circle-v09;prototype-v07,src/circle/CircleApp.tsx;CircleDiagram.tsx;CircleGuide.tsx;FollowUp.tsx;ProductReview.tsx;CSS,ui_excluded,React screens,新しい背景機能は追加せず既存状態の見せ方と架空台本を編集,tests/e2e/circle-product.spec.ts;reports/v10-evidence
+prototype-v07,docs/circle-model/reference/prototype-v07/dist/engine.js,unused,none,既知の入力有無判定を再導入しない,tests/e2e/circle-model.spec.ts UC-008

@@ -1,0 +1,26 @@
+
+> haci-choice-point-navigator@0.5.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 78 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.44 kB │ gzip:   0.30 kB
+dist/assets/TrajectoryCanvas-BwNI4uLM.css    4.02 kB │ gzip:   1.19 kB
+dist/assets/CandidateGallery-BrdQ4b_C.css    4.12 kB │ gzip:   1.23 kB
+dist/assets/index-B6tOMOUQ.css              21.48 kB │ gzip:   5.91 kB
+dist/assets/CircleApp-Bvn1aQdt.css          21.78 kB │ gzip:   5.13 kB
+dist/assets/CandidateGallery-DrPuaoOJ.js     9.10 kB │ gzip:   3.45 kB
+dist/assets/gallery-BQVUO-qr.js            185.76 kB │ gzip:  61.12 kB
+dist/assets/CircleApp-CzZFfqrJ.js          239.22 kB │ gzip:  56.64 kB
+dist/assets/index-B3LtzQC0.js              420.94 kB │ gzip: 135.13 kB
+dist/assets/TrajectoryCanvas-B7EMcxcQ.js   566.26 kB │ gzip: 141.26 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 183ms
