@@ -1,0 +1,14 @@
+source,source_path,disposition,connection,reason,evidence
+37787e9,src/domain/foothold.ts#approveVersion,unchanged,src/enterprise/case.ts#approval,ケースと版を固定し両者の有効な署名と必要資源を照合する。目的確認と共有は独立,tests/domain/enterprise-case.test.ts
+37787e9,src/domain/foothold.ts#validDate,unchanged,src/enterprise/case.ts#grant|access|meeting|approval and src/enterprise/cycles.ts,暦日を確認し共有期間外の参照と無効な予定を防ぐ,tests/domain/enterprise-case.test.ts|tests/domain/enterprise-cycles.test.ts
+37787e9,src/services/evidence.ts#hashText,unchanged,src/enterprise/case.ts#freeze and src/enterprise/assets.ts,固定版と持出プレビューの内容の一致を識別。電子署名とは区別する,tests/domain/enterprise-assets.test.ts|tests/domain/enterprise-case.test.ts
+37787e9,src/circle/catalog.ts,unchanged,src/enterprise/scenarios.ts#scenario,36件からIDで参照。データ本体は計測外,tests/domain/enterprise-fixtures.test.ts
+37787e9,src/circle/model.ts and src/domain/access.ts,unused_in_B,src/enterprise/case.ts#grant|access|projection|current and src/enterprise/report.ts,既存のAは維持。役割別担当・目的・時点・選択の版・外部決裁の項目を分けるBの契約に合わせ許可された型から構築,tests/domain/enterprise-case.test.ts|tests/e2e/enterprise-flow.spec.ts
+37787e9,src/demo/playback.ts,unused_in_B,src/enterprise/Enterprise.tsx#Session and src/enterprise/guide.ts,過去の入力へ差分適用せず各場面を再現して戻す。スクロールとフォーカスはUIのため計測外,tests/e2e/enterprise-flow.spec.ts
+Phase B,src/enterprise/case.ts|report.ts,new,src/enterprise/Negotiation.tsx|Meeting.tsx|Enterprise.tsx,別々の入力から選んだ定型文と職場提案で議題を作り人の判断で新版を固定。保留と非開催を区別,tests/domain/enterprise-case.test.ts|tests/e2e/enterprise-flow.spec.ts
+Phase B,src/enterprise/cycles.ts,new,src/enterprise/CycleViews.tsx,4目標ごとの独立観測と条件提供とD30確認を分ける。Aの観測UIと別に期間変更・再承認を管理,tests/domain/enterprise-cycles.test.ts|tests/e2e/enterprise-cycle.spec.ts
+Phase B,src/enterprise/assets.ts,new,src/enterprise/AssetViews.tsx,目的別の学びと再利用証拠・独立した集計・最小限の個別持出しに対応,tests/domain/enterprise-assets.test.ts|tests/e2e/enterprise-assets.spec.ts
+37787e9,src/circle/CircleDiagram.tsx,adapted_ui_excluded,src/enterprise/Meeting.tsx#CircleView and src/circle/CircleDiagram.tsx,投影済みの対応表を受け取るNumberedCircleを分離。番号と中央WHYと半円操作を共用,tests/e2e/circle-enterprise.spec.ts|tests/e2e/enterprise-flow.spec.ts
+37787e9,src/circle/Appearance.tsx|keywords.ts|text.ts|circle.css,unchanged_ui_excluded,src/enterprise/Enterprise.tsx|Meeting.tsx and other views,配色・日英表記・固定例の短い見出しのみ共用。自由入力の内容を推測しない,tests/e2e/enterprise-flow.spec.ts
+37787e9,docs/circle-model/enterprise-v2/fixtures,unchanged_static_excluded,src/enterprise/scenarios.ts|cycles.ts|report.ts,架空データと合成会話を研究原本から分離。可搬データの旧例は試験のみ,tests/domain/enterprise-fixtures.test.ts
+Phase B,docs/circle-model/enterprise-v2/development/scenarios.json,new_static_excluded,src/enterprise/scenarios.ts,6組の調整前後の短い対比例。R1・R2の会話の再現を避けた,tests/domain/enterprise-case.test.ts

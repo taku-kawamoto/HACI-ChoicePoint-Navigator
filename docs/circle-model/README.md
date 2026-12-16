@@ -1,3 +1,13 @@
+# HACI Enterprise v2.0　Phase Bの架空デモ
+
+2026-12-17 JST · `alter/circle-model` で `npm ci` → `npm run dev`。表示URLの末尾に `?model=enterprise` を付けると、架空の調整依頼から12週の経過、組織の支援手順までを日英で確認できます。従来の36ケースは `?model=circle` にあります。
+
+[手順・結果・制約](reports/phase-b-r2.md) · [統合契約と未取得項目](enterprise-v2/PHASE_B_R2_INTEGRATION.md) · [研究監査](enterprise-v2/research/r2-audit/README.md) · [画面と操作の証跡](reports/pb-evidence/comparison-manifest.json)
+
+R2研究データの原本照合は保留。既存の検証可能な架空例と、別管理した開発例を使っています。人による理解確認と効果の検証は未実施です。実データや本番利用を扱うPhase Cには進んでいません。
+
+以下は提出時点ごとの履歴です。
+
 ## Phase B 調査再現プロトコル（2026-12-17 JST）
 [再調査プロンプト](enterprise-v2/research/reproduction-v1/RESEARCH_PROMPT.md) · [回収報告本文](enterprise-v2/research/reproduction-v1/RECOVERED_REPORT.md) · [起点文献の再確認](enterprise-v2/research/reproduction-v1/SEED_VERIFICATION.md) · [manifest](enterprise-v2/research/reproduction-v1/manifest.json)。前回報告の6ペアを固定。Excel原本未回収。再調査結果の保存・読戻しと要件差分監査まで実施する。以下のPhase B仕様は暫定扱い、アプリは不変。
 

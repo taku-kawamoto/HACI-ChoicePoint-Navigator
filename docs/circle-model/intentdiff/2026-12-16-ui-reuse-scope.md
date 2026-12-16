@@ -103,3 +103,7 @@
 [実装 15d8ce9](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/15d8ce9137d2e095ed6c36f5506733a31dfeb724) では、v1.0の背景処理を維持し、企業向けの番号・キーワード・半円の読順に合わせて画面とガイドを改修した。双方の目的確認、同一版の承認、共有同意、実施報告、本人の次の選択を別々に扱う。比較対象は同じUC-013を操作したv1.0。初見者による理解確認とPhase Bは未実施。[実測・比較画像・受入結果](../reports/phase-a-v1.1.md) と [採否・根拠](../reports/v1.1-background-provenance.csv) を参照。
 
 [00a22bf](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/00a22bf390893371891b965f0d31807d2e3d62bf) でCI上の英語PC版の折返しを是正。文字の下限・高さの上限と背景処理を維持し、同一条件の比較画像を更新した。
+
+## 2026-12-17　Phase Bの接続確認
+
+[実装 2e8d961](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/2e8d9616f8ef80130d2b009bc0c97e7c64f1c5a7)でAの番号付きサークルの表示を分離し、Bでも同じ操作を利用する。承認と日付検証は既存の関数を接続した。共有できる項目と役割はB固有の契約に合わせた。UIと背景処理の扱いは[由来記録](../reports/phase-b-background-provenance.csv)、比較結果と未確認事項は[検証報告](../reports/phase-b-r2.md)を参照。

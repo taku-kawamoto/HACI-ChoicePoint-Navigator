@@ -1,0 +1,3775 @@
+{
+  "capturedAt": "2026-12-16T19:53:40.888Z",
+  "node": "v24.22.2",
+  "platform": "darwin",
+  "browser": "159.0.8154.60",
+  "scriptSha256": "8cd2f27186ca2da156b947e067d6610605de1aab3361a66bdb4fcc671251287a",
+  "builds": {
+    "before": {
+      "commit": "37787e98db191d2f94606d16388853b1ffbf45e7",
+      "lock": "e5fd4e111c76e84ae4b48af3e93a9b1583dff291ab977438e3dcc6e62754b3e6",
+      "bundles": {
+        "CandidateGallery-Bjmr-_EY.js": "190405904797fa52c90d946f006c540c839de5b2afd498bffa625df2d7632e25",
+        "CandidateGallery-BrdQ4b_C.css": "ec45a5065c5ad09c01c703cf8817e89e3c6a84a3e12c1c2df835c9808c4e6460",
+        "CircleApp-CauQx8gw.css": "569c8c8177bfa735ff94915f3dabc6e492a5c8024a2e5a6928b31ecee1c132fc",
+        "CircleApp-D39DgxQN.js": "985c1299393636d405f10ecd8e4afc35176d91e06fc18b09dde90d2d320cbf00",
+        "TrajectoryCanvas-BZMBTM7r.js": "fe6ca6dda8bc3a04fe8024ee55fcc675859c00d0dd8813864e4d606be7f7e2d9",
+        "TrajectoryCanvas-BwNI4uLM.css": "7c897922cf43e0bec9c79dfdded06a9c88a3eda8af74448760a4399811f526e4",
+        "gallery-BQVUO-qr.js": "0c974afaa65040762647764aa5e85f5385259fa4461d809670104396bc823a92",
+        "index-B6tOMOUQ.css": "3464c750c4c1d3737d2faf8e8f999aed942cd3c2af170fc93fda8bdbe4ddaad8",
+        "index-DcvnFUbO.js": "938ab22e3ca1be40308990591cae6a0528699511bd28e3615abd41acbcb10c25"
+      }
+    },
+    "after": {
+      "commit": "2e8d9616f8ef80130d2b009bc0c97e7c64f1c5a7",
+      "lock": "e5fd4e111c76e84ae4b48af3e93a9b1583dff291ab977438e3dcc6e62754b3e6",
+      "bundles": {
+        "CandidateGallery-Bm4Nr2FS.js": "be16c2bcc82c530c79243abbe112f87d3af73f1b96029be121cdec27629b8b27",
+        "CandidateGallery-BrdQ4b_C.css": "ec45a5065c5ad09c01c703cf8817e89e3c6a84a3e12c1c2df835c9808c4e6460",
+        "CircleApp-3bDTFlrl.js": "6c12fac803ddc9695dd7c44c6b7f1987ed3e74e3b5007b3d9ce7dae69eb2ccec",
+        "CircleApp-pOKye215.css": "a620ffc3821d37856aa5c5d007b11bb769cf7eec87f5fdd00bad9d32e0b7d74b",
+        "Enterprise-3x9k_-gq.js": "49019f38200a566aa3af5d97c658fe3eef9eb0a37f09093920667f71f7830d7e",
+        "Enterprise-Cft65Mzy.css": "c6d179cd63f975bd85f3e969402a0aada74373659718b1e8c127b16d33a5c2e3",
+        "TrajectoryCanvas-BDqjj51f.js": "dd27c4cc79925191a5ff28e09ee105daec8381210a20b09ae9c40efebb752577",
+        "TrajectoryCanvas-BwNI4uLM.css": "7c897922cf43e0bec9c79dfdded06a9c88a3eda8af74448760a4399811f526e4",
+        "circle-Dl32SWea.css": "6e56e264b672ef989af5151828b3e4731b00d0884d5260f93a02fa5bf10d46ff",
+        "circle-Dvjm0w7E.js": "0d33cce54ccb7a3909bf03a8a16554830fdd0992d9f19f0081d8020141e7c657",
+        "gallery-BQVUO-qr.js": "0c974afaa65040762647764aa5e85f5385259fa4461d809670104396bc823a92",
+        "index-B6_-jGXV.js": "9df6873cc5204655adfaebab320002ddb05f1d7cf75c6f6a6760ffe590e16514",
+        "index-B6tOMOUQ.css": "3464c750c4c1d3737d2faf8e8f999aed942cd3c2af170fc93fda8bdbe4ddaad8"
+      }
+    }
+  },
+  "design": "Full pages at DPR 1, default theme, reduced motion, localized browser contexts. Each journey starts in a fresh session.",
+  "comparison": [
+    "Matched Phase A regression: before and after use /?model=circle, hands-on UC-013, why-01, W1, R1 and R2, proposal consent only.",
+    "Workload and staffing unknown, current response 1. Both example replies accepted. G1, both purpose confirmations and plan approvals. No plan sharing.",
+    "Phase B is a separate UC-013 guided simulation, not a paired outcome. HR uses an independent synthetic cohort. No export or dispatch.",
+    "B trace shows paused, user-stepped stages. The six cycle labels refer to the guide sequence. Timed autoplay and human usability are separate checks.",
+    "At 320 CSS px the A journey captures circles and the B journey captures the pre-meeting circle and first review. Larger profiles capture all stages."
+  ],
+  "measurements": "Cumulative successful clicks, checks, selects and fills per journey. Navigation, scrolling, screenshots and assertions are excluded. Heights are CSS pixels.",
+  "images": [
+    {
+      "file": "before-ja-1280-entry.png",
+      "sha256": "6c21b942d76f3692ebb43e4e6bdb4aa85d9685966c71b2f1ab77d536383b8073",
+      "bytes": 90023,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        969
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "documentHeight": 969,
+      "headings": [
+        "希望と約束を、ひとつの円に。"
+      ]
+    },
+    {
+      "file": "before-ja-1280-circle.png",
+      "sha256": "21dc6474c7e29f219822cad55054dc0da91ae7c284c15276b24a69d282cfe38d",
+      "bytes": 287431,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        2029
+      ],
+      "actions": 54,
+      "scrollWidth": 1280,
+      "documentHeight": 2029,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "before-ja-390-entry.png",
+      "sha256": "2903e6b676e20effef7ce5256091fd90ef6d128d5233a9c614827a5a05e0b404",
+      "bytes": 55472,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        853
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "documentHeight": 853,
+      "headings": [
+        "希望と約束を、ひとつの円に。"
+      ]
+    },
+    {
+      "file": "before-ja-390-circle.png",
+      "sha256": "a1205235e6760a3abd2df93a1a3f5175a9a259a83d5f273a3ada13cb270144b8",
+      "bytes": 236472,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2311
+      ],
+      "actions": 54,
+      "scrollWidth": 390,
+      "documentHeight": 2311,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "before-ja-390-organization.png",
+      "sha256": "f25a52e7c2521657f15c1fb0c3bba39e26a53a3151e8774318c625c8a434b4bd",
+      "bytes": 236357,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2334
+      ],
+      "actions": 55,
+      "scrollWidth": 390,
+      "documentHeight": 2334,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "before-ja-320-circle.png",
+      "sha256": "7c05963c375716518c1130ed74b1e3ff8126353d04a795984ae5e2464dc11c58",
+      "bytes": 234037,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2487
+      ],
+      "actions": 54,
+      "scrollWidth": 320,
+      "documentHeight": 2487,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "before-ja-320-organization.png",
+      "sha256": "df25d6c7a5142c1fbf49013f9cf5faee830df4107f269c4ac1eb2de7ca548958",
+      "bytes": 233680,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2510
+      ],
+      "actions": 55,
+      "scrollWidth": 320,
+      "documentHeight": 2510,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "before-en-1280-entry.png",
+      "sha256": "a62837b4147cbfc52c6883b6b81390b7198b4941f3f42b53cabb383d2c1d9edc",
+      "bytes": 86584,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        969
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "documentHeight": 969,
+      "headings": [
+        "Bring wishes and commitments into one circle."
+      ]
+    },
+    {
+      "file": "before-en-1280-circle.png",
+      "sha256": "eb2dd89ab73f6cc0acade81f5f864b02cf4e6848b5d950a45270a1c90888108c",
+      "bytes": 240182,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        2029
+      ],
+      "actions": 54,
+      "scrollWidth": 1280,
+      "documentHeight": 2029,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "before-en-390-entry.png",
+      "sha256": "4ab5054ba5501d741a01ef291b3bd065464f471e3f7ca277f1138d680e8192e4",
+      "bytes": 51130,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        853
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "documentHeight": 853,
+      "headings": [
+        "Bring wishes and commitments into one circle."
+      ]
+    },
+    {
+      "file": "before-en-390-circle.png",
+      "sha256": "b51efb4cc834026cc409ab306f7163cdaea680c294949ed911444c29c3e856a8",
+      "bytes": 202611,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2414
+      ],
+      "actions": 54,
+      "scrollWidth": 390,
+      "documentHeight": 2414,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "before-en-390-organization.png",
+      "sha256": "a8a21a03e71ba43cbb74243747d3c959ed0a83731f6cc6b4e325904af45f3bd5",
+      "bytes": 209105,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2436
+      ],
+      "actions": 55,
+      "scrollWidth": 390,
+      "documentHeight": 2436,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "before-en-320-circle.png",
+      "sha256": "ce338be2eaf3a56f70ec5e88cb095ae162143c3e5e594e2d27c02a796c8b824b",
+      "bytes": 200233,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2739
+      ],
+      "actions": 54,
+      "scrollWidth": 320,
+      "documentHeight": 2739,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "before-en-320-organization.png",
+      "sha256": "6d78addcf49b28af6e1311efafd68519a1289b24af1ffb1569fb31e4489f916e",
+      "bytes": 213501,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2832
+      ],
+      "actions": 55,
+      "scrollWidth": 320,
+      "documentHeight": 2832,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "after-ja-1280-entry.png",
+      "sha256": "6c21b942d76f3692ebb43e4e6bdb4aa85d9685966c71b2f1ab77d536383b8073",
+      "bytes": 90023,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        969
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "documentHeight": 969,
+      "headings": [
+        "希望と約束を、ひとつの円に。"
+      ]
+    },
+    {
+      "file": "after-ja-1280-circle.png",
+      "sha256": "21dc6474c7e29f219822cad55054dc0da91ae7c284c15276b24a69d282cfe38d",
+      "bytes": 287431,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        2029
+      ],
+      "actions": 54,
+      "scrollWidth": 1280,
+      "documentHeight": 2029,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "after-ja-390-entry.png",
+      "sha256": "2903e6b676e20effef7ce5256091fd90ef6d128d5233a9c614827a5a05e0b404",
+      "bytes": 55472,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        853
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "documentHeight": 853,
+      "headings": [
+        "希望と約束を、ひとつの円に。"
+      ]
+    },
+    {
+      "file": "after-ja-390-circle.png",
+      "sha256": "a1205235e6760a3abd2df93a1a3f5175a9a259a83d5f273a3ada13cb270144b8",
+      "bytes": 236472,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2311
+      ],
+      "actions": 54,
+      "scrollWidth": 390,
+      "documentHeight": 2311,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "after-ja-390-organization.png",
+      "sha256": "f25a52e7c2521657f15c1fb0c3bba39e26a53a3151e8774318c625c8a434b4bd",
+      "bytes": 236357,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2334
+      ],
+      "actions": 55,
+      "scrollWidth": 390,
+      "documentHeight": 2334,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "after-ja-320-circle.png",
+      "sha256": "7c05963c375716518c1130ed74b1e3ff8126353d04a795984ae5e2464dc11c58",
+      "bytes": 234037,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2487
+      ],
+      "actions": 54,
+      "scrollWidth": 320,
+      "documentHeight": 2487,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "after-ja-320-organization.png",
+      "sha256": "df25d6c7a5142c1fbf49013f9cf5faee830df4107f269c4ac1eb2de7ca548958",
+      "bytes": 233680,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2510
+      ],
+      "actions": 55,
+      "scrollWidth": 320,
+      "documentHeight": 2510,
+      "headings": [
+        "本人と組織のサークル",
+        "次の一手 · 担当者が条件を整える",
+        "計画の共有同意",
+        "このあと、実行と振り返りを記録しますか？"
+      ]
+    },
+    {
+      "file": "after-en-1280-entry.png",
+      "sha256": "a62837b4147cbfc52c6883b6b81390b7198b4941f3f42b53cabb383d2c1d9edc",
+      "bytes": 86584,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        969
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "documentHeight": 969,
+      "headings": [
+        "Bring wishes and commitments into one circle."
+      ]
+    },
+    {
+      "file": "after-en-1280-circle.png",
+      "sha256": "082972e561dd645b8ec2c0338db6112cfa66058c6f414dd8c06440e62227b63e",
+      "bytes": 240296,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        2029
+      ],
+      "actions": 54,
+      "scrollWidth": 1280,
+      "documentHeight": 2029,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "after-en-390-entry.png",
+      "sha256": "4ab5054ba5501d741a01ef291b3bd065464f471e3f7ca277f1138d680e8192e4",
+      "bytes": 51130,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        853
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "documentHeight": 853,
+      "headings": [
+        "Bring wishes and commitments into one circle."
+      ]
+    },
+    {
+      "file": "after-en-390-circle.png",
+      "sha256": "b51efb4cc834026cc409ab306f7163cdaea680c294949ed911444c29c3e856a8",
+      "bytes": 202611,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2414
+      ],
+      "actions": 54,
+      "scrollWidth": 390,
+      "documentHeight": 2414,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "after-en-390-organization.png",
+      "sha256": "a8a21a03e71ba43cbb74243747d3c959ed0a83731f6cc6b4e325904af45f3bd5",
+      "bytes": 209105,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2436
+      ],
+      "actions": 55,
+      "scrollWidth": 390,
+      "documentHeight": 2436,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "after-en-320-circle.png",
+      "sha256": "ce338be2eaf3a56f70ec5e88cb095ae162143c3e5e594e2d27c02a796c8b824b",
+      "bytes": 200233,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2739
+      ],
+      "actions": 54,
+      "scrollWidth": 320,
+      "documentHeight": 2739,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "after-en-320-organization.png",
+      "sha256": "6d78addcf49b28af6e1311efafd68519a1289b24af1ffb1569fb31e4489f916e",
+      "bytes": 213501,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2832
+      ],
+      "actions": 55,
+      "scrollWidth": 320,
+      "documentHeight": 2832,
+      "headings": [
+        "Worker and department circle",
+        "Next action · Owners arrange the conditions",
+        "Consent to share the plan",
+        "Would you like to follow up on this plan?"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-entry.png",
+      "sha256": "925402f7b168195bb00d8f8f93d9029e92cfb4a87e13fc41e043854268804f83",
+      "bytes": 114603,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        960
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "documentHeight": 960,
+      "headings": [
+        "約束した条件は、\n現場に届いたか。"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-board.png",
+      "sha256": "9ec5288bbf0739d13538ce3a87bfa98a34ba35208927fcddb46234aa4119af16",
+      "bytes": 85090,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        960
+      ],
+      "actions": 3,
+      "scrollWidth": 1280,
+      "documentHeight": 960,
+      "headings": [
+        "調整するケースを選ぶ"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-worker.png",
+      "sha256": "aa328d03c64b24a9832357fc5678ddf25833f0f5f12aaa1e97532423d70f136d",
+      "bytes": 218317,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1520
+      ],
+      "actions": 4,
+      "scrollWidth": 1280,
+      "documentHeight": 1520,
+      "headings": [
+        "現状と課題を話す",
+        "何が起きていて、どうしたいですか？",
+        "模擬AIの整理案を確かめる"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-org.png",
+      "sha256": "1b673286c74890f8814a0eeca7b3cdb7e70b4acc6dee71fab80cc72ce9de324e",
+      "bytes": 181500,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1328
+      ],
+      "actions": 5,
+      "scrollWidth": 1280,
+      "documentHeight": 1328,
+      "headings": [
+        "現状と課題を話す",
+        "何が起きていて、どうしたいですか？",
+        "模擬AIの整理案を確かめる"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-circle.png",
+      "sha256": "45afb33e67185e10a652d033b889be722a1b9084eeaa95410eba499d647314a2",
+      "bytes": 214687,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1269
+      ],
+      "actions": 6,
+      "scrollWidth": 1280,
+      "documentHeight": 1269,
+      "headings": [
+        "調整サークル",
+        "次の一手 · 本人が面談の希望を選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-agenda.png",
+      "sha256": "ec6e06753245cc904f6b273b7de9fbc69099de33a3cfcf471070ff5d1d08424b",
+      "bytes": 146159,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1274
+      ],
+      "actions": 7,
+      "scrollWidth": 1280,
+      "documentHeight": 1274,
+      "headings": [
+        "面談で確かめること"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-diff.png",
+      "sha256": "e7eed06cd8bb4411430a21307e3125a58a1a6f1f389deb28c3dda7dc59ce8e5a",
+      "bytes": 226986,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1406
+      ],
+      "actions": 8,
+      "scrollWidth": 1280,
+      "documentHeight": 1406,
+      "headings": [
+        "変更点と再承認",
+        "模擬面談を記録 · 2027-01-04 10:00",
+        "通常業務を無理に圧縮せず勤務内の学習機会を成立させる",
+        "通常業務を無理に圧縮せず勤務内の学習機会を成立させる",
+        "新しい版を人が確認 · v2"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-agreement.png",
+      "sha256": "7199e706bc605f609821d48800dfc008dd283ad8f3145ba31cb2f07455b85afc",
+      "bytes": 217547,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1340
+      ],
+      "actions": 9,
+      "scrollWidth": 1280,
+      "documentHeight": 1340,
+      "headings": [
+        "調整サークル",
+        "次の一手 · 本人が参加を選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-plan.png",
+      "sha256": "2ad60aacca31d890daabbf6ce4e5a4a70cf98d185a360e21360abf76202c335b",
+      "bytes": 265514,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1741
+      ],
+      "actions": 10,
+      "scrollWidth": 1280,
+      "documentHeight": 1741,
+      "headings": [
+        "実行と振り返りを設定",
+        "フォローへの参加は本人が決めます",
+        "勤務内に教材を試す",
+        "中断のない30分の学習枠",
+        "問い合わせ代替担当を確保",
+        "通常業務を延期・再配分",
+        "この周期の計画を確認 · v2",
+        "本人の実感（任意・非共有）"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-rate.png",
+      "sha256": "583312b438874411ef86f641b59beac06722b7839224659a4fb26c04b325493b",
+      "bytes": 178674,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1333
+      ],
+      "actions": 11,
+      "scrollWidth": 1280,
+      "documentHeight": 1333,
+      "headings": [
+        "実際にできたこと",
+        "勤務内に教材を試す",
+        "本人 · 自分の実施"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-reframe.png",
+      "sha256": "ac12fe7d4f36376a8fc3a3760b258178333522882e7982d49c67292044c286d2",
+      "bytes": 198581,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1319
+      ],
+      "actions": 12,
+      "scrollWidth": 1280,
+      "documentHeight": 1319,
+      "headings": [
+        "次の条件を見直す",
+        "今回の結果と次の選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-cycle2.png",
+      "sha256": "2290abc3bbd3a56bab3c753239663fe92161eb2f140fcd333a9da95542a6538d",
+      "bytes": 205856,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1527
+      ],
+      "actions": 13,
+      "scrollWidth": 1280,
+      "documentHeight": 1527,
+      "headings": [
+        "実際にできたこと",
+        "中断のない30分の学習枠",
+        "職場 · 自分の実施"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-cycle3.png",
+      "sha256": "43d2aa3d101049388fda245edd1bfd5b9650c0cfffce59ea9c6ff8cf63be29f9",
+      "bytes": 219963,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1381
+      ],
+      "actions": 14,
+      "scrollWidth": 1280,
+      "documentHeight": 1381,
+      "headings": [
+        "次の条件を見直す",
+        "今回の結果と次の選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-cycle4.png",
+      "sha256": "ffe98b87b361376db9d5aeb185f7008c579683f6950f041b3cb530d26f6932b3",
+      "bytes": 216580,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1567
+      ],
+      "actions": 15,
+      "scrollWidth": 1280,
+      "documentHeight": 1567,
+      "headings": [
+        "実際にできたこと",
+        "中断のない30分の学習枠",
+        "職場 · 自分の実施"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-cycle5.png",
+      "sha256": "dee7bc64ac1e95f4d2253205e27d0c8267a622a7aa5aa7ba2e562889d0786f66",
+      "bytes": 218412,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1381
+      ],
+      "actions": 16,
+      "scrollWidth": 1280,
+      "documentHeight": 1381,
+      "headings": [
+        "次の条件を見直す",
+        "今回の結果と次の選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-cycle6.png",
+      "sha256": "09cf8023065eb3415e9860c48425d5e1b20a091bdd8d160f883c8f6f96bf64d4",
+      "bytes": 180144,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1208
+      ],
+      "actions": 17,
+      "scrollWidth": 1280,
+      "documentHeight": 1208,
+      "headings": [
+        "実際にできたこと",
+        "勤務内に教材を試す",
+        "職場 · 相手の実施について観測できた範囲"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-timeline.png",
+      "sha256": "5d9c3f72a6f5f3ce9d96e6ec2236a05280638a13122d9b1406b1c6126940fb2c",
+      "bytes": 226856,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1594
+      ],
+      "actions": 18,
+      "scrollWidth": 1280,
+      "documentHeight": 1594,
+      "headings": [
+        "12週間の経過",
+        "6周期の記録",
+        "D30 · 独立した履行確認",
+        "本人の実感（任意・非共有）"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-assets.png",
+      "sha256": "5b92d5d1b24b28d0e8da9732eec92e93b96b2eab2cf2a12a264819b0688312c5",
+      "bytes": 179906,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1675
+      ],
+      "actions": 19,
+      "scrollWidth": 1280,
+      "documentHeight": 1675,
+      "headings": [
+        "学びと支援手順",
+        "次の調整に何を生かせそうですか？",
+        "何が調整の妨げになったか",
+        "時間枠・中断・代替担当を確認する手順"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-hr.png",
+      "sha256": "138dc1d60db574c2a9d0636d661850e238db6e3291df52a6fe6035e70a4b2205",
+      "bytes": 272417,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1533
+      ],
+      "actions": 20,
+      "scrollWidth": 1280,
+      "documentHeight": 1533,
+      "headings": [
+        "組織の運用を見直す",
+        "調整が届いたかを確かめる",
+        "30日以内の履行確認",
+        "初回回答時間の中央値",
+        "利用できた時間枠",
+        "再調整の成立",
+        "別ケースへの手順移転",
+        "調整工数の中央値"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-report.png",
+      "sha256": "cb97917a12e1a0c104130706066e0247f095d357f6936c361b7da74d8b812fb0",
+      "bytes": 481639,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        2540
+      ],
+      "actions": 21,
+      "scrollWidth": 1280,
+      "documentHeight": 2540,
+      "headings": [
+        "調整の記録",
+        "01　現状",
+        "02　折衝と共有",
+        "03　面談と変更",
+        "04　目標と引受",
+        "05　経過",
+        "06　学びと次の行動"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-export.png",
+      "sha256": "27fc317dcd74b3ad2b191c26e63b192286c4f2df07708d1be9da6543009bf38b",
+      "bytes": 212619,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1541
+      ],
+      "actions": 22,
+      "scrollWidth": 1280,
+      "documentHeight": 1541,
+      "headings": [
+        "自分の記録を持ち出す",
+        "自分の学びを手元に残す",
+        "個人AIへの任意引継ぎ"
+      ]
+    },
+    {
+      "file": "enterprise-ja-1280-future.png",
+      "sha256": "46143a501b4ce92577c34a6861e78713fdae05afb0b7fabfa945d1870b92ad5d",
+      "bytes": 154666,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        967
+      ],
+      "actions": 23,
+      "scrollWidth": 1280,
+      "documentHeight": 967,
+      "headings": [
+        "将来のAIアシスト",
+        "似た状況で、どんな条件が整ったか"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-entry.png",
+      "sha256": "c469440436c541292073a8ec3438f6fe7dfbee2f1741013e15d363b7e1078411",
+      "bytes": 86475,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1077
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "documentHeight": 1077,
+      "headings": [
+        "約束した条件は、\n現場に届いたか。"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-board.png",
+      "sha256": "341a54ba1449da30c6224219d7fc45cf30dc605d38dacf257699c750e9a1e442",
+      "bytes": 69515,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        900
+      ],
+      "actions": 3,
+      "scrollWidth": 390,
+      "documentHeight": 900,
+      "headings": [
+        "調整するケースを選ぶ"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-worker.png",
+      "sha256": "9802574da5753f1c5a8f869ed0ac781b2abf0e28c143e79f2d5d3f648afc20b8",
+      "bytes": 198940,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2096
+      ],
+      "actions": 4,
+      "scrollWidth": 390,
+      "documentHeight": 2096,
+      "headings": [
+        "現状と課題を話す",
+        "何が起きていて、どうしたいですか？",
+        "模擬AIの整理案を確かめる"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-org.png",
+      "sha256": "a33291611fd28c521a62da96692af8e8d84f25bec108f221aa1d8fbab17fa263",
+      "bytes": 166368,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1892
+      ],
+      "actions": 5,
+      "scrollWidth": 390,
+      "documentHeight": 1892,
+      "headings": [
+        "現状と課題を話す",
+        "何が起きていて、どうしたいですか？",
+        "模擬AIの整理案を確かめる"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-circle.png",
+      "sha256": "eb9f1b6a0ac8a2ad9609c4fc91159c790016d8857aef754337067d84651da031",
+      "bytes": 165260,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1480
+      ],
+      "actions": 6,
+      "scrollWidth": 390,
+      "documentHeight": 1480,
+      "headings": [
+        "調整サークル",
+        "次の一手 · 本人が面談の希望を選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-agenda.png",
+      "sha256": "7ac47580b5d2b905981038320715f00a950a9bb81ba47c46df1b6e2570c8ef3e",
+      "bytes": 128647,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1515
+      ],
+      "actions": 7,
+      "scrollWidth": 390,
+      "documentHeight": 1515,
+      "headings": [
+        "面談で確かめること"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-diff.png",
+      "sha256": "6f1e00727bc5ccb3f445f38c848731e72397b7fd5f6f9a81fbebc4894867108d",
+      "bytes": 256159,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2193
+      ],
+      "actions": 8,
+      "scrollWidth": 390,
+      "documentHeight": 2193,
+      "headings": [
+        "変更点と再承認",
+        "模擬面談を記録 · 2027-01-04 10:00",
+        "通常業務を無理に圧縮せず勤務内の学習機会を成立させる",
+        "通常業務を無理に圧縮せず勤務内の学習機会を成立させる",
+        "新しい版を人が確認 · v2"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-agreement.png",
+      "sha256": "faeb9374da47842b55f035d9709733ce4808c17a7e1c30b0125b2e9f7bcafd83",
+      "bytes": 166410,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1610
+      ],
+      "actions": 9,
+      "scrollWidth": 390,
+      "documentHeight": 1610,
+      "headings": [
+        "調整サークル",
+        "次の一手 · 本人が参加を選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-plan.png",
+      "sha256": "8547dc59fbfa57d2a5cea2898675b643469eb8d66d9f89b0e3de58e68c468545",
+      "bytes": 239685,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2341
+      ],
+      "actions": 10,
+      "scrollWidth": 390,
+      "documentHeight": 2341,
+      "headings": [
+        "実行と振り返りを設定",
+        "フォローへの参加は本人が決めます",
+        "勤務内に教材を試す",
+        "中断のない30分の学習枠",
+        "問い合わせ代替担当を確保",
+        "通常業務を延期・再配分",
+        "この周期の計画を確認 · v2",
+        "本人の実感（任意・非共有）"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-rate.png",
+      "sha256": "c7a1a1c11a1caf858aaf3c667928f605f2489d31bbed2b367d6736ea40204b5c",
+      "bytes": 161930,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1877
+      ],
+      "actions": 11,
+      "scrollWidth": 390,
+      "documentHeight": 1877,
+      "headings": [
+        "実際にできたこと",
+        "勤務内に教材を試す",
+        "本人 · 自分の実施"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-reframe.png",
+      "sha256": "f4cc30672093cdbfc8795d452418dc908b3834a2dc1f8860440f8a8372236ef6",
+      "bytes": 178323,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1857
+      ],
+      "actions": 12,
+      "scrollWidth": 390,
+      "documentHeight": 1857,
+      "headings": [
+        "次の条件を見直す",
+        "今回の結果と次の選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-cycle2.png",
+      "sha256": "96dc1cf82ebfd64b2a3fbb8602eba1c4dad59680052b958645afd5a7a860996b",
+      "bytes": 186709,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2080
+      ],
+      "actions": 13,
+      "scrollWidth": 390,
+      "documentHeight": 2080,
+      "headings": [
+        "実際にできたこと",
+        "中断のない30分の学習枠",
+        "職場 · 自分の実施"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-cycle3.png",
+      "sha256": "375a30917088103530ed2b73b99a2de97b81c9444408749801772c53388002fa",
+      "bytes": 200045,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1991
+      ],
+      "actions": 14,
+      "scrollWidth": 390,
+      "documentHeight": 1991,
+      "headings": [
+        "次の条件を見直す",
+        "今回の結果と次の選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-cycle4.png",
+      "sha256": "84ab82214e8b06b5373370a3f7d7932a9d7a4ae96f8859b0db16867704c73dbd",
+      "bytes": 196942,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2147
+      ],
+      "actions": 15,
+      "scrollWidth": 390,
+      "documentHeight": 2147,
+      "headings": [
+        "実際にできたこと",
+        "中断のない30分の学習枠",
+        "職場 · 自分の実施"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-cycle5.png",
+      "sha256": "9ed4112d3d3a1fad3b19b24966147549ec56111784716551f209c4d49b7c5842",
+      "bytes": 197200,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1991
+      ],
+      "actions": 16,
+      "scrollWidth": 390,
+      "documentHeight": 1991,
+      "headings": [
+        "次の条件を見直す",
+        "今回の結果と次の選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-cycle6.png",
+      "sha256": "995de1178ae30b215485f5e43d68ebc2c3bbc92a0cbf6841ef0aa825e27a19cd",
+      "bytes": 163003,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1751
+      ],
+      "actions": 17,
+      "scrollWidth": 390,
+      "documentHeight": 1751,
+      "headings": [
+        "実際にできたこと",
+        "勤務内に教材を試す",
+        "職場 · 相手の実施について観測できた範囲"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-timeline.png",
+      "sha256": "3fa74962177008eb2acf427f9ae570dd16a203f2248d49036130b08453e59ff7",
+      "bytes": 204621,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2184
+      ],
+      "actions": 18,
+      "scrollWidth": 390,
+      "documentHeight": 2184,
+      "headings": [
+        "12週間の経過",
+        "6周期の記録",
+        "D30 · 独立した履行確認",
+        "本人の実感（任意・非共有）"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-assets.png",
+      "sha256": "fe3d2d46bfd82d46168dba67019d08d5f72cafc3593691cbd5cb42c0a1ae1c1e",
+      "bytes": 166200,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2394
+      ],
+      "actions": 19,
+      "scrollWidth": 390,
+      "documentHeight": 2394,
+      "headings": [
+        "学びと支援手順",
+        "次の調整に何を生かせそうですか？",
+        "何が調整の妨げになったか",
+        "時間枠・中断・代替担当を確認する手順"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-hr.png",
+      "sha256": "151160ff6ed441e01316d66bc395076f054e4d00b5ccbcf37778eabe935ef0ca",
+      "bytes": 256109,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2862
+      ],
+      "actions": 20,
+      "scrollWidth": 390,
+      "documentHeight": 2862,
+      "headings": [
+        "組織の運用を見直す",
+        "調整が届いたかを確かめる",
+        "30日以内の履行確認",
+        "初回回答時間の中央値",
+        "利用できた時間枠",
+        "再調整の成立",
+        "別ケースへの手順移転",
+        "調整工数の中央値"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-report.png",
+      "sha256": "be9b06ddae99a821e331aae62b8176c1bbf0c9af0c7b6333078f0fcc85cafc70",
+      "bytes": 457141,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        3675
+      ],
+      "actions": 21,
+      "scrollWidth": 390,
+      "documentHeight": 3675,
+      "headings": [
+        "調整の記録",
+        "01　現状",
+        "02　折衝と共有",
+        "03　面談と変更",
+        "04　目標と引受",
+        "05　経過",
+        "06　学びと次の行動"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-export.png",
+      "sha256": "04892f777be4c2c00f233f38e972fcb78a2ffb2d5f6384ee4aa6444e6c68d083",
+      "bytes": 155468,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1768
+      ],
+      "actions": 22,
+      "scrollWidth": 390,
+      "documentHeight": 1768,
+      "headings": [
+        "自分の記録を持ち出す",
+        "自分の学びを手元に残す",
+        "個人AIへの任意引継ぎ"
+      ]
+    },
+    {
+      "file": "enterprise-ja-390-future.png",
+      "sha256": "878e74f02d63208b53bffad2e6f6ad60d523b5a10813ed1e22c778570c678e52",
+      "bytes": 142523,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1357
+      ],
+      "actions": 23,
+      "scrollWidth": 390,
+      "documentHeight": 1357,
+      "headings": [
+        "将来のAIアシスト",
+        "似た状況で、どんな条件が整ったか"
+      ]
+    },
+    {
+      "file": "enterprise-ja-320-circle.png",
+      "sha256": "94d72712e358dec5e138c2c62d5b74e515700385f2f0a9dadd98a1a50fd5d0a6",
+      "bytes": 168299,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        1648
+      ],
+      "actions": 6,
+      "scrollWidth": 320,
+      "documentHeight": 1648,
+      "headings": [
+        "調整サークル",
+        "次の一手 · 本人が面談の希望を選択"
+      ]
+    },
+    {
+      "file": "enterprise-ja-320-rate.png",
+      "sha256": "64375d30df4de487feddf3af8142c9400ace387c86b751779f8abb5f7e658719",
+      "bytes": 161967,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        1999
+      ],
+      "actions": 11,
+      "scrollWidth": 320,
+      "documentHeight": 1999,
+      "headings": [
+        "実際にできたこと",
+        "勤務内に教材を試す",
+        "本人 · 自分の実施"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-entry.png",
+      "sha256": "6fe24b8712534b24d57689431cb303d911e23d6033b309344d0ee77d5bf83500",
+      "bytes": 92121,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        960
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "documentHeight": 960,
+      "headings": [
+        "Did the agreed\nsupport arrive?"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-board.png",
+      "sha256": "ec5407aabda5cac4640a7fef3cf518ca4969c7c05d8811ee876c1352b1dc3a6b",
+      "bytes": 60358,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        960
+      ],
+      "actions": 3,
+      "scrollWidth": 1280,
+      "documentHeight": 960,
+      "headings": [
+        "Choose a case"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-worker.png",
+      "sha256": "a4df6a09d70643062d8e829b5b8a4af85345731ddb8e8576fabbf705d47a5f74",
+      "bytes": 164338,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1520
+      ],
+      "actions": 4,
+      "scrollWidth": 1280,
+      "documentHeight": 1520,
+      "headings": [
+        "Describe the situation",
+        "What is happening and what would you like to change?",
+        "Check the simulated AI draft"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-org.png",
+      "sha256": "e170b3ab3bfa5912811eb70b161ad1baa73f41a88fe640736134d0c4df76157b",
+      "bytes": 143706,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1328
+      ],
+      "actions": 5,
+      "scrollWidth": 1280,
+      "documentHeight": 1328,
+      "headings": [
+        "Describe the situation",
+        "What is happening and what would you like to change?",
+        "Check the simulated AI draft"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-circle.png",
+      "sha256": "dd560e5c505e3f144677889c9f47dd19a85e57a42364a752e61f1a1cf1a015fa",
+      "bytes": 180857,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1269
+      ],
+      "actions": 6,
+      "scrollWidth": 1280,
+      "documentHeight": 1269,
+      "headings": [
+        "Adjustment circle",
+        "Next action · Worker chooses whether to meet"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-agenda.png",
+      "sha256": "9810b3c8e2b69f5c890231868a1146d0950f2f6668931dcdaf83812e8b8f93a3",
+      "bytes": 115308,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1274
+      ],
+      "actions": 7,
+      "scrollWidth": 1280,
+      "documentHeight": 1274,
+      "headings": [
+        "Meeting agenda"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-diff.png",
+      "sha256": "42d5ae73d2efc42b5f920465ab35c473b8e0fff5c464db9de3a60f7db372929c",
+      "bytes": 179274,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1432
+      ],
+      "actions": 8,
+      "scrollWidth": 1280,
+      "documentHeight": 1432,
+      "headings": [
+        "Changes and approval",
+        "Simulated meeting recorded · 2027-01-04 10:00",
+        "Enable learning within work hours without compressing normal duties",
+        "Enable learning within work hours without compressing normal duties",
+        "Human review of the new version · v2"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-agreement.png",
+      "sha256": "0c6b8d7939371c0d288af390624acb336f396b9f871b1c7ab7bf1d895a6b4ab3",
+      "bytes": 185608,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1340
+      ],
+      "actions": 9,
+      "scrollWidth": 1280,
+      "documentHeight": 1340,
+      "headings": [
+        "Adjustment circle",
+        "Next action · Worker chooses participation"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-plan.png",
+      "sha256": "db31936413d9c064941418eb28ad51352563d818d630499df23e7152fd673640",
+      "bytes": 211781,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1741
+      ],
+      "actions": 10,
+      "scrollWidth": 1280,
+      "documentHeight": 1741,
+      "headings": [
+        "Set up follow-up",
+        "The worker chooses whether to follow up",
+        "Try the materials during paid hours",
+        "Protect a 30-minute study slot",
+        "Arrange enquiry cover",
+        "Defer or redistribute regular work",
+        "Review this cycle’s plan · v2",
+        "Private wellbeing check (optional)"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-rate.png",
+      "sha256": "eb4eb8ac43d1baaa79a8bf2b8c8526328a6afc8eb4c32902990d31f778c31554",
+      "bytes": 153470,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1360
+      ],
+      "actions": 11,
+      "scrollWidth": 1280,
+      "documentHeight": 1360,
+      "headings": [
+        "Record observations",
+        "Try the materials during paid hours",
+        "Worker · Own activity"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-reframe.png",
+      "sha256": "f3501cd0d274b20af1439ac22878438e64db256bfa3d5c13607016d1f919eb82",
+      "bytes": 172032,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1344
+      ],
+      "actions": 12,
+      "scrollWidth": 1280,
+      "documentHeight": 1344,
+      "headings": [
+        "Review the next conditions",
+        "Results and next choice"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-cycle2.png",
+      "sha256": "2f7c3c879448f57b31dff2d1c8061572885f782cdaf7b2d54dea205bab423643",
+      "bytes": 171085,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1553
+      ],
+      "actions": 13,
+      "scrollWidth": 1280,
+      "documentHeight": 1553,
+      "headings": [
+        "Record observations",
+        "Protect a 30-minute study slot",
+        "Workplace · Own activity"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-cycle3.png",
+      "sha256": "31278adeded11e030cddd6819aa1217ea12add23b8756fc6862aeddc6461b5f4",
+      "bytes": 185053,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1381
+      ],
+      "actions": 14,
+      "scrollWidth": 1280,
+      "documentHeight": 1381,
+      "headings": [
+        "Review the next conditions",
+        "Results and next choice"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-cycle4.png",
+      "sha256": "45497fd5fc113a149606b74a1ed52d40055d14ff48bb3629608239fd353ec110",
+      "bytes": 180306,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1593
+      ],
+      "actions": 15,
+      "scrollWidth": 1280,
+      "documentHeight": 1593,
+      "headings": [
+        "Record observations",
+        "Protect a 30-minute study slot",
+        "Workplace · Own activity"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-cycle5.png",
+      "sha256": "4cc9873b9c18b4eaa91de204b9d4ec1d5f99cc1e43c16ca064815410ffedf0ec",
+      "bytes": 183645,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1381
+      ],
+      "actions": 16,
+      "scrollWidth": 1280,
+      "documentHeight": 1381,
+      "headings": [
+        "Review the next conditions",
+        "Results and next choice"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-cycle6.png",
+      "sha256": "6358f19774b0ce4e61661d20c6b3c96fb5346d9226429e256128ab2146453aac",
+      "bytes": 151443,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1234
+      ],
+      "actions": 17,
+      "scrollWidth": 1280,
+      "documentHeight": 1234,
+      "headings": [
+        "Record observations",
+        "Try the materials during paid hours",
+        "Workplace · Observed activity of the other party"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-timeline.png",
+      "sha256": "6c44b39f14fb72b23c57c7d385ef72998df3ed3923abc1c8a0af3985c3503634",
+      "bytes": 191947,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1594
+      ],
+      "actions": 18,
+      "scrollWidth": 1280,
+      "documentHeight": 1594,
+      "headings": [
+        "Twelve weeks in review",
+        "Six review periods",
+        "D30 · Separate delivery check",
+        "Private wellbeing check (optional)"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-assets.png",
+      "sha256": "0fd62ea8a9b944380e718db2fa2aeaf3fdd680d5898d09f67d249432f5bed92f",
+      "bytes": 147887,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1675
+      ],
+      "actions": 19,
+      "scrollWidth": 1280,
+      "documentHeight": 1675,
+      "headings": [
+        "Learning and support procedures",
+        "What did you learn about arranging support?",
+        "What made coordination difficult?",
+        "Check time slots, interruptions and cover"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-hr.png",
+      "sha256": "05032a9e2168a0668003840d3a6b7980b515a2359966e4421b7d50b9d291fdf2",
+      "bytes": 203106,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1559
+      ],
+      "actions": 20,
+      "scrollWidth": 1280,
+      "documentHeight": 1559,
+      "headings": [
+        "Review operations",
+        "Did the agreed changes reach the workplace?",
+        "Delivery verified within 30 days",
+        "Median first response",
+        "Usable slots",
+        "Renewed agreement",
+        "Procedure transfer",
+        "Median coordination effort"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-report.png",
+      "sha256": "5b0f24dd5dad38b2f51d2059507d2548d8b0f89f64d712f71c869db85bfaddab",
+      "bytes": 367998,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        2698
+      ],
+      "actions": 21,
+      "scrollWidth": 1280,
+      "documentHeight": 2698,
+      "headings": [
+        "Case report",
+        "01　Context",
+        "02　Negotiation and consent",
+        "03　Meeting and changes",
+        "04　Goals and commitments",
+        "05　Timeline",
+        "06　Learning and next action"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-export.png",
+      "sha256": "5f3d53ba19dae4a6bed5e5e410c70a45c9a55e477ad737c089ed6da0d365ecd3",
+      "bytes": 188779,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        1541
+      ],
+      "actions": 22,
+      "scrollWidth": 1280,
+      "documentHeight": 1541,
+      "headings": [
+        "Take a personal copy",
+        "Keep a personal learning record",
+        "Optional personal AI handoff"
+      ]
+    },
+    {
+      "file": "enterprise-en-1280-future.png",
+      "sha256": "4c83764a14f92630ffc5a516ca662fbbb01ba7e82f69e51317e3b4d1bc4ceabc",
+      "bytes": 118135,
+      "viewport": [
+        1280,
+        960
+      ],
+      "pngSize": [
+        1280,
+        993
+      ],
+      "actions": 23,
+      "scrollWidth": 1280,
+      "documentHeight": 993,
+      "headings": [
+        "Future AI assistance",
+        "What arrangements were available in similar situations?"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-entry.png",
+      "sha256": "fe4800d6a383c88ffa533de535d3813cf77d00253f69db486c773d9e5503a203",
+      "bytes": 67935,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1077
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "documentHeight": 1077,
+      "headings": [
+        "Did the agreed\nsupport arrive?"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-board.png",
+      "sha256": "e5fa13b28ab6929d9c0fc8c2410c959dd4f8337bca63f5b8004b0a709509de03",
+      "bytes": 49462,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        900
+      ],
+      "actions": 3,
+      "scrollWidth": 390,
+      "documentHeight": 900,
+      "headings": [
+        "Choose a case"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-worker.png",
+      "sha256": "ce94510d61c62028d1b35a1b3f3356d63f29dc487777cf5f1d5b5cabd1553995",
+      "bytes": 154921,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2149
+      ],
+      "actions": 4,
+      "scrollWidth": 390,
+      "documentHeight": 2149,
+      "headings": [
+        "Describe the situation",
+        "What is happening and what would you like to change?",
+        "Check the simulated AI draft"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-org.png",
+      "sha256": "7b55a408454cf90e6eb326011af33534ce50a5f4dd321d4480e8ed42325b8491",
+      "bytes": 136156,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1892
+      ],
+      "actions": 5,
+      "scrollWidth": 390,
+      "documentHeight": 1892,
+      "headings": [
+        "Describe the situation",
+        "What is happening and what would you like to change?",
+        "Check the simulated AI draft"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-circle.png",
+      "sha256": "5b472810335346f9572d9eb61bb3b51f871338abcbdb5ab189a4ac21dbf6c563",
+      "bytes": 142646,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1579
+      ],
+      "actions": 6,
+      "scrollWidth": 390,
+      "documentHeight": 1579,
+      "headings": [
+        "Adjustment circle",
+        "Next action · Worker chooses whether to meet"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-agenda.png",
+      "sha256": "9be361df306ea3dfc1d40fdee23491cd86a73baebba060ccbc46ac9cc19b4b6e",
+      "bytes": 104239,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1564
+      ],
+      "actions": 7,
+      "scrollWidth": 390,
+      "documentHeight": 1564,
+      "headings": [
+        "Meeting agenda"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-diff.png",
+      "sha256": "6fa864a8d12c2bc313e683ed3cf45b1941ae953b14dd6465f401af5672b6ef77",
+      "bytes": 201564,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2412
+      ],
+      "actions": 8,
+      "scrollWidth": 390,
+      "documentHeight": 2412,
+      "headings": [
+        "Changes and approval",
+        "Simulated meeting recorded · 2027-01-04 10:00",
+        "Enable learning within work hours without compressing normal duties",
+        "Enable learning within work hours without compressing normal duties",
+        "Human review of the new version · v2"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-agreement.png",
+      "sha256": "d53b336a643b3f55dfa16433a176b14120537018cebbd415dcb860527cc37add",
+      "bytes": 149104,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1685
+      ],
+      "actions": 9,
+      "scrollWidth": 390,
+      "documentHeight": 1685,
+      "headings": [
+        "Adjustment circle",
+        "Next action · Worker chooses participation"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-plan.png",
+      "sha256": "2757e43b1ed98681140b594adb960edbf13996578283a773ab470e3085b10f0b",
+      "bytes": 193463,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2463
+      ],
+      "actions": 10,
+      "scrollWidth": 390,
+      "documentHeight": 2463,
+      "headings": [
+        "Set up follow-up",
+        "The worker chooses whether to follow up",
+        "Try the materials during paid hours",
+        "Protect a 30-minute study slot",
+        "Arrange enquiry cover",
+        "Defer or redistribute regular work",
+        "Review this cycle’s plan · v2",
+        "Private wellbeing check (optional)"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-rate.png",
+      "sha256": "7915c266a9a29224b12e74d26edb55d03f1dd633ffa276a2531d0f486fef369d",
+      "bytes": 139318,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1929
+      ],
+      "actions": 11,
+      "scrollWidth": 390,
+      "documentHeight": 1929,
+      "headings": [
+        "Record observations",
+        "Try the materials during paid hours",
+        "Worker · Own activity"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-reframe.png",
+      "sha256": "b6f52ff71e87647a73ac873db5ad2282b71fe47b92fd5af045f3bf705240659b",
+      "bytes": 156641,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1982
+      ],
+      "actions": 12,
+      "scrollWidth": 390,
+      "documentHeight": 1982,
+      "headings": [
+        "Review the next conditions",
+        "Results and next choice"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-cycle2.png",
+      "sha256": "b1f279f3b9df02a463c8f56f4417520fa3b0a695950f22cd7de2455af6a371d5",
+      "bytes": 156660,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2159
+      ],
+      "actions": 13,
+      "scrollWidth": 390,
+      "documentHeight": 2159,
+      "headings": [
+        "Record observations",
+        "Protect a 30-minute study slot",
+        "Workplace · Own activity"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-cycle3.png",
+      "sha256": "245d27fba7208dc7a7598067c5b224c53cb083fb31f140cf27d5a48da87dbb44",
+      "bytes": 170795,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2067
+      ],
+      "actions": 14,
+      "scrollWidth": 390,
+      "documentHeight": 2067,
+      "headings": [
+        "Review the next conditions",
+        "Results and next choice"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-cycle4.png",
+      "sha256": "4ed8e51426cfa97a8a72cb610ce0b1d9212383c0670caa90661d65e83b61ec21",
+      "bytes": 166412,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2226
+      ],
+      "actions": 15,
+      "scrollWidth": 390,
+      "documentHeight": 2226,
+      "headings": [
+        "Record observations",
+        "Protect a 30-minute study slot",
+        "Workplace · Own activity"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-cycle5.png",
+      "sha256": "910358347a4a31dfebe70e093ec29171f51bafa5d506fd20527f0f950f0db2d1",
+      "bytes": 168312,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2067
+      ],
+      "actions": 16,
+      "scrollWidth": 390,
+      "documentHeight": 2067,
+      "headings": [
+        "Review the next conditions",
+        "Results and next choice"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-cycle6.png",
+      "sha256": "24d2069a2e69da57f82da0c2223b95d526a77cf0580605cc8643ad6800fef213",
+      "bytes": 138252,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1830
+      ],
+      "actions": 17,
+      "scrollWidth": 390,
+      "documentHeight": 1830,
+      "headings": [
+        "Record observations",
+        "Try the materials during paid hours",
+        "Workplace · Observed activity of the other party"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-timeline.png",
+      "sha256": "aacee395c423f96b86185346974276ca7cfaecb30ec0e722d46805eec8f7f466",
+      "bytes": 181041,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2350
+      ],
+      "actions": 18,
+      "scrollWidth": 390,
+      "documentHeight": 2350,
+      "headings": [
+        "Twelve weeks in review",
+        "Six review periods",
+        "D30 · Separate delivery check",
+        "Private wellbeing check (optional)"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-assets.png",
+      "sha256": "fd7841dcb8b40bd37a36f6e0b255ab3552fcf310c9d0119c3ca1cd313435431f",
+      "bytes": 140106,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2502
+      ],
+      "actions": 19,
+      "scrollWidth": 390,
+      "documentHeight": 2502,
+      "headings": [
+        "Learning and support procedures",
+        "What did you learn about arranging support?",
+        "What made coordination difficult?",
+        "Check time slots, interruptions and cover"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-hr.png",
+      "sha256": "2f751efcdc1516a6b85bcd8a387d3d511fbe8c26af1abdf6f30ef91bfd5b9fd1",
+      "bytes": 200007,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        2987
+      ],
+      "actions": 20,
+      "scrollWidth": 390,
+      "documentHeight": 2987,
+      "headings": [
+        "Review operations",
+        "Did the agreed changes reach the workplace?",
+        "Delivery verified within 30 days",
+        "Median first response",
+        "Usable slots",
+        "Renewed agreement",
+        "Procedure transfer",
+        "Median coordination effort"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-report.png",
+      "sha256": "2070b1e201795fe0b7b4f2cb05f4a77f4d2727f4c9de80929de8f88f7cfdfdd2",
+      "bytes": 364628,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        4178
+      ],
+      "actions": 21,
+      "scrollWidth": 390,
+      "documentHeight": 4178,
+      "headings": [
+        "Case report",
+        "01　Context",
+        "02　Negotiation and consent",
+        "03　Meeting and changes",
+        "04　Goals and commitments",
+        "05　Timeline",
+        "06　Learning and next action"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-export.png",
+      "sha256": "3330b81732ba49a8267aa7153c4cbd40816402c7e0b70ec4dd7754fb4e3df3ff",
+      "bytes": 140323,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1847
+      ],
+      "actions": 22,
+      "scrollWidth": 390,
+      "documentHeight": 1847,
+      "headings": [
+        "Take a personal copy",
+        "Keep a personal learning record",
+        "Optional personal AI handoff"
+      ]
+    },
+    {
+      "file": "enterprise-en-390-future.png",
+      "sha256": "3e09eda7c681170f8a3d6d29d2bf81323dbad633e2c374d1cbdb7c5c8b568c49",
+      "bytes": 112982,
+      "viewport": [
+        390,
+        844
+      ],
+      "pngSize": [
+        390,
+        1488
+      ],
+      "actions": 23,
+      "scrollWidth": 390,
+      "documentHeight": 1488,
+      "headings": [
+        "Future AI assistance",
+        "What arrangements were available in similar situations?"
+      ]
+    },
+    {
+      "file": "enterprise-en-320-circle.png",
+      "sha256": "47c58e44f5d8bbcbaea8a9da13f6bc7fbe2c2479995bb9248dc7befb70875950",
+      "bytes": 143559,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        1738
+      ],
+      "actions": 6,
+      "scrollWidth": 320,
+      "documentHeight": 1738,
+      "headings": [
+        "Adjustment circle",
+        "Next action · Worker chooses whether to meet"
+      ]
+    },
+    {
+      "file": "enterprise-en-320-rate.png",
+      "sha256": "1f2e7189ed966bed9a315300f0b555ee8647ec49377da475180d67c384e7a9cb",
+      "bytes": 142101,
+      "viewport": [
+        320,
+        768
+      ],
+      "pngSize": [
+        320,
+        2180
+      ],
+      "actions": 11,
+      "scrollWidth": 320,
+      "documentHeight": 2180,
+      "headings": [
+        "Record observations",
+        "Try the materials during paid hours",
+        "Worker · Own activity"
+      ]
+    }
+  ],
+  "journeys": [
+    {
+      "profile": "before",
+      "build": "before",
+      "lang": "ja",
+      "viewport": [
+        1280,
+        960
+      ],
+      "route": "/?model=circle",
+      "actions": 54,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "before-ja-1280-entry.png",
+          "actions": 1,
+          "documentHeight": 969
+        },
+        {
+          "stage": "circle",
+          "file": "before-ja-1280-circle.png",
+          "actions": 54,
+          "documentHeight": 2029
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "before",
+      "build": "before",
+      "lang": "ja",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/?model=circle",
+      "actions": 55,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "before-ja-390-entry.png",
+          "actions": 1,
+          "documentHeight": 853
+        },
+        {
+          "stage": "circle",
+          "file": "before-ja-390-circle.png",
+          "actions": 54,
+          "documentHeight": 2311
+        },
+        {
+          "stage": "organization",
+          "file": "before-ja-390-organization.png",
+          "actions": 55,
+          "documentHeight": 2334
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "before",
+      "build": "before",
+      "lang": "ja",
+      "viewport": [
+        320,
+        768
+      ],
+      "route": "/?model=circle",
+      "actions": 55,
+      "steps": [
+        {
+          "stage": "circle",
+          "file": "before-ja-320-circle.png",
+          "actions": 54,
+          "documentHeight": 2487
+        },
+        {
+          "stage": "organization",
+          "file": "before-ja-320-organization.png",
+          "actions": 55,
+          "documentHeight": 2510
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "before",
+      "build": "before",
+      "lang": "en",
+      "viewport": [
+        1280,
+        960
+      ],
+      "route": "/?model=circle",
+      "actions": 54,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "before-en-1280-entry.png",
+          "actions": 1,
+          "documentHeight": 969
+        },
+        {
+          "stage": "circle",
+          "file": "before-en-1280-circle.png",
+          "actions": 54,
+          "documentHeight": 2029
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "before",
+      "build": "before",
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/?model=circle",
+      "actions": 55,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "before-en-390-entry.png",
+          "actions": 1,
+          "documentHeight": 853
+        },
+        {
+          "stage": "circle",
+          "file": "before-en-390-circle.png",
+          "actions": 54,
+          "documentHeight": 2414
+        },
+        {
+          "stage": "organization",
+          "file": "before-en-390-organization.png",
+          "actions": 55,
+          "documentHeight": 2436
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "before",
+      "build": "before",
+      "lang": "en",
+      "viewport": [
+        320,
+        768
+      ],
+      "route": "/?model=circle",
+      "actions": 55,
+      "steps": [
+        {
+          "stage": "circle",
+          "file": "before-en-320-circle.png",
+          "actions": 54,
+          "documentHeight": 2739
+        },
+        {
+          "stage": "organization",
+          "file": "before-en-320-organization.png",
+          "actions": 55,
+          "documentHeight": 2832
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "after",
+      "build": "after",
+      "lang": "ja",
+      "viewport": [
+        1280,
+        960
+      ],
+      "route": "/?model=circle",
+      "actions": 54,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "after-ja-1280-entry.png",
+          "actions": 1,
+          "documentHeight": 969
+        },
+        {
+          "stage": "circle",
+          "file": "after-ja-1280-circle.png",
+          "actions": 54,
+          "documentHeight": 2029
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "after",
+      "build": "after",
+      "lang": "ja",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/?model=circle",
+      "actions": 55,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "after-ja-390-entry.png",
+          "actions": 1,
+          "documentHeight": 853
+        },
+        {
+          "stage": "circle",
+          "file": "after-ja-390-circle.png",
+          "actions": 54,
+          "documentHeight": 2311
+        },
+        {
+          "stage": "organization",
+          "file": "after-ja-390-organization.png",
+          "actions": 55,
+          "documentHeight": 2334
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "after",
+      "build": "after",
+      "lang": "ja",
+      "viewport": [
+        320,
+        768
+      ],
+      "route": "/?model=circle",
+      "actions": 55,
+      "steps": [
+        {
+          "stage": "circle",
+          "file": "after-ja-320-circle.png",
+          "actions": 54,
+          "documentHeight": 2487
+        },
+        {
+          "stage": "organization",
+          "file": "after-ja-320-organization.png",
+          "actions": 55,
+          "documentHeight": 2510
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "after",
+      "build": "after",
+      "lang": "en",
+      "viewport": [
+        1280,
+        960
+      ],
+      "route": "/?model=circle",
+      "actions": 54,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "after-en-1280-entry.png",
+          "actions": 1,
+          "documentHeight": 969
+        },
+        {
+          "stage": "circle",
+          "file": "after-en-1280-circle.png",
+          "actions": 54,
+          "documentHeight": 2029
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "after",
+      "build": "after",
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/?model=circle",
+      "actions": 55,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "after-en-390-entry.png",
+          "actions": 1,
+          "documentHeight": 853
+        },
+        {
+          "stage": "circle",
+          "file": "after-en-390-circle.png",
+          "actions": 54,
+          "documentHeight": 2414
+        },
+        {
+          "stage": "organization",
+          "file": "after-en-390-organization.png",
+          "actions": 55,
+          "documentHeight": 2436
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "after",
+      "build": "after",
+      "lang": "en",
+      "viewport": [
+        320,
+        768
+      ],
+      "route": "/?model=circle",
+      "actions": 55,
+      "steps": [
+        {
+          "stage": "circle",
+          "file": "after-en-320-circle.png",
+          "actions": 54,
+          "documentHeight": 2739
+        },
+        {
+          "stage": "organization",
+          "file": "after-en-320-organization.png",
+          "actions": 55,
+          "documentHeight": 2832
+        }
+      ],
+      "cycles": [],
+      "planRevision": "18"
+    },
+    {
+      "profile": "enterprise",
+      "build": "after",
+      "lang": "ja",
+      "viewport": [
+        1280,
+        960
+      ],
+      "route": "/?model=enterprise",
+      "actions": 23,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "enterprise-ja-1280-entry.png",
+          "actions": 1,
+          "documentHeight": 960
+        },
+        {
+          "stage": "board",
+          "file": "enterprise-ja-1280-board.png",
+          "actions": 3,
+          "documentHeight": 960
+        },
+        {
+          "stage": "worker",
+          "file": "enterprise-ja-1280-worker.png",
+          "actions": 4,
+          "documentHeight": 1520
+        },
+        {
+          "stage": "org",
+          "file": "enterprise-ja-1280-org.png",
+          "actions": 5,
+          "documentHeight": 1328
+        },
+        {
+          "stage": "circle",
+          "file": "enterprise-ja-1280-circle.png",
+          "actions": 6,
+          "documentHeight": 1269
+        },
+        {
+          "stage": "agenda",
+          "file": "enterprise-ja-1280-agenda.png",
+          "actions": 7,
+          "documentHeight": 1274
+        },
+        {
+          "stage": "diff",
+          "file": "enterprise-ja-1280-diff.png",
+          "actions": 8,
+          "documentHeight": 1406
+        },
+        {
+          "stage": "agreement",
+          "file": "enterprise-ja-1280-agreement.png",
+          "actions": 9,
+          "documentHeight": 1340
+        },
+        {
+          "stage": "plan",
+          "file": "enterprise-ja-1280-plan.png",
+          "actions": 10,
+          "documentHeight": 1741
+        },
+        {
+          "stage": "rate",
+          "file": "enterprise-ja-1280-rate.png",
+          "actions": 11,
+          "documentHeight": 1333
+        },
+        {
+          "stage": "reframe",
+          "file": "enterprise-ja-1280-reframe.png",
+          "actions": 12,
+          "documentHeight": 1319
+        },
+        {
+          "stage": "cycle2",
+          "file": "enterprise-ja-1280-cycle2.png",
+          "actions": 13,
+          "documentHeight": 1527
+        },
+        {
+          "stage": "cycle3",
+          "file": "enterprise-ja-1280-cycle3.png",
+          "actions": 14,
+          "documentHeight": 1381
+        },
+        {
+          "stage": "cycle4",
+          "file": "enterprise-ja-1280-cycle4.png",
+          "actions": 15,
+          "documentHeight": 1567
+        },
+        {
+          "stage": "cycle5",
+          "file": "enterprise-ja-1280-cycle5.png",
+          "actions": 16,
+          "documentHeight": 1381
+        },
+        {
+          "stage": "cycle6",
+          "file": "enterprise-ja-1280-cycle6.png",
+          "actions": 17,
+          "documentHeight": 1208
+        },
+        {
+          "stage": "timeline",
+          "file": "enterprise-ja-1280-timeline.png",
+          "actions": 18,
+          "documentHeight": 1594
+        },
+        {
+          "stage": "assets",
+          "file": "enterprise-ja-1280-assets.png",
+          "actions": 19,
+          "documentHeight": 1675
+        },
+        {
+          "stage": "hr",
+          "file": "enterprise-ja-1280-hr.png",
+          "actions": 20,
+          "documentHeight": 1533
+        },
+        {
+          "stage": "report",
+          "file": "enterprise-ja-1280-report.png",
+          "actions": 21,
+          "documentHeight": 2540
+        },
+        {
+          "stage": "export",
+          "file": "enterprise-ja-1280-export.png",
+          "actions": 22,
+          "documentHeight": 1541
+        },
+        {
+          "stage": "future",
+          "file": "enterprise-ja-1280-future.png",
+          "actions": 23,
+          "documentHeight": 967
+        }
+      ],
+      "cycles": [
+        {
+          "cycle": 1,
+          "scheduledDay": 14,
+          "stage": "rate",
+          "file": "enterprise-ja-1280-rate.png",
+          "actions": 11
+        },
+        {
+          "cycle": 2,
+          "scheduledDay": 28,
+          "stage": "cycle2",
+          "file": "enterprise-ja-1280-cycle2.png",
+          "actions": 13
+        },
+        {
+          "cycle": 3,
+          "scheduledDay": 42,
+          "stage": "cycle3",
+          "file": "enterprise-ja-1280-cycle3.png",
+          "actions": 14
+        },
+        {
+          "cycle": 4,
+          "scheduledDay": 56,
+          "stage": "cycle4",
+          "file": "enterprise-ja-1280-cycle4.png",
+          "actions": 15
+        },
+        {
+          "cycle": 5,
+          "scheduledDay": 70,
+          "stage": "cycle5",
+          "file": "enterprise-ja-1280-cycle5.png",
+          "actions": 16
+        },
+        {
+          "cycle": 6,
+          "scheduledDay": 84,
+          "stage": "cycle6",
+          "file": "enterprise-ja-1280-cycle6.png",
+          "actions": 17
+        }
+      ]
+    },
+    {
+      "profile": "enterprise",
+      "build": "after",
+      "lang": "ja",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/?model=enterprise",
+      "actions": 23,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "enterprise-ja-390-entry.png",
+          "actions": 1,
+          "documentHeight": 1077
+        },
+        {
+          "stage": "board",
+          "file": "enterprise-ja-390-board.png",
+          "actions": 3,
+          "documentHeight": 900
+        },
+        {
+          "stage": "worker",
+          "file": "enterprise-ja-390-worker.png",
+          "actions": 4,
+          "documentHeight": 2096
+        },
+        {
+          "stage": "org",
+          "file": "enterprise-ja-390-org.png",
+          "actions": 5,
+          "documentHeight": 1892
+        },
+        {
+          "stage": "circle",
+          "file": "enterprise-ja-390-circle.png",
+          "actions": 6,
+          "documentHeight": 1480
+        },
+        {
+          "stage": "agenda",
+          "file": "enterprise-ja-390-agenda.png",
+          "actions": 7,
+          "documentHeight": 1515
+        },
+        {
+          "stage": "diff",
+          "file": "enterprise-ja-390-diff.png",
+          "actions": 8,
+          "documentHeight": 2193
+        },
+        {
+          "stage": "agreement",
+          "file": "enterprise-ja-390-agreement.png",
+          "actions": 9,
+          "documentHeight": 1610
+        },
+        {
+          "stage": "plan",
+          "file": "enterprise-ja-390-plan.png",
+          "actions": 10,
+          "documentHeight": 2341
+        },
+        {
+          "stage": "rate",
+          "file": "enterprise-ja-390-rate.png",
+          "actions": 11,
+          "documentHeight": 1877
+        },
+        {
+          "stage": "reframe",
+          "file": "enterprise-ja-390-reframe.png",
+          "actions": 12,
+          "documentHeight": 1857
+        },
+        {
+          "stage": "cycle2",
+          "file": "enterprise-ja-390-cycle2.png",
+          "actions": 13,
+          "documentHeight": 2080
+        },
+        {
+          "stage": "cycle3",
+          "file": "enterprise-ja-390-cycle3.png",
+          "actions": 14,
+          "documentHeight": 1991
+        },
+        {
+          "stage": "cycle4",
+          "file": "enterprise-ja-390-cycle4.png",
+          "actions": 15,
+          "documentHeight": 2147
+        },
+        {
+          "stage": "cycle5",
+          "file": "enterprise-ja-390-cycle5.png",
+          "actions": 16,
+          "documentHeight": 1991
+        },
+        {
+          "stage": "cycle6",
+          "file": "enterprise-ja-390-cycle6.png",
+          "actions": 17,
+          "documentHeight": 1751
+        },
+        {
+          "stage": "timeline",
+          "file": "enterprise-ja-390-timeline.png",
+          "actions": 18,
+          "documentHeight": 2184
+        },
+        {
+          "stage": "assets",
+          "file": "enterprise-ja-390-assets.png",
+          "actions": 19,
+          "documentHeight": 2394
+        },
+        {
+          "stage": "hr",
+          "file": "enterprise-ja-390-hr.png",
+          "actions": 20,
+          "documentHeight": 2862
+        },
+        {
+          "stage": "report",
+          "file": "enterprise-ja-390-report.png",
+          "actions": 21,
+          "documentHeight": 3675
+        },
+        {
+          "stage": "export",
+          "file": "enterprise-ja-390-export.png",
+          "actions": 22,
+          "documentHeight": 1768
+        },
+        {
+          "stage": "future",
+          "file": "enterprise-ja-390-future.png",
+          "actions": 23,
+          "documentHeight": 1357
+        }
+      ],
+      "cycles": [
+        {
+          "cycle": 1,
+          "scheduledDay": 14,
+          "stage": "rate",
+          "file": "enterprise-ja-390-rate.png",
+          "actions": 11
+        },
+        {
+          "cycle": 2,
+          "scheduledDay": 28,
+          "stage": "cycle2",
+          "file": "enterprise-ja-390-cycle2.png",
+          "actions": 13
+        },
+        {
+          "cycle": 3,
+          "scheduledDay": 42,
+          "stage": "cycle3",
+          "file": "enterprise-ja-390-cycle3.png",
+          "actions": 14
+        },
+        {
+          "cycle": 4,
+          "scheduledDay": 56,
+          "stage": "cycle4",
+          "file": "enterprise-ja-390-cycle4.png",
+          "actions": 15
+        },
+        {
+          "cycle": 5,
+          "scheduledDay": 70,
+          "stage": "cycle5",
+          "file": "enterprise-ja-390-cycle5.png",
+          "actions": 16
+        },
+        {
+          "cycle": 6,
+          "scheduledDay": 84,
+          "stage": "cycle6",
+          "file": "enterprise-ja-390-cycle6.png",
+          "actions": 17
+        }
+      ]
+    },
+    {
+      "profile": "enterprise",
+      "build": "after",
+      "lang": "ja",
+      "viewport": [
+        320,
+        768
+      ],
+      "route": "/?model=enterprise",
+      "actions": 11,
+      "steps": [
+        {
+          "stage": "circle",
+          "file": "enterprise-ja-320-circle.png",
+          "actions": 6,
+          "documentHeight": 1648
+        },
+        {
+          "stage": "rate",
+          "file": "enterprise-ja-320-rate.png",
+          "actions": 11,
+          "documentHeight": 1999
+        }
+      ],
+      "cycles": [
+        {
+          "cycle": 1,
+          "scheduledDay": 14,
+          "stage": "rate",
+          "file": "enterprise-ja-320-rate.png",
+          "actions": 11
+        }
+      ]
+    },
+    {
+      "profile": "enterprise",
+      "build": "after",
+      "lang": "en",
+      "viewport": [
+        1280,
+        960
+      ],
+      "route": "/?model=enterprise",
+      "actions": 23,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "enterprise-en-1280-entry.png",
+          "actions": 1,
+          "documentHeight": 960
+        },
+        {
+          "stage": "board",
+          "file": "enterprise-en-1280-board.png",
+          "actions": 3,
+          "documentHeight": 960
+        },
+        {
+          "stage": "worker",
+          "file": "enterprise-en-1280-worker.png",
+          "actions": 4,
+          "documentHeight": 1520
+        },
+        {
+          "stage": "org",
+          "file": "enterprise-en-1280-org.png",
+          "actions": 5,
+          "documentHeight": 1328
+        },
+        {
+          "stage": "circle",
+          "file": "enterprise-en-1280-circle.png",
+          "actions": 6,
+          "documentHeight": 1269
+        },
+        {
+          "stage": "agenda",
+          "file": "enterprise-en-1280-agenda.png",
+          "actions": 7,
+          "documentHeight": 1274
+        },
+        {
+          "stage": "diff",
+          "file": "enterprise-en-1280-diff.png",
+          "actions": 8,
+          "documentHeight": 1432
+        },
+        {
+          "stage": "agreement",
+          "file": "enterprise-en-1280-agreement.png",
+          "actions": 9,
+          "documentHeight": 1340
+        },
+        {
+          "stage": "plan",
+          "file": "enterprise-en-1280-plan.png",
+          "actions": 10,
+          "documentHeight": 1741
+        },
+        {
+          "stage": "rate",
+          "file": "enterprise-en-1280-rate.png",
+          "actions": 11,
+          "documentHeight": 1360
+        },
+        {
+          "stage": "reframe",
+          "file": "enterprise-en-1280-reframe.png",
+          "actions": 12,
+          "documentHeight": 1344
+        },
+        {
+          "stage": "cycle2",
+          "file": "enterprise-en-1280-cycle2.png",
+          "actions": 13,
+          "documentHeight": 1553
+        },
+        {
+          "stage": "cycle3",
+          "file": "enterprise-en-1280-cycle3.png",
+          "actions": 14,
+          "documentHeight": 1381
+        },
+        {
+          "stage": "cycle4",
+          "file": "enterprise-en-1280-cycle4.png",
+          "actions": 15,
+          "documentHeight": 1593
+        },
+        {
+          "stage": "cycle5",
+          "file": "enterprise-en-1280-cycle5.png",
+          "actions": 16,
+          "documentHeight": 1381
+        },
+        {
+          "stage": "cycle6",
+          "file": "enterprise-en-1280-cycle6.png",
+          "actions": 17,
+          "documentHeight": 1234
+        },
+        {
+          "stage": "timeline",
+          "file": "enterprise-en-1280-timeline.png",
+          "actions": 18,
+          "documentHeight": 1594
+        },
+        {
+          "stage": "assets",
+          "file": "enterprise-en-1280-assets.png",
+          "actions": 19,
+          "documentHeight": 1675
+        },
+        {
+          "stage": "hr",
+          "file": "enterprise-en-1280-hr.png",
+          "actions": 20,
+          "documentHeight": 1559
+        },
+        {
+          "stage": "report",
+          "file": "enterprise-en-1280-report.png",
+          "actions": 21,
+          "documentHeight": 2698
+        },
+        {
+          "stage": "export",
+          "file": "enterprise-en-1280-export.png",
+          "actions": 22,
+          "documentHeight": 1541
+        },
+        {
+          "stage": "future",
+          "file": "enterprise-en-1280-future.png",
+          "actions": 23,
+          "documentHeight": 993
+        }
+      ],
+      "cycles": [
+        {
+          "cycle": 1,
+          "scheduledDay": 14,
+          "stage": "rate",
+          "file": "enterprise-en-1280-rate.png",
+          "actions": 11
+        },
+        {
+          "cycle": 2,
+          "scheduledDay": 28,
+          "stage": "cycle2",
+          "file": "enterprise-en-1280-cycle2.png",
+          "actions": 13
+        },
+        {
+          "cycle": 3,
+          "scheduledDay": 42,
+          "stage": "cycle3",
+          "file": "enterprise-en-1280-cycle3.png",
+          "actions": 14
+        },
+        {
+          "cycle": 4,
+          "scheduledDay": 56,
+          "stage": "cycle4",
+          "file": "enterprise-en-1280-cycle4.png",
+          "actions": 15
+        },
+        {
+          "cycle": 5,
+          "scheduledDay": 70,
+          "stage": "cycle5",
+          "file": "enterprise-en-1280-cycle5.png",
+          "actions": 16
+        },
+        {
+          "cycle": 6,
+          "scheduledDay": 84,
+          "stage": "cycle6",
+          "file": "enterprise-en-1280-cycle6.png",
+          "actions": 17
+        }
+      ]
+    },
+    {
+      "profile": "enterprise",
+      "build": "after",
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "route": "/?model=enterprise",
+      "actions": 23,
+      "steps": [
+        {
+          "stage": "entry",
+          "file": "enterprise-en-390-entry.png",
+          "actions": 1,
+          "documentHeight": 1077
+        },
+        {
+          "stage": "board",
+          "file": "enterprise-en-390-board.png",
+          "actions": 3,
+          "documentHeight": 900
+        },
+        {
+          "stage": "worker",
+          "file": "enterprise-en-390-worker.png",
+          "actions": 4,
+          "documentHeight": 2149
+        },
+        {
+          "stage": "org",
+          "file": "enterprise-en-390-org.png",
+          "actions": 5,
+          "documentHeight": 1892
+        },
+        {
+          "stage": "circle",
+          "file": "enterprise-en-390-circle.png",
+          "actions": 6,
+          "documentHeight": 1579
+        },
+        {
+          "stage": "agenda",
+          "file": "enterprise-en-390-agenda.png",
+          "actions": 7,
+          "documentHeight": 1564
+        },
+        {
+          "stage": "diff",
+          "file": "enterprise-en-390-diff.png",
+          "actions": 8,
+          "documentHeight": 2412
+        },
+        {
+          "stage": "agreement",
+          "file": "enterprise-en-390-agreement.png",
+          "actions": 9,
+          "documentHeight": 1685
+        },
+        {
+          "stage": "plan",
+          "file": "enterprise-en-390-plan.png",
+          "actions": 10,
+          "documentHeight": 2463
+        },
+        {
+          "stage": "rate",
+          "file": "enterprise-en-390-rate.png",
+          "actions": 11,
+          "documentHeight": 1929
+        },
+        {
+          "stage": "reframe",
+          "file": "enterprise-en-390-reframe.png",
+          "actions": 12,
+          "documentHeight": 1982
+        },
+        {
+          "stage": "cycle2",
+          "file": "enterprise-en-390-cycle2.png",
+          "actions": 13,
+          "documentHeight": 2159
+        },
+        {
+          "stage": "cycle3",
+          "file": "enterprise-en-390-cycle3.png",
+          "actions": 14,
+          "documentHeight": 2067
+        },
+        {
+          "stage": "cycle4",
+          "file": "enterprise-en-390-cycle4.png",
+          "actions": 15,
+          "documentHeight": 2226
+        },
+        {
+          "stage": "cycle5",
+          "file": "enterprise-en-390-cycle5.png",
+          "actions": 16,
+          "documentHeight": 2067
+        },
+        {
+          "stage": "cycle6",
+          "file": "enterprise-en-390-cycle6.png",
+          "actions": 17,
+          "documentHeight": 1830
+        },
+        {
+          "stage": "timeline",
+          "file": "enterprise-en-390-timeline.png",
+          "actions": 18,
+          "documentHeight": 2350
+        },
+        {
+          "stage": "assets",
+          "file": "enterprise-en-390-assets.png",
+          "actions": 19,
+          "documentHeight": 2502
+        },
+        {
+          "stage": "hr",
+          "file": "enterprise-en-390-hr.png",
+          "actions": 20,
+          "documentHeight": 2987
+        },
+        {
+          "stage": "report",
+          "file": "enterprise-en-390-report.png",
+          "actions": 21,
+          "documentHeight": 4178
+        },
+        {
+          "stage": "export",
+          "file": "enterprise-en-390-export.png",
+          "actions": 22,
+          "documentHeight": 1847
+        },
+        {
+          "stage": "future",
+          "file": "enterprise-en-390-future.png",
+          "actions": 23,
+          "documentHeight": 1488
+        }
+      ],
+      "cycles": [
+        {
+          "cycle": 1,
+          "scheduledDay": 14,
+          "stage": "rate",
+          "file": "enterprise-en-390-rate.png",
+          "actions": 11
+        },
+        {
+          "cycle": 2,
+          "scheduledDay": 28,
+          "stage": "cycle2",
+          "file": "enterprise-en-390-cycle2.png",
+          "actions": 13
+        },
+        {
+          "cycle": 3,
+          "scheduledDay": 42,
+          "stage": "cycle3",
+          "file": "enterprise-en-390-cycle3.png",
+          "actions": 14
+        },
+        {
+          "cycle": 4,
+          "scheduledDay": 56,
+          "stage": "cycle4",
+          "file": "enterprise-en-390-cycle4.png",
+          "actions": 15
+        },
+        {
+          "cycle": 5,
+          "scheduledDay": 70,
+          "stage": "cycle5",
+          "file": "enterprise-en-390-cycle5.png",
+          "actions": 16
+        },
+        {
+          "cycle": 6,
+          "scheduledDay": 84,
+          "stage": "cycle6",
+          "file": "enterprise-en-390-cycle6.png",
+          "actions": 17
+        }
+      ]
+    },
+    {
+      "profile": "enterprise",
+      "build": "after",
+      "lang": "en",
+      "viewport": [
+        320,
+        768
+      ],
+      "route": "/?model=enterprise",
+      "actions": 11,
+      "steps": [
+        {
+          "stage": "circle",
+          "file": "enterprise-en-320-circle.png",
+          "actions": 6,
+          "documentHeight": 1738
+        },
+        {
+          "stage": "rate",
+          "file": "enterprise-en-320-rate.png",
+          "actions": 11,
+          "documentHeight": 2180
+        }
+      ],
+      "cycles": [
+        {
+          "cycle": 1,
+          "scheduledDay": 14,
+          "stage": "rate",
+          "file": "enterprise-en-320-rate.png",
+          "actions": 11
+        }
+      ]
+    }
+  ],
+  "phaseARevision": "18"
+}
