@@ -53,6 +53,53 @@ const initial: ObservationInput = {
   wellbeing: 'unanswered', learning: 'unanswered', learningEvidence: '', learningArtifact: '', next: null,
 };
 
+function observationLabels(lang: Language) {
+  const t = translation(lang);
+  return {
+    conditions: t('本人から見た実施', 'Worker’s view of delivery'), goal: t('ウェルビーイング', 'Wellbeing'),
+    milestone: t('学習・調整の事実', 'Learning and coordination activity'), deliverable: t('残った手順・作例', 'Procedure or example kept'),
+    followUp: t('次の選択', 'Next choice'),
+  };
+}
+
+export function DepartmentFollowUp({ lang, item, state, onReturn }: {
+  lang: Language; item: CatalogCase; state: CircleState; onReturn: () => void;
+}) {
+  const t = translation(lang);
+  const labels = observationLabels(lang);
+  const observations = state.observations.slice().reverse();
+  const shared = observations.map(record => ({
+    record, preview: projectCircle(state, item, { observationId: record.id }, circleDepartment),
+  })).find(entry => entry.preview.status === 'ready');
+  const organizationReport = observations.find(record => record.organization !== 'unknown');
+  return <section className="circle-neutral" data-testid="organization-preview">
+    <h2>{t('組織から見える情報', 'Department view')}</h2>
+    <section className="circle-note" data-testid="department-latest-delivery">
+      <h3>{t('組織自身の最新の実施報告', 'Department’s latest delivery report')}</h3>
+      {organizationReport ? <>
+        <p>{t('報告日（架空）', 'Report date (fictional)')} · <time dateTime={organizationReport.at}>{organizationReport.at}</time></p>
+        <p>{t(...deliveries[organizationReport.organization])}</p>
+      </> : <p>{t(...deliveries.unknown)}</p>}
+    </section>
+    <section data-testid="follow-up-share-preview" data-fields={Object.keys(shared?.preview.fields ?? {}).join(',')}>
+      {shared ? <>
+        <h3>{t('本人が共有した観察', 'Observation shared by the worker')}</h3>
+        <p>{t('観察記録ID', 'Observation ID')} · {shared.record.id}</p>
+        <p>{t('観察日（架空）', 'Observation date (fictional)')} · <time dateTime={shared.record.at}>{shared.record.at}</time></p>
+        <p>{t('対象期間', 'Reference period')} · {shared.record.indicator.period}</p>
+        <dl className="circle-list">
+          <div><dt>{t('この観察時点の組織の実施報告', 'Department delivery at this observation')}</dt>
+            <dd data-testid="shared-department-delivery">{t(...deliveries[shared.record.organization])}</dd></div>
+          {Object.entries(shared.preview.fields).map(([field, value]) => <div key={field}>
+            <dt>{labels[field as keyof typeof labels] ?? field}</dt><dd>{value}</dd>
+          </div>)}
+        </dl>
+      </> : <p>{t('共有項目なし', 'No shared fields')}</p>}
+    </section>
+    <button type="button" onClick={onReturn}>{t('デモの本人側へ戻る', 'Return to the worker side')}</button>
+  </section>;
+}
+
 export function FollowUp({ lang, item, state, change, currentCircle }: {
   lang: Language; item: CatalogCase; state: CircleState; currentCircle: ReactNode; change: (update: (current: CircleState) => CircleState) => void;
 }) {
@@ -83,22 +130,7 @@ export function FollowUp({ lang, item, state, change, currentCircle }: {
     ? t('確認するウェルビーイング（例 · 負担、休息、生活との両立）', 'Wellbeing to review (workload, rest or work–life fit)')
     : t('確認する学習・調整（例 · 一件を試す、手順を残す）', 'Learning or coordination to review (trying a task or keeping a procedure)');
 
-  if (orgView) {
-    const preview = state.observations.slice().reverse()
-      .map(record => projectCircle(state, item, { observationId: record.id }, circleDepartment))
-      .find(result => result.status === 'ready');
-    const organizationReport = state.observations.slice().reverse().find(record => record.organization !== 'unknown')?.organization ?? 'unknown';
-    return <section className="circle-neutral" data-testid="organization-preview">
-      <h2>{t('組織から見える情報', 'Department view')}</h2>
-      <p>{t('組織自身の実施報告', 'Department’s own delivery report')} · {t(...deliveries[organizationReport])}</p>
-      <div data-testid="follow-up-share-preview" data-fields={Object.keys(preview?.fields ?? {}).join(',')}>
-        {preview?.status === 'ready'
-          ? <ul>{Object.entries(preview.fields).map(([field, value]) => <li key={field}>{value}</li>)}</ul>
-          : <p>{t('共有項目なし', 'No shared fields')}</p>}
-      </div>
-      <button type="button" onClick={() => setOrgView(false)}>{t('デモの本人側へ戻る', 'Return to the worker side')}</button>
-    </section>;
-  }
+  if (orgView) return <DepartmentFollowUp lang={lang} item={item} state={state} onReturn={() => setOrgView(false)} />;
 
   return <>
     {currentCircle}
@@ -201,6 +233,10 @@ export function FollowUp({ lang, item, state, change, currentCircle }: {
           {state.observations.map(record => <option key={record.id} value={record.id}>{record.id} · {record.at}</option>)}
         </select>
       </label>
+      {!state.draft.noShare && !item.personOnlyRoute && <p>
+        {t('共有に同意した項目には、この観察記録のID・観察日・対象期間を添えます。', 'Consented fields include this observation’s ID, date and reference period.')}
+        {' '}{recent.id} · {recent.at} · {recent.indicator.period}
+      </p>}
       <ScopeControls key={recent.id} lang={lang} state={state} item={item} change={change} scope={{ observationId: recent.id }}
         values={{
           conditions: t(...deliveries[recent.workerDelivery]),
@@ -209,9 +245,7 @@ export function FollowUp({ lang, item, state, change, currentCircle }: {
           ...(recent.learningArtifact ? { deliverable: recent.learningArtifact } : {}),
           ...(recent.next ? { followUp: t(...choices[recent.next]) } : {}),
         }}
-        labels={{ conditions: t('本人から見た実施', 'Worker’s view of delivery'), goal: t('ウェルビーイング', 'Wellbeing'),
-          milestone: t('学習・調整の事実', 'Learning and coordination activity'), deliverable: t('残った手順・作例', 'Procedure or example kept'),
-          followUp: t('次の選択', 'Next choice') }} />
+        labels={observationLabels(lang)} />
     </>}
   </>;
 }

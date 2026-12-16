@@ -100,21 +100,26 @@ function CaseCards({ lang, group, item, chosen, onPick }: {
   </>;
 }
 
-function Diagram({ item, lang, state, purpose, goal, actions }: {
-  item: CatalogCase; lang: Language; state: CircleState; purpose: string; goal: string; actions: string[];
+function Diagram({ item, lang, state, planText, commitments }: {
+  item: CatalogCase; lang: Language; state: CircleState; planText: CirclePlanText; commitments: readonly string[];
 }) {
   const t = translation(lang);
+  const { purpose, goal, actions } = planText;
   const c = contextLabels(state.context, item, lang);
   const confirmations = (['worker', 'organization'] as const).map(actor =>
     state.purpose[actor]?.revision === state.revision && state.purpose[actor]?.text === purpose);
   const both = confirmations.every(Boolean);
   const next = state.choice.kind ? t(...choiceCopy[state.choice.kind]) : t('未選択', 'Not selected');
-  const displayGoal = goal ? `${next} · ${goal}` : next;
-  const selected = item.requests.filter(request => state.draft.requestIds.includes(request.id));
-  const responses = selected.flatMap(request => {
-    const response = assessResponse(request.id, state.responses[request.id]);
-    return response.status === 'specified' ? [response.commitment] : [];
-  });
+  const proceeding = state.choice.kind === 'proceed';
+  const pendingReview = state.choice.kind === 'change' || state.choice.kind === 'alternative';
+  const chosenGoal = state.choice.goalId
+    ? proceeding ? goal : `${t('目標の候補', 'Candidate goal')} · ${goal}` : '';
+  const displayGoal = [next, chosenGoal, pendingReview ? t('組織の再確認待ち', 'Department review pending') : '']
+    .filter(Boolean).join(' · ');
+  const organizationNext = proceeding ? commitments.join(' / ') || t('引受の記載なし', 'No commitment recorded')
+    : pendingReview ? t('選んだ候補への組織の再確認待ち', 'Department review of the chosen candidate is pending')
+    : t('共同計画の実行は選択していません', 'Joint execution has not been selected');
+  const initialActions = item.whatOptions.filter(option => state.draft.whatIds.includes(option.id)).map(option => option.label[lang]);
   function sector(title: string, side: string, rows: [string, string][]) {
     return <section><h2>{title} · {side}</h2><dl className="circle-list">
       {rows.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
@@ -136,15 +141,22 @@ function Diagram({ item, lang, state, purpose, goal, actions }: {
         <p>{purpose}</p>
       </div>
       {sector(t('次の案', 'Next proposal'), t('本人', 'Worker'), [
-        ['WHY', [purpose, state.draft.whyNote].filter(Boolean).join(' · ')], ['HOW', item.method[lang]],
-        ['WHAT', [displayGoal, ...actions, state.draft.whatNote].filter(Boolean).join(' · ')],
+        ['WHY', [purpose, state.draft.whyNote].filter(Boolean).join(' · ')],
+        ['HOW', proceeding ? item.method[lang] : `${t('検討した方法', 'Method considered')} · ${item.method[lang]}`],
+        ['WHAT', [displayGoal, ...(proceeding ? actions : [])].filter(Boolean).join(' · ')],
       ])}
       {sector(t('次の案', 'Next proposal'), t('組織', 'Department'), [
         ['WHY', confirmations[1] ? purpose : t('未確認', 'Unconfirmed')],
         ['HOW', t('選択された依頼ごとに条件を確認', 'Check the conditions of each selected request')],
-        ['WHAT', responses.join(' / ') || t('引受の記載なし', 'No commitment recorded')],
+        ['WHAT', organizationNext],
       ])}
     </div>
+    {(initialActions.length > 0 || state.draft.whatNote.trim()) && <details className="circle-note" data-testid="circle-initial-intent">
+      <summary>{t('再選択前の行動候補と補足', 'Initial action candidates and notes')}</summary>
+      <p>{t('再選択前に入力した希望です。今回の選択は上のWHATで確認できます。', 'These wishes were entered before the final choice. The WHAT above shows the current choice.')}</p>
+      {initialActions.length > 0 && <ul>{initialActions.map(action => <li key={action}>{action}</li>)}</ul>}
+      {state.draft.whatNote && <p>{state.draft.whatNote}</p>}
+    </details>}
   </div>;
 }
 
@@ -179,11 +191,14 @@ export default function CircleApp() {
   const t = translation(lang);
   const group = whyById.get(state.draft.whyId);
   const purpose = group?.statement[lang] ?? item.why[lang];
-  const actions = item.whatOptions.filter(option => state.draft.whatIds.includes(option.id)).map(option => option.label[lang]);
   const selectedRequests = item.requests.filter(request => state.draft.requestIds.includes(request.id));
   const candidateGoal = item.goalOptions.find(option => option.id === state.choice.goalId);
   const goalActions = item.whatOptions.filter(option => candidateGoal?.whatOptionIds.includes(option.id)).map(option => option.label[lang]);
   const requiredRequests = new Set([...(candidateGoal?.requiresRequestIds ?? []), ...requiredIds(item, candidateGoal?.whatOptionIds ?? [])]);
+  const planCommitments = selectedRequests.filter(request => requiredRequests.has(request.id)).flatMap(request => {
+    const response = assessResponse(request.id, state.responses[request.id]);
+    return response.status === 'specified' ? [response.commitment] : [];
+  });
   const planText: CirclePlanText = { purpose, goal: candidateGoal?.label[lang] ?? purpose, actions: goalActions };
   const approval = evaluatePlan(state, item, planText);
   const proposal = projectCircle(state, item, 'proposal', circleDepartment);
@@ -417,7 +432,7 @@ export default function CircleApp() {
       content = <>
         <p data-testid="circle-revision" data-revision={state.revision}>{t('計画版', 'Plan revision')} {state.revision} ·
           {' '}{state.choice.kind ? t(...choiceCopy[state.choice.kind]) : t('未選択', 'Not selected')}</p>
-        <Diagram item={item} lang={lang} state={state} purpose={purpose} goal={candidateGoal?.label[lang] ?? ''} actions={actions} />
+        <Diagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} />
         {state.choice.alternative && <section className="circle-note" data-testid="chosen-alternative">
           <h2>{t('本人が選んだ代案・組織の再確認待ち', 'Alternative chosen by the worker · department review pending')}</h2>
           <p>{state.choice.alternative.text}</p>
@@ -452,8 +467,8 @@ export default function CircleApp() {
           </> : <p>{t('この選択は共同計画の承認を必要としません。', 'This choice can be recorded without joint plan approval.')}</p>}
         </section>
         <ScopeControls lang={lang} item={item} state={state} scope="plan" enabled={agreed} change={setState}
-          values={{ goal: planText.goal, conditions: selectedRequests.filter(request => requiredRequests.has(request.id)).map(request => state.responses[request.id]?.commitment.trim())
-            .filter(Boolean).join(' / '), deliverable: goalActions.join(' / ') }}
+          values={state.choice.kind === 'proceed'
+            ? { goal: planText.goal, conditions: planCommitments.join(' / '), deliverable: planText.actions.join(' / ') } : {}}
           labels={{ goal: t('今回の目標', 'Goal for this round'), conditions: t('組織の引受', 'Department commitments'), deliverable: t('今回の行動', 'Selected actions') }} />
       </>;
       advance = () => next('follow-up');
@@ -463,7 +478,7 @@ export default function CircleApp() {
       content = <FollowUp key={state.caseId} lang={lang} item={item} state={state} change={setState}
         currentCircle={<details className="circle-note">
           <summary>{t('現在の図', 'Current circle')} · {t('計画版', 'Plan revision')} {state.revision}</summary>
-          <Diagram item={item} lang={lang} state={state} purpose={purpose} goal={candidateGoal?.label[lang] ?? ''} actions={actions} />
+          <Diagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} />
         </details>} />;
       break;
   }

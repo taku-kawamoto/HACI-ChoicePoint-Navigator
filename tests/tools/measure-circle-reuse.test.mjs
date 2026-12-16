@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildReport, measureTokenMatches, tokenize } from '../../scripts/measure-circle-reuse.mjs';
+import { asMarkdown, buildReport, measureTokenMatches, tokenize } from '../../scripts/measure-circle-reuse.mjs';
 
 const main = (path, tokens) => ({ id: 'main-v05', path, tokens });
 const prototype = (path, tokens) => ({ id: 'prototype-v07', path, tokens });
@@ -86,5 +86,31 @@ describe('CM-18 parser-aware reuse measure', () => {
       status: 'not_measured', total_target_tokens: null, retained_source_percentage: null,
       reason: 'Incomplete or excluded measurement entry: ' + targetPath,
     });
+  });
+
+  it('preserves scope changes and comparison limits in both report formats before measurement', () => {
+    const manifestBytes = readFileSync(new URL('../../docs/circle-model/reuse-manifest.json', import.meta.url));
+    const manifest = JSON.parse(manifestBytes.toString());
+    const sha = execFileSync('git', ['rev-parse', 'HEAD']).toString().trim();
+    const report = buildReport({
+      ...manifest,
+      application_target_commit: sha,
+      scope_complete: false,
+    }, sha, { manifestBytes, command: 'test' });
+    const json = JSON.parse(JSON.stringify(report));
+    expect(json).toMatchObject({
+      status: 'not_measured', retained_source_percentage: null,
+      reason: 'The connected acceptance scope has not been verified.',
+      scope_version: '1.1',
+      scope_change: manifest.scope_change,
+    });
+    const markdown = asMarkdown(report);
+    expect(markdown).toContain('測定範囲の版 `1.1`');
+    expect(markdown).toContain('以前の範囲 `1.0`（12ファイル）');
+    expect(markdown).toContain(manifest.scope_change.previous_report_commit);
+    expect(markdown).toContain(manifest.scope_change.previous_application_target_commit);
+    for (const path of manifest.scope_change.added_paths) expect(markdown).toContain('`' + path + '`');
+    expect(markdown).toContain(manifest.scope_change.reason);
+    expect(markdown).toContain(manifest.scope_change.comparison_note);
   });
 });

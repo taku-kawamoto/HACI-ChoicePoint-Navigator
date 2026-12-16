@@ -275,6 +275,8 @@ export function buildReport(manifest, targetRef, inputs) {
     status: 'not_measured',
     milestone: manifest.milestone ?? null,
     metric: manifest.metric_label_ja,
+    scope_version: manifest.scope_version ?? null,
+    scope_change: manifest.scope_change ?? null,
     application_target_commit: targetRef,
     application_tree: null,
     circle_entrypoint: manifest.circle_entrypoint,
@@ -354,7 +356,7 @@ const escapeCell = value => String(value).replaceAll('|', '\\|').replaceAll('\n'
 const code = value => '`' + value + '`';
 const valueOrNA = value => value ?? 'N/A';
 
-function asMarkdown(report) {
+export function asMarkdown(report) {
   const result = report.scope_complete
     ? '**' + report.retained_source_percentage.toFixed(2) + '%**（' +
       (report.matched_main_tokens + report.matched_prototype_tokens) + ' / ' + report.total_target_tokens + ' トークン）'
@@ -366,6 +368,8 @@ function asMarkdown(report) {
     '',
     '- 対象アプリcommit ' + code(valueOrNA(report.application_target_commit)),
     '- 対象アプリのGit tree ' + code(valueOrNA(report.application_tree)),
+    '- 測定範囲の版 ' + code(valueOrNA(report.scope_version)) +
+      '（' + valueOrNA(report.scoped_files?.length) + 'ファイル）',
     '- main由来 ' + valueOrNA(report.matched_main_tokens) + '、試作由来 ' + valueOrNA(report.matched_prototype_tokens) +
       '、未一致 ' + valueOrNA(report.unmatched_tokens),
     '- 実行コードの分類。直接使用 ' + valueOrNA(report.module_counts.unchanged) + '、改修使用 ' +
@@ -376,6 +380,20 @@ function asMarkdown(report) {
     '- 計測器 SHA-256 ' + code(report.measurement_script_sha256),
     '- 計測設定 SHA-256 ' + code(report.manifest_sha256),
     '',
+    ...(report.scope_change ? [
+      '## 測定範囲の変更',
+      '',
+      '- 以前の範囲 ' + code(valueOrNA(report.scope_change.previous_scope_version)) +
+        '（' + valueOrNA(report.scope_change.previous_file_count) + 'ファイル）',
+      '- 以前の報告commit ' + code(valueOrNA(report.scope_change.previous_report_commit)),
+      '- 以前の対象アプリcommit ' + code(valueOrNA(report.scope_change.previous_application_target_commit)),
+      '- 今回対象に含めたファイル ' + (report.scope_change.added_paths ?? []).map(code).join(', '),
+      '',
+      valueOrNA(report.scope_change.reason),
+      '',
+      valueOrNA(report.scope_change.comparison_note),
+      '',
+    ] : []),
     '## 基準と再計算',
     '',
     ...report.sources.map(source => '- ' + code(source.id) + ' ' + code(source.commit ?? source.source_commit)),
