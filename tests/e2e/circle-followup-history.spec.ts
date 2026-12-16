@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { selectLanguage } from './entry';
+import { chooseCatalogCase, openProposal, selectChoice } from './circle-flow';
 
 const copy = {
   en: {
@@ -45,11 +46,11 @@ async function openFollowUp(page: Page, lang: Language) {
   await page.getByTestId('enter-hands-on').click();
   await page.getByTestId('worker-goal').first().click();
   await page.getByTestId('circle-next').click();
-  await page.getByTestId('case-select').selectOption('UC-034');
+  await chooseCatalogCase(page, 'UC-034');
   await page.getByTestId('circle-next').click();
   await page.getByTestId('circle-next').click();
-  await page.getByTestId('circle-next').click();
-  await page.getByTestId('final-choice').selectOption('hold');
+  await openProposal(page);
+  await selectChoice(page, 'hold');
   await page.getByTestId('circle-next').click();
   await page.getByTestId('circle-next').click();
   await expect(page.getByTestId('circle-step')).toHaveAttribute('data-step', 'follow-up');

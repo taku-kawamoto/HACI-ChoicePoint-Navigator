@@ -1,20 +1,20 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { DemoBrand, LanguageEntry } from '../components/LanguageEntry';
 import { gallery } from '../demo/gallery';
 import type { Language } from '../services/questions';
-import palette from '../../docs/circle-model/reference/palette.json';
+import { ChoiceCard, CirclePalette, tones } from './Appearance';
 import { circleCases, whyGroups, type CatalogCase } from './catalog';
 import { CircleGuide } from './CircleGuide';
-import { FollowUp } from './FollowUp';
-import { contextLabels, OrgContextFields, OrgReplyFields, ResponseSummary } from './Organization';
+import { CircleDiagram } from './CircleDiagram';
+import { FollowUp, ReviewSnapshot } from './FollowUp';
+import { OrgContextFields, OrgReplyFields, ResponseSummary, orgContextQuestions, orgContextTitle, orgReplyQuestions, orgReplyTitle } from './Organization';
 import { ScopeControls, type ShareValues } from './Sharing';
 import {
   addObservation, assessResponse, chooseGoal, circleDepartment, confirmPurpose, decidePlan, editDraft, evaluatePlan, goalAvailability,
   newCircle, projectCircle, requiredIds, setConsent, setFollowup, setOrgContext, setResponse,
-  type Choice, type CirclePlanText, type CircleState, type ObservationInput,
+  type Choice, type CirclePlanText, type CircleState, type ObservationInput, type CircleDraft, type OrgContext, type OrgResponse,
 } from './model';
-import { choiceCopy, screenTitles, translation, type Step, type Translate } from './text';
+import { choiceCopy, screenTitles, translation, type Step } from './text';
 import './circle.css';
 
 type Mode = 'guided' | 'hands-on';
@@ -25,12 +25,20 @@ const whyById = new Map(whyGroups.map(item => [item.id, item]));
 const previewFields = ['goal', 'milestone', 'deliverable'] as const;
 type OptionalField = typeof previewFields[number];
 
-const demoPurpose = {
-  ja: '本人の希望と組織の条件を確かめ、実施後に見直す。',
-  en: 'Check the worker’s wishes and the department’s conditions, then review what happened.',
-};
+const workerSteps = ['why', 'how', 'what', 'request'] as const;
+const phases: Step[] = [...workerSteps, 'proposal', 'org-context', 'org-reply', 'choice', 'diagram', 'follow-up'];
 
-const phases: Step[] = ['why', 'how', 'what', 'request', 'org-context', 'org-reply', 'choice', 'diagram', 'follow-up'];
+function CircleProgress({ step, lang }: { step: Step; lang: Language }) {
+  const t = translation(lang);
+  const worker = workerSteps.findIndex(value => value === step);
+  const active = step === 'proposal' ? 0 : step === 'org-context' || step === 'org-reply' ? 1 : step === 'follow-up' ? 3 : 2;
+  const names = worker >= 0
+    ? [t('WHY · 目的', 'WHY · Aim'), t('HOW · 方法', 'HOW · Method'), t('WHAT · 行動', 'WHAT · Action'), t('組織への依頼', 'Request')]
+    : [t('本人の提案', 'Proposal'), t('組織の回答', 'Department reply'), t('本人の選択', 'Worker’s choice'), t('フォロー', 'Follow-up')];
+  return <ol className="circle-progress" aria-label={t('現在の進み方', 'Progress')}>
+    {names.map((name, index) => <li key={name} aria-current={index === (worker >= 0 ? worker : active) ? 'step' : undefined}>{name}</li>)}
+  </ol>;
+}
 
 function proposalValues(item: CatalogCase, state: CircleState, lang: Language, fields: readonly OptionalField[]): ShareValues {
   const selected = item.requests.filter(request => state.draft.requestIds.includes(request.id));
@@ -57,6 +65,44 @@ function CaseCards({ lang, group, item, chosen, onPick }: {
   const visiblePage = Math.min(page, Math.max(0, pages - 1));
   const matching = pool.slice(visiblePage * 3, visiblePage * 3 + 3);
   return <>
+    <div className="circle-hint">{t('いまのWHY', 'Current WHY')} · {whyById.get(group)?.statement[lang]}</div>
+    <div className="circle-cases">
+      {matching.map(candidate => <article className="circle-card circle-case-card" key={candidate.id} data-testid="circle-case-card" data-case-id={candidate.id}
+        data-selected={chosen && item.id === candidate.id}>
+        <p className="circle-eyebrow">{candidate.id} · {t('架空ケース', 'Fictional case')}</p>
+        <div className="circle-case-heading">
+          <h2>{candidate.method[lang]}</h2>
+          <button type="button" aria-pressed={chosen && item.id === candidate.id} onClick={() => onPick(candidate.id)}>
+            {chosen && item.id === candidate.id ? t('選択中 ✓', 'Selected ✓') : t('この方法を選ぶ', 'Choose this method')}
+          </button>
+        </div>
+        <p>{candidate.description[lang]}</p>
+        <dl className="circle-benefits">
+          <div><dt>{t('本人にとって', 'For the worker')}</dt><dd>{candidate.source.workerPriority[lang]}</dd></div>
+          <div><dt>{t('組織にとって · 仮説', 'For the organization · hypothesis')}</dt><dd>{candidate.orgValue[lang]}</dd></div>
+        </dl>
+        <details><summary>{t('背景・出典・分かっていないこと', 'Context, sources and open questions')}</summary>
+          <p>{candidate.source.context[lang]}</p>
+          <p>{candidate.source.research.scope[lang]}</p>
+          <p>{candidate.source.research.unanswered[lang]}</p>
+          <ul>{candidate.source.research.links.map(link => <li key={link.sourceId}>
+            <a href={gallery.sources[link.sourceId].url} target="_blank" rel="noreferrer">{gallery.sources[link.sourceId].title}</a>
+          </li>)}</ul>
+        </details>
+      </article>)}
+    </div>
+    <div className="circle-actions circle-case-pages">
+      <button type="button" disabled={visiblePage === 0} onClick={() => setPage(value => value - 1)}>{t('前の3件', 'Previous three')}</button>
+      <span aria-live="polite">{visiblePage + 1} / {pages}</span>
+      <button type="button" disabled={visiblePage + 1 >= pages} onClick={() => setPage(value => value + 1)}>{t('次の3件', 'Next three')}</button>
+      {keyIndex >= 0 && Math.floor(keyIndex / 3) !== visiblePage && <button type="button" onClick={() => setPage(Math.floor(keyIndex / 3))}>
+        {t('選択したカードへ', 'Show the selected card')}
+      </button>}
+    </div>
+    <button type="button" className="circle-link-button" aria-pressed={all} onClick={() => { setAll(value => !value); setPage(0); }}>
+      {all ? t('この目的に近い事例', 'Cases related to this aim') : t('全36件を比較する', 'Compare all 36 cases')}
+    </button>
+    <details><summary>{t('ケース番号から探す', 'Find a case by number')}</summary>
     <label>{t('架空ケースを選ぶ（全36件）', 'Choose a fictional case (all 36)')}
       <select data-testid="case-select" value={chosen ? item.id : ''} onChange={event => {
         if (!event.target.value) return;
@@ -69,107 +115,8 @@ function CaseCards({ lang, group, item, chosen, onPick }: {
         {circleCases.map(candidate => <option key={candidate.id} value={candidate.id}>{candidate.id} · {candidate.title[lang]}</option>)}
       </select>
     </label>
-    <div className="circle-actions">
-      <button type="button" aria-pressed={all} onClick={() => { setAll(value => !value); setPage(0); }}>
-        {all ? t('この目的に近い事例', 'Cases related to this aim') : t('全36件を比較する', 'Compare all 36 cases')}
-      </button>
-      <button type="button" disabled={visiblePage === 0} onClick={() => setPage(value => value - 1)}>{t('前の3件', 'Previous three')}</button>
-      <span aria-live="polite">{visiblePage + 1} / {pages}</span>
-      <button type="button" disabled={visiblePage + 1 >= pages} onClick={() => setPage(value => value + 1)}>{t('次の3件', 'Next three')}</button>
-      {keyIndex >= 0 && Math.floor(keyIndex / 3) !== visiblePage && <button type="button" onClick={() => setPage(Math.floor(keyIndex / 3))}>
-        {t('選択したカードへ', 'Show the selected card')}
-      </button>}
-    </div>
-    <div className="circle-cases">
-      {matching.map(candidate => <article key={candidate.id} data-testid="circle-case-card" data-case-id={candidate.id}>
-        <h2>{candidate.id} · {candidate.title[lang]}</h2>
-        <p>{candidate.description[lang]}</p>
-        <p>{candidate.source.workerPriority[lang]}</p>
-        <details><summary>{t('出典と分かっていないこと', 'Sources and open questions')}</summary>
-          <p>{candidate.source.research.scope[lang]}</p>
-          <p>{candidate.source.research.unanswered[lang]}</p>
-          <ul>{candidate.source.research.links.map(link => <li key={link.sourceId}>
-            <a href={gallery.sources[link.sourceId].url} target="_blank" rel="noreferrer">{gallery.sources[link.sourceId].title}</a>
-          </li>)}</ul>
-        </details>
-        <button type="button" aria-pressed={chosen && item.id === candidate.id} onClick={() => onPick(candidate.id)}>
-          {chosen && item.id === candidate.id ? t('選択中', 'Selected') : t('この方法を選ぶ', 'Choose this method')}
-        </button>
-      </article>)}
-    </div>
+    </details>
   </>;
-}
-
-function Diagram({ item, lang, state, planText, commitments }: {
-  item: CatalogCase; lang: Language; state: CircleState; planText: CirclePlanText; commitments: readonly string[];
-}) {
-  const t = translation(lang);
-  const { purpose, goal, actions } = planText;
-  const c = contextLabels(state.context, item, lang);
-  const confirmations = (['worker', 'organization'] as const).map(actor =>
-    state.purpose[actor]?.revision === state.revision && state.purpose[actor]?.text === purpose);
-  const both = confirmations.every(Boolean);
-  const next = state.choice.kind ? t(...choiceCopy[state.choice.kind]) : t('未選択', 'Not selected');
-  const proceeding = state.choice.kind === 'proceed';
-  const pendingReview = state.choice.kind === 'change' || state.choice.kind === 'alternative';
-  const chosenGoal = state.choice.goalId
-    ? proceeding ? goal : `${t('目標の候補', 'Candidate goal')} · ${goal}` : '';
-  const displayGoal = [next, chosenGoal, pendingReview ? t('組織の再確認待ち', 'Department review pending') : '']
-    .filter(Boolean).join(' · ');
-  const organizationNext = proceeding ? commitments.join(' / ') || t('引受の記載なし', 'No commitment recorded')
-    : pendingReview ? t('選んだ候補への組織の再確認待ち', 'Department review of the chosen candidate is pending')
-    : t('共同計画の実行は選択していません', 'Joint execution has not been selected');
-  const initialActions = item.whatOptions.filter(option => state.draft.whatIds.includes(option.id)).map(option => option.label[lang]);
-  function sector(title: string, side: string, rows: [string, string][]) {
-    return <section><h2>{title} · {side}</h2><dl className="circle-list">
-      {rows.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
-    </dl></section>;
-  }
-  return <div className="circle-diagram" data-testid="circle-diagram">
-    <p>{t('左は本人、右は組織。上は現状（WHAT → HOW → WHY）、下は次の案（WHY → HOW → WHAT）です。', 'Worker on the left, department on the right. Current situation above (WHAT → HOW → WHY), next proposals below (WHY → HOW → WHAT).')}</p>
-    <div className="circle-sectors">
-      {sector(t('現状', 'Current situation'), t('本人', 'Worker'), [
-        ['WHAT', item.current.what[lang]], ['HOW', item.current.how[lang]], ['WHY', item.current.why[lang]],
-      ])}
-      {sector(t('現状', 'Current situation'), t('組織', 'Department'), [
-        ['WHAT', `${t('繁忙度', 'Workload')} ${c.busy} ／ ${t('充足度', 'Staffing')} ${c.capacity}`],
-        ['HOW', [c.action, state.context.note].filter(Boolean).join(' · ')],
-        ['WHY', t('現状の動機は未確認', 'Present motivation unconfirmed')],
-      ])}
-      <div className="circle-shared-purpose" data-testid="circle-purpose" data-confirmed={both}>
-        <strong>{both ? t('双方が確認した目的文', 'Purpose wording confirmed by both') : t('共通WHYの候補', 'Candidate shared WHY')}</strong>
-        <p>{purpose}</p>
-      </div>
-      {sector(t('次の案', 'Next proposal'), t('本人', 'Worker'), [
-        ['WHY', [purpose, state.draft.whyNote].filter(Boolean).join(' · ')],
-        ['HOW', proceeding ? item.method[lang] : `${t('検討した方法', 'Method considered')} · ${item.method[lang]}`],
-        ['WHAT', [displayGoal, ...(proceeding ? actions : [])].filter(Boolean).join(' · ')],
-      ])}
-      {sector(t('次の案', 'Next proposal'), t('組織', 'Department'), [
-        ['WHY', confirmations[1] ? purpose : t('未確認', 'Unconfirmed')],
-        ['HOW', t('選択された依頼ごとに条件を確認', 'Check the conditions of each selected request')],
-        ['WHAT', organizationNext],
-      ])}
-    </div>
-    {(initialActions.length > 0 || state.draft.whatNote.trim()) && <details className="circle-note" data-testid="circle-initial-intent">
-      <summary>{t('再選択前の行動候補と補足', 'Initial action candidates and notes')}</summary>
-      <p>{t('再選択前に入力した希望です。今回の選択は上のWHATで確認できます。', 'These wishes were entered before the final choice. The WHAT above shows the current choice.')}</p>
-      {initialActions.length > 0 && <ul>{initialActions.map(action => <li key={action}>{action}</li>)}</ul>}
-      {state.draft.whatNote && <p>{state.draft.whatNote}</p>}
-    </details>}
-  </div>;
-}
-
-function Palette({ t, value, onChange }: { t: Translate; value: string; onChange: (color: string) => void }) {
-  const labels = [['ブルー', 'Blue'], ['ティール', 'Teal'], ['グリーン', 'Green'],
-    ['アンバー', 'Amber'], ['ローズ', 'Rose'], ['バイオレット', 'Violet']] as const;
-  return <fieldset className="circle-palette"><legend>{t('画面の色（任意）', 'Display color (optional)')}</legend>
-    <p>{t('色は本人画面の表示設定です。', 'Color is a display preference for the worker view.')}</p>
-    <div className="circle-actions">{palette.colors.map((entry, index) => <button key={entry.id} type="button" aria-pressed={value === entry.id}
-      style={{ '--swatch': entry.onDark.hex } as CSSProperties} onClick={() => onChange(value === entry.id ? '' : entry.id)}>
-      {t(labels[index][0], labels[index][1])}
-    </button>)}</div>
-  </fieldset>;
 }
 
 export default function CircleApp() {
@@ -183,6 +130,9 @@ export default function CircleApp() {
   const [formChoice, setFormChoice] = useState<Choice | ''>('');
   const [formGoal, setFormGoal] = useState('');
   const [formAlternative, setFormAlternative] = useState('');
+  const [orgContextIndex, setOrgContextIndex] = useState(0);
+  const [orgRequestIndex, setOrgRequestIndex] = useState(0);
+  const [orgQuestionIndex, setOrgQuestionIndex] = useState(0);
   const [example, setExample] = useState<Step | ''>('');
   const questionRoot = useRef<HTMLElement>(null);
   const shell = useRef<HTMLElement>(null);
@@ -204,7 +154,12 @@ export default function CircleApp() {
   const canReviewRequests = Boolean(proposal.fields.conditions);
   const orgSide = step === 'org-context' || step === 'org-reply';
   const guided = mode === 'guided';
-  const scheme = palette.colors.find(entry => entry.id === color)?.onDark.hex;
+  const scheme = tones.find(entry => entry.id === color) ?? tones[1];
+  const orgRequest = selectedRequests[orgRequestIndex];
+  const reply = orgRequest ? state.responses[orgRequest.id] : undefined;
+  const replyQuestions = orgRequest ? orgReplyQuestions(orgRequest.id, reply?.status) : [];
+  const contextQuestion = orgContextQuestions[orgContextIndex];
+  const replyQuestion = replyQuestions[orgQuestionIndex] ?? 'intent';
   const initialEntry = step === 'language' || step === 'rationale' || step === 'intro';
   const next = (value: Step | EntryStep) => setStep(value);
 
@@ -212,11 +167,12 @@ export default function CircleApp() {
   useLayoutEffect(() => {
     shell.current?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [step]);
+  }, [step, orgContextIndex, orgRequestIndex, orgQuestionIndex]);
 
   function reset(which = demoCase, carry?: Pick<CircleState['draft'], 'whyId' | 'whyNote'>) {
     setState(editDraft(newCircle(which), carry ?? { whyId: '', whyNote: '' }));
     setFormChoice(''); setFormGoal(''); setFormAlternative(''); setProposalSelection(['goal']); setExample('');
+    setOrgContextIndex(0); setOrgRequestIndex(0); setOrgQuestionIndex(0);
   }
 
   function start(nextMode: Mode) {
@@ -232,24 +188,54 @@ export default function CircleApp() {
     setChosen(true);
   }
 
+  function updateDraft(patch: Partial<CircleDraft>) {
+    setState(current => editDraft(current, patch));
+  }
+
+  function toggleDraft(key: 'requestIds' | 'whatIds', id: string, checked: boolean) {
+    setState(current => editDraft(current, { [key]: checked
+      ? [...new Set([...current.draft[key], id])] : current.draft[key].filter(value => value !== id) }));
+  }
+
+  function grantProposal(status: 'approved' | 'revoked') {
+    setState(current => setConsent(current, item, 'proposal', circleDepartment,
+      proposalValues(item, current, lang, proposalSelection), status));
+  }
+
+  function updateContext(patch: Partial<OrgContext>) {
+    setState(current => setOrgContext(current, patch));
+  }
+
+  function updateReply(id: string, patch: Partial<OrgResponse>) {
+    setState(current => setResponse(current, item, id, patch));
+  }
+
+  function commitChoice(kind: Choice, goal: string, alternative: string) {
+    const updated = chooseGoal(state, item, kind, goal || undefined, alternative || undefined);
+    setState(updated);
+    return updated.choice.kind === kind && updated.choice.goalId === (goal || null) &&
+      (!alternative || updated.choice.alternative?.requestId === alternative);
+  }
+
   function sample(target: Step) {
     flushSync(() => {
-      setExample(target);
-      if (target === 'why') setState(current => editDraft(current, { whyId: 'why-02' }));
-      if (target === 'how') setChosen(true);
-      if (target === 'what') setState(current => editDraft(current, { whatIds: ['UC-008-W1'] }));
-      if (target === 'request') setState(current => {
-        const selected = editDraft(current, { requestIds: ['UC-008-R2'] });
-        return setConsent(selected, demoCase, 'proposal', circleDepartment, proposalValues(demoCase, selected, lang, ['goal']));
-      });
-      if (target === 'org-context') setState(current => setOrgContext(current, { busy: null, staffing: null, currentAction: '1' }));
-      if (target === 'org-reply') setState(current => setResponse(current, demoCase, 'UC-008-R2', {
-        status: 'yes', owner: t('チームリーダー', 'Team lead'), startDate: '2027-01-05',
-        workerRequest: t('依頼の衝突を早めに知らせてください。', 'Please report conflicting requests early.'),
-      }));
+      if (target === 'why') updateDraft({ whyId: 'why-02' });
+      if (target === 'how') pick('UC-008');
+      if (target === 'what') toggleDraft('whatIds', 'UC-008-W1', true);
+      if (target === 'request') toggleDraft('requestIds', 'UC-008-R2', true);
+      if (target === 'proposal') grantProposal('approved');
+      if (target === 'org-context') updateContext({ currentAction: '1' });
+      if (target === 'org-reply') {
+        updateReply('UC-008-R2', { status: 'yes' });
+        updateReply('UC-008-R2', {
+          owner: t('チームリーダー', 'Team lead'), startDate: '2027-01-05',
+          workerRequest: t('依頼の衝突を早めに知らせてください。', 'Please report conflicting requests early.'),
+        });
+        setOrgQuestionIndex(Math.max(0, orgReplyQuestions('UC-008-R2', 'yes').indexOf('workerRequest')));
+      }
       if (target === 'choice') {
         setFormChoice('hold'); setFormGoal('UC-008-G2');
-        setState(current => chooseGoal(current, demoCase, 'hold', 'UC-008-G2'));
+        commitChoice('hold', 'UC-008-G2', '');
       }
       if (target === 'follow-up') setState(current => {
         if (current.observations.length > 0) return current;
@@ -265,66 +251,92 @@ export default function CircleApp() {
           wellbeing: 'unchanged', next: 'hold',
         });
       });
+      setExample(target);
     });
   }
 
-  const goBack = () => {
-    if (step === 'choice' && !canReviewRequests) next('request');
-    else if (step === 'why') next('intro');
-    else if (!initialEntry) next(phases[phases.indexOf(step) - 1]);
-  };
-  function finishChoice() {
-    if (!formChoice) return;
-    const alternative = formChoice === 'alternative' ? formAlternative : '';
-    const updated = chooseGoal(state, item, formChoice, formGoal || undefined, alternative || undefined);
-    setState(updated);
-    if (updated.choice.kind === formChoice && updated.choice.goalId === (formGoal || null) &&
-      (!alternative || updated.choice.alternative?.requestId === alternative)) next('diagram');
+  function nextRequest() {
+    if (orgRequestIndex + 1 < selectedRequests.length) {
+      setOrgRequestIndex(orgRequestIndex + 1);
+      setOrgQuestionIndex(0);
+    } else next('choice');
   }
 
-  if (step === 'language') return <div className="circle-app">
-    <LanguageEntry version="Circle v0.8" descriptions={demoPurpose} onLanguage={selection => { setLang(selection); next('rationale'); }} />
-  </div>;
+  function goBack() {
+    if (step === 'choice' && !canReviewRequests) next('proposal');
+    else if (step === 'org-context' && orgContextIndex > 0) setOrgContextIndex(orgContextIndex - 1);
+    else if (step === 'org-reply') {
+      if (orgQuestionIndex > 0) setOrgQuestionIndex(orgQuestionIndex - 1);
+      else if (orgRequestIndex > 0) {
+        const previous = selectedRequests[orgRequestIndex - 1];
+        setOrgRequestIndex(orgRequestIndex - 1);
+        setOrgQuestionIndex(orgReplyQuestions(previous.id, state.responses[previous.id]?.status).length - 1);
+      } else { setOrgContextIndex(orgContextQuestions.length - 1); next('org-context'); }
+    } else if (step === 'why') next('intro');
+    else if (!initialEntry) next(phases[phases.indexOf(step) - 1]);
+  }
+
+  function finishChoice() {
+    if (formChoice && commitChoice(formChoice, formGoal, formChoice === 'alternative' ? formAlternative : '')) next('diagram');
+  }
 
   let content: ReactNode;
   let advance: (() => void) | undefined;
   let canAdvance = true;
 
   switch (step) {
-    case 'rationale':
-      content = <><h1 tabIndex={-1}>{t('面談から、その先の調整へ', 'From consultation to workplace coordination')}</h1>
-        <div className="circle-cases">
-          <article><h2>WHY</h2><p>{t('本人が望む変化や、維持したいことを確かめます。', 'Identify what the worker wants to change or maintain.')}</p></article>
-          <article><h2>HOW</h2><p>{t('本人の依頼と部署の回答を並べ、誰が条件を整えられるかを確認します。', 'Put the request and department reply side by side to see who can put the conditions in place.')}</p></article>
-          <article><h2>WHAT</h2><p>{t('今回の選択を図にして、あとで条件の実施と本人の変化を振り返ります。', 'Map the decision, then review delivery and the worker’s experience.')}</p></article>
+    case 'language':
+      content = <div className="circle-intro" data-testid="language-selection">
+        <div className="circle-orb" aria-hidden="true">◎</div>
+        <p className="circle-eyebrow">HACI Circle v0.9</p>
+        <h1 tabIndex={-1}><span lang="ja">言語を選択</span><span lang="en" className="circle-language-sub">Choose your language</span></h1>
+        <div className="circle-entry-actions">
+          {(['ja', 'en'] as const).map(selection => <button key={selection} type="button" lang={selection}
+            onClick={() => { setLang(selection); next('rationale'); }}>{selection === 'ja' ? '日本語' : 'English'}</button>)}
         </div>
+      </div>;
+      break;
+    case 'rationale':
+      content = <div className="circle-intro">
+        <div className="circle-orb" aria-hidden="true">◎</div>
+        <p className="circle-eyebrow">{t('面談の、その先へ。', 'After the conversation')}</p>
+        <h1 tabIndex={-1}>{t('希望と約束を、ひとつの円に。', 'Bring wishes and commitments into one circle.')}</h1>
+        <dl className="circle-rationale">
+          <div><dt>WHY</dt><dd>{t('実現したいこと、維持したいことを確かめる。', 'Name what you want to change or maintain.')}</dd></div>
+          <div><dt>HOW</dt><dd>{t('本人の依頼と、部署が整えられる条件を並べる。', 'Put the worker’s request beside the conditions the department can provide.')}</dd></div>
+          <div><dt>WHAT</dt><dd>{t('今回の選択を図にし、実施と本人の変化を振り返る。', 'Map the choice and review delivery and the worker’s experience.')}</dd></div>
+        </dl>
         <button className="primary" type="button" data-testid="why-start-case" onClick={() => next('intro')}>{t('1つのケースで試す', 'Try one case')}</button>
-        <a href="?">{t('従来のChoice Point Navigatorへ', 'Open the original Choice Point Navigator')}</a>
-      </>;
+      </div>;
       break;
     case 'intro':
-      content = <div data-testid="mode-selection">
-        <h1 tabIndex={-1}>{t('お話ししてくださり、ありがとうございます。', 'Thank you for taking the time to talk.')}</h1>
-        <p>{t('架空の本人と部署が、希望、条件、次の選択を整理します。', 'See a fictional worker and department review needs, conditions and next steps.')}</p>
-        <Palette t={t} value={color} onChange={setColor} />
-        <div className="circle-columns">
-          <section className="circle-note"><h2>{t('自動デモを見る', 'Watch the automatic demo')}</h2><p>{t('約90秒で、UC-008の希望・模擬回答・本人の再選択から、図と架空フォローまで進みます。途中で止めて確認できます。', 'In about 90 seconds, watch UC-008 move from wishes and a simulated reply to the worker’s choice, circle and fictional follow-up. Pause whenever you want.')}</p>
-            <button className="primary" data-testid="enter-guided" type="button" onClick={() => start('guided')}>{t('自動デモを見る', 'Watch the automatic demo')}</button></section>
-          <section className="circle-note"><h2>{t('自分で操作する', 'Hands-on')}</h2><p>{t('36件の架空ケースから選び、自分で入力を試せます。', 'Choose from 36 fictional cases and try the controls.')}</p>
-            <button data-testid="enter-hands-on" type="button" onClick={() => start('hands-on')}>{t('自分で操作する', 'Try it yourself')}</button></section>
+      content = <div className="circle-intro" data-testid="mode-selection">
+        <div className="circle-orb" aria-hidden="true">◎</div>
+        <p className="circle-eyebrow">{t('面談の、その先へ。', 'After the conversation')}</p>
+        <h1 tabIndex={-1}>{t('お話ししてくれて、', 'Thank you for')}<br />{t('ありがとうございます。', 'taking the time to talk.')}</h1>
+        <p>{t('ここからは、あなたが望むことと、組織にお願いしたいことを、一緒に形にします。', 'Next, make space for what the worker wants and what the department can arrange.')}</p>
+        <CirclePalette lang={lang} value={color} onChange={setColor} />
+        <div className="circle-entry-actions">
+          <button className="primary" data-testid="enter-guided" type="button" onClick={() => start('guided')}>{t('自動デモを見る', 'Watch the automatic demo')}</button>
+          <button data-testid="enter-hands-on" type="button" onClick={() => start('hands-on')}>{t('自分で操作する', 'Try it yourself')}</button>
         </div>
+        <p className="circle-small">{t('自動デモではUC-008をフォローまで案内します。手動では36の架空ケースから選べます。', 'The automatic demo follows UC-008 through follow-up. Hands-on mode offers all 36 fictional cases.')}</p>
       </div>;
       break;
     case 'why':
       content = <>
-        <div className="circle-options">{whyGroups.map(option => <div className="circle-option" key={option.id}><button data-testid="worker-goal" data-goal-id={option.id}
-          type="button" aria-pressed={state.draft.whyId === option.id}
-          onClick={() => setState(current => editDraft(current, { whyId: option.id }))}>
-          <strong>{option.label[lang]}</strong><span>{option.statement[lang]}</span>
-        </button></div>)}</div>
-        <label>{t('架空ケースへの補足（任意）', 'Fictional note (optional)')}
-          <textarea maxLength={200} value={state.draft.whyNote} onChange={event => setState(current => editDraft(current, { whyNote: event.target.value }))} />
-        </label>
+        <p className="circle-subtext">{t('今の希望に近いものを一つ。あとで変えられます。', 'Choose what fits now. You can change it later.')}</p>
+        <div className="circle-options circle-why-options">{whyGroups.map(option => <div className="circle-option-wrap" key={option.id}>
+          <button className="circle-option" data-testid="worker-goal" data-goal-id={option.id}
+            type="button" aria-pressed={state.draft.whyId === option.id} onClick={() => updateDraft({ whyId: option.id })}>
+            <strong>{option.label[lang]}</strong><span className="circle-option-note">{option.statement[lang]}</span>
+            {state.draft.whyId === option.id && <span className="circle-checkmark" aria-hidden="true">✓</span>}
+          </button></div>)}</div>
+        <details><summary>{t('自分の言葉で、目的を補う（任意）', 'Add the purpose in your own words (optional)')}</summary>
+          <label>{t('架空ケースへの補足（任意）', 'Fictional note (optional)')}
+            <textarea maxLength={600} value={state.draft.whyNote} onChange={event => updateDraft({ whyNote: event.target.value })} />
+          </label>
+        </details>
       </>;
       advance = () => next('how');
       canAdvance = Boolean(group);
@@ -335,72 +347,92 @@ export default function CircleApp() {
       canAdvance = chosen;
       break;
     case 'what': {
-      const toggleAction = (id: string, enabled: boolean) => setState(current => editDraft(current,
-        { whatIds: enabled ? [...current.draft.whatIds, id] : current.draft.whatIds.filter(value => value !== id) }));
       content = <>
         <p>{item.method[lang]}</p>
         {item.whatOptions.map(option => <label className="circle-checkbox" key={option.id}>
           <input data-testid="worker-action" type="checkbox" value={option.id} checked={state.draft.whatIds.includes(option.id)}
-            onChange={event => toggleAction(option.id, event.target.checked)} />
-          {option.label[lang]}
+            onChange={event => toggleDraft('whatIds', option.id, event.target.checked)} />
+          <span><strong>{option.label[lang]}</strong>{lang === 'ja' && <small>{option.detail}</small>}</span>
         </label>)}
-        <label>{t('今回の行動への補足（任意）', 'Note on the action (optional)')}
-          <textarea maxLength={200} value={state.draft.whatNote} onChange={event => setState(current => editDraft(current, { whatNote: event.target.value }))} />
-        </label>
+        <details><summary>{t('言い添えたいことがある（任意）', 'Add a note if you wish')}</summary>
+          <label>{t('今回の行動への補足（任意）', 'Note on the action (optional)')}
+            <textarea maxLength={600} value={state.draft.whatNote} onChange={event => updateDraft({ whatNote: event.target.value })} />
+          </label>
+        </details>
       </>;
       advance = () => next('request');
       break;
     }
     case 'request': {
       const needed = requiredIds(item, state.draft.whatIds);
-      const fields = proposalValues(item, state, lang, proposalSelection);
       content = <>
-        <label className="circle-checkbox"><input type="checkbox" data-testid="circle-no-share" disabled={item.personOnlyRoute} checked={state.draft.noShare}
-          onChange={event => setState(current => editDraft(current, { noShare: event.target.checked }))} />
-          {t('今回は組織に提示しない', 'Keep this private for now')}</label>
+        <p className="circle-subtext">{t('選んだ行動に必要な条件を、組織への依頼にまとめます。', 'Choose the conditions you want to ask the department to arrange.')}</p>
         {!state.draft.noShare && item.requests.map(request => <label className="circle-checkbox" key={request.id}>
           <input data-testid="worker-request" type="checkbox" value={request.id} checked={state.draft.requestIds.includes(request.id)}
-            onChange={event => setState(current => editDraft(current, { requestIds: event.target.checked
-              ? [...current.draft.requestIds, request.id] : current.draft.requestIds.filter(value => value !== request.id) }))} />
-          <span><strong>{request.role[lang]} · {request.subject[lang]}</strong><br />{request.question[lang]}
-            {needed.includes(request.id) && <small> · {t('選んだ行動に必要', 'Required for a selected action')}</small>}</span>
+            onChange={event => toggleDraft('requestIds', request.id, event.target.checked)} />
+          <span><small>{request.role[lang]} · {request.subject[lang]}</small><strong>{request.question[lang]}</strong>
+            {needed.includes(request.id) && <small>{t('選んだ行動に必要', 'Required for a selected action')}</small>}</span>
         </label>)}
-        {!state.draft.noShare && selectedRequests.length > 0 && <div className="circle-neutral" data-guide-request-preview>
+        <label className="circle-checkbox">
+          <input type="checkbox" data-testid="circle-no-share" disabled={item.personOnlyRoute} checked={state.draft.noShare}
+            onChange={event => updateDraft({ noShare: event.target.checked })} />
+          <span><strong>{t('今回は組織に提示しない', 'Keep this private for now')}</strong>
+            <small>{t('本人の整理として先へ進めます。', 'Continue with a private reflection.')}</small></span>
+        </label>
+      </>;
+      advance = () => next('proposal');
+      break;
+    }
+    case 'proposal': {
+      const fields = proposalValues(item, state, lang, proposalSelection);
+      content = <>
+        <CircleDiagram item={item} lang={lang} state={state} planText={planText} commitments={[]} preview />
+        {!state.draft.noShare && selectedRequests.length > 0 ? <section className="circle-neutral" data-guide-request-preview>
           <h2>{t('依頼の共有プレビュー', 'Preview the proposed request')}</h2>
           <p>{t('宛先 · 部署責任者 ／ 目的 · 調整への回答 ／ 依頼版', 'Recipient · department lead / purpose · respond to the request / request rev.')} {state.requestRevision}</p>
           <p className="circle-preline">{fields.conditions}</p>
           {previewFields.map((field, index) => <label key={field} className="circle-checkbox">
             <input type="checkbox" checked={proposalSelection.includes(field)} onChange={event => {
               setProposalSelection(current => event.target.checked ? [...current, field] : current.filter(key => key !== field));
-              setState(current => setConsent(current, item, 'proposal', circleDepartment, {}, 'revoked'));
+              grantProposal('revoked');
             }} />
             {[t('WHYを添える', 'Include the stated aim'), t('方法を添える', 'Include the method'), t('行動を添える', 'Include selected actions')][index]}
           </label>)}
           <ul>{previewFields.filter(field => fields[field]).map(field => <li key={field}>{fields[field]}</li>)}</ul>
-          <button type="button" data-testid="proposal-share-consent" data-shared={canReviewRequests} onClick={() => setState(current =>
-            setConsent(current, item, 'proposal', circleDepartment, fields, canReviewRequests ? 'revoked' : 'approved'))}>
+          <button type="button" data-testid="proposal-share-consent" data-shared={canReviewRequests}
+            onClick={() => grantProposal(canReviewRequests ? 'revoked' : 'approved')}>
             {canReviewRequests ? t('依頼の共有同意を撤回する', 'Withdraw request-sharing consent') : t('この範囲を部署へ示すことに同意', 'Consent to show these fields to the department')}
           </button>
           <p role="status">{canReviewRequests ? t('依頼の共有同意あり（デモ内）', 'Request-sharing consent recorded in demo') : t('依頼の共有同意なし', 'Request-sharing consent not granted')}</p>
-        </div>}
+        </section> : <p className="circle-hint">{t('組織に示す依頼はありません。本人の整理を続けます。', 'Continue the worker’s reflection. There is no request to show the department.')}</p>}
       </>;
-      advance = () => next(canReviewRequests ? 'org-context' : 'choice');
+      advance = () => {
+        if (canReviewRequests) { setOrgContextIndex(0); next('org-context'); }
+        else next('choice');
+      };
       break;
     }
     case 'org-context':
-      content = <OrgContextFields context={state.context} item={item} lang={lang} change={patch => setState(current => setOrgContext(current, patch))} />;
-      advance = () => next('org-reply');
+      content = <OrgContextFields context={state.context} item={item} lang={lang} change={updateContext} question={contextQuestion} />;
+      advance = () => {
+        if (orgContextIndex + 1 < orgContextQuestions.length) setOrgContextIndex(orgContextIndex + 1);
+        else { setOrgRequestIndex(0); setOrgQuestionIndex(0); next('org-reply'); }
+      };
       break;
     case 'org-reply':
       content = <>
-        <div className="circle-neutral" data-testid="organization-preview">
-          <p>{t('同意された依頼内容', 'Consented request content')}</p>
+        <details className="circle-neutral" data-testid="organization-preview">
+          <summary>{t('同意された依頼内容', 'Consented request content')}</summary>
           {Object.values(proposal.fields).map((value, index) => <p className="circle-preline" key={index}>{value}</p>)}
-        </div>
-        {canReviewRequests && selectedRequests.map(request => <OrgReplyFields key={request.id} request={request} reply={state.responses[request.id]}
-          lang={lang} change={patch => setState(current => setResponse(current, item, request.id, patch))} />)}
+        </details>
+        {canReviewRequests && orgRequest && <OrgReplyFields request={orgRequest} reply={reply} lang={lang}
+          question={replyQuestion} position={{ index: orgRequestIndex, total: selectedRequests.length }}
+          change={patch => updateReply(orgRequest.id, patch)} />}
+        {orgQuestionIndex < replyQuestions.length - 1 && <button type="button" data-testid="org-finish-request" className="circle-link-button" onClick={nextRequest}>
+          {t('この依頼への回答をここまでにする', 'Finish this reply with the current answers')}
+        </button>}
       </>;
-      advance = () => next('choice');
+      advance = () => orgQuestionIndex + 1 < replyQuestions.length ? setOrgQuestionIndex(orgQuestionIndex + 1) : nextRequest();
       break;
     case 'choice': {
       const goal = item.goalOptions.find(option => option.id === formGoal);
@@ -409,26 +441,25 @@ export default function CircleApp() {
       const alternativeReady = alternatives.some(request => request.id === formAlternative) || (alternatives.length === 0 && Boolean(goal));
       content = <>
         {(canReviewRequests || selectedRequests.some(request => state.responses[request.id])) && selectedRequests.map(request => <ResponseSummary key={request.id} request={request} response={state.responses[request.id]} lang={lang} />)}
-        <div className="circle-columns">
-          <label>{t('本人の再選択', 'Worker’s next choice')}
-            <select value={formChoice} data-testid="final-choice" onChange={event => setFormChoice(event.target.value as Choice | '')}>
-              <option value="">{t('選んでください', 'Choose an option')}</option>
-              {Object.entries(choiceCopy).map(([key, labels]) => <option key={key} value={key}>{t(...labels)}</option>)}
-            </select>
-          </label>
-          <label>{t('今回の到達点', 'Goal for this round')}
-            <select value={formGoal} data-testid="final-goal-option" onChange={event => setFormGoal(event.target.value)}>
-              <option value="">{t('選択なし', 'No goal selected')}</option>
-              {item.goalOptions.map(option => <option key={option.id} value={option.id}>{option.label[lang]}</option>)}
-            </select>
-          </label>
+        <div className="circle-options" role="group" aria-label={t('本人の再選択', 'Worker’s next choice')} data-testid="final-choice">
+          {Object.entries(choiceCopy).map(([key, labels]) => <ChoiceCard key={key} value={key} active={formChoice === key}
+            onClick={() => setFormChoice(key as Choice)}>{t(...labels)}</ChoiceCard>)}
         </div>
-        {formChoice === 'alternative' && alternatives.length > 0 && <label>{t('部署が提示した代案', 'Alternative offered by the department')}
-          <select data-testid="final-alternative-option" value={formAlternative} onChange={event => setFormAlternative(event.target.value)}>
-            <option value="">{t('代案を選択してください', 'Select an alternative')}</option>
-            {alternatives.map(request => <option value={request.id} key={request.id}>{state.responses[request.id]?.alternative}</option>)}
-          </select>
-        </label>}
+        {formChoice && <details className="circle-note" open>
+          <summary>{t('今回の到達点（候補）', 'Goal for this round')}</summary>
+          <div className="circle-options" role="group" aria-label={t('今回の到達点', 'Goal for this round')} data-testid="final-goal-option">
+            {item.goalOptions.map(option => <ChoiceCard key={option.id} value={option.id} active={formGoal === option.id}
+              onClick={() => setFormGoal(formGoal === option.id ? '' : option.id)}
+              support={goalAvailability(item, state, option).enabled ? undefined : t('必要な行動または条件を確認してください', 'Actions or conditions need checking')}>
+              {option.label[lang]}
+            </ChoiceCard>)}
+          </div>
+        </details>}
+        {formChoice === 'alternative' && alternatives.length > 0 && <div className="circle-options" role="group"
+          aria-label={t('部署が提示した代案', 'Alternatives offered by the department')} data-testid="final-alternative-option">
+          {alternatives.map(request => <ChoiceCard value={request.id} key={request.id} active={formAlternative === request.id}
+            onClick={() => setFormAlternative(request.id)}>{state.responses[request.id]?.alternative}</ChoiceCard>)}
+        </div>}
         {formChoice === 'proceed' && !goalReady && <p role="status">{t('目標に必要な行動と条件を確認してください。保留や条件変更も選べます。', 'Check the actions and conditions required for this goal. You can hold or request changes.')}</p>}
         {(formChoice === 'alternative' || formChoice === 'change') && <p>{t('候補を選んだあと、必要な条件を組織と再確認します。', 'The department will need to review the selected conditions again.')}</p>}
         <button type="button" onClick={() => next('why')}>{t('WHYを選び直す', 'Choose a different WHY')}</button>
@@ -443,9 +474,10 @@ export default function CircleApp() {
       const currentWorkerPurpose = state.purpose.worker?.revision === state.revision && state.purpose.worker.text === purpose;
       const currentOrgPurpose = state.purpose.organization?.revision === state.revision && state.purpose.organization.text === purpose;
       content = <>
-        <p data-testid="circle-revision" data-revision={state.revision}>{t('計画版', 'Plan revision')} {state.revision} ·
+        <p className="circle-result-version" data-testid="circle-revision" data-revision={state.revision}>{t('計画版', 'Plan revision')} {state.revision} ·
           {' '}{state.choice.kind ? t(...choiceCopy[state.choice.kind]) : t('未選択', 'Not selected')}</p>
-        <Diagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} />
+        <CircleDiagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} printable={!guided} />
+        <ReviewSnapshot lang={lang} state={state} />
         {state.choice.alternative && <section className="circle-note" data-testid="chosen-alternative">
           <h2>{t('本人が選んだ代案・組織の再確認待ち', 'Alternative chosen by the worker · department review pending')}</h2>
           <p>{state.choice.alternative.text}</p>
@@ -496,44 +528,65 @@ export default function CircleApp() {
           <FollowUp key={state.caseId} lang={lang} item={item} state={state} change={setState}
             currentCircle={<details className="circle-note">
               <summary>{t('現在の図', 'Current circle')} · {t('計画版', 'Plan revision')} {state.revision}</summary>
-              <Diagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} />
+              <CircleDiagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} />
             </details>} />
         </div>
       </>;
       break;
   }
 
-  return <main ref={shell} className={`circle-app circle-shell${orgSide ? ' circle-organization' : ''}${guided ? ' circle-guided' : ''}`}
-    style={scheme && !orgSide ? { '--circle-accent': scheme } as CSSProperties : undefined}>
-    <header className="circle-header">
-      <DemoBrand version="Circle v0.8" />
-      <div className="circle-actions">
-        <button className="quiet" type="button" onClick={() => { start('hands-on'); setMode(null); next('language'); }}>
+  return <div className={`circle-app${orgSide ? ' circle-organization' : ''}${guided ? ' circle-guided' : ''}`}
+    data-tone={scheme.id} style={{ '--accent': scheme.accent, '--tint': scheme.tint } as CSSProperties}>
+    <a className="circle-skip" href="#circle-main">{t('内容へ移動', 'Skip to content')}</a>
+    <header className="circle-topbar">
+      <a className="circle-brand" href="?model=circle"><span aria-hidden="true">◎</span> HACI <small>Choice Point Navigator</small></a>
+      <span className="circle-demo-badge">{t('DEMO · 架空ケース', 'DEMO · Fictional case')}</span>
+    </header>
+    <main id="circle-main" ref={shell}>
+      {guided && <CircleGuide lang={lang} target={questionRoot} onReset={() => flushSync(() => { reset(); setChosen(false); })}
+        onStage={value => flushSync(() => {
+          if (value === 'org-context') setOrgContextIndex(orgContextQuestions.length - 1);
+          if (value === 'org-reply') { setOrgRequestIndex(0); setOrgQuestionIndex(0); }
+          next(value);
+        })} onSample={sample} onHands={() => start('hands-on')} />}
+      {initialEntry ? <section className="circle-question-shell">{content}</section> :
+        <section ref={questionRoot}
+          className={step === 'diagram' || step === 'proposal' ? 'circle-result-shell' : 'circle-question-shell'}
+          data-testid="circle-step" data-step={step} data-guide-applied={example} data-case-id={chosen ? item.id : undefined}
+          data-org-question={orgSide ? (step === 'org-context' ? contextQuestion : replyQuestion) : undefined}>
+          <CircleProgress step={step} lang={lang} />
+          <p className="circle-eyebrow">{orgSide ? t('組織側の回答 · デモ', 'Department reply · simulation') : t('本人の選択', 'Worker choices')}
+            {chosen && <> · {item.id}</>}</p>
+          <h1 tabIndex={-1}>{step === 'org-context' ? orgContextTitle(contextQuestion, lang)
+            : step === 'org-reply' ? orgReplyTitle(replyQuestion, lang) : t(...screenTitles[step])}</h1>
+          <fieldset disabled={guided} className="circle-stage-fields">{content}</fieldset>
+          {!guided && <div className="circle-nav">
+            <button type="button" className="circle-link-button" data-testid="circle-back" onClick={goBack}>{t('← 戻る', '← Back')}</button>
+            {advance && <button type="button" className="primary" data-testid="circle-next" disabled={!canAdvance} onClick={advance}>
+              {step === 'request' ? t('サークルを確認する', 'Review the proposed circle')
+                : step === 'diagram' ? t('フォローへ', 'Open follow-up') : t('次へ →', 'Next →')}
+            </button>}
+          </div>}
+        </section>}
+    </main>
+    <footer className="circle-footer">
+      <p>{t('Circle v0.9 · 36の架空ケース · 効果は未検証', 'Circle v0.9 · 36 fictional cases · Outcomes untested')}</p>
+      {step !== 'language' && <div className="circle-footer-actions">
+        <button className="circle-link-button" type="button" onClick={() => { reset(); setChosen(false); setMode(null); next('language'); }}>
           {t('言語を選び直す', 'Change language')}
         </button>
-        {mode && <button className="quiet" type="button" data-testid="circle-modes" onClick={() => { setMode(null); next('intro'); }}>{t('モード選択', 'Mode selection')}</button>}
-        {mode === 'hands-on' && chosen && <button className="quiet" type="button" data-testid="circle-reset-case" onClick={() => {
+        {mode && <button className="circle-link-button" type="button" data-testid="circle-modes" onClick={() => { setMode(null); next('intro'); }}>{t('モード選択', 'Mode selection')}</button>}
+        {mode === 'hands-on' && chosen && <button className="circle-link-button" type="button" data-testid="circle-reset-case" onClick={() => {
           reset(item, { whyId: item.whyGroupId, whyNote: '' }); setChosen(false); next('how');
         }}>{t('ケースを切り替える', 'Switch case')}</button>}
-        <a href="?">{t('従来のモデルへ', 'Original model')}</a>
-      </div>
-    </header>
-    {guided && <CircleGuide lang={lang} target={questionRoot} onReset={() => flushSync(() => { reset(); setChosen(false); })}
-      onStage={value => flushSync(() => next(value))} onSample={sample} onHands={() => start('hands-on')} />}
-    {initialEntry ? <div className="circle-onboarding">{content}</div> :
-      <section ref={questionRoot} className="circle-screen" data-testid="circle-step" data-step={step} data-guide-applied={example}
-        data-case-id={chosen ? item.id : undefined}>
-        <p className="circle-step-name">{orgSide ? t('組織の入力', 'Department input') : t('本人の選択', 'Worker choices')}
-          {chosen && <> · {item.id}</>}</p>
-        <h1 tabIndex={-1}>{lang === 'ja' ? screenTitles[step][0] : screenTitles[step][1]}</h1>
-        <fieldset disabled={guided} className="circle-stage-fields">{content}</fieldset>
-        {!guided && <div className="circle-actions">
-          <button type="button" className="quiet" data-testid="circle-back" onClick={goBack}>{t('戻る', 'Back')}</button>
-          {advance && <button type="button" className="primary" data-testid="circle-next" disabled={!canAdvance} onClick={advance}>
-            {step === 'diagram' ? t('フォローへ', 'Open follow-up') : t('次へ', 'Next')}
-          </button>}
-        </div>}
-      </section>}
-    <footer>{t('架空ケースの静的デモ · 状態はブラウザーのメモリ内にあります。', 'Static demo with fictional cases · State stays in browser memory.')}</footer>
-  </main>;
+      </div>}
+      {mode && !orgSide && <details><summary>{t('表示色を変える', 'Change display color')}</summary>
+        <CirclePalette lang={lang} value={color} onChange={setColor} />
+      </details>}
+      <details><summary>{t('過去の版', 'Past versions')}</summary>
+        <a href="?">{t('Choice Point Navigator v0.5', 'Choice Point Navigator v0.5')}</a>
+        {' · '}<a href="https://haci-v06-action-preview.dappledlime.chatgpt.site/">{t('サークルの参照版 v0.7', 'Circle reference v0.7')}</a>
+      </details>
+    </footer>
+  </div>;
 }

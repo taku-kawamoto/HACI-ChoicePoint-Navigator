@@ -2,13 +2,11 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { selectLanguage } from './entry';
+import { card, chooseCatalogCase, completeContext, next, openProposal, replyToRequest, request, selectChoice, step, through } from './circle-flow';
 
 type Language = 'ja' | 'en';
 type Mode = 'hands-on' | 'guided';
 
-const step = (page: Page, id: string) => page.locator(`[data-testid="circle-step"][data-step="${id}"]`);
-const next = (page: Page) => page.getByTestId('circle-next');
-const request = (page: Page, id: string) => page.locator(`[data-request-id="${id}"]`);
 
 async function enterCircle(page: Page, lang: Language = 'en', mode: Mode = 'hands-on', beforeStart?: () => Promise<void>) {
   await page.goto('/?model=circle');
@@ -26,18 +24,12 @@ async function enterCircle(page: Page, lang: Language = 'en', mode: Mode = 'hand
   }
 }
 
-async function through(page: Page, from: string, to: string) {
-  await expect(step(page, from)).toBeVisible();
-  await next(page).click();
-  await expect(step(page, to)).toBeVisible();
-}
-
 async function chooseCase(page: Page, id: string) {
   await expect(step(page, 'how')).toBeVisible();
   const cards = await page.getByTestId('circle-case-card').count();
   expect(cards).toBeGreaterThan(0);
   expect(cards).toBeLessThanOrEqual(3);
-  await page.getByTestId('case-select').selectOption(id);
+  await chooseCatalogCase(page, id);
   await through(page, 'how', 'what');
 }
 
@@ -50,36 +42,30 @@ async function organizationRoute(page: Page, id: string, actions: string[], requ
   for (const action of actions) await page.getByTestId('worker-action').and(page.locator(`[value="${action}"]`)).check();
   await through(page, 'what', 'request');
   for (const selection of requests) await page.getByTestId('worker-request').and(page.locator(`[value="${selection}"]`)).check();
-  await page.getByTestId('proposal-share-consent').click();
-  await through(page, 'request', 'org-context');
+  await openProposal(page, true);
 }
 
 async function recordEvidence(page: Page, filename: string) {
   if (process.env.HACI_CIRCLE_CAPTURE !== '1') return;
-  const dir = 'docs/circle-model/reports/evidence';
+  const dir = 'docs/circle-model/reports/v09-evidence';
   await mkdir(dir, { recursive: true });
   await page.screenshot({ path: join(dir, filename), fullPage: true, animations: 'disabled' });
 }
 
 test('CM-03–07 UC-008 keeps an early-report request separate from decision authority and response deadline', async ({ page }) => {
   await organizationRoute(page, 'UC-008', ['UC-008-W2', 'UC-008-W3'], ['UC-008-R1', 'UC-008-R2']);
-  await expect(page.getByTestId('org-workload')).not.toHaveValue('3');
-  await expect(page.getByTestId('org-staffing')).not.toHaveValue('3');
-  await page.getByTestId('org-workload').selectOption('5');
-  await expect(page.getByTestId('org-staffing')).toHaveValue('');
-  await page.getByTestId('org-current').selectOption('1');
-  await through(page, 'org-context', 'org-reply');
+  await expect(card(page, 'org-workload', '3')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByTestId('org-staffing')).toHaveCount(0);
+  await completeContext(page, { busy: '5', staffing: '', currentAction: '1' });
+  await expect(step(page, 'org-reply').locator('[data-request-id]')).toHaveCount(1);
+  await expect(request(page, 'UC-008-R2')).toHaveCount(0);
+  await replyToRequest(page, 'UC-008-R1', { status: 'unknown' });
 
-  const response = request(page, 'UC-008-R2');
   const reportRequest = 'Please report conflicting instructions early.';
-  await response.getByTestId('org-request-status').selectOption('yes');
-  await response.getByTestId('org-worker-request').fill(reportRequest);
-  await response.getByTestId('org-free-reply').fill('Please identify the work orders that conflict.');
-  await response.locator('input[data-condition="owner"]').fill('Operations lead');
-  await response.locator('input[data-condition="startDate"]').fill('2027-01-12');
-  await response.locator('input[data-condition="reviewDate"]').fill('2027-01-19');
-  await expect(response.getByTestId('org-commitment')).toHaveValue('');
-  await next(page).click();
+  await replyToRequest(page, 'UC-008-R2', {
+    status: 'yes', workerRequest: reportRequest, freeReply: 'Please identify the work orders that conflict.',
+    owner: 'Operations lead', startDate: '2027-01-12', reviewDate: '2027-01-19',
+  });
 
   const choice = step(page, 'choice');
   await expect(choice).toBeVisible();
@@ -90,10 +76,12 @@ test('CM-03–07 UC-008 keeps an early-report request separate from decision aut
   await expect(assessment).toHaveAttribute('data-status', 'free_unconfirmed');
   await expect(assessment.locator('[data-condition="authority"]')).toContainText('Unconfirmed');
   await expect(assessment.locator('[data-condition="responseDeadline"]')).toContainText('Unconfirmed');
-  await choice.getByTestId('final-choice').selectOption('proceed');
-  await choice.getByTestId('final-goal-option').selectOption('UC-008-G1');
+  await card(page, 'final-choice', 'proceed').click();
+  const unavailable = card(page, 'final-goal-option', 'UC-008-G1');
+  if (await unavailable.isEnabled()) await unavailable.click();
+  else await expect(unavailable).toBeDisabled();
   await expect(next(page)).toBeDisabled();
-  await choice.getByTestId('final-choice').selectOption('hold');
+  await selectChoice(page, 'hold');
   await next(page).click();
   const diagram = page.getByTestId('circle-diagram');
   await expect(diagram).toBeVisible();
@@ -113,11 +101,8 @@ for (const id of ['UC-003', 'UC-006', 'UC-010']) {
     await chooseCase(page, id);
     await page.getByTestId('worker-action').first().check();
     await next(page).click();
-    const requestStep = step(page, 'request');
-    if (await requestStep.isVisible()) await next(page).click();
-    await expect(step(page, 'choice')).toBeVisible();
-    await page.getByTestId('final-choice').selectOption('proceed');
-    await page.getByTestId('final-goal-option').selectOption(`${id}-G1`);
+    await openProposal(page);
+    await selectChoice(page, 'proceed', `${id}-G1`);
     await next(page).click();
     await expect(page.getByTestId('circle-diagram')).toBeVisible();
     await expect(page.getByTestId('approve-organization')).toHaveCount(0);
@@ -136,15 +121,14 @@ async function reachFollowUpField(page: Page, id: string) {
 
 test('CM-02/07/11–15 UC-034 keeps a possible alternative and contradictory follow-up observations distinct', async ({ page }) => {
   await organizationRoute(page, 'UC-034', ['UC-034-W1', 'UC-034-W2'], ['UC-034-R2']);
-  await through(page, 'org-context', 'org-reply');
-  const response = request(page, 'UC-034-R2');
-  await response.getByTestId('org-request-status').selectOption('conditional');
-  await response.getByTestId('org-commitment').fill('A duty can be removed after obtaining substitute coverage.');
-  await response.getByTestId('org-free-reply').fill('Prioritize the remaining work before trying the shorter schedule.');
-  await response.getByTestId('org-alternative').fill('Keep the current hours while checking coverage.');
-  await through(page, 'org-reply', 'choice');
-  await page.getByTestId('final-choice').selectOption('alternative');
-  await page.getByTestId('final-alternative-option').selectOption('UC-034-R2');
+  await completeContext(page);
+  await replyToRequest(page, 'UC-034-R2', {
+    status: 'conditional', commitment: 'A duty can be removed after obtaining substitute coverage.',
+    freeReply: 'Prioritize the remaining work before trying the shorter schedule.',
+    alternative: 'Keep the current hours while checking coverage.',
+  });
+  await selectChoice(page, 'alternative');
+  await card(page, 'final-alternative-option', 'UC-034-R2').click();
   await next(page).click();
 
   await expect(page.getByTestId('circle-diagram')).toBeVisible();
@@ -226,12 +210,14 @@ test('CM-07/10/16 UC-036 can stop using the keyboard at 390px with reduced motio
   await pressByTab(page, stopAction, 'Space');
   await expect(stopAction).toBeChecked();
   await pressByTab(page, next(page), 'Enter');
-  if (await step(page, 'request').isVisible()) await pressByTab(page, next(page), 'Enter');
+  await expect(step(page, 'request')).toBeVisible();
+  await pressByTab(page, next(page), 'Enter');
+  await expect(step(page, 'proposal')).toBeVisible();
+  await pressByTab(page, next(page), 'Enter');
   await expect(step(page, 'choice')).toBeVisible();
-  const choice = page.getByTestId('final-choice');
-  // Native select typeahead chooses the localized option "Decline or stop".
-  await pressByTab(page, choice, 'd');
-  await expect(choice).toHaveValue('stop');
+  const choice = card(page, 'final-choice', 'stop');
+  await pressByTab(page, choice, 'Enter');
+  await expect(choice).toHaveAttribute('aria-pressed', 'true');
   await pressByTab(page, next(page), 'Enter');
   await expect(page.getByTestId('circle-diagram')).toBeVisible();
   await expect(page.getByTestId('circle-diagram')).toContainText(/stop/i);
@@ -260,18 +246,18 @@ test('CM-01/10 guided and hands-on sessions do not share choices, and switching 
   await expect(guide).toHaveAttribute('data-phase', 'prompt');
   await page.keyboard.press('Escape');
   await expect(guide).toHaveAttribute('data-status', 'paused');
-  for (const [index, stage] of ['why', 'how', 'what', 'request', 'org-context', 'org-reply', 'choice'].entries()) {
+  for (const [index, stage] of ['why', 'how', 'what', 'request', 'proposal', 'org-context', 'org-reply', 'choice'].entries()) {
     await expect(step(page, stage)).toBeVisible();
     await expect(guide).toHaveAttribute('data-phase', 'prompt');
     await runExample.click();
     await page.clock.runFor(100);
     await expect(guide).toHaveAttribute('data-phase', 'comparison');
-    if (index < 6) {
+    if (index < 7) {
       await runExample.click();
       await page.clock.runFor(100);
     }
   }
-  await expect(page.getByTestId('final-choice')).toHaveValue('hold');
+  await expect(card(page, 'final-choice', 'hold')).toHaveAttribute('aria-pressed', 'true');
   await expect(request(page, 'UC-008-R2').getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'free_unconfirmed');
   await page.getByTestId('circle-hands-switch').click();
   await expect(step(page, 'why')).toBeVisible();
@@ -281,9 +267,8 @@ test('CM-01/10 guided and hands-on sessions do not share choices, and switching 
   await chooseCase(page, 'UC-006');
   await page.getByTestId('worker-action').first().check();
   await next(page).click();
-  if (await step(page, 'request').isVisible()) await next(page).click();
-  await expect(step(page, 'choice')).toBeVisible();
-  await page.getByTestId('final-choice').selectOption('hold');
+  await openProposal(page);
+  await selectChoice(page, 'hold');
   await next(page).click();
   await expect(page.getByTestId('circle-diagram')).toBeVisible();
   await page.getByTestId('circle-reset-case').click();
@@ -295,7 +280,7 @@ test('CM-01/10 guided and hands-on sessions do not share choices, and switching 
 
 test('CM-05/08/14/15 UC-008 uses explicit conditions and separate plan and follow-up scopes', async ({ page }) => {
   await organizationRoute(page, 'UC-008', ['UC-008-W2', 'UC-008-W3'], ['UC-008-R1', 'UC-008-R2']);
-  await through(page, 'org-context', 'org-reply');
+  await completeContext(page);
 
   const conditions = [
     { id: 'UC-008-R1', commitment: 'Remove the conflicting due date from the lower-priority assignment.',
@@ -303,33 +288,27 @@ test('CM-05/08/14/15 UC-008 uses explicit conditions and separate plan and follo
     { id: 'UC-008-R2', commitment: 'Issue one priority decision for the two competing orders.',
       values: { owner: 'Operations lead', startDate: '2027-01-12', reviewDate: '2027-01-19',
         authority: 'Duty lead decides final priority', responseDeadline: 'By the end of the shift' } },
-  ];
-  for (const { id, commitment, values } of conditions) {
-    const response = request(page, id);
-    await response.getByTestId('org-request-status').selectOption('yes');
-    if (id === 'UC-008-R1') await response.getByTestId('org-commitment').fill(commitment);
-    for (const [field, value] of Object.entries(values)) {
-      if (field === 'authority' || field === 'responseDeadline') continue;
-      await response.locator(`input[data-condition="${field}"]`).fill(value);
-    }
-  }
-  await request(page, 'UC-008-R2').getByTestId('org-worker-request').fill('Please report conflicting instructions early.');
-  await through(page, 'org-reply', 'choice');
+  ] as const;
+  await replyToRequest(page, conditions[0].id, { status: 'yes', commitment: conditions[0].commitment, ...conditions[0].values });
+  await replyToRequest(page, conditions[1].id, { status: 'yes', owner: 'Operations lead', startDate: '2027-01-12',
+    reviewDate: '2027-01-19', workerRequest: 'Please report conflicting instructions early.' });
   await expect(request(page, 'UC-008-R2').getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'free_unconfirmed');
   await recordEvidence(page, 'uc008-conditions-unconfirmed.png');
+
   await page.getByTestId('circle-back').click();
   await expect(step(page, 'org-reply')).toBeVisible();
   const r2 = request(page, 'UC-008-R2');
-  await r2.getByTestId('org-commitment').fill(conditions[1].commitment);
-  await r2.locator('input[data-condition="authority"]').fill(conditions[1].values.authority!);
-  await r2.locator('input[data-condition="responseDeadline"]').fill(conditions[1].values.responseDeadline!);
-  await through(page, 'org-reply', 'choice');
+  for (let question = 0; question < 12; question++) {
+    if (await r2.getByTestId('org-request-status').isVisible()) break;
+    await page.getByTestId('circle-back').click();
+  }
+  await expect(r2.getByTestId('org-request-status')).toBeVisible();
+  await replyToRequest(page, conditions[1].id, { status: 'yes', commitment: conditions[1].commitment, ...conditions[1].values });
   await expect(request(page, 'UC-008-R2').getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'specified');
   await expect(step(page, 'choice')).toContainText(conditions[1].commitment);
   await expect(step(page, 'choice')).toContainText('Duty lead decides final priority');
   await expect(step(page, 'choice')).toContainText('By the end of the shift');
-  await page.getByTestId('final-choice').selectOption('proceed');
-  await page.getByTestId('final-goal-option').selectOption('UC-008-G1');
+  await selectChoice(page, 'proceed', 'UC-008-G1');
   await recordEvidence(page, 'uc008-conditions-specified.png');
   await through(page, 'choice', 'diagram');
 

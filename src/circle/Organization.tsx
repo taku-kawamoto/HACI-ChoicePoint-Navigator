@@ -1,7 +1,9 @@
+import type { ChangeEvent } from 'react';
 import type { Language } from '../services/questions';
 import type { CatalogCase } from './catalog';
 import { assessResponse, emptyResponse, requestRequirements, type OrgContext, type OrgResponse, type ResponseField, type Scale } from './model';
 import { localizedChoices, translation, type Copy, type Translate } from './text';
+import './organization.css';
 
 const workload: readonly Copy[] = [
   ['通常よりかなり少ない', 'Much lower than usual'], ['少ない', 'Lower than usual'],
@@ -42,41 +44,69 @@ export function contextLabels(context: OrgContext, item: CatalogCase, lang: Lang
   return { busy, capacity, action };
 }
 
-export function OrgContextFields({ context, item, lang, change }: {
-  context: OrgContext; item: CatalogCase; lang: Language; change: (patch: Partial<OrgContext>) => void;
+export const orgContextQuestions = ['busy', 'staffing', 'currentAction'] as const;
+export type OrgContextQuestion = typeof orgContextQuestions[number];
+
+export function orgContextTitle(question: OrgContextQuestion, lang: Language) {
+  const titles: Record<OrgContextQuestion, Copy> = {
+    busy: ['いま、どのくらい忙しいですか？', 'How busy is the department now?'],
+    staffing: ['必要な人材は足りていますか？', 'Does the department have the staffing it needs?'],
+    currentAction: ['いま、どのように対応していますか？', 'How is the department responding now?'],
+  };
+  return translation(lang)(...titles[question]);
+}
+
+type Card = { value: string; title: string; description?: string };
+
+function OrganizationChoices({ cards, id, label, selected, change, compact = false }: {
+  cards: readonly Card[]; id: string; label: string; selected?: string;
+  change: (value: string) => void; compact?: boolean;
+}) {
+  return <div className={`circle-org-options${compact ? ' compact' : ''}`}
+    data-testid={id} role="group" aria-label={label}>
+    {cards.map(card => <div className="circle-option-wrap" key={card.value}><button type="button" className="circle-org-option"
+      data-value={card.value} aria-pressed={card.value === selected} onClick={() => change(card.value)}>
+      <strong>{card.title}</strong>
+      {card.description && <span>{card.description}</span>}
+      {card.value === selected && <i aria-hidden="true">✓</i>}
+    </button></div>)}
+  </div>;
+}
+
+export function OrgContextFields({ context, item, lang, change, question }: {
+  context: OrgContext; item: CatalogCase; lang: Language; question: OrgContextQuestion;
+  change: (patch: Partial<OrgContext>) => void;
 }) {
   const t = translation(lang);
-  const scale = (value: string): Scale => value ? Number(value) as Scale : null;
-  return <>
-    <div className="circle-note">
+  const unknown = { value: '', title: t('未確認', 'Unconfirmed') };
+  const current = question === 'currentAction';
+  const options = current
+    ? item.currentOptions.map((entry, index) => ({ value: String(index + 1), title: entry[lang] }))
+    : (question === 'busy' ? workload : staffing)
+      .map((labels, index) => ({ value: String(index + 1), title: `${index + 1} · ${t(...labels)}` }));
+  const testId = current ? 'org-current' : question === 'busy' ? 'org-workload' : 'org-staffing';
+  const label = current ? t('現在の主な対応', 'Current main response')
+    : question === 'busy' ? t('繁忙度', 'Workload') : t('人材充足度', 'Staffing capacity');
+
+  return <div className="circle-org-question" data-org-question={question}>
+    <div className="circle-org-summary">
       <strong>{t('架空の対象部署', 'Fictional department')} · {item.id}</strong>
       <p>{item.method[lang]} · 2027-01-04 – 2027-01-31</p>
-      <p>{t('同じ担当業務について、人員・役割・時間を含めて確認します。尺度は部署の自己申告です。', 'Report on the same work, including staffing, roles and available time. The ratings are the department’s own report.')}</p>
     </div>
-    <div className="circle-columns">
-      <label>{t('繁忙度', 'Workload')}
-        <select data-testid="org-workload" value={context.busy ?? ''} onChange={event => change({ busy: scale(event.target.value) })}>
-          <option value="">{t('未確認', 'Unconfirmed')}</option>
-          {workload.map((labels, index) => <option key={index} value={index + 1}>{index + 1} · {t(...labels)}</option>)}
-        </select>
+    {!current && <p className="circle-org-description">
+      {t('同じ担当業務の状況について、部署の見立てを選んでください。', 'Choose the department’s own assessment of the work in scope.')}
+    </p>}
+    <OrganizationChoices cards={[...options, unknown]} id={testId} label={label}
+      selected={String(context[question] ?? '')} change={value => change(current
+        ? { currentAction: value }
+        : { [question]: value ? Number(value) as Scale : null })} compact={!current} />
+    {current && <details className="circle-org-details">
+      <summary>{t('現在の対応に補足を加える（任意）', 'Add a note about the current response (optional)')}</summary>
+      <label className="circle-org-field">{t('現在の対応への補足', 'Note about the current response')}
+        <textarea maxLength={200} value={context.note} onChange={event => change({ note: event.target.value })} />
       </label>
-      <label>{t('人材充足度', 'Staffing capacity')}
-        <select data-testid="org-staffing" value={context.staffing ?? ''} onChange={event => change({ staffing: scale(event.target.value) })}>
-          <option value="">{t('未確認', 'Unconfirmed')}</option>
-          {staffing.map((labels, index) => <option key={index} value={index + 1}>{index + 1} · {t(...labels)}</option>)}
-        </select>
-      </label>
-    </div>
-    <label>{t('現在の主な対応', 'Current main response')}
-      <select data-testid="org-current" value={context.currentAction} onChange={event => change({ currentAction: event.target.value })}>
-        <option value="">{t('未確認', 'Unconfirmed')}</option>
-        {item.currentOptions.map((entry, index) => <option key={entry.en} value={index + 1}>{entry[lang]}</option>)}
-      </select>
-    </label>
-    <label>{t('現在の対応への補足（任意）', 'Note on the current response (optional)')}
-      <textarea maxLength={200} value={context.note} onChange={event => change({ note: event.target.value })} />
-    </label>
-  </>;
+    </details>}
+  </div>;
 }
 
 const assessmentLabels = localizedChoices({
@@ -92,34 +122,100 @@ export function ConditionReview({ id, reply, t }: { id: string; reply?: OrgRespo
   const assessed = assessResponse(id, reply);
   return <div className="circle-condition" data-testid="circle-condition-review" data-status={assessed.status}>
     <strong data-testid="condition-status">{t(...assessmentLabels[assessed.status])}</strong>
-    {assessed.missing.length > 0 && <ul>{assessed.missing.map(key =>
+    {assessed.status !== 'declined' && assessed.missing.length > 0 && <ul>{assessed.missing.map(key =>
       <li key={key} data-condition={key}>{t(...responseLabels[key])} · {t('未確認', 'Unconfirmed')}</li>)}</ul>}
   </div>;
 }
 
-export function OrgReplyFields({ request, reply = emptyResponse, lang, change }: {
-  request: CatalogCase['requests'][number]; reply?: OrgResponse; lang: Language; change: (patch: Partial<OrgResponse>) => void;
+export type OrgReplyQuestion = 'intent' | ResponseField;
+
+export function orgReplyQuestions(id: string, status?: OrgResponse['status']): OrgReplyQuestion[] {
+  switch (status) {
+    case 'yes':
+      return ['intent', 'commitment', 'workerRequest', 'freeReply', ...requestRequirements(id).filter(key => key !== 'commitment')];
+    case 'conditional':
+      return ['intent', 'alternative', 'commitment', 'workerRequest', 'freeReply', ...requestRequirements(id).filter(key => key !== 'commitment')];
+    case 'no':
+      return ['intent', 'reason', 'alternative'];
+    case 'unknown':
+      return ['intent', 'workerRequest', 'freeReply'];
+    default:
+      return ['intent'];
+  }
+}
+
+export function orgReplyTitle(question: OrgReplyQuestion, lang: Language) {
+  const titles: Record<OrgReplyQuestion, Copy> = {
+    intent: ['この調整は、できそうですか？', 'Could the department make this adjustment?'],
+    commitment: ['組織は、どんな対応を引き受けますか？', 'What would the department undertake?'],
+    workerRequest: ['本人に確認してほしいことは？', 'What would you ask the worker to do or clarify?'],
+    freeReply: ['本人に補足することはありますか？', 'Is there anything you would add for the worker?'],
+    owner: ['誰が実施を担当しますか？', 'Who would carry out the adjustment?'],
+    startDate: ['いつから実施できますか？', 'When could the adjustment begin?'],
+    reviewDate: ['いつ再確認しますか？', 'When would you check again?'],
+    authority: ['最終的に誰が決めますか？', 'Who has authority to make the final decision?'],
+    responseDeadline: ['衝突の報告後、いつまでに回答しますか？', 'When would you reply after a conflict is reported?'],
+    scope: ['どの範囲を調整できますか？', 'What would the adjustment cover?'],
+    reason: ['対応が難しい理由は何ですか？', 'What makes this adjustment difficult?'],
+    alternative: ['提示できる代案はありますか？', 'Is there an alternative you could offer?'],
+  };
+  return translation(lang)(...titles[question]);
+}
+
+const intentOptions: Record<OrgResponse['status'], { title: Copy; description: Copy }> = {
+  yes: { title: ['対応できる', 'Could accommodate'], description: ['引き受ける行動と必要な条件を確認する。', 'Describe the action and conditions you could offer.'] },
+  conditional: { title: ['条件を変えればできる', 'Could accommodate with changes'], description: ['代わりにできる条件を伝える。', 'Describe the conditions you could offer instead.'] },
+  no: { title: ['対応できない', 'Cannot accommodate'], description: ['難しい理由や代案を伝える。', 'Give the reason and any alternative.'] },
+  unknown: { title: ['担当者への確認が必要', 'Need to check with the person responsible'], description: ['未確認の回答として本人に返す。', 'Return the request as unconfirmed.'] },
+};
+
+const textFieldIds: Partial<Record<ResponseField, string>> = {
+  commitment: 'org-commitment', workerRequest: 'org-worker-request', freeReply: 'org-free-reply',
+  alternative: 'org-alternative', reason: 'org-reason',
+};
+
+export function OrgReplyFields({ request, reply, lang, change, question, position }: {
+  request: CatalogCase['requests'][number]; reply?: OrgResponse; lang: Language; question: OrgReplyQuestion;
+  change: (patch: Partial<OrgResponse>) => void; position?: { index: number; total: number };
 }) {
   const t = translation(lang);
-  const field = (key: ResponseField, test = 'org-condition') => <label key={key}>{t(...responseLabels[key])}
-    <input data-testid={test} data-condition={key} type={key === 'startDate' || key === 'reviewDate' ? 'date' : 'text'}
-      maxLength={180} value={reply[key]} onChange={event => change({ [key]: event.target.value })} />
-  </label>;
-  return <section className="circle-reply" data-request-id={request.id}>
-    <h2>{request.id} · {request.role[lang]}</h2>
-    <p>{request.question[lang]}</p>
-    <label>{t('組織の対応意向', 'Department’s intent')}
-      <select data-testid="org-request-status" value={reply.status} onChange={event => change({ status: event.target.value as OrgResponse['status'] })}>
-        {Object.entries(responseStatus).map(([value, name]) => <option key={value} value={value}>{t(...name)}</option>)}
-      </select>
-    </label>
-    {field('commitment', 'org-commitment')}
-    {field('workerRequest', 'org-worker-request')}
-    {field('freeReply', 'org-free-reply')}
-    <div className="circle-columns">{requestRequirements(request.id).filter(key => key !== 'commitment').map(key => field(key))}</div>
-    {field('reason', 'org-reason')}
-    {field('alternative', 'org-alternative')}
-    <ConditionReview id={request.id} reply={reply} t={t} />
+  const value = reply ?? emptyResponse;
+  const date = question === 'startDate' || question === 'reviewDate';
+  const multiline = question === 'commitment' || question === 'workerRequest' || question === 'freeReply'
+    || question === 'reason' || question === 'alternative';
+  const field = question !== 'intent' ? {
+    'data-testid': textFieldIds[question] ?? 'org-condition',
+    'data-condition': question,
+    value: value[question],
+    onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => change({ [question]: event.target.value }),
+  } : null;
+
+  return <section className="circle-org-question" data-request-id={request.id} data-org-question={question}>
+    <div className="circle-org-summary">
+      {position && <p className="circle-org-count">{t('組織への依頼', 'Department request')} · {position.index + 1} / {position.total}</p>}
+      <strong>{request.role[lang]} ／ {request.subject[lang]}</strong>
+      <p>{request.question[lang]}</p>
+    </div>
+    {question === 'intent' ? <OrganizationChoices
+      cards={Object.entries(intentOptions).map(([value, option]) => ({
+        value, title: t(...option.title), description: t(...option.description),
+      }))}
+      id="org-request-status" label={t('組織の対応意向', 'Department’s intent')}
+      selected={reply?.status} change={status => change({ status: status as OrgResponse['status'] })} compact />
+      : field && <>
+        <label className="circle-org-field">{t(...responseLabels[question])}
+          {multiline ? <textarea {...field} maxLength={600} /> : <input {...field} type={date ? 'date' : 'text'} maxLength={180} />}
+        </label>
+        <p className="circle-org-description">
+          {requestRequirements(request.id).includes(question)
+            ? t('決まっていない条件は空欄のまま次へ進めます。', 'Leave this blank if the condition is unconfirmed.')
+            : t('補足は任意です。空欄のまま次へ進めます。', 'This information is optional. You can leave it blank.')}
+        </p>
+      </>}
+    {question !== 'intent' && <details className="circle-org-details">
+      <summary>{t('この依頼の記載状況', 'See what is recorded for this request')}</summary>
+      <ConditionReview id={request.id} reply={reply} t={t} />
+    </details>}
   </section>;
 }
 

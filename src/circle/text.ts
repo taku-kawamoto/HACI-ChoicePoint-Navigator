@@ -13,6 +13,7 @@ export const screenTitles = localizedChoices({
   how: ['どの方法・条件が合いそう？', 'Which method and conditions fit?'],
   what: ['今回、何を試す・確認する？', 'What could you try or check?'],
   request: ['誰に、何を整えてほしい？', 'Who could put which conditions in place?'],
+  proposal: ['本人の提案を、サークルで確認する', 'Review the worker’s proposed circle'],
   'org-context': ['組織側の現状は？', 'What are the department’s current conditions?'],
   'org-reply': ['組織は何を引き受けられる？', 'What can the department undertake?'],
   choice: ['回答を見て、今回はどうする？', 'Given the reply, what would you choose now?'],

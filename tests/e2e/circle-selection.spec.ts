@@ -1,10 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { selectLanguage } from './entry';
+import { chooseCatalogCase, completeContext, fillOptionalNotes, openProposal, replyToRequest, selectChoice } from './circle-flow';
 
 type Language = 'ja' | 'en';
 const next = (page: Page) => page.getByTestId('circle-next');
-const nextWhat = (page: Page, side: 'worker' | 'organization') => page.getByTestId('circle-diagram')
-  .locator('.circle-sectors > section').nth(side === 'worker' ? 2 : 3).locator('dd').nth(2);
+const nextWhat = (page: Page, side: 'worker' | 'organization') => page.getByTestId(`circle-${side}-next`);
 
 async function chooseActions(page: Page, lang: Language, id: string, actions: string[]) {
   await page.goto('/?model=circle');
@@ -13,7 +13,7 @@ async function chooseActions(page: Page, lang: Language, id: string, actions: st
   await page.getByTestId('enter-hands-on').click();
   await page.getByTestId('worker-goal').first().click();
   await next(page).click();
-  await page.getByTestId('case-select').selectOption(id);
+  await chooseCatalogCase(page, id);
   await next(page).click();
   for (const action of actions) {
     await page.getByTestId('worker-action').and(page.locator(`[value="${action}"]`)).check();
@@ -37,12 +37,11 @@ for (const lang of ['ja', 'en'] as const) {
   test(`CM-07 ${lang}: UC-003 can replace writing with a no-record goal`, async ({ page }) => {
     await chooseActions(page, lang, 'UC-003', ['UC-003-W1']);
     const initialNote = 'Fictional initial note: I considered keeping a reflection.';
-    await page.getByTestId('circle-step').locator('textarea').fill(initialNote);
+    await fillOptionalNotes(page, initialNote);
     await next(page).click();
     await expect(page.getByTestId('circle-no-share')).toBeChecked();
-    await next(page).click();
-    await page.getByTestId('final-choice').selectOption('proceed');
-    await page.getByTestId('final-goal-option').selectOption('UC-003-G2');
+    await openProposal(page);
+    await selectChoice(page, 'proceed', 'UC-003-G2');
     await next(page).click();
 
     await expect(nextWhat(page, 'worker')).toContainText(copy[lang].privateGoal);
@@ -67,26 +66,20 @@ for (const lang of ['ja', 'en'] as const) {
     for (const id of ['UC-034-R1', 'UC-034-R2', 'UC-034-R3']) {
       await page.getByTestId('worker-request').and(page.locator(`[value="${id}"]`)).check();
     }
-    await page.getByTestId('proposal-share-consent').click();
-    await next(page).click();
-    await next(page).click();
+    await openProposal(page, true);
+    await completeContext(page);
     const commitments = [
       'Explain pay and policy terms for the shorter schedule.',
       'Remove task B and arrange cover for that work.',
       'Provide a short learning module during working hours.',
     ];
     for (const [index, commitment] of commitments.entries()) {
-      const reply = page.locator(`[data-request-id="UC-034-R${index + 1}"]`);
-      await reply.getByTestId('org-request-status').selectOption('yes');
-      await reply.getByTestId('org-commitment').fill(commitment);
-      await reply.locator('input[data-condition="owner"]').fill('Fictional department lead');
-      await reply.locator('input[data-condition="startDate"]').fill('2027-01-12');
-      await reply.locator('input[data-condition="reviewDate"]').fill('2027-01-19');
-      await reply.locator('input[data-condition="scope"]').fill('Fictional shorter-hours arrangement');
+      await replyToRequest(page, `UC-034-R${index + 1}`, {
+        status: 'yes', commitment, owner: 'Fictional department lead',
+        startDate: '2027-01-12', reviewDate: '2027-01-19', scope: 'Fictional shorter-hours arrangement',
+      });
     }
-    await next(page).click();
-    await page.getByTestId('final-choice').selectOption('proceed');
-    await page.getByTestId('final-goal-option').selectOption('UC-034-G1');
+    await selectChoice(page, 'proceed', 'UC-034-G1');
     await next(page).click();
 
     await expect(nextWhat(page, 'worker')).toContainText(copy[lang].workGoal);
@@ -118,9 +111,8 @@ for (const choice of ['hold', 'stop', 'change', 'alternative'] as const) {
   test(`CM-07: ${choice} keeps a goal as a candidate without adopting its actions`, async ({ page }) => {
     await chooseActions(page, 'en', 'UC-034', ['UC-034-W3']);
     await next(page).click();
-    await next(page).click();
-    await page.getByTestId('final-choice').selectOption(choice);
-    await page.getByTestId('final-goal-option').selectOption('UC-034-G2');
+    await openProposal(page);
+    await selectChoice(page, choice, 'UC-034-G2');
     await next(page).click();
 
     await expect(nextWhat(page, 'worker')).toContainText('Candidate goal');

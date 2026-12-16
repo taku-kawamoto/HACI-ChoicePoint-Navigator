@@ -2,9 +2,10 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { selectLanguage } from './entry';
+import { card, chooseCatalogCase, openProposal, selectChoice } from './circle-flow';
 
 type Language = 'ja' | 'en';
-const stages = ['why', 'how', 'what', 'request', 'org-context', 'org-reply', 'choice', 'diagram', 'follow-up'] as const;
+const stages = ['why', 'how', 'what', 'request', 'proposal', 'org-context', 'org-reply', 'choice', 'diagram', 'follow-up'] as const;
 type Stage = typeof stages[number];
 
 const guide = (page: Page) => page.getByTestId('circle-guide');
@@ -50,15 +51,16 @@ async function expectPositionedTarget(page: Page, stage: Stage) {
     const toolbar = document.querySelector('[data-testid="circle-guide"]')!.getBoundingClientRect();
     return {
       focused: element === document.activeElement || element.contains(document.activeElement),
-      visible: box.left >= -1 && box.right <= innerWidth + 1 && box.top >= Math.max(0, toolbar.bottom) - 2
-        && box.top < innerHeight - 24,
+      visible: box.left >= -1 && box.right <= innerWidth + 1
+        && box.top < innerHeight - 24 && box.bottom > 1
+        && (box.top >= toolbar.bottom - 2 || box.bottom <= toolbar.top + 2 || box.left >= toolbar.right - 2 || box.right <= toolbar.left + 2),
     };
   })).toEqual({ focused: true, visible: true });
 }
 
 async function recordEvidence(page: Page, lang: Language, stage: 'diagram' | 'follow-up') {
   if (process.env.HACI_CIRCLE_CAPTURE !== '1') return;
-  const directory = 'docs/circle-model/reports/evidence';
+  const directory = 'docs/circle-model/reports/v09-evidence';
   await mkdir(directory, { recursive: true });
   await page.screenshot({ path: join(directory, `autodemo-${lang}-${stage}.png`), fullPage: true, animations: 'disabled' });
 }
@@ -73,19 +75,22 @@ async function expectAppliedExample(page: Page, stage: Stage, lang: Language) {
     await expect(page.locator('[data-testid="worker-action"]:checked')).toHaveCount(1);
   } else if (stage === 'request') {
     await expect(page.locator('[data-testid="worker-request"][value="UC-008-R2"]')).toBeChecked();
+  } else if (stage === 'proposal') {
+    await expect(page.getByTestId('circle-diagram')).toHaveAttribute('data-phase', 'proposal');
     await expect(page.getByTestId('proposal-share-consent')).toContainText(lang === 'ja' ? '撤回' : 'Withdraw');
   } else if (stage === 'org-context') {
-    await expect(page.getByTestId('org-workload')).toHaveValue('');
-    await expect(page.getByTestId('org-staffing')).toHaveValue('');
+    await expect(card(page, 'org-current', '1')).toHaveAttribute('aria-pressed', 'true');
   } else if (stage === 'org-reply') {
     const reply = page.locator('[data-request-id="UC-008-R2"]');
     await expect(reply.getByTestId('org-worker-request')).not.toHaveValue('');
-    await expect(reply.getByTestId('org-commitment')).toHaveValue('');
-    await expect(reply.locator('input[data-condition="authority"]')).toHaveValue('');
-    await expect(reply.locator('input[data-condition="responseDeadline"]')).toHaveValue('');
     await expect(reply.getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'free_unconfirmed');
+    const assessment = reply.getByTestId('circle-condition-review');
+    await expect(reply.locator('details').filter({ has: assessment }).locator(':scope > summary')).toBeVisible();
+    const unconfirmed = lang === 'ja' ? '未確認' : 'Unconfirmed';
+    await expect(assessment.locator('[data-condition="authority"]')).toContainText(unconfirmed);
+    await expect(assessment.locator('[data-condition="responseDeadline"]')).toContainText(unconfirmed);
   } else if (stage === 'choice') {
-    await expect(page.getByTestId('final-choice')).toHaveValue('hold');
+    await expect(card(page, 'final-choice', 'hold')).toHaveAttribute('aria-pressed', 'true');
   } else if (stage === 'diagram') {
     await expect(page.getByTestId('circle-purpose')).toHaveAttribute('data-confirmed', 'false');
     await expect(page.getByTestId('approve-organization')).toHaveCount(0);
@@ -160,14 +165,14 @@ for (const lang of ['ja', 'en'] as const) {
     await expect(page.locator('[data-testid="worker-goal"][aria-pressed="true"]')).toHaveCount(0);
     await page.getByTestId('worker-goal').first().click();
     await page.getByTestId('circle-next').click();
-    await page.getByTestId('case-select').selectOption('UC-008');
+    await chooseCatalogCase(page, 'UC-008');
     await page.getByTestId('circle-next').click();
     await expect(page.locator('[data-testid="worker-action"]:checked')).toHaveCount(0);
     await page.getByTestId('circle-next').click();
     await expect(page.locator('[data-testid="worker-request"]:checked')).toHaveCount(0);
     await expect(page.getByTestId('proposal-share-consent')).toHaveCount(0);
-    await page.getByTestId('circle-next').click();
-    await page.getByTestId('final-choice').selectOption('hold');
+    await openProposal(page);
+    await selectChoice(page, 'hold');
     await page.getByTestId('circle-next').click();
     await expect(page.getByTestId('plan-share-preview')).toHaveAttribute('data-fields', '');
     await page.getByTestId('circle-next').click();

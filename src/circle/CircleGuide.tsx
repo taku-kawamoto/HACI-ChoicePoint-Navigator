@@ -3,7 +3,7 @@ import { Playback, type PlaybackSnapshot } from '../demo/playback';
 import type { Language } from '../services/questions';
 import { screenTitles, translation, type Copy, type Step } from './text';
 
-export const guidedSteps = ['why', 'how', 'what', 'request', 'org-context', 'org-reply', 'choice', 'diagram', 'follow-up'] as const;
+export const guidedSteps = ['why', 'how', 'what', 'request', 'proposal', 'org-context', 'org-reply', 'choice', 'diagram', 'follow-up'] as const;
 const steps = guidedSteps.map(id => ({ id, prepare: [], after: [], operation: { target: id } }));
 type Action = typeof steps[number]['operation'];
 type Walkthrough = Playback<Action, typeof steps[number]>;
@@ -22,7 +22,7 @@ const guidance: Record<Step, { purpose: Copy; operation: Copy; result: Copy; tar
     purpose: ['希望に合う方法を、架空ケースで確かめます。', 'Explore a method through a fictional case.'],
     operation: ['UC-008「依頼の衝突」のケースを選びます。', 'Select UC-008, about competing work requests.'],
     result: ['優先順位を本人だけで背負わず、部署に条件を尋ねる方法です。', 'The method asks the department to clarify priorities instead of leaving the worker to resolve them alone.'],
-    target: '[data-testid="case-select"]', outcome: '[data-testid="circle-case-card"][data-case-id="UC-008"]',
+    target: '[data-testid="circle-case-card"][data-case-id="UC-008"]',
   },
   what: {
     purpose: ['今回扱う範囲を小さく選びます。', 'Choose a small scope for this round.'],
@@ -31,34 +31,40 @@ const guidance: Record<Step, { purpose: Copy; operation: Copy; result: Copy; tar
     target: '[data-testid="worker-action"][value="UC-008-W1"]',
   },
   request: {
-    purpose: ['依頼と共有への同意を、別々に選びます。', 'Choose a request and consent to its sharing separately.'],
-    operation: ['最終決定者と回答期限を尋ね、依頼とWHYの共有に同意します。', 'Ask who decides and by when, then consent to share the request and stated aim.'],
-    result: ['部署へ示す範囲を選びました。計画やフォローの共有は別の同意です。', 'The request-sharing scope is recorded. The plan and follow-up each require separate consent.'],
-    target: '[data-testid="worker-request"][value="UC-008-R2"]', outcome: '[data-testid="proposal-share-consent"]',
+    purpose: ['誰に何を尋ねたいかを、本人が選びます。', 'Let the worker choose who to ask and what to ask for.'],
+    operation: ['部署責任者に最終決定者と回答期限を尋ねます。', 'Ask the department lead who decides and by when.'],
+    result: ['組織への依頼を選びました。共有範囲は提案図のあとで確認します。', 'The request is selected. Review its sharing scope after seeing the proposed circle.'],
+    target: '[data-testid="worker-request"][value="UC-008-R2"]',
+  },
+  proposal: {
+    purpose: ['本人の提案と、部署に見せる範囲を確認します。', 'Review the worker’s proposal and what the department may see.'],
+    operation: ['この架空例では、依頼とWHYを部署に示すことに同意します。', 'In this example, consent to show the request and WHY to the department.'],
+    result: ['設問への回答に使う共有範囲を記録しました。計画と観察の共有も、それぞれ同意を確認します。', 'The consent covers this request. Plan and observation sharing each have their own consent.'],
+    target: '[data-testid="proposal-share-consent"]',
   },
   'org-context': {
     purpose: ['部署の現状を、本人の希望とは別に確かめます。', 'Record department context separately from the worker’s wishes.'],
     operation: ['繁忙度・充足度は未確認のまま、現在の対応だけを選びます。', 'Leave workload and staffing unconfirmed and select the current response.'],
     result: ['未確認でも回答へ進めます。尺度から引受内容は決まりません。', 'Unconfirmed ratings do not prevent a reply or determine a commitment.'],
-    target: '[data-testid="org-current"]',
+    target: '[data-testid="org-current"] [data-value="1"]',
   },
   'org-reply': {
     purpose: ['本人への依頼と、組織自身の引受を区別します。', 'Separate requests to the worker from department commitments.'],
     operation: ['部署の模擬回答として、衝突を早めに知らせてほしいと入力します。', 'Enter a simulated department request to report conflicts early.'],
     result: ['決定権限・回答期限・具体的な引受は未確認のままです。', 'Decision authority, a reply deadline and a specific commitment remain unconfirmed.'],
-    target: '[data-testid="org-worker-request"]', outcome: '[data-testid="circle-condition-review"]',
+    target: '[data-testid="org-request-status"] [data-value="yes"]', outcome: '[data-testid="org-worker-request"]',
   },
   choice: {
     purpose: ['部署の回答を見て、本人が選び直します。', 'Let the worker reconsider after seeing the reply.'],
     operation: ['必要な条件が未確認のため「保留」を選びます。', 'Choose Hold because required conditions remain unconfirmed.'],
     result: ['保留を選びました。初回の行動を実行する約束にはなりません。', 'Hold is recorded. The initial action is not adopted as an execution commitment.'],
-    target: '[data-testid="final-choice"]',
+    target: '[data-testid="final-choice"] [data-value="hold"]',
   },
   diagram: {
     purpose: ['本人と部署の現状・次の案を、一つの図で確認します。', 'Review both sides’ current situation and next proposals in one circle.'],
     operation: ['下側のWHATで、本人が選んだ「保留」を確かめます。', 'Read the lower WHAT to see the worker’s choice to hold.'],
     result: ['共通WHYは候補のままです。計画承認や実施確認へ自動では進みません。', 'The shared WHY remains a candidate. Plan approval and delivery are separate checks.'],
-    target: '[data-testid="circle-diagram"] .circle-sectors > section:nth-of-type(3)',
+    target: '[data-testid="circle-worker-next"]',
   },
   'follow-up': {
     purpose: ['後日の架空記録で、条件の実施と本人の変化を別々に見ます。', 'Use a later fictional observation to review delivery separately from the worker’s experience.'],
@@ -72,14 +78,16 @@ function exampleApplied(root: HTMLElement, stage: Step) {
   const value = (id: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-testid="${id}"]`)?.value;
   switch (stage) {
     case 'why': return root.querySelector('[data-goal-id="why-02"]')?.getAttribute('aria-pressed') === 'true';
-    case 'how': return root.dataset.caseId === 'UC-008' && value('case-select') === 'UC-008';
+    case 'how': return root.dataset.caseId === 'UC-008' &&
+      root.querySelector('[data-case-id="UC-008"]')?.getAttribute('data-selected') === 'true';
     case 'what': return root.querySelector<HTMLInputElement>('[value="UC-008-W1"]')?.checked;
-    case 'request': return root.querySelector<HTMLInputElement>('[value="UC-008-R2"]')?.checked &&
-      root.querySelector<HTMLElement>('[data-testid="proposal-share-consent"]')?.dataset.shared === 'true';
-    case 'org-context': return value('org-workload') === '' && value('org-staffing') === '' && value('org-current') === '1';
-    case 'org-reply': return Boolean(value('org-worker-request')) && value('org-commitment') === '' &&
+    case 'request': return root.querySelector<HTMLInputElement>('[value="UC-008-R2"]')?.checked;
+    case 'proposal': return root.querySelector<HTMLElement>('[data-testid="proposal-share-consent"]')?.dataset.shared === 'true';
+    case 'org-context': return root.querySelector('[data-testid="org-current"] [data-value="1"]')?.getAttribute('aria-pressed') === 'true';
+    case 'org-reply': return Boolean(value('org-worker-request')) &&
       root.querySelector<HTMLElement>('[data-testid="circle-condition-review"]')?.dataset.status === 'free_unconfirmed';
-    case 'choice': return value('final-choice') === 'hold' && value('final-goal-option') === 'UC-008-G2';
+    case 'choice': return root.querySelector('[data-testid="final-choice"] [data-value="hold"]')?.getAttribute('aria-pressed') === 'true' &&
+      root.querySelector('[data-testid="final-goal-option"] [data-value="UC-008-G2"]')?.getAttribute('aria-pressed') === 'true';
     case 'diagram': return root.querySelector<HTMLElement>('[data-testid="circle-purpose"]')?.dataset.confirmed === 'false' &&
       !root.querySelector('[data-testid="approve-organization"]');
     case 'follow-up': return root.querySelectorAll('[data-observation-id]').length === 2 &&
@@ -118,7 +126,10 @@ export function CircleGuide({ lang, target, onStage, onSample, onReset, onHands 
     const selectors = guidance[id];
     const element = target.current?.querySelector<HTMLElement>(result ? selectors.outcome ?? selectors.target : selectors.target);
     if (!element || !element.getClientRects().length) return null;
-    return element.closest<HTMLElement>('.circle-option, label, [data-testid="circle-case-card"], [data-guide-request-preview]') ?? element;
+    if (element.matches(':disabled')) {
+      return element.closest<HTMLElement>('.circle-option-wrap, label, [data-guide-request-preview]') ?? element.parentElement;
+    }
+    return element.closest<HTMLElement>('[data-testid="circle-case-card"]') ?? element;
   }
 
   function position(element: HTMLElement, id: Step, moveFocus = true) {

@@ -6,7 +6,7 @@ import {
   type CircleState, type Delivery, type FollowupNext, type Learning, type ObservationInput, type Track, type Wellbeing,
 } from './model';
 import { ScopeControls } from './Sharing';
-import { localizedChoices, translation, type Copy } from './text';
+import { choiceCopy, localizedChoices, translation, type Copy } from './text';
 
 const tracks = localizedChoices({
   none: ['今回は評価しない', 'Skip personal evaluation'],
@@ -62,6 +62,25 @@ function observationLabels(lang: Language) {
   };
 }
 
+export function ReviewSnapshot({ lang, state }: { lang: Language; state: CircleState }) {
+  const t = translation(lang);
+  const first = state.observations.find(record => record.phase === 'baseline');
+  const current = state.observations.slice().reverse().find(record => record.phase === 'followup');
+  const next = current?.next ? t(...choices[current.next])
+    : state.choice.kind ? t(...choiceCopy[state.choice.kind]) : t('未選択', 'Not selected');
+  return <section className="circle-note circle-review-snapshot" data-testid="circle-review-snapshot">
+    <h2>{t('最初／今回／次', 'Baseline / follow-up / next')}</h2>
+    <dl>
+      <div><dt>{t('最初', 'Baseline')}</dt><dd>{first
+        ? `${first.at} · ${t(...wellbeing[first.wellbeing])}` : t('初回の架空観察は未記録', 'Baseline observation not recorded')}</dd></div>
+      <div><dt>{t('今回', 'Follow-up')}</dt><dd>{current
+        ? `${current.at} · ${t(...deliveries[current.organization])} · ${t(...wellbeing[current.wellbeing])}`
+        : t('後日の架空観察は未記録', 'Later observation not recorded')}</dd></div>
+      <div><dt>{t('次', 'Next')}</dt><dd>{next}</dd></div>
+    </dl>
+  </section>;
+}
+
 export function DepartmentFollowUp({ lang, item, state, onReturn }: {
   lang: Language; item: CatalogCase; state: CircleState; onReturn: () => void;
 }) {
@@ -72,7 +91,7 @@ export function DepartmentFollowUp({ lang, item, state, onReturn }: {
     record, preview: projectCircle(state, item, { observationId: record.id }, circleDepartment),
   })).find(entry => entry.preview.status === 'ready');
   const organizationReport = observations.find(record => record.organization !== 'unknown');
-  return <section className="circle-neutral" data-testid="organization-preview">
+  return <section className="circle-neutral circle-followup-department" data-testid="organization-preview">
     <h2>{t('組織から見える情報', 'Department view')}</h2>
     <section className="circle-note" data-testid="department-latest-delivery">
       <h3>{t('組織自身の最新の実施報告', 'Department’s latest delivery report')}</h3>
@@ -134,11 +153,11 @@ export function FollowUp({ lang, item, state, change, currentCircle }: {
 
   return <>
     {currentCircle}
-    <div className="circle-note">
+    <div className="circle-note circle-follow-up-edit">
       <p>{t('日付は架空の観察時点です。組織の実施と本人の変化を別々に記録します。', 'Dates mark fictional observation points. Record department delivery separately from the worker’s experience.')}</p>
       <button type="button" data-testid="open-organization-preview" onClick={() => setOrgView(true)}>{t('組織向け表示', 'View as department')}</button>
     </div>
-    <div className="circle-columns">
+    <div className="circle-columns circle-follow-up-edit">
       {select(t('本人が確かめる観点', 'What the worker wants to review'), 'circle-follow-up-view', choice, tracks, (value: Track) =>
         change(current => setFollowup(current, value, { ...current.followup.indicator, period: current.followup.indicator.period || '2027-01' })))}
       <label>{t('架空時点', 'Fictional observation point')}
@@ -149,7 +168,7 @@ export function FollowUp({ lang, item, state, change, currentCircle }: {
         </select>
       </label>
     </div>
-    <details>
+    <details className="circle-follow-up-edit">
       <summary>{t('観点と対象期間の版', 'Question and reference period')}</summary>
       {(['wellbeing', 'learning'] as const).filter(key => key === 'wellbeing' ? wb : skill).map(key => <label key={key}>{label(key)}
         <input maxLength={100} value={indicator[key]} onChange={event => change(current => setFollowup(current, choice,
