@@ -4,7 +4,9 @@
 
 [受入結果と画面比較](reports/phase-a-v1.1.md) · [撮影記録](reports/v11-evidence/comparison-manifest.json) · [背景処理の由来](reports/v1.1-background-provenance.csv)
 
-Phase Aは初見者の確認待ちです。Phase Bは設計段階、Cは対象外です。以下は設計時点と過去版の記録です。
+Phase AはパイロットUIとして固定（初見者・実機確認は未実施）。Phase Bは設計段階、Cは対象外です。
+
+[Phase B追加仕様：双方向マイルストン・次点改善モデル](enterprise-v2/MILESTONE_REFRAMING_SPEC.md) — 2026-12-17 JST。双方の現状と課題、目標ごとの自己・他者評価、14日周期／12週の仮想フォロー、次回目標へのリフレーミング、将来AIアシスト。実装開始は別途指示。以下は設計時点と過去版の記録です。
 
 # 設計時点の記録 — Circle v1.1 / Enterprise v2.0
 
