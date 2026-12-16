@@ -1,0 +1,52 @@
+{
+  "protocol_id": "HACI-PB-DR-R1",
+  "status": "protocol_prepared_research_not_started",
+  "baseline_commit": "b6c785dbe731e783c482cab68b8a0edc4c7aef21",
+  "created_date": "2026-12-17",
+  "recovered_report": "RECOVERED_REPORT.md",
+  "source_spreadsheet_status": "not_recovered",
+  "seed_check": "SEED_VERIFICATION.md",
+  "required_pairs": [
+    [
+      "PAIR-001",
+      "UC-025"
+    ],
+    [
+      "PAIR-002",
+      "UC-013"
+    ],
+    [
+      "PAIR-003",
+      "UC-007"
+    ],
+    [
+      "PAIR-004",
+      "UC-035"
+    ],
+    [
+      "PAIR-005",
+      "UC-024"
+    ],
+    [
+      "PAIR-006",
+      "UC-005"
+    ]
+  ],
+  "required_tables": [
+    "README",
+    "SearchLog",
+    "Evidence",
+    "Claims",
+    "CasePairs",
+    "DialogueTurns",
+    "Milestones",
+    "MeetingChanges",
+    "AssetsAndBarriers",
+    "Requirements",
+    "Codebook"
+  ],
+  "target_drive_folder": "https://drive.google.com/drive/folders/1BlGpbAhH9fTvR1Z-SPszHXKBk4H1qo0H",
+  "research_output_status": "pending",
+  "implementation_status": "provisional_requirements_until_evidence_reconciliation",
+  "last_completed_stage": "protocol_and_seed_check"
+}

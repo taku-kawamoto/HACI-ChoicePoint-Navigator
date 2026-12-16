@@ -1,3 +1,6 @@
+## Phase B 調査再現プロトコル（2026-12-17 JST）
+[再調査プロンプト](enterprise-v2/research/reproduction-v1/RESEARCH_PROMPT.md) · [回収報告本文](enterprise-v2/research/reproduction-v1/RECOVERED_REPORT.md) · [起点文献の再確認](enterprise-v2/research/reproduction-v1/SEED_VERIFICATION.md) · [manifest](enterprise-v2/research/reproduction-v1/manifest.json)。前回報告の6ペアを固定。Excel原本未回収。再調査結果の保存・読戻しと要件差分監査まで実施する。以下のPhase B仕様は暫定扱い、アプリは不変。
+
 ## Phase B 統合要件定義（2026-12-17 JST）
 [統合仕様](enterprise-v2/PHASE_B_INTEGRATED_REQUIREMENTS.md) · [データ契約・指標](enterprise-v2/PHASE_B_DATA_AND_METRICS.md) · [出典対応](enterprise-v2/PHASE_B_EVIDENCE.md) · [Codex指示](enterprise-v2/PHASE_B_CODEX_PROMPT.md) · [12週事例](enterprise-v2/fixtures/UC-013-phase-b-12weeks.synthetic.json) · [対比会話](enterprise-v2/fixtures/phase-b-dialogue-pairs.synthetic.json)。Phase Aは架空パイロットとして受入、Bの要件・合成データを提出。実装は別途指示。直近Deep Research原本未取得、未照合。C未承認。
 
