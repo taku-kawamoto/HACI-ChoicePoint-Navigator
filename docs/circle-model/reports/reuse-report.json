@@ -1,10 +1,23 @@
 {
   "schema_version": "1.0",
   "status": "measured",
-  "milestone": "integrated-v0.8",
+  "milestone": "audit-fixes-v0.8-scope-1.1",
   "metric": "接続・受入経路確認済み対象ソースの既存トークン一致率",
-  "application_target_commit": "c21c7ef7199aeee58adf5778049d0efdaea32ed0",
-  "application_tree": "f0e04f44be60088aa882e18ca6e3546bd51a01eb",
+  "scope_version": "1.1",
+  "scope_change": {
+    "previous_scope_version": "1.0",
+    "previous_report_commit": "3154b401faaf4b9c7a4958f4e3e0d075d5315ef1",
+    "previous_application_target_commit": "c21c7ef7199aeee58adf5778049d0efdaea32ed0",
+    "previous_file_count": 12,
+    "added_paths": [
+      "src/circle/text.ts",
+      "src/demo/gallery.ts"
+    ],
+    "reason": "ファイル単位の規則に合わせ、翻訳関数を含むtext.tsと、ケース取得経路に接続され集計処理も含むgallery.tsを対象へ戻す。両ファイルは以前のアプリにも接続されており、計測のための実装追加ではない。",
+    "comparison_note": "以前の12ファイル集計とは測定範囲が異なるため、率の差を再利用の増減として直接比較しない。基準commit・TypeScript版・一致探索アルゴリズムは同じ。比較には同じ測定範囲での再計測が必要。"
+  },
+  "application_target_commit": "572d254770871216a1f75bdb2109397524fb7803",
+  "application_tree": "66423d94b89f36325c5369cd2af0702e67400e50",
   "circle_entrypoint": "src/circle/CircleApp.tsx",
   "sources": [
     {
@@ -31,6 +44,11 @@
         "path": "src/components/Welcome.tsx",
         "sha256": "05afaf22264b86efe0b7c197b3a2c018e11fc1a62654abf42deeee1872719ea6",
         "bytes": 8670
+      },
+      {
+        "path": "src/demo/gallery.ts",
+        "sha256": "e000aaf2c2ec2984e630aee98bdb7bec52816f60daf64cd8761f0429c03a4b12",
+        "bytes": 4340
       },
       {
         "path": "src/demo/plan.ts",
@@ -130,15 +148,17 @@
         "CM-16"
       ],
       "evidence": [
-        "tests/e2e/circle-model.spec.ts"
+        "reports/audit-fixes.md（実CircleAppのSSRで日英UC-003・UC-034とhold/stop/change/alternativeの8条件を確認。公開Vitest120件合格・3件スキップ、ビルド成功）",
+        "tests/e2e/circle-model.spec.ts（既存経路。今回のブラウザー実走はCI待ち）",
+        "tests/e2e/circle-selection.spec.ts（追加済み。ブラウザー実走はCI待ち）"
       ],
-      "reason": "試作の一問一答と四区画・再選択をReactへ接続。部署欄は明示回答を使い、本人の依頼を引受として転記しない。",
-      "sha256": "a7fd1b8b3c76808a76ec008cba16da70ad47ddad702827d244386662643c8795",
+      "reason": "試作の一問一答と四区画・再選択をReactへ接続。部署欄は明示回答を使い、本人の依頼を引受として転記しない。監査修正では最終選択と候補を区別し、図と共有計画の行動・組織引受を同じ選択へ揃えた。",
+      "sha256": "3e591cb9940e555bbaa7ef7d9a3098b14c6dd0a0793f2a616b0055f419a36ac7",
       "counts": {
-        "total": 7788,
+        "total": 7978,
         "main": 17,
         "prototype": 20,
-        "unmatched": 7751
+        "unmatched": 7941
       }
     },
     {
@@ -184,15 +204,17 @@
       ],
       "evidence": [
         "tests/domain/circle-model.test.ts",
-        "tests/e2e/circle-model.spec.ts"
+        "reports/audit-fixes.md（実DepartmentFollowUpとmodelのSSRで日英の観察単位の表示、非共有記録の非混入、同意撤回を確認。公開Vitest120件合格・3件スキップ、ビルド成功）",
+        "tests/e2e/circle-model.spec.ts（既存経路。今回のブラウザー実走はCI待ち）",
+        "tests/e2e/circle-followup-history.spec.ts（追加済み。ブラウザー実走はCI待ち）"
       ],
-      "reason": "新しい観察版と独立した報告の比較を追加。旧軌跡とは記録と判定基準が異なる。",
-      "sha256": "9f91c861cbc120ef4e16ec3560d6fb9bdacbe35db2bc18fd3ae355eec9a9fe05",
+      "reason": "新しい観察版と独立した報告の比較を追加。旧軌跡とは記録と判定基準が異なる。監査修正では共有した本人観察に同じ観察の部署報告・指標版・計画版・期間を対応づけ、新しい非共有観察を混在させない。",
+      "sha256": "af9da7af1b5442dcb96826b4716a07a4e4cceb5e15aaa91329cbbc254e0ead78",
       "counts": {
-        "total": 3157,
+        "total": 3598,
         "main": 0,
         "prototype": 0,
-        "unmatched": 3157
+        "unmatched": 3598
       }
     },
     {
@@ -314,6 +336,29 @@
       }
     },
     {
+      "target_path": "src/circle/text.ts",
+      "disposition": "new",
+      "status": "verified",
+      "baselines": {},
+      "connection": "CircleApp・CircleGuide・Organization・Sharing・FollowUpが日英の翻訳関数と選択肢の定義を使用",
+      "acceptance_ids": [
+        "CM-01",
+        "CM-10",
+        "CM-16"
+      ],
+      "evidence": [
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "日英の文言と実行時の翻訳関数が混在するため、範囲1.1ではファイル全体を対象にする。固定基準へのコード対応はなく、新規として扱う。",
+      "sha256": "dbd1cc1327cad90f32fe492dd11256d5a95305b44f1e5243f8e6aa532edb3fe9",
+      "counts": {
+        "total": 235,
+        "main": 0,
+        "prototype": 0,
+        "unmatched": 235
+      }
+    },
+    {
       "target_path": "src/components/LanguageEntry.tsx",
       "disposition": "adapted",
       "status": "verified",
@@ -339,6 +384,32 @@
         "main": 239,
         "prototype": 0,
         "unmatched": 50
+      }
+    },
+    {
+      "target_path": "src/demo/gallery.ts",
+      "disposition": "unchanged",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/demo/gallery.ts"
+        ]
+      },
+      "connection": "CircleAppとcatalog.tsが既存36ケースの取得・出典対応に使用",
+      "acceptance_ids": [
+        "CM-10"
+      ],
+      "evidence": [
+        "tests/domain/circle-catalog.test.ts",
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "固定mainと同じモジュールを使用。ケース取得経路に接続され、集計処理と文言・型が混在するため、範囲1.1ではファイル全体を一度だけ数える。静的本文のgalleryData.jsonは引き続き別集計。",
+      "sha256": "e000aaf2c2ec2984e630aee98bdb7bec52816f60daf64cd8761f0429c03a4b12",
+      "counts": {
+        "total": 724,
+        "main": 724,
+        "prototype": 0,
+        "unmatched": 0
       }
     },
     {
@@ -463,20 +534,23 @@
       }
     }
   ],
-  "total_target_tokens": 25632,
-  "matched_main_tokens": 6478,
+  "total_target_tokens": 27222,
+  "matched_main_tokens": 7202,
   "matched_prototype_tokens": 153,
-  "unmatched_tokens": 19001,
-  "retained_source_percentage": 25.870006242197253,
+  "unmatched_tokens": 19867,
+  "retained_source_percentage": 27.018587906840057,
   "module_counts": {
-    "unchanged": 2,
+    "unchanged": 3,
     "adapted": 7,
-    "new": 3,
+    "new": 4,
     "unused": 2
   },
   "evidence": [
-    "CM-01〜17 [ブラウザー試験とドメイン試験] reports/validation.md",
-    "CM-18 tests/tools/measure-circle-reuse.test.mjs と固定アプリcommitからの再計算"
+    "対象アプリ 572d254770871216a1f75bdb2109397524fb7803：公開入力のVitest120件合格・非公開フィクスチャ用3件スキップ、TypeScript/Viteビルド成功。reports/audit-fixes.md",
+    "CM-07・08：実CircleAppのSSRで日英UC-003・UC-034とhold/stop/change/alternativeの8条件を確認。reports/audit-fixes.md",
+    "CM-13〜15：実DepartmentFollowUpとmodelのSSRで日英の観察単位の表示、非共有記録の非混入、同意撤回を確認。reports/audit-fixes.md",
+    "追加E2Eはtests/e2e/circle-selection.spec.tsとtests/e2e/circle-followup-history.spec.ts。今回のブラウザー実走はCI待ち。旧報告のChromium40件を今回の合格実績には含めない。",
+    "CM-18：tests/tools/measure-circle-reuse.test.mjsの6件合格と固定アプリcommitからのCLI再計算。繰返し実行の確認結果はreports/audit-fixes.mdに記録する。"
   ],
   "excluded_categories": [
     "data_and_translation_only",
@@ -499,10 +573,6 @@
       "reason": "旧デモ用のアダプター。Circleから実際に呼ぶ抽出先 revisionEvents.ts を対象にし、旧アダプターは重ねて数えない。"
     },
     {
-      "path": "src/demo/gallery.ts",
-      "reason": "既存ギャラリーの静的ケース・出典ラベル経由で参照。Circleで使わない旧集計関数はコード率の対象外。"
-    },
-    {
       "path": "src/demo/galleryData.json",
       "reason": "本文・日英訳・研究資料の静的データ。36ケースを別集計。"
     },
@@ -517,10 +587,6 @@
     {
       "path": "docs/circle-model/reference/palette.json",
       "reason": "元の6色とラベルの表示設定であり、ケース・判断・共有には使わない。"
-    },
-    {
-      "path": "src/circle/text.ts",
-      "reason": "日英の状態文言、言語選択ヘルパー、翻訳型のみ。翻訳資産として扱う。"
     },
     {
       "path": "src/services/questions.ts",
@@ -542,16 +608,16 @@
   "non_code_reuse": [
     "ケースは36ID。既存mainギャラリーの36件と試作の36件を同じIDで結合。主張の範囲と不足は既存出典とともに保持。",
     "v0.7の一問一答・四区画を設計参照にし、Circle用のスタイルを用意。配色やスタイルはコード率から除外。",
-    "日英の事例表示・出典と固定操作文言、旧回帰試験、追加テスト、比較画像は別集計。",
+    "JSONに分離した日英の事例・選択肢・出典、旧回帰試験、追加テスト、比較画像は別集計。",
     "試作の参照試験12件は、元のCommonJS境界を設定した一時コピーで実行。改訂版の合格数には加えない。"
   ],
-  "command": "node scripts/measure-circle-reuse.mjs --manifest 'docs/circle-model/reuse-manifest.json' --target c21c7ef7199aeee58adf5778049d0efdaea32ed0",
+  "command": "node scripts/measure-circle-reuse.mjs --manifest 'docs/circle-model/reuse-manifest.json' --target 572d254770871216a1f75bdb2109397524fb7803",
   "tool_versions": {
-    "node": "v24.22.2",
+    "node": "v24.24.0",
     "typescript": "5.9.3"
   },
-  "measurement_script_sha256": "52d52975c7f8d0a6b567717b90b6aeed7d70904b4b8004df6ac5ff2ea52ea936",
-  "manifest_sha256": "d75f62391af00e3912e437379a24c41d25d28a43f5d8e7d2e5be4e6054f6c8a2",
+  "measurement_script_sha256": "22b55877c779d6c6fa08627a4812868cda7164ad2b5d4df9fdc1c402788e5f4f",
+  "manifest_sha256": "26871c27d866353e0827fb3c4c29b45049b5896f94d195b7aa3a5249c19298e2",
   "reason": null,
   "limitations": [
     "固定基準とのコード由来保持の代理指標。実行カバレッジ、機能完成率、工数削減率、AI寄与率を評価しない。",

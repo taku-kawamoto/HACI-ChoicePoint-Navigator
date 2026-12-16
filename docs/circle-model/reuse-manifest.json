@@ -4,6 +4,19 @@
   "policy": "docs/circle-model/REUSE_POLICY.md",
   "metric": "connected_acceptance_checked_source_token_retention",
   "metric_label_ja": "接続・受入経路確認済み対象ソースの既存トークン一致率",
+  "scope_version": "1.1",
+  "scope_change": {
+    "previous_scope_version": "1.0",
+    "previous_report_commit": "3154b401faaf4b9c7a4958f4e3e0d075d5315ef1",
+    "previous_application_target_commit": "c21c7ef7199aeee58adf5778049d0efdaea32ed0",
+    "previous_file_count": 12,
+    "added_paths": [
+      "src/circle/text.ts",
+      "src/demo/gallery.ts"
+    ],
+    "reason": "ファイル単位の規則に合わせ、翻訳関数を含むtext.tsと、ケース取得経路に接続され集計処理も含むgallery.tsを対象へ戻す。両ファイルは以前のアプリにも接続されており、計測のための実装追加ではない。",
+    "comparison_note": "以前の12ファイル集計とは測定範囲が異なるため、率の差を再利用の増減として直接比較しない。基準commit・TypeScript版・一致探索アルゴリズムは同じ。比較には同じ測定範囲での再計測が必要。"
+  },
   "sources": [
     {
       "id": "main-v05",
@@ -18,7 +31,7 @@
       "snapshot_commit": "73e3c1ad44233ff1a9d1d9a8a27e85c73fc70dd2"
     }
   ],
-  "application_target_commit": "c21c7ef7199aeee58adf5778049d0efdaea32ed0",
+  "application_target_commit": "572d254770871216a1f75bdb2109397524fb7803",
   "circle_entrypoint": "src/circle/CircleApp.tsx",
   "tokenizer": {
     "library": "typescript",
@@ -58,9 +71,11 @@
         "CM-16"
       ],
       "evidence": [
-        "tests/e2e/circle-model.spec.ts"
+        "reports/audit-fixes.md（実CircleAppのSSRで日英UC-003・UC-034とhold/stop/change/alternativeの8条件を確認。公開Vitest120件合格・3件スキップ、ビルド成功）",
+        "tests/e2e/circle-model.spec.ts（既存経路。今回のブラウザー実走はCI待ち）",
+        "tests/e2e/circle-selection.spec.ts（追加済み。ブラウザー実走はCI待ち）"
       ],
-      "reason": "試作の一問一答と四区画・再選択をReactへ接続。部署欄は明示回答を使い、本人の依頼を引受として転記しない。"
+      "reason": "試作の一問一答と四区画・再選択をReactへ接続。部署欄は明示回答を使い、本人の依頼を引受として転記しない。監査修正では最終選択と候補を区別し、図と共有計画の行動・組織引受を同じ選択へ揃えた。"
     },
     {
       "target_path": "src/circle/CircleGuide.tsx",
@@ -98,9 +113,11 @@
       ],
       "evidence": [
         "tests/domain/circle-model.test.ts",
-        "tests/e2e/circle-model.spec.ts"
+        "reports/audit-fixes.md（実DepartmentFollowUpとmodelのSSRで日英の観察単位の表示、非共有記録の非混入、同意撤回を確認。公開Vitest120件合格・3件スキップ、ビルド成功）",
+        "tests/e2e/circle-model.spec.ts（既存経路。今回のブラウザー実走はCI待ち）",
+        "tests/e2e/circle-followup-history.spec.ts（追加済み。ブラウザー実走はCI待ち）"
       ],
-      "reason": "新しい観察版と独立した報告の比較を追加。旧軌跡とは記録と判定基準が異なる。"
+      "reason": "新しい観察版と独立した報告の比較を追加。旧軌跡とは記録と判定基準が異なる。監査修正では共有した本人観察に同じ観察の部署報告・指標版・計画版・期間を対応づけ、新しい非共有観察を混在させない。"
     },
     {
       "target_path": "src/circle/Organization.tsx",
@@ -193,6 +210,22 @@
       "reason": "必要依頼IDと目標の依存を試作から継承。非空欄による充足判定を構造化し、実施と観察を追記型の別状態へ拡張。"
     },
     {
+      "target_path": "src/circle/text.ts",
+      "disposition": "new",
+      "status": "verified",
+      "baselines": {},
+      "connection": "CircleApp・CircleGuide・Organization・Sharing・FollowUpが日英の翻訳関数と選択肢の定義を使用",
+      "acceptance_ids": [
+        "CM-01",
+        "CM-10",
+        "CM-16"
+      ],
+      "evidence": [
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "日英の文言と実行時の翻訳関数が混在するため、範囲1.1ではファイル全体を対象にする。固定基準へのコード対応はなく、新規として扱う。"
+    },
+    {
       "target_path": "src/components/LanguageEntry.tsx",
       "disposition": "adapted",
       "status": "verified",
@@ -212,6 +245,25 @@
         "tests/e2e/circle-model.spec.ts"
       ],
       "reason": "既存の入口から言語選択部を抽出し、版表示と入口の説明文を引数で受け取る。"
+    },
+    {
+      "target_path": "src/demo/gallery.ts",
+      "disposition": "unchanged",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/demo/gallery.ts"
+        ]
+      },
+      "connection": "CircleAppとcatalog.tsが既存36ケースの取得・出典対応に使用",
+      "acceptance_ids": [
+        "CM-10"
+      ],
+      "evidence": [
+        "tests/domain/circle-catalog.test.ts",
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "固定mainと同じモジュールを使用。ケース取得経路に接続され、集計処理と文言・型が混在するため、範囲1.1ではファイル全体を一度だけ数える。静的本文のgalleryData.jsonは引き続き別集計。"
     },
     {
       "target_path": "src/demo/playback.ts",
@@ -308,8 +360,11 @@
     }
   ],
   "acceptance_evidence": [
-    "CM-01〜17 [ブラウザー試験とドメイン試験] reports/validation.md",
-    "CM-18 tests/tools/measure-circle-reuse.test.mjs と固定アプリcommitからの再計算"
+    "対象アプリ 572d254770871216a1f75bdb2109397524fb7803：公開入力のVitest120件合格・非公開フィクスチャ用3件スキップ、TypeScript/Viteビルド成功。reports/audit-fixes.md",
+    "CM-07・08：実CircleAppのSSRで日英UC-003・UC-034とhold/stop/change/alternativeの8条件を確認。reports/audit-fixes.md",
+    "CM-13〜15：実DepartmentFollowUpとmodelのSSRで日英の観察単位の表示、非共有記録の非混入、同意撤回を確認。reports/audit-fixes.md",
+    "追加E2Eはtests/e2e/circle-selection.spec.tsとtests/e2e/circle-followup-history.spec.ts。今回のブラウザー実走はCI待ち。旧報告のChromium40件を今回の合格実績には含めない。",
+    "CM-18：tests/tools/measure-circle-reuse.test.mjsの6件合格と固定アプリcommitからのCLI再計算。繰返し実行の確認結果はreports/audit-fixes.mdに記録する。"
   ],
   "exclusions": [
     "data_and_translation_only",
@@ -323,8 +378,8 @@
     "type_only_files"
   ],
   "scope_complete": true,
-  "note": "統合マイルストーンの実績。接続範囲はCircleの入口からの実行用importでたどり、対象と根拠をファイル単位で固定した。",
-  "milestone": "integrated-v0.8",
+  "note": "範囲1.1の14ファイルを固定アプリcommitへ接続して計測する。修正経路はSSR・単体試験・ビルドで確認し、追加E2Eを記録した。今回のブラウザー実走はCI待ちで、未完了の確認を合格扱いしない。以前の12ファイル集計との率の直接比較は行わない。",
+  "milestone": "audit-fixes-v0.8-scope-1.1",
   "excluded_files": [
     {
       "path": "src/main.tsx",
@@ -333,10 +388,6 @@
     {
       "path": "src/demo/plan.ts",
       "reason": "旧デモ用のアダプター。Circleから実際に呼ぶ抽出先 revisionEvents.ts を対象にし、旧アダプターは重ねて数えない。"
-    },
-    {
-      "path": "src/demo/gallery.ts",
-      "reason": "既存ギャラリーの静的ケース・出典ラベル経由で参照。Circleで使わない旧集計関数はコード率の対象外。"
     },
     {
       "path": "src/demo/galleryData.json",
@@ -353,10 +404,6 @@
     {
       "path": "docs/circle-model/reference/palette.json",
       "reason": "元の6色とラベルの表示設定であり、ケース・判断・共有には使わない。"
-    },
-    {
-      "path": "src/circle/text.ts",
-      "reason": "日英の状態文言、言語選択ヘルパー、翻訳型のみ。翻訳資産として扱う。"
     },
     {
       "path": "src/services/questions.ts",
@@ -378,7 +425,7 @@
   "non_code_reuse": [
     "ケースは36ID。既存mainギャラリーの36件と試作の36件を同じIDで結合。主張の範囲と不足は既存出典とともに保持。",
     "v0.7の一問一答・四区画を設計参照にし、Circle用のスタイルを用意。配色やスタイルはコード率から除外。",
-    "日英の事例表示・出典と固定操作文言、旧回帰試験、追加テスト、比較画像は別集計。",
+    "JSONに分離した日英の事例・選択肢・出典、旧回帰試験、追加テスト、比較画像は別集計。",
     "試作の参照試験12件は、元のCommonJS境界を設定した一時コピーで実行。改訂版の合格数には加えない。"
   ],
   "unused_module_count": 2
