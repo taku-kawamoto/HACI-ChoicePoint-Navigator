@@ -1,20 +1,29 @@
 # HACI Circle Model — Alter development
 
-This branch is the alternative Circle Model development line. Start with `docs/circle-model/README.md`, then read `REQUIREMENTS_v0.8.md`, `REUSE_POLICY.md`, and `CODEX_PROMPT.md` in that directory.
+This branch is the alternative Circle Model development line. Read `docs/circle-model/README.md`, then **`REQUIREMENTS_v0.9.md`**, **`REUSE_POLICY.md` v2**, and **`CODEX_PROMPT.md`** in that directory.
+
+## Binding correction: UI reference and reuse scope
+
+- The user wants every visible screen and interaction to follow the v0.7 Circle Site created in this conversation: `https://haci-v06-action-preview.dappledlime.chatgpt.site/`. Its fixed source is archived under `docs/circle-model/reference/prototype-v07`, source commit `8c9c7aa76190ac9efb19ca6f81eeddf0151a7365`. Check `SOURCE.json` for file hashes. The URL slug is not the reference version.
+- Preserve that light theme, spacing, one-question-at-a-time cards, per-request organization reply, and concentric-circle layout with a central WHY. Extend the same design to language entry, automatic and hands-on modes, organization context, follow-up and the tutorial. The existing v0.8 dark shell, bulk forms and rectangular output layout are not the design authority.
+- Reuse means compatible background/domain behavior, not retaining legacy UI. JSX, CSS, layouts, navigation and tutorial presentation can be rebuilt to match the reference. Do not force the interface to fit legacy components.
+- Reuse percentages are provenance observations, never optimization goals, minimum thresholds, quality scores or release gates. A lower percentage is acceptable when the requested UI requires rewriting. Record actual background reuse and reasons; do not add measurement work to every minor visual change.
+- See `docs/circle-model/intentdiff/2026-12-16-ui-reuse-scope.md` for the recorded mismatch and correction. Append implementation evidence; do not erase the original record.
 
 ## Working agreement
 
-- Work on `alter/circle-model` or an explicitly requested child branch. Preserve other contributors' work. This assignment authorizes commits and pushes to the Alter branch; it does not request merging into main or publishing over the existing site.
-- Inspect existing source before adding code. Reuse the current domain, consent, revision, localization, demo and test infrastructure where compatible. Record why a new implementation is needed when existing code does not fit.
-- Main baseline: `623156bcb96af3904f5bf6c8e54f79c2bc72ff4b`. The independent v0.7 Circle prototype is included under `docs/circle-model/reference/prototype-v07`; its source commit is `8c9c7aa76190ac9efb19ca6f81eeddf0151a7365`. Do not treat the prototype as already integrated into main.
-- The prototype contains known audit defects. In particular, never copy an original request into a confirmed organization commitment, and never treat populated response fields as proof of request fulfillment or execution.
-- Keep proposal, purpose agreement, plan approval, sharing consent, actual delivery, observations and the worker's next choice distinct. Non-sharing, holding, declining and stopping remain valid outcomes.
+- Work on `alter/circle-model` or an explicitly requested child branch. Inspect the current remote head and preserve other contributors' work. Commits and pushes to Alter are authorized. This does not instruct merging into main or overwriting the original v0.7 Site.
+- Inspect existing source before adding background logic. Reuse compatible domain, consent, revision, case access, localization and playback control. Add a small adapter or replace incompatible logic when needed, documenting why.
+- Main baseline `623156bcb96af3904f5bf6c8e54f79c2bc72ff4b` and the v0.7 prototype are distinct provenance sources. Do not treat the prototype as already integrated into main.
+- The prototype is the visual reference and contains known domain defects. Do not copy original requests into confirmed organization commitments or treat filled response fields as proof of fulfillment or execution. Preserve the existing fixes for UC-008, final worker-choice projection and per-observation organization views.
+- Keep proposal, purpose agreement, plan approval, sharing consent, delivery reports, observations and the next worker choice distinct. Non-sharing, holding, declining and stopping remain valid outcomes.
 - Use fictional data and simulated assistance. No live LLM calls, recordings, persistent database, real dispatch, telemetry or employee assessment is part of this assignment.
-- Keep the 36 case IDs and their source limitations. Do not increase reuse percentages by importing unused legacy visualization or leaving duplicate logic active.
-- Record code reuse at each completed implementation milestone and the final handoff. Follow `REUSE_POLICY.md`; produce CSV, JSON and Markdown reports tied to exact source and target versions. Before implementation, all usage percentages remain null / N/A.
-- Existing tests are not a substitute for new acceptance cases. Preserve applicable domain and governance tests; add meaningful checks for the specified new transitions and the observed UC-008 defect. The archived `.test.cjs` tests are not automatically included by the current Vitest configuration.
-- Report implemented, tested, pushed and deployed states separately. A plan, archived snapshot, passing old test or high reuse percentage is not implementation evidence.
+- Preserve the 36 case IDs and source limitations. Keep automatic UC-008 and hands-on 36-case coverage distinct. Both modes must use the same new UI.
+- Freeze the old mixed UI/background reuse manifest, measurement script and reports as historical evidence. New background-only provenance follows REUSE_POLICY v2; an undefined or unverified rate is null/N/A. Do not compare it with the old 25.90% or game either number.
+- Preserve applicable domain/governance tests and verify the new UI acceptance criteria UI-01–14. The archived `.test.cjs` tests are not automatically included by Vitest. Old passing tests or snapshots do not prove the revised UI meets the reference.
+- Compare reference and implementation screenshots at the same case, state, color and viewport. Report functional validation and visual/interaction agreement separately. Correctness and accessibility improvements may differ from prototype bugs and must be explained.
+- Report specified, implemented, tested, pushed and deployed states separately. Documentation completion is not code completion.
 
-## Instruction precedence within this branch
+## Instruction precedence
 
-The user's current request and this revised Circle Model specification govern this work. Earlier portfolio or v0.7 handoff documents may mention publishing to main; those instructions are historical context and are not the delivery scope of this Alter assignment. Requirements may be refined by explicit user instructions without asking for the same authorization again.
+The user's current correction, REQUIREMENTS_v0.9.md and REUSE_POLICY v2 govern UI, reuse scope and acceptance. v0.8 remains the source of retained domain, sharing, revision and follow-up behavior only where it does not conflict. Files in `reference` and earlier prompts are historical evidence, not active instructions to preserve old UI, maximize reuse or publish to main.

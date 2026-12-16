@@ -1,54 +1,53 @@
-# HACI Circle Model — Alter v0.8
+# HACI Circle Model — Alter
 
-産業保健面談を起点に、本人の希望と部署が提供できる条件を一つの図にまとめる架空デモです。本人・組織それぞれの現状と次の案を読み、合意した場合も保留・非共有を選んだ場合も、実施や変化を確認する観点を選べます。
+産業保健面談の後に、本人の希望と組織が提供する条件をすり合わせ、一つのサークル図と任意のフォローへつなぐ架空デモです。
 
-2026-12-16の監査で見つかった、最終目標と図の不一致、組織向けフォローの時点混在を修正しました。[監査指摘への修正と検証](reports/audit-fixes.md)から、対象アプリcommitと追加した回帰試験を確認できます。
+## 次の実装：v0.9の要件と指示
 
-## 起動する
+**UI/UXは、ここで制作したv0.7サークルサイトに統一します。既存コードの再利用は適合する背景処理を対象とし、使用率を高める目標は置きません。**
 
-`alter/circle-model` をチェックアウトし、Node.js 22.12以上で既存アプリを起動します。CIはNode.js 24を使用します。
+- [REQUIREMENTS_v0.9.md](REQUIREMENTS_v0.9.md)：参照画面、配色、一問一答、サークル、自動デモ、フォロー、UI-01〜14。
+- [CODEX_PROMPT.md](CODEX_PROMPT.md)：次のCodexタスクへそのまま渡す実装指示。
+- [IntentDiff：UIと再利用範囲の訂正](intentdiff/2026-12-16-ui-reuse-scope.md)：意図、成果物との差、原因、是正、残る確認。
+- [REUSE_POLICY.md](REUSE_POLICY.md)：v2。背景処理の由来記録と、目標にしない使用率。
+- [参照サイト](https://haci-v06-action-preview.dappledlime.chatgpt.site/)と[固定ソース](reference/prototype-v07/README.md)。Siteへログインできなくても同梱コードで参照できます。
+
+**現時点で完成したのはv0.9の要件・指示・記録です。v0.9のUI実装・試験・公開はまだ行っていません。** 旧v0.8の画面や合格件数を、v0.9の完了証拠にはしません。
+
+## 現行実装：v0.8自動デモ
+
+- [現行プレビュー](https://haci-circle-alter.dappledlime.chatgpt.site/?model=circle)：本人のChatGPTログインを要するプレビュー。v0.9のデザイン基準ではありません。
+- アプリcommit：`ce34295e33bcbea5ead989111d659aa6c03b2f74`。
+- CI・配信元commit：`d8ead577961b17a04ff10a490e074cfbf33db1b7`。
+- [CI 49773878134](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/runs/49773878134)：単体120件合格・3件スキップ、画面53件合格、ビルド成功。
+- [自動デモの実装記録](reports/autodemo-release.md)と[監査修正](reports/audit-fixes.md)。公開と試験の実績は対象版のものです。
+
+代表UC-008の自動デモと、36ケースの手動操作があります。本人の希望、組織の回答、本人の再選択、図、架空フォローへ進みます。条件未確認、保留、非共有、変化なしを正当な結果として扱います。この機能をv0.9の新UIにも維持します。
+
+## 起動と確認
+
+最新のAlterを取得して、リポジトリの既存環境で実行します。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Viteの起動先URLに `?model=circle` を付けます。既定のポートでは [http://localhost:5173/?model=circle](http://localhost:5173/?model=circle) です。言語を選び、WHY・HOW・WHATの説明から「自動デモを見る」または「自分で操作する」へ進みます。画面上部の既存モデルへのリンクで、これまでのデモに戻れます。
-
-自動デモはUC-008を9段階で実演し、目的・操作・結果を示しながら図と架空フォローまで進みます。一時停止・再開・前へ・最初から・一段ずつの進行を選べます。「自分で操作する」へ切り替えると、デモの回答や観察を引き継がずに始めます。未確認の条件が残る例なので、保留も結果として表示し、改善したという架空の結論を足しません。
-
-- UC-008では本人への早期報告の依頼を入力し、最終決定者と回答期限が未確認に残ることを見ます。
-- UC-034では代案を選び、組織の報告と本人が受け取った条件の違い、WB、学習、次の選択を並べます。
-- UC-003・006・010では共有しない、UC-036では終了する選択を試せます。計画の共有同意と観察の共有同意は別に操作します。
-
-GitHub Pagesの従来モデルはmainから配信されています。Circle v0.8の納品先は `alter/circle-model` です。自動デモの公開・検証情報は [autodemo-release.md](reports/autodemo-release.md) を参照してください。
-
-## 検証する
+表示されたVite URLに `?model=circle` を付けます。既定ポートなら http://localhost:5173/?model=circle です。v0.9実装後は入口も同じ新デザインに統一します。
 
 ```sh
 npm test
 npm run build
-npx playwright install chromium
 npm run test:e2e
 ```
 
-`tests/domain/circle-model.test.ts` と `tests/e2e/circle-model.spec.ts` が新しい状態と導線を確認します。画像の再取得には `HACI_CIRCLE_CAPTURE=1 npm run test:e2e -- tests/e2e/circle-model.spec.ts` を使います。実行結果は[検証記録](reports/validation.md)に記載します。
+ブラウザーのセットアップは実行環境の既存CI・設定に従います。動作試験と参照UIとの比較は別に報告し、未実行の項目は未確認と記載します。
 
-独立試作の参照テストは、試作を一時ディレクトリへコピーし、元のCommonJS実行形式を指定すると再現できます。アーカイブの実行結果は試作の記録です。改訂版の受入結果は本体のドメインテストとブラウザーテストで確認します。
+## 履歴として残すもの
 
-```sh
-circle_archive_dir=$(mktemp -d)
-cp -R docs/circle-model/reference/prototype-v07/. "$circle_archive_dir"
-printf '%s\n' '{"type":"commonjs"}' > "$circle_archive_dir/package.json"
-node --test "$circle_archive_dir/tests/domain.test.cjs"
-```
+- [要件v0.8](REQUIREMENTS_v0.8.md)：継承する状態分離・共有・改版・フォローの契約。
+- [旧Codex指示](reference/CODEX_PROMPT_v0.8_2026-12-16.md)と[旧再利用規約v1.1](reference/REUSE_POLICY_v1.1_2026-12-16.md)：原文保存。
+- [旧再利用レポート](reports/reuse-report.md)、[旧manifest](reuse-manifest.json)、[旧対応表](reuse-inventory.csv)：旧測定範囲の結果。背景処理限定の新指標へ流用しません。
+- [人事調整との差分監査](reference/HR_Coordination_Audit.md)、[フォロー設計](reference/Followup_State_Transition_Proposal.md)。
 
-## 仕様と既存コードの使用
-
-- [改訂要件とCM-01〜18](REQUIREMENTS_v0.8.md)
-- [実装指示](CODEX_PROMPT.md)と[トークンの計測規約](REUSE_POLICY.md)
-- [モジュール別の使用・改修理由](reuse-inventory.csv)
-- [計測設定](reuse-manifest.json)と[再利用報告](reports/reuse-report.md)。報告から対象アプリcommit、分子・分母および再計算コマンドを確認できます。
-- [v0.7参照ソースと36ケース](reference/prototype-v07/README.md) · [人事調整との差分監査](reference/HR_Coordination_Audit.md) · [フォローと状態遷移の提案](reference/Followup_State_Transition_Proposal.md)
-
-本体の固定基準はmainの `623156bcb96af3904f5bf6c8e54f79c2bc72ff4b` です。独立試作の固定基準は `8c9c7aa76190ac9efb19ca6f81eeddf0151a7365` と同梱スナップショットの各ファイルのハッシュです。
+作業先はalter/circle-modelです。main、参照サイト、既存の履歴を保存し、公開先の変更はコードのpushと区別します。
