@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { Language } from '../services/questions';
 import type { CatalogCase } from './catalog';
-import type { CirclePlanText, CircleState } from './model';
-import { contextLabels } from './Organization';
+import { assessResponse, evaluatePlan, type CirclePlanText, type CircleState } from './model';
+import { ProductReview } from './ProductReview';
+import { contextLabels, responseLabels } from './Organization';
 import { choiceCopy, translation } from './text';
 import './circle-diagram.css';
 
@@ -37,6 +38,7 @@ function List({ items, empty }: { items: readonly string[]; empty: string }) {
 
 export function CircleDiagram({ item, lang, state, planText, commitments, preview = false, printable = false }: DiagramProps) {
   const t = translation(lang);
+  const [view, setView] = useState<'plan' | 'review'>('review');
   const { purpose, goal, actions } = planText;
   const { busy, capacity, action } = contextLabels(state.context, item, lang);
   const worker = t('本人', 'Worker');
@@ -51,7 +53,11 @@ export function CircleDiagram({ item, lang, state, planText, commitments, previe
     ? proceeding ? goal : `${t('目標の候補', 'Candidate goal')} · ${goal}` : '';
   const initialActions = item.whatOptions.filter(option => state.draft.whatIds.includes(option.id)).map(option => option.label[lang]);
   const requested = privateDraft ? [] : item.requests.filter(request => state.draft.requestIds.includes(request.id));
-  const organizationNext = proceeding ? commitments
+  const approved = evaluatePlan(state, item, planText)?.status === 'approved';
+  const organizationNext = preview ? [t('回答待ち', 'Awaiting reply')] : proceeding ? requested.filter(request => assessResponse(request.id, state.responses[request.id]).status === 'specified' && commitments.includes(state.responses[request.id]!.commitment.trim())).map(request => {
+    const r = state.responses[request.id]!;
+    return `${approved ? '' : t('提案中 · ', 'Proposed · ')}${r.commitment} · ${r.owner} · ${r.startDate}`;
+  })
     : pendingReview ? [t('選んだ候補への組織の再確認待ち', 'Department review of the chosen candidate is pending')]
     : [t('共同計画の実行は選択していません', 'Joint execution has not been selected')];
   const organizationUnconfirmed = !state.context.busy && !state.context.staffing;
@@ -62,8 +68,28 @@ export function CircleDiagram({ item, lang, state, planText, commitments, previe
     : sharedPurpose ? t('目的文の確認済み（デモ） · 計画承認は別', 'Purpose wording confirmed in the demo · plan approval is separate')
     : t('本人の提案 · 双方の確認待ち', 'Worker’s proposal · awaiting confirmation by both');
 
+  const missing = [...new Set(requested.flatMap(request => {
+    const assessment = assessResponse(request.id, state.responses[request.id]);
+    if (assessment.status === 'declined') return [`${request.subject[lang]} · ${t('不可', 'Declined')} · ${state.responses[request.id]?.alternative || t('代案なし', 'no alternative')}`];
+    return assessment.status === 'specified' ? [] : assessment.missing.map(key => t(...responseLabels[key]));
+  }))];
+  // Excerpts only use an original first sentence; the complete source remains in Details.
+  const short = (value: string) => value.split(lang === 'ja' ? '。' : '. ')[0];
+  const workerSummary = preview ? initialActions.join(' / ') || t('行動案を検討中', 'considering actions')
+    : `${choice}${proceeding ? ` · ${goal}` : ''}`;
+  const departmentSummary = privateDraft ? t('共有なし', 'no sharing')
+    : organizationNext.length ? organizationNext.map(short).join(' / ') : t('回答待ち', 'awaiting reply');
+  const nextOwners = requested.filter(request => commitments.includes(state.responses[request.id]?.commitment.trim() ?? ''))
+    .map(request => `${state.responses[request.id]!.owner} · ${state.responses[request.id]!.startDate}`);
+  const nextOwner = privateDraft || !proceeding ? t('本人が次の選択を決める・期限なし', 'worker chooses next; no deadline')
+    : nextOwners.join(' / ') || t('未確認', 'unconfirmed');
+  const unknown = missing.join(' / ') || (privateDraft ? t('照会なし', 'not consulted') : t('組織の期待する変化', 'department’s desired change'));
   return <div className="circle-diagram" data-testid="circle-diagram"
-    data-phase={preview ? 'proposal' : 'final'} data-printable={printable}>
+    data-unconfirmed={missing.length > 0} data-phase={preview ? 'proposal' : 'final'} data-printable={printable}>
+    {state.observations.length > 0 && <div className="circle-view-switch" role="group" aria-label={t('計画と今回の確認', 'Plan and current review')}>
+      <button type="button" data-testid="circle-view-plan" aria-pressed={view === 'plan'} onClick={() => setView('plan')}>{t('計画時', 'At planning')}</button>
+      <button type="button" data-testid="circle-view-review" aria-pressed={view === 'review'} onClick={() => setView('review')}>{t('今回の確認', 'Current review')}</button>
+    </div>}
     <figure className="circle-figure" data-testid="circle-figure" aria-label={t('本人と組織のゴールデンサークル', 'Worker and department Golden Circle')}>
       <figcaption className="circle-figure-caption">{t(
         '左は本人、右は組織。上は現状、下は次の案です。',
@@ -75,31 +101,31 @@ export function CircleDiagram({ item, lang, state, planText, commitments, previe
       </div>
       <p className="circle-ring-direction">{t('いまを知る', 'Current situation')} <span>WHAT → HOW → WHY</span></p>
       <RingRow name="WHAT"
-        left={<RingCell label={t('本人のいまの状況', 'Worker’s current situation')}><p>{item.current.what[lang]}</p></RingCell>}
+        left={<RingCell label={t('本人のいまの状況', 'Worker’s current situation')}><p>{short(item.current.what[lang])}</p></RingCell>}
         right={<RingCell label={t('組織の状況', 'Department’s situation')}>
           {organizationUnconfirmed ? <p>{t('組織の見解は未確認', 'Department’s perspective unconfirmed')}</p>
             : <p>{t('繁忙度', 'Workload')} {busy} ／ {t('充足度', 'Staffing')} {capacity}</p>}
         </RingCell>} />
       <RingRow name="HOW"
-        left={<RingCell label={t('本人のいまの進め方', 'Worker’s current approach')}><p>{item.current.how[lang]}</p></RingCell>}
+        left={<RingCell label={t('本人のいまの進め方', 'Worker’s current approach')}><p>{short(item.current.how[lang])}</p></RingCell>}
         right={<RingCell label={t('組織のいまの対応', 'Department’s current response')}>
           <p>{privateDraft ? t('照会なし', 'No consultation requested') : [action, state.context.note].filter(Boolean).join(' · ')}</p>
         </RingCell>} />
       <div className="circle-current-why">
-        <p><strong>WHY · </strong>{item.current.why[lang]}</p>
+        <p><strong>WHY · </strong>{short(item.current.why[lang])}</p>
         <small>{t('事例の背景。組織の動機は未確認。', 'Fictional case background. The department’s motivation is unconfirmed.')}</small>
       </div>
       <p className="circle-ring-direction">{t('次をつくる', 'Next proposals')} <span>WHY → HOW → WHAT</span></p>
       <section className="circle-purpose-core" data-testid="circle-purpose" data-confirmed={sharedPurpose} aria-label={purposeStatus}>
         <span>WHY · {purposeStatus}</span>
-        <p>{purpose}</p>
-        <small>{purposeDetail}</small>
+        <p>{purpose}</p><small>{t('組織が期待する変化：未確認', 'Department’s desired change: unconfirmed')}</small><br />
+        <small>{purposeDetail}</small><br /><small>{approved ? t('計画：双方承認済み · 実施は別', 'Plan: approved by both · delivery is separate') : t('計画：未承認', 'Plan: unapproved')}</small>
       </section>
       <RingRow name="HOW"
         left={<RingCell label={preview || proceeding ? t('本人が選んだ方法', 'Worker’s selected method') : t('本人が検討した方法', 'Worker’s method considered')}>
           <p>{item.method[lang]}</p>
         </RingCell>}
-        right={<RingCell label={t('組織への依頼先', 'Department contacts for the requests')}>
+        right={<RingCell label={t('組織の調整手段', 'Department arrangements')}>
           <List items={requested.map(request => `${request.role[lang]} · ${request.subject[lang]}`)}
             empty={privateDraft ? t('本人の整理で完了します。', 'The worker can complete this privately.')
               : t('依頼先はまだ選んでいません。', 'No department contact selected.')} />
@@ -110,20 +136,26 @@ export function CircleDiagram({ item, lang, state, planText, commitments, previe
             : <>
               <p><strong>{choice}</strong></p>
               {chosenGoal && <p>{chosenGoal}</p>}
+              {state.choice.alternative && <p>{state.choice.alternative.text}</p>}
               {pendingReview && <p>{t('組織の再確認待ち', 'Department review pending')}</p>}
               {proceeding && actions.length > 0 && <List items={actions} empty="" />}
             </>}
         </RingCell>}
-        right={<RingCell label={preview ? t('組織にお願いしたいこと', 'What the worker requests from the department') : t('組織側の次の案', 'Department’s next proposal')} testId="circle-organization-next">
+        right={<RingCell label={preview ? t('組織にお願いしたいこと', 'What the worker requests from the department') : t('部署の具体的引受・提案', 'Department action / proposal')} testId="circle-organization-next">
           {preview ? <List items={requested.map(request => request.question[lang])}
             empty={t('今回は組織への依頼なし。', 'No request to the department this round.')} />
             : <List items={organizationNext} empty={t('引受の記載なし', 'No commitment recorded')} />}
         </RingCell>} />
-      <p className="circle-figure-note">
+      {state.observations.length > 0 && view === 'review' && <ProductReview state={state} lang={lang} />}
+      <details className="circle-figure-note"><summary>{t('詳細を見る · 原文と版', 'Details · full wording and revision')}</summary><p>{item.current.what[lang]}</p><p>{item.current.how[lang]}</p><p>{item.current.why[lang]}</p><p>{goal}</p><List items={commitments} empty="" /><p>
         {item.id} · {preview ? t('依頼案', 'Request proposal') : t('計画', 'Plan')} v{preview ? state.requestRevision : state.revision}
         {' · '}{t('架空ケース・模擬回答', 'Fictional case and simulated replies')}
-      </p>
+      </p></details>
     </figure>
+    <p className="circle-action-summary" data-testid="circle-action-summary">
+      {t('本人は', 'Worker: ')}{workerSummary}。{t('部署は', ' Department: ')}{departmentSummary}。
+      {t('未確認は', ' Unconfirmed: ')}{unknown}。{t('次の担当', ' Next owner')}：{nextOwner}。
+    </p>
     {printable && <div className="circle-print-actions">
       <button type="button" data-testid="circle-print" onClick={() => window.print()}>
         {t('図を印刷・PDF保存', 'Print or save the circle as PDF')}

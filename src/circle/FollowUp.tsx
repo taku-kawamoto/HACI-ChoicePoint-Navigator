@@ -131,7 +131,7 @@ export function FollowUp({ lang, item, state, change, currentCircle }: {
   const { indicator, choice } = state.followup;
   const baseline = state.observations.find(entry => entry.phase === 'baseline');
   const recent = state.observations.find(entry => entry.id === selected) ?? state.observations.at(-1);
-  const comparison = compareObservations(baseline, recent?.phase === 'followup' ? recent : undefined);
+  const comparison = compareObservations(baseline, recent?.phase === 'followup' ? recent : undefined, state);
   const wb = choice === 'wellbeing' || choice === 'both';
   const skill = choice === 'learning' || choice === 'both';
   const phase = draft.phase === 'baseline' ? t('最初', 'Baseline') : t('今回', 'Follow-up');
@@ -231,12 +231,12 @@ export function FollowUp({ lang, item, state, change, currentCircle }: {
       data-comparable={comparison.comparable} data-disagreement={comparison.disagreement}>
       <h2>{t('最初／今回／次', 'Baseline / follow-up / next')}</h2>
       {comparison.disagreement && <p role="status">{t('組織と本人の報告が一致していません。', 'Department and worker reports disagree.')}</p>}
-      {baseline && recent?.phase === 'followup' && !comparison.comparable && <p>{t('質問・対象期間の版が異なるため、経過を並べて表示します。', 'The questions or reference periods differ. Read these records side by side.')}</p>}
+      {baseline && recent?.phase === 'followup' && !comparison.comparable && <p>{t('比較できません。時点・質問・計画版・共有範囲を確認し、経過を並べて表示します。', 'Cannot compare. Check observation points, questions, plan revision and sharing scope. Read records side by side.')}</p>}
       <div className="circle-columns">
         {summaries.map(({ record, org, worker, wb, skill, next }) => <article className="circle-note" key={record.id} data-observation-id={record.id}
           data-plan-revision={record.planRevision} data-indicator-version={record.indicatorVersion}>
           <h3>{record.phase === 'baseline' ? t('最初', 'Baseline') : t('今回', 'Follow-up')} · {record.at}</h3>
-          <p>{record.id} · {t('計画版', 'Plan rev.')} {record.planRevision} · {t('組織状況版', 'Department context rev.')} {record.orgContextVersion} · {t('指標版', 'Question rev.')} {record.indicatorVersion} · {record.indicator.period}</p>
+          <details><summary>{t('記録の詳細・版', 'Record details and revision')}</summary><p>{record.id} · {t('計画版', 'Plan rev.')} {record.planRevision} · {t('組織状況版', 'Department context rev.')} {record.orgContextVersion} · {t('指標版', 'Question rev.')} {record.indicatorVersion} · {record.indicator.period}</p></details>
           <p>{t('組織の実施', 'Department delivery')} · {org}</p>
           <p>{t('本人から見た実施', 'Worker’s view of delivery')} · {worker}</p>
           {(record.track === 'both' || record.track === 'wellbeing') && <p>{t('ウェルビーイング', 'Wellbeing')} · {wb}</p>}

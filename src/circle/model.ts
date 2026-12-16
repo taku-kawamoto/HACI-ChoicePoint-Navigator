@@ -321,8 +321,20 @@ export function addObservation(s: CircleState, input: ObservationInput): CircleS
   return { ...s, observations: [...s.observations, observation] };
 }
 
-export function compareObservations(first?: Observation, current?: Observation) {
-  const comparable = Boolean(first && current && first.caseId === current.caseId && first.track !== 'none' &&
+export function compareObservations(first?: Observation, current?: Observation, state?: CircleState) {
+  const sharingScope = (record?: Observation) => {
+    if (!state || !record) return '';
+    const latest = new Map<string, ShareGrant>();
+    for (const { grant } of state.consents) {
+      if (grant.caseId === `${state.caseId}:observation:${record.id}` && grant.version === record.indicatorVersion)
+        latest.set(`${grant.recipientId}:${grant.recipientRole}:${grant.purpose}`, grant);
+    }
+    return JSON.stringify([...latest].filter(([, grant]) => grant.status === 'approved')
+      .map(([key, grant]) => [key, [...grant.fields].sort()]).sort());
+  };
+  const comparable = Boolean(first && current && sharingScope(first) === sharingScope(current) && first.caseId === current.caseId && first.track !== 'none' &&
+    first.planRevision === current.planRevision && first.orgContextVersion === current.orgContextVersion &&
+    first.phase === 'baseline' && current.phase === 'followup' && first.at < current.at &&
     first.track === current.track && first.indicatorVersion === current.indicatorVersion &&
     first.indicator.period.trim() && first.indicator.period === current.indicator.period &&
     first.indicator.wellbeing === current.indicator.wellbeing && first.indicator.learning === current.indicator.learning);

@@ -13,28 +13,28 @@ const initial = () => waiting;
 
 const guidance: Record<Step, { purpose: Copy; operation: Copy; result: Copy; target: string; outcome?: string }> = {
   why: {
-    purpose: ['本人が望む状態から始めます。', 'Start with the state the worker wants.'],
-    operation: ['「仕事の条件を合わせる」を選びます。', 'Select workable conditions as the aim.'],
-    result: ['本人の希望を選びました。共通の目的はまだ候補です。', 'The worker’s wish is selected. A shared purpose remains a candidate.'],
-    target: '[data-goal-id="why-02"]',
+    purpose: ['勤務内で学びたい希望から始めます。', 'Start with the wish to learn during paid work.'],
+    operation: ['「無理なく学ぶ」を選びます。', 'Select learning without overload.'],
+    result: ['本人の希望です。組織の合意ではありません。', 'This is the worker’s wish, not department agreement.'],
+    target: '[data-goal-id="why-01"]',
   },
   how: {
-    purpose: ['希望に合う方法を、架空ケースで確かめます。', 'Explore a method through a fictional case.'],
-    operation: ['UC-008「依頼の衝突」のケースを選びます。', 'Select UC-008, about competing work requests.'],
-    result: ['優先順位を本人だけで背負わず、部署に条件を尋ねる方法です。', 'The method asks the department to clarify priorities instead of leaving the worker to resolve them alone.'],
-    target: '[data-testid="circle-case-card"][data-case-id="UC-008"]',
+    purpose: ['使える学習時間を整える方法を比べます。', 'Compare ways to secure usable learning time.'],
+    operation: ['勤務内の学習枠を整える事例を選びます。', 'Choose the case about protected learning time.'],
+    result: ['時間・減らす仕事・引継ぎ容量を一緒に確認します。', 'Check time, work to remove and cover capacity together.'],
+    target: '[data-testid="circle-case-card"][data-case-id="UC-013"]',
   },
   what: {
-    purpose: ['今回扱う範囲を小さく選びます。', 'Choose a small scope for this round.'],
-    operation: ['不明な依頼条件を一件選びます。', 'Choose one request with unclear conditions.'],
-    result: ['まず条件を整理します。業務の実行は約束していません。', 'The selected action is to clarify conditions. No task delivery has been promised.'],
-    target: '[data-testid="worker-action"][value="UC-008-W1"]',
+    purpose: ['今回の行動を小さく選びます。', 'Choose a small action for this round.'],
+    operation: ['教材一単元で要点を確かめます。', 'Choose to work through one unit.'],
+    result: ['条件が整うまでは実行の約束ではありません。', 'Execution remains conditional on the required arrangements.'],
+    target: '[data-testid="worker-action"][value="UC-013-W1"]',
   },
   request: {
-    purpose: ['誰に何を尋ねたいかを、本人が選びます。', 'Let the worker choose who to ask and what to ask for.'],
-    operation: ['部署責任者に最終決定者と回答期限を尋ねます。', 'Ask the department lead who decides and by when.'],
-    result: ['組織への依頼を選びました。共有範囲は提案図のあとで確認します。', 'The request is selected. Review its sharing scope after seeing the proposed circle.'],
-    target: '[data-testid="worker-request"][value="UC-008-R2"]',
+    purpose: ['部署に頼むことを分けます。', 'Separate the requests to the department.'],
+    operation: ['学習枠と教材・質問先の2件を選びます。', 'Select learning time and materials with a question contact.'],
+    result: ['共有前に、誰に何を示すかを確認します。', 'Review who may see which fields before sharing.'],
+    target: '[data-testid="worker-request"][value="UC-013-R2"]',
   },
   proposal: {
     purpose: ['本人の提案と、部署に見せる範囲を確認します。', 'Review the worker’s proposal and what the department may see.'],
@@ -49,49 +49,49 @@ const guidance: Record<Step, { purpose: Copy; operation: Copy; result: Copy; tar
     target: '[data-testid="org-current"] [data-value="1"]',
   },
   'org-reply': {
-    purpose: ['本人への依頼と、組織自身の引受を区別します。', 'Separate requests to the worker from department commitments.'],
-    operation: ['部署の模擬回答として、衝突を早めに知らせてほしいと入力します。', 'Enter a simulated department request to report conflicts early.'],
-    result: ['決定権限・回答期限・具体的な引受は未確認のままです。', 'Decision authority, a reply deadline and a specific commitment remain unconfirmed.'],
-    target: '[data-testid="org-request-status"] [data-value="yes"]', outcome: '[data-testid="org-worker-request"]',
+    purpose: ['部署自身の引受を具体化します。', 'Make the department’s own actions explicit.'],
+    operation: ['架空の上司と教育担当が担当・日付・条件を回答します。', 'Simulate the manager and training lead specifying owners, dates and conditions.'],
+    result: ['R1は勤務内30分と代替担当、R2は教材と質問先。本人への依頼とは別です。', 'R1 provides paid time and cover; R2 provides material and a contact. Requests to the worker remain separate.'],
+    target: '[data-testid="org-request-status"] [data-value="yes"]', outcome: '[data-testid="org-commitment"]',
   },
   choice: {
-    purpose: ['部署の回答を見て、本人が選び直します。', 'Let the worker reconsider after seeing the reply.'],
-    operation: ['必要な条件が未確認のため「保留」を選びます。', 'Choose Hold because required conditions remain unconfirmed.'],
-    result: ['保留を選びました。初回の行動を実行する約束にはなりません。', 'Hold is recorded. The initial action is not adopted as an execution commitment.'],
-    target: '[data-testid="final-choice"] [data-value="hold"]',
+    purpose: ['回答を読んで本人が選びます。', 'The worker chooses after reading the reply.'],
+    operation: ['この架空例では一単元を学ぶ範囲で進めます。', 'In this simulation, proceed with one unit.'],
+    result: ['まだ計画未承認。保留や見送りも選べます。', 'The plan is still unapproved. Holding or declining is also valid.'],
+    target: '[data-testid="final-choice"] [data-value="proceed"]',
   },
   diagram: {
-    purpose: ['本人と部署の現状・次の案を、一つの図で確認します。', 'Review both sides’ current situation and next proposals in one circle.'],
-    operation: ['下側のWHATで、本人が選んだ「保留」を確かめます。', 'Read the lower WHAT to see the worker’s choice to hold.'],
-    result: ['共通WHYは候補のままです。計画承認や実施確認へ自動では進みません。', 'The shared WHY remains a candidate. Plan approval and delivery are separate checks.'],
+    purpose: ['同じ目的文と同じ版を双方が確認します。', 'Both parties review the same wording and revision.'],
+    operation: ['架空の操作を実演：目的確認→本人承認→組織承認。', 'Simulated actions: confirm purpose, worker approval, then department approval.'],
+    result: ['デモ内の計画承認です。計画共有・観察共有・実施は別で、未同意のままです。', 'This is simulated plan approval. Plan sharing, observation sharing and delivery remain separate.'],
     target: '[data-testid="circle-worker-next"]',
   },
   'follow-up': {
-    purpose: ['後日の架空記録で、条件の実施と本人の変化を別々に見ます。', 'Use a later fictional observation to review delivery separately from the worker’s experience.'],
-    operation: ['1月4日と1月31日の架空記録を追加します。', 'Add fictional observations dated January 4 and January 31.'],
-    result: ['条件未提供・本人の変化なし・次も保留。改善したとは扱わず、観察も共有しません。', 'Conditions were not delivered, wellbeing was unchanged, and the next choice is Hold. These observations remain private.'],
-    target: '[data-testid="circle-guide-followup-intro"]', outcome: '[data-observation-id="UC-008-O2"]',
+    purpose: ['組織の実施と本人の変化を同じ円で読みます。', 'Read delivery and personal experience in the same circle.'],
+    operation: ['1月4日と1月31日の架空観察を記録します。', 'Record fictional observations for Jan 4 and Jan 31.'],
+    result: ['部署は提供と報告、本人は一部提供と回答。学習は試行、負担は変化なし。効果の実証ではありません。', 'The department reports delivery; the worker reports partial delivery. Learning was tried, burden unchanged. This does not prove benefit.'],
+    target: '[data-testid="circle-guide-followup-intro"]', outcome: '[data-observation-id="UC-013-O2"]',
   },
 };
 
 function exampleApplied(root: HTMLElement, stage: Step) {
   const value = (id: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-testid="${id}"]`)?.value;
   switch (stage) {
-    case 'why': return root.querySelector('[data-goal-id="why-02"]')?.getAttribute('aria-pressed') === 'true';
-    case 'how': return root.dataset.caseId === 'UC-008' &&
-      root.querySelector('[data-case-id="UC-008"]')?.getAttribute('data-selected') === 'true';
-    case 'what': return root.querySelector<HTMLInputElement>('[value="UC-008-W1"]')?.checked;
-    case 'request': return root.querySelector<HTMLInputElement>('[value="UC-008-R2"]')?.checked;
+    case 'why': return root.querySelector('[data-goal-id="why-01"]')?.getAttribute('aria-pressed') === 'true';
+    case 'how': return root.dataset.caseId === 'UC-013' &&
+      root.querySelector('[data-case-id="UC-013"]')?.getAttribute('data-selected') === 'true';
+    case 'what': return root.querySelector<HTMLInputElement>('[value="UC-013-W1"]')?.checked;
+    case 'request': return root.querySelector<HTMLInputElement>('[value="UC-013-R2"]')?.checked;
     case 'proposal': return root.querySelector<HTMLElement>('[data-testid="proposal-share-consent"]')?.dataset.shared === 'true';
     case 'org-context': return root.querySelector('[data-testid="org-current"] [data-value="1"]')?.getAttribute('aria-pressed') === 'true';
-    case 'org-reply': return Boolean(value('org-worker-request')) &&
-      root.querySelector<HTMLElement>('[data-testid="circle-condition-review"]')?.dataset.status === 'free_unconfirmed';
-    case 'choice': return root.querySelector('[data-testid="final-choice"] [data-value="hold"]')?.getAttribute('aria-pressed') === 'true' &&
-      root.querySelector('[data-testid="final-goal-option"] [data-value="UC-008-G2"]')?.getAttribute('aria-pressed') === 'true';
-    case 'diagram': return root.querySelector<HTMLElement>('[data-testid="circle-purpose"]')?.dataset.confirmed === 'false' &&
-      !root.querySelector('[data-testid="approve-organization"]');
+    case 'org-reply': return Boolean(value('org-commitment')) &&
+      root.querySelector<HTMLElement>('[data-testid="circle-condition-review"]')?.dataset.status === 'specified';
+    case 'choice': return root.querySelector('[data-testid="final-choice"] [data-value="proceed"]')?.getAttribute('aria-pressed') === 'true' &&
+      root.querySelector('[data-testid="final-goal-option"] [data-value="UC-013-G1"]')?.getAttribute('aria-pressed') === 'true';
+    case 'diagram': return root.querySelector<HTMLElement>('[data-testid="circle-purpose"]')?.dataset.confirmed === 'true' &&
+      root.querySelector<HTMLElement>('[data-testid="circle-approval-status"]')?.dataset.status === 'approved';
     case 'follow-up': return root.querySelectorAll('[data-observation-id]').length === 2 &&
-      Boolean(root.querySelector('[data-observation-id="UC-008-O2"]')) &&
+      Boolean(root.querySelector('[data-observation-id="UC-013-O2"]')) &&
       root.querySelector<HTMLElement>('[data-testid="follow-up-share-preview"]')?.dataset.fields === '';
   }
 }
@@ -194,7 +194,7 @@ export function CircleGuide({ lang, target, onStage, onSample, onReset, onHands 
   return <aside ref={panel} className="circle-guide" aria-label={t('架空の自動デモ', 'Fictional automatic demo')} data-testid="circle-guide"
     data-phase={snapshot.phase} data-status={snapshot.status} data-index={snapshot.index} data-stage={stage} data-mode={manual ? 'manual' : 'auto'}>
     <div aria-live="polite">
-      <strong>{t('架空の使用例・自動デモ', 'Fictional example · automatic demo')} · {snapshot.index + 1} / {steps.length}</strong>
+      <strong>{t('架空の使用例・自動デモ', 'Fictional example · automatic demo')} · {snapshot.index < 5 ? t('本人の希望', 'Worker’s wish') : snapshot.index < 7 ? t('組織の回答', 'Department reply') : t('合意・フォロー', 'Agreement and follow-up')}</strong>
       {!showing && <p data-testid="circle-guide-purpose"><b>{t('目的', 'Purpose')}</b> · {t(...copy.purpose)}</p>}
       <p data-testid="circle-guide-operation"><b>{t('操作', 'Action')}</b> · {t(...copy.operation)}</p>
       {showing && <p data-testid="circle-guide-result"><b>{t('結果', 'Result')}</b> · {t(...copy.result)}</p>}

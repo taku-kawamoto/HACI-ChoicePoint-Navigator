@@ -6,7 +6,7 @@ import { ChoiceCard, CirclePalette, tones } from './Appearance';
 import { circleCases, whyGroups, type CatalogCase } from './catalog';
 import { CircleGuide } from './CircleGuide';
 import { CircleDiagram } from './CircleDiagram';
-import { FollowUp, ReviewSnapshot } from './FollowUp';
+import { FollowUp } from './FollowUp';
 import { OrgContextFields, OrgReplyFields, ResponseSummary, orgContextQuestions, orgContextTitle, orgReplyQuestions, orgReplyTitle } from './Organization';
 import { ScopeControls, type ShareValues } from './Sharing';
 import {
@@ -19,7 +19,7 @@ import './circle.css';
 
 type Mode = 'guided' | 'hands-on';
 type EntryStep = 'language' | 'rationale' | 'intro';
-const demoCase = circleCases.find(item => item.id === 'UC-008')!;
+const demoCase = circleCases.find(item => item.id === 'UC-013')!;
 const caseById = new Map(circleCases.map(item => [item.id, item]));
 const whyById = new Map(whyGroups.map(item => [item.id, item]));
 const previewFields = ['goal', 'milestone', 'deliverable'] as const;
@@ -69,7 +69,7 @@ function CaseCards({ lang, group, item, chosen, onPick }: {
     <div className="circle-cases">
       {matching.map(candidate => <article className="circle-card circle-case-card" key={candidate.id} data-testid="circle-case-card" data-case-id={candidate.id}
         data-selected={chosen && item.id === candidate.id}>
-        <p className="circle-eyebrow">{candidate.id} · {t('架空ケース', 'Fictional case')}</p>
+        <p className="circle-eyebrow">{t('架空ケース', 'Fictional case')}</p>
         <div className="circle-case-heading">
           <h2>{candidate.method[lang]}</h2>
           <button type="button" aria-pressed={chosen && item.id === candidate.id} onClick={() => onPick(candidate.id)}>
@@ -82,7 +82,7 @@ function CaseCards({ lang, group, item, chosen, onPick }: {
           <div><dt>{t('組織にとって · 仮説', 'For the organization · hypothesis')}</dt><dd>{candidate.orgValue[lang]}</dd></div>
         </dl>
         <details><summary>{t('背景・出典・分かっていないこと', 'Context, sources and open questions')}</summary>
-          <p>{candidate.source.context[lang]}</p>
+          <p>{candidate.id}</p><p>{candidate.source.context[lang]}</p>
           <p>{candidate.source.research.scope[lang]}</p>
           <p>{candidate.source.research.unanswered[lang]}</p>
           <ul>{candidate.source.research.links.map(link => <li key={link.sourceId}>
@@ -219,36 +219,46 @@ export default function CircleApp() {
 
   function sample(target: Step) {
     flushSync(() => {
-      if (target === 'why') updateDraft({ whyId: 'why-02' });
-      if (target === 'how') pick('UC-008');
-      if (target === 'what') toggleDraft('whatIds', 'UC-008-W1', true);
-      if (target === 'request') toggleDraft('requestIds', 'UC-008-R2', true);
+      if (target === 'why') updateDraft({ whyId: 'why-01' });
+      if (target === 'how') pick('UC-013');
+      if (target === 'what') toggleDraft('whatIds', 'UC-013-W1', true);
+      if (target === 'request') updateDraft({ requestIds: ['UC-013-R1', 'UC-013-R2'] });
       if (target === 'proposal') grantProposal('approved');
       if (target === 'org-context') updateContext({ currentAction: '1' });
       if (target === 'org-reply') {
-        updateReply('UC-008-R2', { status: 'yes' });
-        updateReply('UC-008-R2', {
-          owner: t('チームリーダー', 'Team lead'), startDate: '2027-01-05',
-          workerRequest: t('依頼の衝突を早めに知らせてください。', 'Please report conflicting requests early.'),
+        for (const id of ['UC-013-R1', 'UC-013-R2']) updateReply(id, {
+          status: 'yes', owner: id.endsWith('R1') ? t('所属上司・佐藤（架空）', 'Line manager Sato (fictional)') : t('教育担当・鈴木（架空）', 'Training lead Suzuki (fictional)'),
+          startDate: '2027-01-05', reviewDate: '2027-01-31',
+          commitment: id.endsWith('R1')
+            ? t('1月5日14時から勤務内30分を確保。問い合わせ当番を外し、引継ぎ先の田中の容量確認済み。', 'Reserve 30 paid minutes from 14:00 on Jan 5. Remove enquiry duty; cover capacity confirmed with Tanaka.')
+            : t('1月5日までに本人が選ぶ教材一単元と、勤務内の質問先・鈴木を用意する。', 'Provide the selected unit and Suzuki as the on-duty question contact by Jan 5.'),
+          workerRequest: t('学びたい一単元を選んでください。', 'Please choose one unit to study.'),
         });
-        setOrgQuestionIndex(Math.max(0, orgReplyQuestions('UC-008-R2', 'yes').indexOf('workerRequest')));
+        setOrgRequestIndex(0);
+        setOrgQuestionIndex(orgReplyQuestions('UC-013-R1', 'yes').indexOf('commitment'));
       }
       if (target === 'choice') {
-        setFormChoice('hold'); setFormGoal('UC-008-G2');
-        commitChoice('hold', 'UC-008-G2', '');
+        setFormChoice('proceed'); setFormGoal('UC-013-G1');
+        commitChoice('proceed', 'UC-013-G1', '');
       }
+      if (target === 'diagram') setState(current => {
+        // Only the labelled synthetic demonstration performs these separate operations.
+        let result = confirmPurpose(confirmPurpose(current, 'worker', purpose), 'organization', purpose);
+        result = decidePlan(result, item, planText, 'worker');
+        return decidePlan(result, item, planText, 'organization');
+      });
       if (target === 'follow-up') setState(current => {
         if (current.observations.length > 0) return current;
-        const followup = setFollowup(current, 'wellbeing', {
-          wellbeing: t('仕事の負担', 'Workload burden'), learning: '', period: '2027-01',
+        const followup = setFollowup(current, 'both', {
+          wellbeing: t('仕事の負担', 'Workload burden'), learning: t('一単元と作例', 'One unit and example'), period: '2027-01',
         });
         const baseline: ObservationInput = {
           phase: 'baseline', at: '2027-01-04', organization: 'unknown', workerDelivery: 'unknown',
-          wellbeing: 'unknown', learning: 'unanswered', learningEvidence: '', learningArtifact: '', next: null,
+          wellbeing: 'unknown', learning: 'not_started', learningEvidence: '', learningArtifact: '', next: null,
         };
         return addObservation(addObservation(followup, baseline), {
-          ...baseline, phase: 'followup', at: '2027-01-31', organization: 'not_delivered', workerDelivery: 'not_delivered',
-          wellbeing: 'unchanged', next: 'hold',
+          ...baseline, phase: 'followup', at: '2027-01-31', organization: 'delivered', workerDelivery: 'partial',
+          wellbeing: 'unchanged', learning: 'tried', learningEvidence: t('本人の架空報告・一単元を試した', 'Fictional worker report: tried one unit'), next: 'change',
         });
       });
       setExample(target);
@@ -288,7 +298,7 @@ export default function CircleApp() {
     case 'language':
       content = <div className="circle-intro" data-testid="language-selection">
         <div className="circle-orb" aria-hidden="true">◎</div>
-        <p className="circle-eyebrow">HACI Circle v0.9</p>
+        <p className="circle-eyebrow">HACI Circle</p><p lang="ja">面談後、本人の希望を調整案へ。組織の回答と変化を一枚に。</p><p lang="en">After a consultation, bring wishes, work adjustments and later changes into one circle.</p>
         <h1 tabIndex={-1}><span lang="ja">言語を選択</span><span lang="en" className="circle-language-sub">Choose your language</span></h1>
         <div className="circle-entry-actions">
           {(['ja', 'en'] as const).map(selection => <button key={selection} type="button" lang={selection}
@@ -301,11 +311,11 @@ export default function CircleApp() {
         <div className="circle-orb" aria-hidden="true">◎</div>
         <p className="circle-eyebrow">{t('面談の、その先へ。', 'After the conversation')}</p>
         <h1 tabIndex={-1}>{t('希望と約束を、ひとつの円に。', 'Bring wishes and commitments into one circle.')}</h1>
-        <dl className="circle-rationale">
+        <p>{t('面談後、本人の希望を仕事の調整案にし、組織の回答とその後の変化を一枚で確かめます。', 'After a health consultation, turn the worker’s wishes into work adjustments and review the department’s reply and later changes in one circle.')}</p><details><summary>{t('この体験について', 'About this experience')}</summary><dl className="circle-rationale">
           <div><dt>WHY</dt><dd>{t('実現したいこと、維持したいことを確かめる。', 'Name what you want to change or maintain.')}</dd></div>
           <div><dt>HOW</dt><dd>{t('本人の依頼と、部署が整えられる条件を並べる。', 'Put the worker’s request beside the conditions the department can provide.')}</dd></div>
           <div><dt>WHAT</dt><dd>{t('今回の選択を図にし、実施と本人の変化を振り返る。', 'Map the choice and review delivery and the worker’s experience.')}</dd></div>
-        </dl>
+        </dl></details>
         <button className="primary" type="button" data-testid="why-start-case" onClick={() => next('intro')}>{t('1つのケースで試す', 'Try one case')}</button>
       </div>;
       break;
@@ -320,7 +330,7 @@ export default function CircleApp() {
           <button className="primary" data-testid="enter-guided" type="button" onClick={() => start('guided')}>{t('自動デモを見る', 'Watch the automatic demo')}</button>
           <button data-testid="enter-hands-on" type="button" onClick={() => start('hands-on')}>{t('自分で操作する', 'Try it yourself')}</button>
         </div>
-        <p className="circle-small">{t('自動デモではUC-008をフォローまで案内します。手動では36の架空ケースから選べます。', 'The automatic demo follows UC-008 through follow-up. Hands-on mode offers all 36 fictional cases.')}</p>
+        <p className="circle-small">{t('自動デモでは勤務内の学習枠を整え、実施後まで架空の操作を実演します。手動では36の架空ケースから選べます。', 'The demo simulates arranging paid learning time through follow-up. Hands-on mode offers all 36 fictional cases.')}</p>
       </div>;
       break;
     case 'why':
@@ -474,18 +484,18 @@ export default function CircleApp() {
       const currentWorkerPurpose = state.purpose.worker?.revision === state.revision && state.purpose.worker.text === purpose;
       const currentOrgPurpose = state.purpose.organization?.revision === state.revision && state.purpose.organization.text === purpose;
       content = <>
-        <p className="circle-result-version" data-testid="circle-revision" data-revision={state.revision}>{t('計画版', 'Plan revision')} {state.revision} ·
+        <p hidden className="circle-result-version" data-testid="circle-revision" data-revision={state.revision}>{t('計画版', 'Plan revision')} {state.revision} ·
           {' '}{state.choice.kind ? t(...choiceCopy[state.choice.kind]) : t('未選択', 'Not selected')}</p>
         <CircleDiagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} printable={!guided} />
-        <ReviewSnapshot lang={lang} state={state} />
+
         {state.choice.alternative && <section className="circle-note" data-testid="chosen-alternative">
           <h2>{t('本人が選んだ代案・組織の再確認待ち', 'Alternative chosen by the worker · department review pending')}</h2>
           <p>{state.choice.alternative.text}</p>
         </section>}
-        {selectedRequests.length > 0 && !state.draft.noShare && selectedRequests.map(request =>
-          <ResponseSummary request={request} response={state.responses[request.id]} key={request.id} lang={lang} />)}
-        <section className="circle-note">
-          <h2>{t('目的確認・共同計画の承認', 'Purpose confirmation and joint plan approval')}</h2>
+        <details><summary>{t('回答の原文・条件を見る', 'Read full replies and conditions')}</summary>{selectedRequests.length > 0 && !state.draft.noShare && selectedRequests.map(request =>
+          <ResponseSummary request={request} response={state.responses[request.id]} key={request.id} lang={lang} />)}</details>
+        <details className="circle-note" open={!agreed}>
+          <summary>{t('目的確認・共同計画の承認', 'Purpose confirmation and joint plan approval')} · {agreed ? t('双方承認済み', 'Approved by both') : t('未承認／対象外', 'Unapproved / not applicable')}</summary>
           {canReviewRequests && proposal.fields.goal && <>
             <p>{t('本人と組織は、同じ目的文と計画版を別々に確認します。', 'The worker and department independently confirm the wording and the same plan revision.')}</p>
             <div className="circle-actions">
@@ -510,7 +520,7 @@ export default function CircleApp() {
               {agreed && <button type="button" onClick={() => setState(current => decidePlan(current, item, planText, 'worker', 'revoke'))}>{t('合意を撤回', 'Withdraw approval')}</button>}
             </div>
           </> : <p>{t('この選択は共同計画の承認を必要としません。', 'This choice can be recorded without joint plan approval.')}</p>}
-        </section>
+        </details>
         <ScopeControls lang={lang} item={item} state={state} scope="plan" enabled={agreed} change={setState}
           values={state.choice.kind === 'proceed'
             ? { goal: planText.goal, conditions: planCommitments.join(' / '), deliverable: planText.actions.join(' / ') } : {}}
@@ -522,14 +532,13 @@ export default function CircleApp() {
     case 'follow-up':
       content = <>
         {guided && <p className="circle-note" data-testid="circle-guide-followup-intro">
-          {t('ここからは後日の架空記録です。この例は保留中なので、依頼した条件と本人の状態を再確認します。', 'The following observations are fictional later records. This case remains on hold, so they review the requested conditions and the worker’s experience.')}
+          {t('シミュレーション：部署の実施報告と本人の実感は別です。学習を試しても負担は変わらず、次は条件調整を選びます。', 'Simulation: delivery reports and personal experience are separate. Learning was tried, burden was unchanged, and the next choice is to adjust conditions.')}
         </p>}
         <div className={`circle-followup-content${guided ? ' circle-guided-followup' : ''}`}>
           <FollowUp key={state.caseId} lang={lang} item={item} state={state} change={setState}
-            currentCircle={<details className="circle-note">
-              <summary>{t('現在の図', 'Current circle')} · {t('計画版', 'Plan revision')} {state.revision}</summary>
+            currentCircle={<div className="circle-followup-artifact">
               <CircleDiagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} />
-            </details>} />
+            </div>} />
         </div>
       </>;
       break;
@@ -551,14 +560,15 @@ export default function CircleApp() {
         })} onSample={sample} onHands={() => start('hands-on')} />}
       {initialEntry ? <section className="circle-question-shell">{content}</section> :
         <section ref={questionRoot}
-          className={step === 'diagram' || step === 'proposal' ? 'circle-result-shell' : 'circle-question-shell'}
+          className={step === 'diagram' || step === 'proposal' || step === 'follow-up' ? 'circle-result-shell' : 'circle-question-shell'}
           data-testid="circle-step" data-step={step} data-guide-applied={example} data-case-id={chosen ? item.id : undefined}
           data-org-question={orgSide ? (step === 'org-context' ? contextQuestion : replyQuestion) : undefined}>
           <CircleProgress step={step} lang={lang} />
           <p className="circle-eyebrow">{orgSide ? t('組織側の回答 · デモ', 'Department reply · simulation') : t('本人の選択', 'Worker choices')}
-            {chosen && <> · {item.id}</>}</p>
+</p>
           <h1 tabIndex={-1}>{step === 'org-context' ? orgContextTitle(contextQuestion, lang)
             : step === 'org-reply' ? orgReplyTitle(replyQuestion, lang) : t(...screenTitles[step])}</h1>
+          {chosen && !orgSide && !initialEntry && <p className="circle-wish" data-testid="worker-wish">{t('本人の希望', 'Worker’s wish')} · {purpose}</p>}
           <fieldset disabled={guided} className="circle-stage-fields">{content}</fieldset>
           {!guided && <div className="circle-nav">
             <button type="button" className="circle-link-button" data-testid="circle-back" onClick={goBack}>{t('← 戻る', '← Back')}</button>
@@ -570,7 +580,7 @@ export default function CircleApp() {
         </section>}
     </main>
     <footer className="circle-footer">
-      <p>{t('Circle v0.9 · 36の架空ケース · 効果は未検証', 'Circle v0.9 · 36 fictional cases · Outcomes untested')}</p>
+      <p>{t('架空の実演 · 効果は未検証', 'Fictional simulation · Outcomes untested')}</p>
       {step !== 'language' && <div className="circle-footer-actions">
         <button className="circle-link-button" type="button" onClick={() => { reset(); setChosen(false); setMode(null); next('language'); }}>
           {t('言語を選び直す', 'Change language')}

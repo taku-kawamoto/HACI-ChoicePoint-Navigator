@@ -257,8 +257,8 @@ test('CM-01/10 guided and hands-on sessions do not share choices, and switching 
       await page.clock.runFor(100);
     }
   }
-  await expect(card(page, 'final-choice', 'hold')).toHaveAttribute('aria-pressed', 'true');
-  await expect(request(page, 'UC-008-R2').getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'free_unconfirmed');
+  await expect(card(page, 'final-choice', 'proceed')).toHaveAttribute('aria-pressed', 'true');
+  await expect(request(page, 'UC-013-R1').getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'specified');
   await page.getByTestId('circle-hands-switch').click();
   await expect(step(page, 'why')).toBeVisible();
   await expect(page.getByTestId('worker-goal').and(page.locator('[aria-pressed="true"]'))).toHaveCount(0);
@@ -316,6 +316,7 @@ test('CM-05/08/14/15 UC-008 uses explicit conditions and separate plan and follo
   await page.getByTestId('purpose-worker').click();
   await page.getByTestId('purpose-organization').click();
   await page.getByTestId('approve-worker').click();
+  await page.getByTestId('plan-sharing-details').click();
   await step(page, 'diagram').locator('.circle-scope input[value="goal"]').check();
   await expect(page.getByTestId('plan-share-consent')).toBeDisabled();
   await page.getByTestId('approve-organization').click();

@@ -243,3 +243,44 @@
     padding: 0;
   }
 }
+
+/* Product pass: callouts belong to the rings, rather than a grid of cards. */
+.circle-figure { padding: 24px 32px; }
+.circle-figure::before { inset: 70px 5px 10px; }
+.circle-ring-cell { border: 0; border-radius: 0; background: transparent; padding: 8px 12px; }
+.circle-ring-cell:nth-child(2) { border-inline-end: 2px solid #ccd6d5; text-align: end; }
+.circle-ring-cell:nth-child(3) { border-inline-start: 2px solid #ccd6d5; }
+.circle-ring-cell ul { list-style: none; padding: 0; }
+.circle-ring-caption { font-weight: 650; color: #374f51; }
+.circle-purpose-core { border-radius: 50%; padding: 22px 35px; margin-block: 10px 18px; }
+.circle-current-why { border: 0; background: transparent; }
+.circle-action-summary { padding: 18px 22px; border-inline-start: 3px solid var(--accent); background: var(--tint); font-weight: 550; line-height: 1.9; }
+.circle-view-switch { display: flex; justify-content: center; gap: 8px; margin-block: 12px; }
+.circle-view-switch [aria-pressed=true] { border-color: var(--accent); background: var(--tint); }
+.circle-product-review { border-top: 1px solid #aebfba; margin-block: 18px; padding-block-start: 16px; }
+.circle-product-review h3 { margin: 0; }
+.circle-product-review h3 small { font-weight: 400; }
+.circle-product-review dl { margin-block: 10px; display: grid; gap: 8px; }
+.circle-product-review dl div { display: grid; grid-template-columns: 180px 1fr; gap: 12px; }
+.circle-product-review dd { margin: 0; }
+.circle-product-review small { color: #53656b; }
+@media (max-width: 670px) {
+  .circle-figure { padding: 20px 10px; }
+  .circle-ring-cell { padding: 8px; font-size: 14px; }
+  .circle-purpose-core { padding: 20px 16px; }
+  .circle-product-review dl div { grid-template-columns: 1fr; gap: 0; }
+}
+@media print { .circle-view-switch { display: none; } }
+.circle-diagram[data-unconfirmed=true] [data-testid=circle-organization-next] { border-style: dashed; }
+.circle-purpose-core small { display: inline-block; }
+@media (min-width: 900px) {
+  .circle-figure { padding-block: 18px; }
+  .circle-figure-caption { margin-block-end: 10px; }
+  .circle-figure .circle-ring-direction { margin-block: 12px 8px; }
+  .circle-ring-row { margin-block-end: 6px; }
+  .circle-ring-cell { padding-block: 5px; }
+  .circle-current-why { padding-block: 3px; }
+  .circle-purpose-core { padding-block: 14px; margin-block-end: 12px; }
+}
+.circle-ring-direction span { white-space: normal; }
+.circle-view-switch { flex-wrap: wrap; }

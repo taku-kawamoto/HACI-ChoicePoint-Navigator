@@ -24,7 +24,8 @@ export function ScopeControls({ lang, state, item, scope, values, labels, enable
   const projected = Object.entries(preview.fields);
   return <section className="circle-scope">
     <h3>{isPlan ? t('計画の共有同意', 'Consent to share the plan') : t('この観察記録の共有同意', 'Consent to share this observation')}</h3>
-    {!hidden && <>
+    {!hidden && <details open={!isPlan}>
+      <summary data-testid={isPlan ? 'plan-sharing-details' : 'observation-sharing-details'}>{t('共有する場合は、宛先と項目を選ぶ', 'Choose recipient and fields if you wish to share')}</summary>
       <label>{t('プレビューの宛先', 'Preview recipient')}
         <select data-testid={isPlan ? 'plan-share-recipient' : 'observe-share-recipient'} value={audience} onChange={event => setAudience(event.target.value)}>
           <option value="department">{t('部署の責任者', 'Department lead')}</option>
@@ -47,7 +48,7 @@ export function ScopeControls({ lang, state, item, scope, values, labels, enable
           {t('同意を撤回', 'Withdraw consent')}
         </button>}
       </div>
-    </>}
+    </details>}
     <div data-testid={isPlan ? 'plan-share-preview' : 'follow-up-share-preview'} data-fields={Object.keys(preview.fields).join(',')} className="circle-neutral">
       <strong>{t('宛先への共有プレビュー', 'Recipient preview')}</strong>
       {projected.length ? <dl className="circle-list">{projected.map(([field, value]) =>

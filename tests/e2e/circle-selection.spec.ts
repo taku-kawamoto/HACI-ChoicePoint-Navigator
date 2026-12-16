@@ -93,6 +93,7 @@ for (const lang of ['ja', 'en'] as const) {
     await page.getByTestId('purpose-organization').click();
     await page.getByTestId('approve-worker').click();
     await page.getByTestId('approve-organization').click();
+    await page.getByTestId('plan-sharing-details').click();
     for (const field of ['goal', 'conditions', 'deliverable']) {
       await page.locator(`.circle-scope input[value="${field}"]`).check();
     }

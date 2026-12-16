@@ -60,51 +60,46 @@ async function expectPositionedTarget(page: Page, stage: Stage) {
 
 async function recordEvidence(page: Page, lang: Language, stage: 'diagram' | 'follow-up') {
   if (process.env.HACI_CIRCLE_CAPTURE !== '1') return;
-  const directory = 'docs/circle-model/reports/v09-evidence';
+  const directory = 'docs/circle-model/reports/v10-evidence';
   await mkdir(directory, { recursive: true });
   await page.screenshot({ path: join(directory, `autodemo-${lang}-${stage}.png`), fullPage: true, animations: 'disabled' });
 }
 
 async function expectAppliedExample(page: Page, stage: Stage, lang: Language) {
   if (stage === 'why') {
-    await expect(page.locator('[data-testid="worker-goal"][data-goal-id="why-02"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-testid="worker-goal"][data-goal-id="why-01"]')).toHaveAttribute('aria-pressed', 'true');
   } else if (stage === 'how') {
-    await expect(screen(page)).toHaveAttribute('data-case-id', 'UC-008');
+    await expect(screen(page)).toHaveAttribute('data-case-id', 'UC-013');
   } else if (stage === 'what') {
-    await expect(page.locator('[data-testid="worker-action"][value="UC-008-W1"]')).toBeChecked();
+    await expect(page.locator('[data-testid="worker-action"][value="UC-013-W1"]')).toBeChecked();
     await expect(page.locator('[data-testid="worker-action"]:checked')).toHaveCount(1);
   } else if (stage === 'request') {
-    await expect(page.locator('[data-testid="worker-request"][value="UC-008-R2"]')).toBeChecked();
+    await expect(page.locator('[data-testid="worker-request"][value="UC-013-R2"]')).toBeChecked();
   } else if (stage === 'proposal') {
     await expect(page.getByTestId('circle-diagram')).toHaveAttribute('data-phase', 'proposal');
     await expect(page.getByTestId('proposal-share-consent')).toContainText(lang === 'ja' ? '撤回' : 'Withdraw');
   } else if (stage === 'org-context') {
     await expect(card(page, 'org-current', '1')).toHaveAttribute('aria-pressed', 'true');
   } else if (stage === 'org-reply') {
-    const reply = page.locator('[data-request-id="UC-008-R2"]');
-    await expect(reply.getByTestId('org-worker-request')).not.toHaveValue('');
-    await expect(reply.getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'free_unconfirmed');
-    const assessment = reply.getByTestId('circle-condition-review');
-    await expect(reply.locator('details:has([data-testid="circle-condition-review"]) > summary')).toBeVisible();
-    const unconfirmed = lang === 'ja' ? '未確認' : 'Unconfirmed';
-    await expect(assessment.locator('[data-condition="authority"]')).toContainText(unconfirmed);
-    await expect(assessment.locator('[data-condition="responseDeadline"]')).toContainText(unconfirmed);
+    const reply = page.locator('[data-request-id="UC-013-R1"]');
+    await expect(reply.getByTestId('org-commitment')).not.toHaveValue('');
+    await expect(reply.getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'specified');
   } else if (stage === 'choice') {
-    await expect(card(page, 'final-choice', 'hold')).toHaveAttribute('aria-pressed', 'true');
+    await expect(card(page, 'final-choice', 'proceed')).toHaveAttribute('aria-pressed', 'true');
   } else if (stage === 'diagram') {
-    await expect(page.getByTestId('circle-purpose')).toHaveAttribute('data-confirmed', 'false');
-    await expect(page.getByTestId('approve-organization')).toHaveCount(0);
+    await expect(page.getByTestId('circle-purpose')).toHaveAttribute('data-confirmed', 'true');
+    await expect(page.getByTestId('approve-organization')).toHaveCount(1);
     await expect(page.getByTestId('plan-share-preview')).toHaveAttribute('data-fields', '');
   } else {
     const comparison = page.getByTestId('follow-up-comparison');
     const records = comparison.locator('[data-observation-id]');
     await expect(records).toHaveCount(2);
-    const first = records.and(page.locator('[data-observation-id="UC-008-O1"]'));
-    const current = records.and(page.locator('[data-observation-id="UC-008-O2"]'));
+    const first = records.and(page.locator('[data-observation-id="UC-013-O1"]'));
+    const current = records.and(page.locator('[data-observation-id="UC-013-O2"]'));
     await expect(current).toHaveAttribute('data-plan-revision', (await first.getAttribute('data-plan-revision'))!);
-    await expect(current).toContainText(lang === 'ja' ? '条件未提供' : 'Not delivered');
+    await expect(current).toContainText(lang === 'ja' ? '提供したとの報告' : 'Reported delivered');
     await expect(current).toContainText(lang === 'ja' ? '変化なし・維持' : 'Unchanged · maintained');
-    await expect(current).toContainText(lang === 'ja' ? '保留' : 'Hold');
+    await expect(current).toContainText(lang === 'ja' ? '条件を変える' : 'Change conditions');
     await expect(page.getByTestId('follow-up-share-preview')).toHaveAttribute('data-fields', '');
   }
 }

@@ -152,3 +152,20 @@ describe('v0.8 Circle follow-up and observed state', () => {
     expect(projectCircle(state, c, { observationId: state.observations[1].id }, circleDepartment).fields).toEqual({});
   });
 });
+
+it('PX-10 refuses deltas across plan, context, chronology or sharing boundaries', () => {
+  let state = setFollowup(approved(), 'wellbeing', { wellbeing: 'Workload', learning: '', period: 'same month' });
+  state = addObservation(state, { ...observation, phase: 'baseline', at: '2027-01-04' });
+  state = addObservation(state, { ...observation, at: '2027-01-31' });
+  const [first, current] = state.observations;
+  expect(compareObservations(first, current, state).comparable).toBe(true);
+  for (const patch of [{ planRevision: current.planRevision + 1 }, { orgContextVersion: current.orgContextVersion + 1 },
+    { indicatorVersion: current.indicatorVersion + 1 }, { at: '2027-01-01' }, { track: 'none' as const }])
+    expect(compareObservations(first, { ...current, ...patch }, state).comparable).toBe(false);
+  state = setConsent(state, c, { observationId: first.id }, circleDepartment, { goal: 'Reported worse' });
+  expect(compareObservations(first, current, state).comparable).toBe(false);
+  state = setConsent(state, c, { observationId: current.id }, circleDepartment, { goal: 'Reported worse' });
+  expect(compareObservations(first, current, state).comparable).toBe(true);
+  state = setConsent(state, c, { observationId: current.id }, circleDepartment, {}, 'revoked');
+  expect(compareObservations(first, current, state).comparable).toBe(false);
+});
