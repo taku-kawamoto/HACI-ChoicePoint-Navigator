@@ -60,7 +60,7 @@ async function expectPositionedTarget(page: Page, stage: Stage) {
 
 async function recordEvidence(page: Page, lang: Language, stage: 'diagram' | 'follow-up') {
   if (process.env.HACI_CIRCLE_CAPTURE !== '1') return;
-  const directory = 'docs/circle-model/reports/v10-evidence';
+  const directory = 'test-results/circle-v11';
   await mkdir(directory, { recursive: true });
   await page.screenshot({ path: join(directory, `autodemo-${lang}-${stage}.png`), fullPage: true, animations: 'disabled' });
 }
@@ -89,8 +89,12 @@ async function expectAppliedExample(page: Page, stage: Stage, lang: Language) {
   } else if (stage === 'diagram') {
     await expect(page.getByTestId('circle-purpose')).toHaveAttribute('data-confirmed', 'true');
     await expect(page.getByTestId('approve-organization')).toHaveCount(1);
+    await expect(page.getByTestId('circle-approval-status')).toHaveAttribute('data-status', 'approved');
+    await expect(page.getByTestId('circle-enrollment').getByTestId('circle-next')).toBeDisabled();
     await expect(page.getByTestId('plan-share-preview')).toHaveAttribute('data-fields', '');
   } else {
+    await expect(page.getByTestId('circle-product-review')).toBeVisible();
+    await expect(page.getByTestId('circle-diagram')).toHaveCount(0);
     const comparison = page.getByTestId('follow-up-comparison');
     const records = comparison.locator('[data-observation-id]');
     await expect(records).toHaveCount(2);
@@ -105,7 +109,7 @@ async function expectAppliedExample(page: Page, stage: Stage, lang: Language) {
 }
 
 for (const lang of ['ja', 'en'] as const) {
-  test(`Circle ${lang} automatically demonstrates purpose, operation and result through the circle and fictional follow-up`, async ({ page }) => {
+  test(`EC-A04 Circle ${lang} automatically demonstrates purpose, operation and result through the circle and fictional follow-up`, async ({ page }) => {
     test.setTimeout(60_000);
     if (lang === 'en') await page.setViewportSize({ width: 390, height: 844 });
     await openAutoplay(page, lang);
@@ -143,6 +147,13 @@ for (const lang of ['ja', 'en'] as const) {
       // Rebuilding the previous stage must clear the old observations before replaying the follow-up.
       await page.getByTestId('circle-guide-previous').click();
       await reachPhase(page, 'diagram', 'comparison', 'paused');
+      await page.getByTestId('circle-half-organization').click();
+      await page.getByTestId('circle-detail-05-organization').click();
+      await expect(page.getByRole('dialog')).toContainText('Remove enquiry duty');
+      await page.clock.runFor(12_000);
+      await expect(guide(page)).toHaveAttribute('data-status', 'paused');
+      await page.keyboard.press('Escape');
+      await expect(page.getByTestId('plan-share-preview')).toHaveAttribute('data-fields', '');
       await page.getByTestId('circle-guide-run').click();
       await page.clock.runFor(7_000);
       await reachPhase(page, 'follow-up', 'prompt', 'running');

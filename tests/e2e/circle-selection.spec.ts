@@ -1,10 +1,21 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { selectLanguage } from './entry';
 import { chooseCatalogCase, completeContext, fillOptionalNotes, openProposal, replyToRequest, selectChoice } from './circle-flow';
 
 type Language = 'ja' | 'en';
 const next = (page: Page) => page.getByTestId('circle-next');
 const nextWhat = (page: Page, side: 'worker' | 'organization') => page.getByTestId(`circle-${side}-next`);
+
+// Scope to the opened dialog. A separate copy exists for printing.
+async function inspectDecision(page: Page, side: 'worker' | 'organization', check: (evidence: Locator) => Promise<void>) {
+  await page.getByTestId(`circle-detail-05-${side}`).click();
+  const dialog = page.getByTestId('circle-detail');
+  const evidence = dialog.getByTestId(`circle-evidence-05-${side}`);
+  await expect(evidence).toBeVisible();
+  await check(evidence);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+}
 
 async function chooseActions(page: Page, lang: Language, id: string, actions: string[]) {
   await page.goto('/?model=circle');
@@ -22,11 +33,13 @@ async function chooseActions(page: Page, lang: Language, id: string, actions: st
 
 const copy = {
   ja: {
+    privateLabel: '記録も共有もしない', workLabel: '条件を理解し学習は未定',
     privateGoal: '今回は記録せず、共有もしない', privateAction: '残したい気づきだけ手元に書く',
     workGoal: '勤務条件を理解し、学ぶかはまだ決めない', workAction: '提示された勤務条件を比べる',
     learning: '余白があれば小さな学習を試す',
   },
   en: {
+    privateLabel: 'No record or sharing', workLabel: 'Check terms, leave study open',
     privateGoal: 'Finish without a record or sharing', privateAction: 'Keep only the reflections I want',
     workGoal: 'Understand work conditions and leave learning open', workAction: 'Compare proposed work conditions',
     learning: 'Try a short learning task if capacity remains',
@@ -44,9 +57,14 @@ for (const lang of ['ja', 'en'] as const) {
     await selectChoice(page, 'proceed', 'UC-003-G2');
     await next(page).click();
 
-    await expect(nextWhat(page, 'worker')).toContainText(copy[lang].privateGoal);
-    await expect(nextWhat(page, 'worker')).not.toContainText(copy[lang].privateAction);
+    const verifyPrivateChoice = async (evidence: Locator) => {
+      await expect(evidence).toContainText(copy[lang].privateGoal);
+      await expect(evidence).not.toContainText(copy[lang].privateAction);
+      await expect(evidence).not.toContainText(initialNote);
+    };
+    await expect(nextWhat(page, 'worker')).toContainText(copy[lang].privateLabel);
     await expect(nextWhat(page, 'worker')).not.toContainText(initialNote);
+    await inspectDecision(page, 'worker', verifyPrivateChoice);
     const initial = page.getByTestId('circle-initial-intent');
     await initial.locator('summary').click();
     await expect(initial).toContainText(copy[lang].privateAction);
@@ -55,9 +73,9 @@ for (const lang of ['ja', 'en'] as const) {
     await expect(page.getByTestId('plan-share-consent')).toHaveCount(0);
 
     await next(page).click();
-    await page.getByTestId('circle-step').locator('details').first().locator(':scope > summary').click();
-    await expect(nextWhat(page, 'worker')).toContainText(copy[lang].privateGoal);
-    await expect(nextWhat(page, 'worker')).not.toContainText(copy[lang].privateAction);
+    await page.getByTestId('circle-view-plan').click();
+    await expect(nextWhat(page, 'worker')).toContainText(copy[lang].privateLabel);
+    await inspectDecision(page, 'worker', verifyPrivateChoice);
   });
 
   test(`CM-07/08 ${lang}: UC-034 defers learning in both the circle and shared plan`, async ({ page }) => {
@@ -82,12 +100,18 @@ for (const lang of ['ja', 'en'] as const) {
     await selectChoice(page, 'proceed', 'UC-034-G1');
     await next(page).click();
 
-    await expect(nextWhat(page, 'worker')).toContainText(copy[lang].workGoal);
-    await expect(nextWhat(page, 'worker')).toContainText(copy[lang].workAction);
-    await expect(nextWhat(page, 'worker')).not.toContainText(copy[lang].learning);
-    await expect(nextWhat(page, 'organization')).toContainText(commitments[0]);
-    await expect(nextWhat(page, 'organization')).toContainText(commitments[1]);
-    await expect(nextWhat(page, 'organization')).not.toContainText(commitments[2]);
+    await expect(nextWhat(page, 'worker')).toContainText(copy[lang].workLabel);
+    await inspectDecision(page, 'worker', async evidence => {
+      await expect(evidence).toContainText(copy[lang].workGoal);
+      await expect(evidence).toContainText(copy[lang].workAction);
+      await expect(evidence).not.toContainText(copy[lang].learning);
+    });
+    await expect(nextWhat(page, 'organization').locator('strong')).toHaveCount(2);
+    await inspectDecision(page, 'organization', async evidence => {
+      await expect(evidence).toContainText(commitments[0]);
+      await expect(evidence).toContainText(commitments[1]);
+      await expect(evidence).not.toContainText(commitments[2]);
+    });
 
     await page.getByTestId('purpose-worker').click();
     await page.getByTestId('purpose-organization').click();
@@ -116,12 +140,15 @@ for (const choice of ['hold', 'stop', 'change', 'alternative'] as const) {
     await selectChoice(page, choice, 'UC-034-G2');
     await next(page).click();
 
-    await expect(nextWhat(page, 'worker')).toContainText('Candidate goal');
-    await expect(nextWhat(page, 'worker')).toContainText('Try a small activity within confirmed conditions');
-    await expect(nextWhat(page, 'worker')).not.toContainText(copy.en.learning);
-    if (choice === 'change' || choice === 'alternative') {
-      await expect(nextWhat(page, 'worker')).toContainText('Department review pending');
-    }
+    await expect(nextWhat(page, 'worker')).toContainText('Candidate');
+    await inspectDecision(page, 'worker', async evidence => {
+      await expect(evidence).toContainText('Candidate goal');
+      await expect(evidence).toContainText('Try a small activity within confirmed conditions');
+      await expect(evidence).not.toContainText(copy.en.learning);
+      if (choice === 'change' || choice === 'alternative') {
+        await expect(evidence).toContainText('Department review pending');
+      }
+    });
     await expect(page.getByTestId('approve-organization')).toHaveCount(0);
     await expect(page.locator('.circle-scope input[type="checkbox"]')).toHaveCount(0);
     await expect(page.getByTestId('plan-share-preview')).toHaveAttribute('data-fields', '');

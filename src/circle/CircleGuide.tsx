@@ -61,16 +61,16 @@ const guidance: Record<Step, { purpose: Copy; operation: Copy; result: Copy; tar
     target: '[data-testid="final-choice"] [data-value="proceed"]',
   },
   diagram: {
-    purpose: ['同じ目的文と同じ版を双方が確認します。', 'Both parties review the same wording and revision.'],
+    purpose: ['01から左右を比べ、03の目的と05の行動を確認します。', 'Compare the two sides from 01. Check the aim at 03 and actions at 05.'],
     operation: ['架空の操作を実演：目的確認→本人承認→組織承認。', 'Simulated actions: confirm purpose, worker approval, then department approval.'],
-    result: ['デモ内の計画承認です。計画共有・観察共有・実施は別で、未同意のままです。', 'This is simulated plan approval. Plan sharing, observation sharing and delivery remain separate.'],
-    target: '[data-testid="circle-worker-next"]',
+    result: ['06に次の担当を表示。計画の共有・実施は別です。番号を選ぶと停止して詳細を読めます。', '06 shows the owners. Sharing and delivery remain separate. Select a number to pause and inspect.'],
+    target: '[data-testid="circle-purpose"]',
   },
   'follow-up': {
-    purpose: ['組織の実施と本人の変化を同じ円で読みます。', 'Read delivery and personal experience in the same circle.'],
-    operation: ['1月4日と1月31日の架空観察を記録します。', 'Record fictional observations for Jan 4 and Jan 31.'],
+    purpose: ['組織の実施と本人の変化を別々に確かめます。', 'Review delivery and personal experience separately.'],
+    operation: ['本人がフォローを選び、1月4日と31日の架空観察を記録します。', 'The worker opts in and records fictional observations for Jan 4 and Jan 31.'],
     result: ['部署は提供と報告、本人は一部提供と回答。学習は試行、負担は変化なし。効果の実証ではありません。', 'The department reports delivery; the worker reports partial delivery. Learning was tried, burden unchanged. This does not prove benefit.'],
-    target: '[data-testid="circle-guide-followup-intro"]', outcome: '[data-observation-id="UC-013-O2"]',
+    target: '[data-testid="circle-guide-followup-intro"]', outcome: '[data-testid="circle-product-review"]',
   },
 };
 
@@ -149,7 +149,9 @@ export function CircleGuide({ lang, target, onStage, onSample, onReset, onHands 
     if (snapshot.phase !== 'prompt' && snapshot.phase !== 'comparison') return;
     const element = locate(stage, snapshot.phase === 'comparison');
     const key = `${snapshot.index}:${snapshot.phase}:${lang}`;
-    if (element) position(element, stage, key !== positionKey.current);
+    if (element && (snapshot.status !== 'paused' || key !== positionKey.current)) {
+      position(element, stage, key !== positionKey.current);
+    }
     positionKey.current = key;
   }, [snapshot.phase, snapshot.index, snapshot.status, manual, lang]);
 
@@ -178,8 +180,19 @@ export function CircleGuide({ lang, target, onStage, onSample, onReset, onHands 
     setEngine(playback);
     playback.start();
     const stop = (event: KeyboardEvent) => { if (event.key === 'Escape') playback.pause(); };
+    const pauseOnInspect = (event: Event) => {
+      if (event instanceof KeyboardEvent && !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      if (event.target instanceof Element && event.target.closest('.circle-diagram, .circle-view-switch')) playback.pause();
+    };
+    const events = ['click', 'touchstart', 'keydown'];
+    events.forEach(name => document.addEventListener(name, pauseOnInspect, true));
     window.addEventListener('keydown', stop);
-    return () => { window.removeEventListener('keydown', stop); playback.dispose(); clearTarget(); };
+    return () => {
+      events.forEach(name => document.removeEventListener(name, pauseOnInspect, true));
+      window.removeEventListener('keydown', stop);
+      playback.dispose();
+      clearTarget();
+    };
   }, [lang, target]);
 
   const showing = snapshot.phase === 'comparison';

@@ -35,7 +35,27 @@ for (const lang of ['ja','en'] as const) for (const width of [390,1280]) {
     await expect(page.getByTestId('plan-share-preview')).toHaveAttribute('data-fields','');
     await expect(page.getByTestId('circle-action-summary')).toContainText('Manager Sato');
     await expect(page.getByTestId('circle-action-summary')).toContainText('2027-01-05');
+    if (width === 1280) {
+      // EC-A03. Separate from the matched screenshots and human comprehension.
+      const figure = page.getByTestId('circle-figure');
+      expect((await figure.boundingBox())!.height).toBeLessThanOrEqual(700);
+      const sizes = await figure.locator('.circle-caption, .circle-cell strong').evaluateAll(elements =>
+        elements.map(node => parseFloat(getComputedStyle(node).fontSize)));
+      expect(Math.min(...sizes)).toBeGreaterThanOrEqual(14);
+    } else await page.getByTestId('circle-half-organization').click();
+    await expect(page.getByTestId('circle-organization-next')).toBeVisible();
     await expect(page.getByTestId('circle-organization-next')).not.toContainText('Please choose one unit');
+    await page.getByTestId('circle-detail-05-organization').click();
+    const evidence = page.getByTestId('circle-detail').getByTestId('circle-evidence-05-organization');
+    await expect(evidence).toBeVisible();
+    await expect(evidence).toContainText('Please choose one unit');
+    const commitments = evidence.getByTestId('commitment-summary');
+    await expect(commitments).toHaveText([
+      'Reserve 30 paid minutes; remove enquiry duty; Tanaka has cover capacity.',
+      'Provide the selected unit and an on-duty question contact.',
+    ]);
+    await page.keyboard.press('Escape');
+    await expect(evidence).toBeHidden();
     await next(page).click();
     await page.getByTestId('circle-follow-up-view').selectOption('learning');
     for(const phase of ['baseline','followup']) {
@@ -57,17 +77,21 @@ for (const lang of ['ja','en'] as const) for (const width of [390,1280]) {
       expect(await review.locator('dd').first().evaluate(element => element.getBoundingClientRect().width)).toBeGreaterThan(400);
       expect(await review.evaluate(element => element.getBoundingClientRect().height)).toBeLessThan(400);
     }
+    await expect(page.getByTestId('circle-diagram')).toHaveCount(0);
     await page.getByTestId('circle-view-plan').click(); await expect(review).toHaveCount(0);
-    await page.getByTestId('circle-view-review').click(); await expect(review).toBeVisible();
+    await expect(page.getByTestId('circle-purpose')).toHaveAttribute('data-confirmed','true');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.evaluate(()=>{document.documentElement.style.zoom='2';});
     await expect(page.getByTestId('circle-purpose')).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (process.env.HACI_CIRCLE_CAPTURE === '1') {
-      await mkdir('docs/circle-model/reports/v10-evidence', {recursive:true});
-      await page.screenshot({path:`docs/circle-model/reports/v10-evidence/product-${lang}-${width}-zoom200.png`,fullPage:true,animations:'disabled'});
+      await mkdir('test-results/circle-v11', {recursive:true});
+      await page.screenshot({path:`test-results/circle-v11/product-${lang}-${width}-zoom200.png`,fullPage:true,animations:'disabled'});
     }
     await page.evaluate(()=>{document.documentElement.style.zoom='1';});
+    await page.getByTestId('circle-view-review').click();
+    await expect(review).toBeVisible();
+    await expect(page.getByTestId('circle-diagram')).toHaveCount(0);
     await page.getByTestId('open-organization-preview').click();
     await expect(page.getByTestId('worker-wish')).toHaveCount(0);
     await expect(page.getByTestId('circle-diagram')).toHaveCount(0);

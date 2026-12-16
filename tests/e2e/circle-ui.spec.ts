@@ -12,9 +12,14 @@ test('UI-01/03/05 keeps the light palette separate from the request, the departm
   await page.setViewportSize({ width: 1280, height: 960 });
   await enter(page, 'en');
   const app = page.locator('.circle-app');
-  await expect(app).toHaveCSS('background-color', 'rgb(245, 247, 245)');
-  await expect(app).toHaveAttribute('data-tone', 'teal');
-  const introPalette = page.getByTestId('mode-selection').locator('[data-color]');
+  await expect(app).toHaveCSS('background-color', 'rgb(247, 247, 249)');
+  await expect(app).toHaveAttribute('data-tone', 'default');
+  expect(await app.evaluate(element => getComputedStyle(element).getPropertyValue('--accent').trim().toLowerCase())).toBe('#6242a6');
+  const intro = page.getByTestId('mode-selection');
+  const introPalette = intro.locator('[data-color]');
+  await expect(introPalette.first()).toBeHidden();
+  await intro.getByText('Change display color', { exact: true }).click();
+  await expect(introPalette.first()).toBeVisible();
   await expect(introPalette).toHaveCount(6);
   await expect(introPalette.and(page.locator('[aria-pressed="true"]'))).toHaveCount(0);
   await page.getByTestId('enter-hands-on').click();
@@ -51,6 +56,7 @@ test('UI-01/03/05 keeps the light palette separate from the request, the departm
   await expect(app).toHaveAttribute('data-tone', 'rose');
   await through(page, 'proposal', 'org-context');
   await expect(app).toHaveClass(/circle-organization/);
+  await expect(app).toHaveAttribute('data-tone', 'neutral');
   expect(await app.evaluate(element => getComputedStyle(element).getPropertyValue('--accent').trim().toLowerCase())).toBe('#475569');
   await expect(page.getByTestId('org-workload')).toBeVisible();
   await expect(page.getByTestId('org-staffing')).toHaveCount(0);
@@ -81,7 +87,12 @@ for (const lang of ['ja', 'en'] as const) {
     await expect(page.getByTestId('circle-figure')).toBeVisible();
     await expect(page.getByTestId('circle-purpose')).toBeVisible();
     await expect(page.getByTestId('circle-worker-next')).toBeVisible();
+    await expect(page.getByTestId('circle-organization-next')).toBeHidden();
+    await page.getByTestId('circle-half-organization').click();
     await expect(page.getByTestId('circle-organization-next')).toBeVisible();
+    await expect(page.getByTestId('circle-worker-next')).toBeHidden();
+    await page.getByTestId('circle-half-worker').click();
+    await expect(page.getByTestId('circle-worker-next')).toBeVisible();
     const initial = page.getByTestId('circle-initial-intent');
     await initial.locator('summary').click();
     await expect(initial).toContainText(longNote);
@@ -94,11 +105,13 @@ for (const lang of ['ja', 'en'] as const) {
     await expect(step(page, 'diagram')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(780);
 
-    const workerNext = page.getByTestId('circle-worker-next');
+    const workerNext = page.locator('.circle-paper').getByTestId('circle-evidence-05-worker');
     await expect(page.getByTestId('circle-print')).toBeVisible();
     await page.emulateMedia({ media: 'print' });
+    await expect(workerNext).toBeVisible();
     await expect(workerNext).toContainText(lang === 'ja' ? '保留' : 'Hold');
     await expect(initial).toBeHidden();
+    await expect(page.locator('.circle-paper')).not.toContainText(longNote);
     await expect(page.getByTestId('circle-print')).toBeHidden();
   });
 }

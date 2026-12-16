@@ -81,7 +81,8 @@ export function OrgContextFields({ context, item, lang, change, question }: {
   const unknown = { value: '', title: t('未確認', 'Unconfirmed') };
   const current = question === 'currentAction';
   const options = current
-    ? item.currentOptions.map((entry, index) => ({ value: String(index + 1), title: entry[lang] }))
+    ? [item.currentOptions[0][lang], t('調整案の一部を試している', 'Trying part of this adjustment')]
+      .map((title, index) => ({ value: String(index + 1), title }))
     : (question === 'busy' ? workload : staffing)
       .map((labels, index) => ({ value: String(index + 1), title: `${index + 1} · ${t(...labels)}` }));
   const testId = current ? 'org-current' : question === 'busy' ? 'org-workload' : 'org-staffing';
@@ -91,7 +92,7 @@ export function OrgContextFields({ context, item, lang, change, question }: {
   return <div className="circle-org-question" data-org-question={question}>
     <div className="circle-org-summary">
       <strong>{t('架空の対象部署', 'Fictional department')} · {item.id}</strong>
-      <p>{item.method[lang]} · 2027-01-04 – 2027-01-31</p>
+      <p>{t('対象期間', 'Reference period')} · 2027-01-04 – 2027-01-31</p>
     </div>
     {!current && <p className="circle-org-description">
       {t('同じ担当業務の状況について、部署の見立てを選んでください。', 'Choose the department’s own assessment of the work in scope.')}

@@ -47,7 +47,7 @@ async function organizationRoute(page: Page, id: string, actions: string[], requ
 
 async function recordEvidence(page: Page, filename: string) {
   if (process.env.HACI_CIRCLE_CAPTURE !== '1') return;
-  const dir = 'docs/circle-model/reports/v10-evidence';
+  const dir = 'test-results/circle-v11';
   await mkdir(dir, { recursive: true });
   await page.screenshot({ path: join(dir, filename), fullPage: true, animations: 'disabled' });
 }
@@ -90,7 +90,9 @@ test('CM-03–07 UC-008 keeps an early-report request separate from decision aut
   await expect(diagram).toContainText('WHY');
   await expect(diagram).toContainText(/worker/i);
   await expect(diagram).toContainText(/department/i);
-  await expect(diagram).toContainText(/candidate|proposal/i);
+  await expect(page.getByTestId('circle-purpose')).toContainText(/candidate|proposal/i);
+  await expect(page.getByTestId('circle-organization-next')).toContainText('No joint action');
+  await expect(page.getByTestId('circle-action-summary')).not.toContainText(reportRequest);
 });
 
 for (const id of ['UC-003', 'UC-006', 'UC-010']) {
