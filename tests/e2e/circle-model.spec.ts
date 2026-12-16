@@ -10,11 +10,16 @@ const step = (page: Page, id: string) => page.locator(`[data-testid="circle-step
 const next = (page: Page) => page.getByTestId('circle-next');
 const request = (page: Page, id: string) => page.locator(`[data-request-id="${id}"]`);
 
-async function enterCircle(page: Page, lang: Language = 'en', mode: Mode = 'hands-on') {
+async function enterCircle(page: Page, lang: Language = 'en', mode: Mode = 'hands-on', beforeStart?: () => Promise<void>) {
   await page.goto('/?model=circle');
   await selectLanguage(page, lang);
   await page.getByTestId('why-start-case').click();
-  await page.getByTestId(`enter-${mode}`).click();
+  const start = page.getByTestId(`enter-${mode}`);
+  if (beforeStart) {
+    await expect(start).toBeVisible();
+    await beforeStart();
+  }
+  await start.click();
   if (mode === 'hands-on') {
     await expect(page.getByTestId('circle-step')).toHaveAttribute('data-step', /^(intro|why)$/);
     if (await step(page, 'intro').isVisible()) await through(page, 'intro', 'why');
@@ -243,8 +248,9 @@ test('CM-07/10/16 UC-036 can stop using the keyboard at 390px with reduced motio
 test('CM-01/10 guided and hands-on sessions do not share choices, and switching cases clears recorded state', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.install({ time: new Date('2027-01-01T00:00:00Z') });
-  await page.clock.pauseAt(new Date('2027-01-01T00:00:01Z'));
-  await enterCircle(page, 'ja', 'guided');
+  await enterCircle(page, 'ja', 'guided', async () => {
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
+  });
   const guide = page.getByTestId('circle-guide');
   const runExample = page.getByTestId('circle-guide-run');
   await page.clock.runFor(100);

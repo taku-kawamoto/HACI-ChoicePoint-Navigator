@@ -34,6 +34,14 @@ jobs:
       - run: npm run test:e2e
         env:
           HACI_CIRCLE_CAPTURE: ${{ github.ref == 'refs/heads/alter/circle-model' && '1' || '0' }}
+      - name: Retain failed browser checks
+        if: failure() && github.ref == 'refs/heads/alter/circle-model'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: circle-browser-failure
+          path: test-results
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Record verified preview source
         if: github.ref == 'refs/heads/alter/circle-model'
         run: |

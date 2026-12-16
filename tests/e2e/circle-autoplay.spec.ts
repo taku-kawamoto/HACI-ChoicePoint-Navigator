@@ -13,11 +13,14 @@ const screen = (page: Page) => page.getByTestId('circle-step');
 async function openAutoplay(page: Page, lang: Language) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.install({ time: new Date('2027-01-01T00:00:00Z') });
-  await page.clock.pauseAt(new Date('2027-01-01T00:00:01Z'));
   await page.goto('/?model=circle');
   await selectLanguage(page, lang);
   await page.getByTestId('why-start-case').click();
-  await page.getByTestId('enter-guided').click();
+  const start = page.getByTestId('enter-guided');
+  await expect(start).toBeVisible();
+  // Finish lazy/Suspense entry rendering before freezing the autoplay timers.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1_000));
+  await start.click();
   await reachPhase(page, 'why', 'prompt', 'running');
   await expect(guide(page)).toHaveAttribute('data-mode', 'auto');
 }
