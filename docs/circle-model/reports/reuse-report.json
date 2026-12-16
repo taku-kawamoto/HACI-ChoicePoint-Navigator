@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "status": "measured",
-  "milestone": "audit-fixes-v0.8-scope-1.1",
+  "milestone": "autodemo-v0.8-scope-1.1",
   "metric": "接続・受入経路確認済み対象ソースの既存トークン一致率",
   "scope_version": "1.1",
   "scope_change": {
@@ -16,8 +16,8 @@
     "reason": "ファイル単位の規則に合わせ、翻訳関数を含むtext.tsと、ケース取得経路に接続され集計処理も含むgallery.tsを対象へ戻す。両ファイルは以前のアプリにも接続されており、計測のための実装追加ではない。",
     "comparison_note": "以前の12ファイル集計とは測定範囲が異なるため、率の差を再利用の増減として直接比較しない。基準commit・TypeScript版・一致探索アルゴリズムは同じ。比較には同じ測定範囲での再計測が必要。"
   },
-  "application_target_commit": "572d254770871216a1f75bdb2109397524fb7803",
-  "application_tree": "66423d94b89f36325c5369cd2af0702e67400e50",
+  "application_target_commit": "ce34295e33bcbea5ead989111d659aa6c03b2f74",
+  "application_tree": "aaf7207772d04ff1843baf082a19103272547877",
   "circle_entrypoint": "src/circle/CircleApp.tsx",
   "sources": [
     {
@@ -148,17 +148,19 @@
         "CM-16"
       ],
       "evidence": [
-        "reports/audit-fixes.md（実CircleAppのSSRで日英UC-003・UC-034とhold/stop/change/alternativeの8条件を確認。公開Vitest120件合格・3件スキップ、ビルド成功）",
-        "tests/e2e/circle-model.spec.ts（既存経路。今回のブラウザー実走はCI待ち）",
-        "tests/e2e/circle-selection.spec.ts（追加済み。ブラウザー実走はCI待ち）"
+        "reports/autodemo-release.md（対象アプリce34295e33bcbea5ead989111d659aa6c03b2f74：公開Vitest120件合格・3件スキップ、ビルド成功、E2E53件の定義認識。ブラウザー実走はCI待ち）",
+        "tests/e2e/circle-autoplay.spec.ts（自動進行の日英2件と停止・再開・戻る・手動切替1件の計3件を追加。実走はCI待ち）",
+        "tests/e2e/circle-model.spec.ts（既存ガイド試験を自動デモに合わせて更新。今回の実走はCI待ち）",
+        "tests/e2e/circle-selection.spec.ts（今回の実走はCI待ち）",
+        "reports/audit-fixes.md（旧アプリ572d254770871216a1f75bdb2109397524fb7803のSSR確認とCI50件合格の履歴。今回のブラウザー実走結果には含めない）"
       ],
-      "reason": "試作の一問一答と四区画・再選択をReactへ接続。部署欄は明示回答を使い、本人の依頼を引受として転記しない。監査修正では最終選択と候補を区別し、図と共有計画の行動・組織引受を同じ選択へ揃えた。",
-      "sha256": "3e591cb9940e555bbaa7ef7d9a3098b14c6dd0a0793f2a616b0055f419a36ac7",
+      "reason": "試作の一問一答と四区画・再選択をReactへ接続し、図と共有計画を最終選択へ揃える。今回、既存モデルAPIで架空セッションを更新する自動デモを接続し、組織回答の未確認・保留・図・フォローを実演する。",
+      "sha256": "7e76304dacc307f51dbc83c0542acd78c2910dc4a1a54e0a80292311c132aac7",
       "counts": {
-        "total": 7978,
-        "main": 17,
+        "total": 8165,
+        "main": 0,
         "prototype": 20,
-        "unmatched": 7941
+        "unmatched": 8145
       }
     },
     {
@@ -170,22 +172,25 @@
           "src/components/AutoDemo.tsx"
         ]
       },
-      "connection": "CircleAppのガイド選択と独立した架空セッション",
+      "connection": "CircleAppのガイド選択から独立した架空セッションを9段階で実演し、無改変のPlaybackへ進行を委譲",
       "acceptance_ids": [
         "CM-01",
         "CM-10",
         "CM-16"
       ],
       "evidence": [
-        "tests/e2e/circle-model.spec.ts"
+        "reports/autodemo-release.md（対象アプリce34295e33bcbea5ead989111d659aa6c03b2f74：公開Vitest120件合格・3件スキップ、ビルド成功、E2E53件の定義認識。ブラウザー実走はCI待ち）",
+        "tests/e2e/circle-autoplay.spec.ts（自動進行の日英2件と停止・再開・戻る・手動切替1件の計3件を追加。実走はCI待ち）",
+        "tests/e2e/circle-model.spec.ts（既存ガイド試験を自動デモに合わせて更新。今回の実走はCI待ち）",
+        "tests/domain/playback.test.ts"
       ],
-      "reason": "既存の再生状態をCircleの一問一答へ接続。既存の4ペイン向けの案内を持ち込まない。",
-      "sha256": "10a18d888ab4e907b9d32a7f2d0f4780e473f0054a3fae5b6b83a94bb4e23447",
+      "reason": "AutoDemoのガイド責務をCircleへ改修。既存Playbackを使い、目的・操作・結果の表示、操作位置への案内、図とフォローまでの自動進行、一時停止・再開・前手順の再構築・手動切替を接続する。",
+      "sha256": "630fd58952c2f6833bc814b8d8120d52fd97e11193a8c7d3ebb8371ba5795dbe",
       "counts": {
-        "total": 1102,
-        "main": 263,
+        "total": 2538,
+        "main": 397,
         "prototype": 0,
-        "unmatched": 839
+        "unmatched": 2141
       }
     },
     {
@@ -193,7 +198,7 @@
       "disposition": "new",
       "status": "verified",
       "baselines": {},
-      "connection": "図から開く観察・比較。観察ID指定のScopeControlsを呼び出す",
+      "connection": "図から開く観察・比較。観察ID指定のScopeControlsを呼び出し、自動デモの架空セッションも同じ表示へ接続",
       "acceptance_ids": [
         "CM-11",
         "CM-12",
@@ -204,11 +209,12 @@
       ],
       "evidence": [
         "tests/domain/circle-model.test.ts",
-        "reports/audit-fixes.md（実DepartmentFollowUpとmodelのSSRで日英の観察単位の表示、非共有記録の非混入、同意撤回を確認。公開Vitest120件合格・3件スキップ、ビルド成功）",
-        "tests/e2e/circle-model.spec.ts（既存経路。今回のブラウザー実走はCI待ち）",
-        "tests/e2e/circle-followup-history.spec.ts（追加済み。ブラウザー実走はCI待ち）"
+        "reports/autodemo-release.md（対象アプリce34295e33bcbea5ead989111d659aa6c03b2f74：公開Vitest120件合格・3件スキップ、ビルド成功、E2E53件の定義認識。ブラウザー実走はCI待ち）",
+        "tests/e2e/circle-autoplay.spec.ts（自動進行の日英2件と停止・再開・戻る・手動切替1件の計3件を追加。実走はCI待ち）",
+        "tests/e2e/circle-followup-history.spec.ts（今回の実走はCI待ち）",
+        "reports/audit-fixes.md（旧アプリ572d254770871216a1f75bdb2109397524fb7803のSSR確認とCI50件合格の履歴。今回のブラウザー実走結果には含めない）"
       ],
-      "reason": "新しい観察版と独立した報告の比較を追加。旧軌跡とは記録と判定基準が異なる。監査修正では共有した本人観察に同じ観察の部署報告・指標版・計画版・期間を対応づけ、新しい非共有観察を混在させない。",
+      "reason": "固定基準に対して新しい観察版と独立報告の比較を追加したモジュール。観察ごとの部署報告・指標版・計画版・期間と非共有境界を保持する。今回はファイルとAPIを変更せず、自動デモから既存表示を利用する。",
       "sha256": "af9da7af1b5442dcb96826b4716a07a4e4cceb5e15aaa91329cbbc254e0ead78",
       "counts": {
         "total": 3598,
@@ -306,7 +312,7 @@
           "dist/engine.js"
         ]
       },
-      "connection": "CircleApp・Organization・Sharing・FollowUpが同じ型付き状態を使う",
+      "connection": "CircleApp・Organization・Sharing・FollowUpが同じ型付き状態を使う。自動デモもCircleAppから既存モデルAPIを使用",
       "acceptance_ids": [
         "CM-03",
         "CM-04",
@@ -324,9 +330,11 @@
       ],
       "evidence": [
         "tests/domain/circle-model.test.ts",
-        "tests/e2e/circle-model.spec.ts"
+        "reports/autodemo-release.md（対象アプリce34295e33bcbea5ead989111d659aa6c03b2f74：公開Vitest120件合格・3件スキップ、ビルド成功、E2E53件の定義認識。ブラウザー実走はCI待ち）",
+        "tests/e2e/circle-autoplay.spec.ts（自動進行の日英2件と停止・再開・戻る・手動切替1件の計3件を追加。実走はCI待ち）",
+        "tests/e2e/circle-model.spec.ts（今回の実走はCI待ち）"
       ],
-      "reason": "必要依頼IDと目標の依存を試作から継承。非空欄による充足判定を構造化し、実施と観察を追記型の別状態へ拡張。",
+      "reason": "必要依頼IDと目標の依存を試作から継承し、構造化した回答判定と追記型の実施・観察へ拡張した。今回はファイルとAPIを変更せず、自動デモから同じ状態更新関数を使用する。",
       "sha256": "393e5bbc89631851fd9f49bc1967fa3c7e3a49a5bd54f5b3e777161ae05446d1",
       "counts": {
         "total": 3750,
@@ -421,7 +429,7 @@
           "src/demo/playback.ts"
         ]
       },
-      "connection": "CircleGuideが既存Playbackで実演・待機・一時停止を行う",
+      "connection": "CircleGuideが既存Playbackで自動進行・待機・一時停止・再開・前手順の再構築・手動切替を行う",
       "acceptance_ids": [
         "CM-01",
         "CM-10",
@@ -430,9 +438,11 @@
       ],
       "evidence": [
         "tests/domain/playback.test.ts",
-        "tests/e2e/circle-model.spec.ts"
+        "reports/autodemo-release.md（対象アプリce34295e33bcbea5ead989111d659aa6c03b2f74：公開Vitest120件合格・3件スキップ、ビルド成功、E2E53件の定義認識。ブラウザー実走はCI待ち）",
+        "tests/e2e/circle-autoplay.spec.ts（自動進行の日英2件と停止・再開・戻る・手動切替1件の計3件を追加。実走はCI待ち）",
+        "tests/e2e/circle-model.spec.ts（既存ガイド試験を自動デモに合わせて更新。今回の実走はCI待ち）"
       ],
-      "reason": "再生と読み手ペースの操作前後ゲートを同じ実装で処理する。",
+      "reason": "固定mainと同じPlaybackを無改変で使用。自動デモの操作前後ゲート、タイマーの停止・再開、再構築と手動進行を既存実装で処理する。",
       "sha256": "41611ea2d536ba32641d92b3e17b3a10ee3757277f324ce7cf1011ff3f73ae06",
       "counts": {
         "total": 2634,
@@ -534,11 +544,11 @@
       }
     }
   ],
-  "total_target_tokens": 27222,
-  "matched_main_tokens": 7202,
+  "total_target_tokens": 28845,
+  "matched_main_tokens": 7319,
   "matched_prototype_tokens": 153,
-  "unmatched_tokens": 19867,
-  "retained_source_percentage": 27.018587906840057,
+  "unmatched_tokens": 21373,
+  "retained_source_percentage": 25.903969492113017,
   "module_counts": {
     "unchanged": 3,
     "adapted": 7,
@@ -546,11 +556,11 @@
     "unused": 2
   },
   "evidence": [
-    "対象アプリ 572d254770871216a1f75bdb2109397524fb7803：公開入力のVitest120件合格・非公開フィクスチャ用3件スキップ、TypeScript/Viteビルド成功。reports/audit-fixes.md",
-    "CM-07・08：実CircleAppのSSRで日英UC-003・UC-034とhold/stop/change/alternativeの8条件を確認。reports/audit-fixes.md",
-    "CM-13〜15：実DepartmentFollowUpとmodelのSSRで日英の観察単位の表示、非共有記録の非混入、同意撤回を確認。reports/audit-fixes.md",
-    "追加E2Eはtests/e2e/circle-selection.spec.tsとtests/e2e/circle-followup-history.spec.ts。今回のブラウザー実走はCI待ち。旧報告のChromium40件を今回の合格実績には含めない。",
-    "CM-18：tests/tools/measure-circle-reuse.test.mjsの6件合格と固定アプリcommitからのCLI再計算。繰返し実行の確認結果はreports/audit-fixes.mdに記録する。"
+    "対象アプリ ce34295e33bcbea5ead989111d659aa6c03b2f74：公開入力のVitest120件合格・非公開フィクスチャ用3件スキップ、TypeScript/Viteビルド成功。reports/autodemo-release.md",
+    "tests/e2e/circle-autoplay.spec.tsに日英の9段階の自動実演と停止・再開・戻る・手動切替の計3件を追加し、tests/e2e/circle-model.spec.tsの既存ガイド試験を更新。E2E全53件の定義を認識したが、ブラウザー実走はCI待ち。reports/autodemo-release.md",
+    "既存Playbackは固定mainから無改変。model.tsとFollowUp.tsxのファイル・APIも前回アプリから変更せず、自動デモを既存の状態更新・観察表示へ接続。tests/domain/playback.test.ts、tests/domain/circle-model.test.ts、reports/autodemo-release.md",
+    "旧アプリ 572d254770871216a1f75bdb2109397524fb7803のSSR確認とCI50件合格はreports/audit-fixes.mdに記録された履歴。今回のブラウザー合格実績には代用しない。",
+    "CM-18：tests/tools/measure-circle-reuse.test.mjsの6件合格と、範囲1.1・14ファイルの固定アプリcommitからのCLI再計算。繰返し実行の確認結果はreports/autodemo-release.mdに記録する。"
   ],
   "excluded_categories": [
     "data_and_translation_only",
@@ -607,17 +617,17 @@
   ],
   "non_code_reuse": [
     "ケースは36ID。既存mainギャラリーの36件と試作の36件を同じIDで結合。主張の範囲と不足は既存出典とともに保持。",
-    "v0.7の一問一答・四区画を設計参照にし、Circle用のスタイルを用意。配色やスタイルはコード率から除外。",
+    "v0.7の一問一答・四区画を設計参照にし、Circle用のスタイルを用意。今回は自動デモの案内・操作位置・フォロー表示に合わせてcircle.cssを改修。配色やスタイルはコード率から除外。",
     "JSONに分離した日英の事例・選択肢・出典、旧回帰試験、追加テスト、比較画像は別集計。",
     "試作の参照試験12件は、元のCommonJS境界を設定した一時コピーで実行。改訂版の合格数には加えない。"
   ],
-  "command": "node scripts/measure-circle-reuse.mjs --manifest 'docs/circle-model/reuse-manifest.json' --target 572d254770871216a1f75bdb2109397524fb7803",
+  "command": "node scripts/measure-circle-reuse.mjs --manifest 'docs/circle-model/reuse-manifest.json' --target ce34295e33bcbea5ead989111d659aa6c03b2f74",
   "tool_versions": {
     "node": "v24.24.0",
     "typescript": "5.9.3"
   },
   "measurement_script_sha256": "22b55877c779d6c6fa08627a4812868cda7164ad2b5d4df9fdc1c402788e5f4f",
-  "manifest_sha256": "26871c27d866353e0827fb3c4c29b45049b5896f94d195b7aa3a5249c19298e2",
+  "manifest_sha256": "fbf0f8b40bc8c17fe17383bf96a5c519b71df9fc12c4660805c08cf1424d37bd",
   "reason": null,
   "limitations": [
     "固定基準とのコード由来保持の代理指標。実行カバレッジ、機能完成率、工数削減率、AI寄与率を評価しない。",

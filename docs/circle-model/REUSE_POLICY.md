@@ -100,3 +100,5 @@ node scripts/measure-circle-reuse.mjs --manifest docs/circle-model/reuse-manifes
 3. CSV・manifest・JSON・Markdownを報告用のcommitにまとめる。
 
 報告自身を含むcommitのSHAをファイルに埋め込む循環を避ける。報告は常に対象アプリcommitを指す。その後アプリコードを変更したら再測定する。目標使用率を達成するための不要な残置・重複・既知不具合の温存は禁止する。
+
+同じ対象一覧のまま自動デモ等を改修する場合は測定範囲の版を維持し、新しい対象アプリcommitで再計測する。試験の実績もそのアプリ版に対応づける。E2Eの定義を認識したこととブラウザーで合格したことを区別し、以前のアプリ版の合格数は新しい版の合格実績に代用しない。
