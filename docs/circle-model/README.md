@@ -1,4 +1,12 @@
-# 次の設計：Circle v1.1 / Enterprise v2.0
+# HACI Circle v1.1 / Enterprise v2.0 — Phase A
+
+`alter/circle-model` の `/?model=circle` で、日英のUC-013自動デモと36ケースの手動操作を試せます。PCでは同じ番号で本人と組織を見比べ、スマートフォンでは半円を切り替えます。番号を開くと原文と条件を読めます。フォローに参加するかは本人が選びます。
+
+[受入結果と画面比較](reports/phase-a-v1.1.md) · [撮影記録](reports/v11-evidence/comparison-manifest.json) · [背景処理の由来](reports/v1.1-background-provenance.csv)
+
+Phase Aは初見者の確認待ちです。Phase Bは設計段階、Cは対象外です。以下は設計時点と過去版の記録です。
+
+# 設計時点の記録 — Circle v1.1 / Enterprise v2.0
 
 企業内の面談背景→折衝→双方の実行・観測→レポート・任意の個人AI引継ぎを設計した。**現段階は要件定義のみ。** [統合仕様書](enterprise-v2/ENTERPRISE_CASE_REQUIREMENTS.md) · [UI設計と公開資料の分析](enterprise-v2/DESIGN_SYSTEM.md) · [データ契約](enterprise-v2/DATA_CONTRACT.md) · [Codex実装指示](enterprise-v2/CODEX_PROMPT.md) · [判断記録](enterprise-v2/DECISION_RECORD.md)。最初にA（番号・キーワード・半円・UI）を実装し確認する。Bは設計済み・次工程、実データ運用Cは別審査。現行v1.0と過去の実装報告を以下に保存。
 

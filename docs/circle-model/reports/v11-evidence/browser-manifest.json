@@ -1,0 +1,95 @@
+{
+  "commit": "15d8ce9137d2e095ed6c36f5506733a31dfeb724",
+  "browser": "159.0.8154.60",
+  "source": "Playwright, tests/e2e/circle-*.spec.ts with HACI_CIRCLE_CAPTURE=1, production build on a separate local port. CSS zoom 2 for zoom200.",
+  "images": [
+    {
+      "file": "autodemo-en-diagram.png",
+      "pngSize": [
+        390,
+        844
+      ],
+      "sha256": "22ca996bb6d25002c267f5cea228b8693e7b3aea5fe62ca15d5b9b431e45aa30"
+    },
+    {
+      "file": "autodemo-en-follow-up.png",
+      "pngSize": [
+        390,
+        844
+      ],
+      "sha256": "23b4bfc5d31f5baea94b9006dbc2ef0e3f5990c5b82c4cedb721967b50d29b14"
+    },
+    {
+      "file": "autodemo-ja-diagram.png",
+      "pngSize": [
+        1280,
+        720
+      ],
+      "sha256": "922de1b8cb720a733b69d0c15c799ad53c1591c4427b10fab522ccf35f7e05e8"
+    },
+    {
+      "file": "autodemo-ja-follow-up.png",
+      "pngSize": [
+        1280,
+        720
+      ],
+      "sha256": "e5d1bcd8327fc55e80c6c4c99ffd8d371c3164987520d4b7fd1e16a768a6cf78"
+    },
+    {
+      "file": "product-en-1280-zoom200.png",
+      "pngSize": [
+        1280,
+        3196
+      ],
+      "sha256": "f1e1cda7b44b12bac3f07035b1e99fcda38cf910dfc8fa5dba2063dfe23a315d"
+    },
+    {
+      "file": "product-en-390-zoom200.png",
+      "pngSize": [
+        390,
+        6103
+      ],
+      "sha256": "0390e7f3ca1694fc72683508a74d7b50d7e56d6631c09f7c0843dbe175bfd34a"
+    },
+    {
+      "file": "product-ja-1280-zoom200.png",
+      "pngSize": [
+        1280,
+        3100
+      ],
+      "sha256": "dfc62bc65a02830cce43525dfdebb98cf8f8269d1871bd3ccc431cb11ab3f343"
+    },
+    {
+      "file": "product-ja-390-zoom200.png",
+      "pngSize": [
+        390,
+        5209
+      ],
+      "sha256": "9181142ae882ea84156ed2f2a3508bbbab957eb7e50c320bb2f4bdfbd2a3c5f3"
+    },
+    {
+      "file": "uc008-conditions-specified.png",
+      "pngSize": [
+        1280,
+        2280
+      ],
+      "sha256": "aacbad492d3e9401bb6a5d92d23d13c7d6c07739c3b2dc3231cd66f08da382be"
+    },
+    {
+      "file": "uc008-conditions-unconfirmed.png",
+      "pngSize": [
+        1280,
+        1927
+      ],
+      "sha256": "85f5fa7ed9f392e1464ec7313105dd429bf7f197c85aa1bbe17f0d59e33f110a"
+    },
+    {
+      "file": "uc034-follow-up-reports.png",
+      "pngSize": [
+        1280,
+        2746
+      ],
+      "sha256": "eee6abdb508b5f18b54103ea8f419067f62452385452ecc13c5f205c3aabcffb"
+    }
+  ]
+}

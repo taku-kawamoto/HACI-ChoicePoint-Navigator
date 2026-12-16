@@ -1,0 +1,1406 @@
+{
+  "capturedAt": "2026-12-16T14:46:20.309Z",
+  "browser": "159.0.8154.60",
+  "node": "v24.22.2",
+  "builds": {
+    "v10": {
+      "commit": "2e91cf53a3c6f982d92c52b2bb523b0edda26c8c",
+      "lock": "e5fd4e111c76e84ae4b48af3e93a9b1583dff291ab977438e3dcc6e62754b3e6",
+      "bundles": {
+        "CandidateGallery-BrdQ4b_C.css": "ec45a5065c5ad09c01c703cf8817e89e3c6a84a3e12c1c2df835c9808c4e6460",
+        "CandidateGallery-DrPuaoOJ.js": "d1ebbb9d7f95d28c97326ea73d8854ddb3e977e352f6b71138bbbaa6449b2126",
+        "CircleApp-Bvn1aQdt.css": "b47fa7ede2a3072bc8e1fc14a5a5e32c74c305de6455288f0e2ed9eb59b0c1c5",
+        "CircleApp-CzZFfqrJ.js": "4f0a428a60dca7edc17f7040bf362990d45527f56f528e199e5a6a93b6589a37",
+        "TrajectoryCanvas-B7EMcxcQ.js": "0a389240a01e7bd8fab8e1e291be227f68dd0207c34ac1418f5d9c375435df35",
+        "TrajectoryCanvas-BwNI4uLM.css": "7c897922cf43e0bec9c79dfdded06a9c88a3eda8af74448760a4399811f526e4",
+        "gallery-BQVUO-qr.js": "0c974afaa65040762647764aa5e85f5385259fa4461d809670104396bc823a92",
+        "index-B3LtzQC0.js": "0bd2f46df6e164554a473ae65c8c8785cb3fb2489b138f03e44a45a883f7dd10",
+        "index-B6tOMOUQ.css": "3464c750c4c1d3737d2faf8e8f999aed942cd3c2af170fc93fda8bdbe4ddaad8"
+      }
+    },
+    "v11": {
+      "commit": "15d8ce9137d2e095ed6c36f5506733a31dfeb724",
+      "lock": "e5fd4e111c76e84ae4b48af3e93a9b1583dff291ab977438e3dcc6e62754b3e6",
+      "bundles": {
+        "CandidateGallery-19-a8as7.js": "1402ff00cbafddb24271f939d630156a9286afc5cd5f65fb8cd786c627cf34b7",
+        "CandidateGallery-BrdQ4b_C.css": "ec45a5065c5ad09c01c703cf8817e89e3c6a84a3e12c1c2df835c9808c4e6460",
+        "CircleApp-BDDHBUrs.css": "bf45da330b4781884f039e4e42b734231d70265ba92a2650af42fdc0db55aef8",
+        "CircleApp-BMGN9crx.js": "3bd99470db60b8be4df4a6cf2add756b50f69854b1f2dbd4fbbba0ef04b0c4a3",
+        "TrajectoryCanvas-BwNI4uLM.css": "7c897922cf43e0bec9c79dfdded06a9c88a3eda8af74448760a4399811f526e4",
+        "TrajectoryCanvas-C7ajUYGx.js": "a7b95236cb71dc28e88aacde674322cf49a0dcb7042e46560a45daa17b4c47e8",
+        "gallery-BQVUO-qr.js": "0c974afaa65040762647764aa5e85f5385259fa4461d809670104396bc823a92",
+        "index-B6tOMOUQ.css": "3464c750c4c1d3737d2faf8e8f999aed942cd3c2af170fc93fda8bdbe4ddaad8",
+        "index-BkTl68Ld.js": "2d0f01a9b6086c7103a494effd66b06ee06cf5e0db668d7417f144333191c926"
+      }
+    }
+  },
+  "route": "/?model=circle",
+  "mode": "hands-on",
+  "design": "Default accent of each version, reduced motion, DPR 1",
+  "scenario": [
+    "Language selected (before choosing a case), why-01, UC-013, W1, R1 and R2.",
+    "Consent to proposal only. Workload and staffing unknown. Current action 1.",
+    "Willing to accommodate. Both replies entered using the v1.0 sample wording in the active language.",
+    "Proceed, G1. Both confirm purpose and approve the same revision. No plan or observation sharing.",
+    "Both tracks, Jan 4 and Jan 31, 2027. Department reported delivered, worker partial, wellbeing unchanged, tried, adjust conditions."
+  ],
+  "measurements": "Cumulative successful Playwright actions via the case picker, including inspection. One click, check, selectOption, fill or Escape counts as one. Scrolling and captures excluded. Not time on task or a human study.",
+  "framing": "CSS pixels. Full page at entry and negotiation. Vertical crops for the circle, next action through follow-up entry, and the top of the review through its result. Details use a viewport after opening full replies (v1.0) or organization 05 (v1.1).",
+  "images": [
+    {
+      "file": "v10-ja-1280-entry.png",
+      "sha256": "e9d37edffc4906421bd609d118f0e5da0832d91e330122e8e33098cb46355af2",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "pngSize": [
+        1280,
+        972
+      ]
+    },
+    {
+      "file": "v10-ja-1280-negotiation.png",
+      "sha256": "d4d4c92d1cdbb6a6cf62a4e0fdd4c44a1331bdfb0b69e51ef8011d9f84da5380",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 22,
+      "scrollWidth": 1280,
+      "pngSize": [
+        1280,
+        972
+      ]
+    },
+    {
+      "file": "v10-ja-1280-circle.png",
+      "sha256": "5e35f82dba65e1482be6726b21a36fb10a731f3a73ba244542470e1cb5ddee17",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 54,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 252,
+        "bottom": 1221,
+        "height": 968
+      },
+      "pngSize": [
+        1280,
+        1112
+      ]
+    },
+    {
+      "file": "v10-ja-1280-detail.png",
+      "sha256": "a9f05efe9d6d2de1031030a8d25df9126c7ba843bc42bdfdad5efd6634a8afb0",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 55,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 252,
+        "bottom": 1221,
+        "height": 968
+      },
+      "pngSize": [
+        1280,
+        960
+      ]
+    },
+    {
+      "file": "v10-ja-1280-follow-entry.png",
+      "sha256": "331d0d500bd545b77e3ca74cbe76772d8866f120e453728890d4ffa6de9978ca",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 56,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 252,
+        "bottom": 1221,
+        "height": 968
+      },
+      "pngSize": [
+        1280,
+        704
+      ]
+    },
+    {
+      "file": "v10-ja-1280-review.png",
+      "sha256": "27fe1b5500f59bed67c896ed7b311fb092626d1c1aac247df80e0ab0a7c172a2",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 76,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 326,
+        "bottom": 1529,
+        "height": 1202
+      },
+      "review": {
+        "top": 1245,
+        "bottom": 1462,
+        "height": 216
+      },
+      "pngSize": [
+        1280,
+        1470
+      ]
+    },
+    {
+      "file": "v10-ja-390-entry.png",
+      "sha256": "73cfe1f0531f5e2cf0c91d5bdef575c88c81786a7ba3777396ddefcb8862dce1",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "pngSize": [
+        390,
+        861
+      ]
+    },
+    {
+      "file": "v10-ja-390-negotiation.png",
+      "sha256": "524c8c81bde11f77adc26d25de6395d47579e83bd7a0b750e355d32d6fc68b2b",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 22,
+      "scrollWidth": 390,
+      "pngSize": [
+        390,
+        1101
+      ]
+    },
+    {
+      "file": "v10-ja-390-circle.png",
+      "sha256": "e5c17df28f0490b2dd7ffa5ad94b156e07dc18f8410e93ca44b7f613631e37dc",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 54,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 204,
+        "bottom": 1785,
+        "height": 1580
+      },
+      "pngSize": [
+        390,
+        1876
+      ]
+    },
+    {
+      "file": "v10-ja-390-detail.png",
+      "sha256": "c52ee6622d1cd237ba39881bf11bd9ffaa58dd038510f10897fef235db75598c",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 55,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 204,
+        "bottom": 1785,
+        "height": 1580
+      },
+      "pngSize": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "v10-ja-390-follow-entry.png",
+      "sha256": "03b1bd4daeddf267742cc7b8ca07fbb432c69334cdc8737059960b8d21856a74",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 56,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 204,
+        "bottom": 1785,
+        "height": 1580
+      },
+      "pngSize": [
+        390,
+        856
+      ]
+    },
+    {
+      "file": "v10-ja-390-review.png",
+      "sha256": "20902dd173e903334a100576fa03260737764a63ef518ea056335fd7022a37ef",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 76,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 278,
+        "bottom": 2233,
+        "height": 1954
+      },
+      "review": {
+        "top": 1807,
+        "bottom": 2164,
+        "height": 356
+      },
+      "pngSize": [
+        390,
+        2172
+      ]
+    },
+    {
+      "file": "v10-ja-320-entry.png",
+      "sha256": "6de8106810b06b414b300ca2d6ddfe83a48166dd9b6e78d458764ae350dec79b",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 1,
+      "scrollWidth": 320,
+      "pngSize": [
+        320,
+        806
+      ]
+    },
+    {
+      "file": "v10-ja-320-negotiation.png",
+      "sha256": "d61040f24c0649c1c8054aa6387b2c6e90d525b982ca85b8fb782eb0c6d8e9be",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 22,
+      "scrollWidth": 320,
+      "pngSize": [
+        320,
+        1233
+      ]
+    },
+    {
+      "file": "v10-ja-320-circle.png",
+      "sha256": "40f6d24688aa3213b43e986e01632aa29fa83679dd41f1e8fee9ddd8c384848e",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 54,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 204,
+        "bottom": 2031,
+        "height": 1826
+      },
+      "pngSize": [
+        320,
+        2183
+      ]
+    },
+    {
+      "file": "v10-ja-320-detail.png",
+      "sha256": "ac25100109b0920af8efaf54185a872eb826dc624e0b45ddb391bb45885133b2",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 55,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 204,
+        "bottom": 2031,
+        "height": 1826
+      },
+      "pngSize": [
+        320,
+        768
+      ]
+    },
+    {
+      "file": "v10-ja-320-follow-entry.png",
+      "sha256": "dff1b5c37b3fded56e11b7d21fa26a7c5b8627ffe2e1d094b9d3a4de72dbd966",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 56,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 204,
+        "bottom": 2031,
+        "height": 1826
+      },
+      "pngSize": [
+        320,
+        930
+      ]
+    },
+    {
+      "file": "v10-ja-320-review.png",
+      "sha256": "292c0fbaf680548b5a14943e4bc5f35d1ecb377c2b86e137900c8b732142df86",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 76,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 278,
+        "bottom": 2502,
+        "height": 2223
+      },
+      "review": {
+        "top": 2053,
+        "bottom": 2433,
+        "height": 379
+      },
+      "pngSize": [
+        320,
+        2441
+      ]
+    },
+    {
+      "file": "v10-en-1280-entry.png",
+      "sha256": "f5d56189486da8fd4c6bedaf0431331cf8b38f3894480f17b2adc7d1b7d45e27",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "pngSize": [
+        1280,
+        972
+      ]
+    },
+    {
+      "file": "v10-en-1280-negotiation.png",
+      "sha256": "24ddf40b205a777cb5b10d7d754c03ccad1d724939c4f0bfcba78a8e4d254868",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 22,
+      "scrollWidth": 1280,
+      "pngSize": [
+        1280,
+        1059
+      ]
+    },
+    {
+      "file": "v10-en-1280-circle.png",
+      "sha256": "9dd535be6a476a5ac2bd1d5944067a434ae4c193db743c4c02b43c1b06aca1e1",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 54,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 252,
+        "bottom": 1317,
+        "height": 1064
+      },
+      "pngSize": [
+        1280,
+        1238
+      ]
+    },
+    {
+      "file": "v10-en-1280-detail.png",
+      "sha256": "9205319a0ed008288e51bb81810e9b27d8ea7765ea3311db8d72243c5b4813e9",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 55,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 252,
+        "bottom": 1317,
+        "height": 1064
+      },
+      "pngSize": [
+        1280,
+        960
+      ]
+    },
+    {
+      "file": "v10-en-1280-follow-entry.png",
+      "sha256": "88594e4764cdf162eb5b00cd01f3daec031252aeb5eb9100e420c2e7f7673beb",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 56,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 252,
+        "bottom": 1317,
+        "height": 1064
+      },
+      "pngSize": [
+        1280,
+        734
+      ]
+    },
+    {
+      "file": "v10-en-1280-review.png",
+      "sha256": "6406a6021f55b3f457c7f6310ca09b6e205655a4fce8bb99838b45a4ef9b2533",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 76,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 326,
+        "bottom": 1681,
+        "height": 1354
+      },
+      "review": {
+        "top": 1341,
+        "bottom": 1614,
+        "height": 272
+      },
+      "pngSize": [
+        1280,
+        1622
+      ]
+    },
+    {
+      "file": "v10-en-390-entry.png",
+      "sha256": "39dde07df2e2669d9a7a84d483c297c67c6b11c2f18b4a9d51afd573826d5804",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "pngSize": [
+        390,
+        861
+      ]
+    },
+    {
+      "file": "v10-en-390-negotiation.png",
+      "sha256": "2bd814473055d8017fcb22bdf3989829cfe07cfeeb643cf8acaf7686f93baea8",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 22,
+      "scrollWidth": 390,
+      "pngSize": [
+        390,
+        1223
+      ]
+    },
+    {
+      "file": "v10-en-390-circle.png",
+      "sha256": "81389fc91d7892adb29dfb732bce4f4c3c7579226840e6d52af81b76bfb7f2ec",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 54,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 219,
+        "bottom": 2184,
+        "height": 1964
+      },
+      "pngSize": [
+        390,
+        2351
+      ]
+    },
+    {
+      "file": "v10-en-390-detail.png",
+      "sha256": "35493895c840ad733de2f49a13d97cc941bdbebf689859219047a3c0c3822346",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 55,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 219,
+        "bottom": 2184,
+        "height": 1964
+      },
+      "pngSize": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "v10-en-390-follow-entry.png",
+      "sha256": "af39dc27fa9072c69035b561ead86e9e5c16306b0a194ec56bf949cb2d5a3bd3",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 56,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 219,
+        "bottom": 2184,
+        "height": 1964
+      },
+      "pngSize": [
+        390,
+        960
+      ]
+    },
+    {
+      "file": "v10-en-390-review.png",
+      "sha256": "5b23fc8ea701649c501c313e0ff585f2024cac65cc2e2e90da3c914bd35c0d1a",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 76,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 323,
+        "bottom": 2663,
+        "height": 2338
+      },
+      "review": {
+        "top": 2237,
+        "bottom": 2594,
+        "height": 356
+      },
+      "pngSize": [
+        390,
+        2602
+      ]
+    },
+    {
+      "file": "v10-en-320-entry.png",
+      "sha256": "5ce186b8b821673b4cd94dd975868a3eadc7d52845e8f24f8c70cfdd6871fe90",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 1,
+      "scrollWidth": 320,
+      "pngSize": [
+        320,
+        863
+      ]
+    },
+    {
+      "file": "v10-en-320-negotiation.png",
+      "sha256": "d5a89bc16f7d6952468a038fb9f4de0ba648f698a8d269ed1377075688600e86",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 22,
+      "scrollWidth": 320,
+      "pngSize": [
+        320,
+        1363
+      ]
+    },
+    {
+      "file": "v10-en-320-circle.png",
+      "sha256": "0f719601e1e83cb2c48c645d4710145ed43b0b387b1ecf144575cf8c3280c11e",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 54,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 219,
+        "bottom": 2444,
+        "height": 2224
+      },
+      "pngSize": [
+        320,
+        2733
+      ]
+    },
+    {
+      "file": "v10-en-320-detail.png",
+      "sha256": "0a2317e405d7f41de4bf1bc02c2a68201c1a54c6053eedc877cad66b2b738ae8",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 55,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 219,
+        "bottom": 2444,
+        "height": 2224
+      },
+      "pngSize": [
+        320,
+        768
+      ]
+    },
+    {
+      "file": "v10-en-320-follow-entry.png",
+      "sha256": "bc1b520bd4174c045aae3474d17641895454275c1f05482fff8b7583460dadd4",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 56,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 219,
+        "bottom": 2444,
+        "height": 2224
+      },
+      "pngSize": [
+        320,
+        1094
+      ]
+    },
+    {
+      "file": "v10-en-320-review.png",
+      "sha256": "10e392a249624fb6268336c83979a798c21d1de8894c5222ffb6be5e3c6b9e40",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 76,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 323,
+        "bottom": 2978,
+        "height": 2654
+      },
+      "review": {
+        "top": 2496,
+        "bottom": 2909,
+        "height": 412
+      },
+      "pngSize": [
+        320,
+        2917
+      ]
+    },
+    {
+      "file": "v11-ja-1280-entry.png",
+      "sha256": "6c21b942d76f3692ebb43e4e6bdb4aa85d9685966c71b2f1ab77d536383b8073",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "pngSize": [
+        1280,
+        969
+      ]
+    },
+    {
+      "file": "v11-ja-1280-negotiation.png",
+      "sha256": "11f898542af00a0be516f1dc992f77be5cee2e4f97c5f5a5720d1fcd84343e4c",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 22,
+      "scrollWidth": 1280,
+      "pngSize": [
+        1280,
+        969
+      ]
+    },
+    {
+      "file": "v11-ja-1280-circle.png",
+      "sha256": "2ad216dd6f4cf3c36425bfc665b4a8f49be26a8e5a8e29dbd763fd5b359bf3ee",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 54,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 222,
+        "bottom": 846,
+        "height": 623
+      },
+      "pngSize": [
+        1280,
+        728
+      ]
+    },
+    {
+      "file": "v11-ja-1280-detail.png",
+      "sha256": "f0edf8437cf43e34283dce0af6213107b01a00d3c1bda78928704766466d141c",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 55,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 222,
+        "bottom": 846,
+        "height": 623
+      },
+      "pngSize": [
+        1280,
+        960
+      ]
+    },
+    {
+      "file": "v11-ja-1280-follow-entry.png",
+      "sha256": "cf14eee3a14cdaafefdb08b4a42999140437bec1f2ff8385bd3f39090f7d0513",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 56,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 222,
+        "bottom": 846,
+        "height": 623
+      },
+      "pngSize": [
+        1280,
+        890
+      ]
+    },
+    {
+      "file": "v11-ja-1280-review.png",
+      "sha256": "11d5d643431e65ff2f2a20cd7d4f1152a828387a7e0675956541ec2a1d2357d5",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 76,
+      "scrollWidth": 1280,
+      "review": {
+        "top": 295,
+        "bottom": 626,
+        "height": 331
+      },
+      "pngSize": [
+        1280,
+        634
+      ]
+    },
+    {
+      "file": "v11-ja-390-entry.png",
+      "sha256": "2903e6b676e20effef7ce5256091fd90ef6d128d5233a9c614827a5a05e0b404",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "pngSize": [
+        390,
+        853
+      ]
+    },
+    {
+      "file": "v11-ja-390-negotiation.png",
+      "sha256": "cde77f81b6e39aff02a18a29c7fe30a87f3ba80dbfc0de988b3404557fc5f7cd",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 22,
+      "scrollWidth": 390,
+      "pngSize": [
+        390,
+        1116
+      ]
+    },
+    {
+      "file": "v11-ja-390-circle.png",
+      "sha256": "d478f5594ae519cc714429dd203df6f51e4d384ab40e6e3edefa1f76298aac59",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 54,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 203,
+        "bottom": 909,
+        "height": 705
+      },
+      "pngSize": [
+        390,
+        904
+      ]
+    },
+    {
+      "file": "v11-ja-390-organization.png",
+      "sha256": "26ab3c8f09e3b289c60688a52510830b6ce4ce3fa2af3a9814489def7bf40440",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 55,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 203,
+        "bottom": 931,
+        "height": 728
+      },
+      "pngSize": [
+        390,
+        927
+      ]
+    },
+    {
+      "file": "v11-ja-390-detail.png",
+      "sha256": "beb4cfc9ce569e4a8e3768bc1da3043864aa9084f9de5a585e44afff9806d7e7",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 56,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 203,
+        "bottom": 931,
+        "height": 728
+      },
+      "pngSize": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "v11-ja-390-follow-entry.png",
+      "sha256": "130b55344d1efca6b52a5d0985b637f7bee38e41418583a2e1a0811049b097d7",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 57,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 203,
+        "bottom": 931,
+        "height": 728
+      },
+      "pngSize": [
+        390,
+        1142
+      ]
+    },
+    {
+      "file": "v11-ja-390-review.png",
+      "sha256": "e44d12749a958bd0ca79180a6968d353c1dcb7e0c7997a2cd4909acd3a846889",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 77,
+      "scrollWidth": 390,
+      "review": {
+        "top": 272,
+        "bottom": 790,
+        "height": 517
+      },
+      "pngSize": [
+        390,
+        798
+      ]
+    },
+    {
+      "file": "v11-ja-320-entry.png",
+      "sha256": "c30adfd8050a03a7ac9dafe43eb4d21f3a9e2b99191e0abbc0162107fa2b50e3",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 1,
+      "scrollWidth": 320,
+      "pngSize": [
+        320,
+        799
+      ]
+    },
+    {
+      "file": "v11-ja-320-negotiation.png",
+      "sha256": "c34500325f27283af3cd0d0e6eab4bcf921e9d364d023128b8a5e60538339136",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 22,
+      "scrollWidth": 320,
+      "pngSize": [
+        320,
+        1270
+      ]
+    },
+    {
+      "file": "v11-ja-320-circle.png",
+      "sha256": "25849a34ab4112aea2bc66780a521aa2ecba3355e9a9f68a4b460d605c3ad404",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 54,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 203,
+        "bottom": 1000,
+        "height": 796
+      },
+      "pngSize": [
+        320,
+        1024
+      ]
+    },
+    {
+      "file": "v11-ja-320-organization.png",
+      "sha256": "cbf2f8112ae2b35adcfb7935ef990ad5ab1fc5ad312b88a97e2ce4cf3094562b",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 55,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 203,
+        "bottom": 1023,
+        "height": 819
+      },
+      "pngSize": [
+        320,
+        1047
+      ]
+    },
+    {
+      "file": "v11-ja-320-detail.png",
+      "sha256": "3d71eb82d16b73bea2b4bf1b639f6efed738f9630496cc550f5d9f741cdc4102",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 56,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 203,
+        "bottom": 1023,
+        "height": 819
+      },
+      "pngSize": [
+        320,
+        768
+      ]
+    },
+    {
+      "file": "v11-ja-320-follow-entry.png",
+      "sha256": "15da3e2e1aeada42394b017bba09f783303106e5e2e4e9b935abef1607036886",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 57,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 203,
+        "bottom": 1023,
+        "height": 819
+      },
+      "pngSize": [
+        320,
+        1186
+      ]
+    },
+    {
+      "file": "v11-ja-320-review.png",
+      "sha256": "4515c0ed1f05e6b9529a64865bd0529941bdad8940465baa7f979a0e42a4b6a4",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 77,
+      "scrollWidth": 320,
+      "review": {
+        "top": 364,
+        "bottom": 908,
+        "height": 543
+      },
+      "pngSize": [
+        320,
+        916
+      ]
+    },
+    {
+      "file": "v11-en-1280-entry.png",
+      "sha256": "a62837b4147cbfc52c6883b6b81390b7198b4941f3f42b53cabb383d2c1d9edc",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 1,
+      "scrollWidth": 1280,
+      "pngSize": [
+        1280,
+        969
+      ]
+    },
+    {
+      "file": "v11-en-1280-negotiation.png",
+      "sha256": "c0897a8d009e3e8fa17a9e2df19e2cacf5f373397a38e0967b84d2c001f3b799",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 22,
+      "scrollWidth": 1280,
+      "pngSize": [
+        1280,
+        1017
+      ]
+    },
+    {
+      "file": "v11-en-1280-circle.png",
+      "sha256": "e1991d22067e359ef4d24a1e2e3ed910bd04105a64e376268c48d8f54cc37cb3",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 54,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 222,
+        "bottom": 846,
+        "height": 623
+      },
+      "pngSize": [
+        1280,
+        728
+      ]
+    },
+    {
+      "file": "v11-en-1280-detail.png",
+      "sha256": "1653dc68fbe098dc87d23dd1aa5b33e175735e644727adf597f803f49861251c",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 55,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 222,
+        "bottom": 846,
+        "height": 623
+      },
+      "pngSize": [
+        1280,
+        960
+      ]
+    },
+    {
+      "file": "v11-en-1280-follow-entry.png",
+      "sha256": "96c9b7b311e50bd49c0b52c14620b730b49dd1a3fffbb7bf7b3e9ba3723bf370",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 56,
+      "scrollWidth": 1280,
+      "figure": {
+        "top": 222,
+        "bottom": 846,
+        "height": 623
+      },
+      "pngSize": [
+        1280,
+        890
+      ]
+    },
+    {
+      "file": "v11-en-1280-review.png",
+      "sha256": "2a72915a8adb6f41564e23e3d06ac5e3f22e4de12418b08370985e49360f2d7c",
+      "viewport": [
+        1280,
+        960
+      ],
+      "actions": 76,
+      "scrollWidth": 1280,
+      "review": {
+        "top": 295,
+        "bottom": 626,
+        "height": 331
+      },
+      "pngSize": [
+        1280,
+        634
+      ]
+    },
+    {
+      "file": "v11-en-390-entry.png",
+      "sha256": "4ab5054ba5501d741a01ef291b3bd065464f471e3f7ca277f1138d680e8192e4",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 1,
+      "scrollWidth": 390,
+      "pngSize": [
+        390,
+        853
+      ]
+    },
+    {
+      "file": "v11-en-390-negotiation.png",
+      "sha256": "b70a7fa5e4c22cbdfda30c1b619dce7f0ae026759402d6f04501e278d95ceaba",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 22,
+      "scrollWidth": 390,
+      "pngSize": [
+        390,
+        1268
+      ]
+    },
+    {
+      "file": "v11-en-390-circle.png",
+      "sha256": "ddaa28f14676bcd3d824c32bf5ae716700847b3a62766c3e76c4ca755c35bc86",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 54,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 221,
+        "bottom": 927,
+        "height": 705
+      },
+      "pngSize": [
+        390,
+        956
+      ]
+    },
+    {
+      "file": "v11-en-390-organization.png",
+      "sha256": "65ecbd62ba3a36d3b9c195b37f62d8a5040f6db3e28eb1743023da44e9266c9e",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 55,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 221,
+        "bottom": 950,
+        "height": 728
+      },
+      "pngSize": [
+        390,
+        979
+      ]
+    },
+    {
+      "file": "v11-en-390-detail.png",
+      "sha256": "82fda160adb14156a2a4567de383af78e1353d1dc603b106be8b8a1aa6ef7bb0",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 56,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 221,
+        "bottom": 950,
+        "height": 728
+      },
+      "pngSize": [
+        390,
+        844
+      ]
+    },
+    {
+      "file": "v11-en-390-follow-entry.png",
+      "sha256": "76a40c082f1a7aea5f976706495d6579ac48b6fc2f94811ea4bb6fcb4bd95cd5",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 57,
+      "scrollWidth": 390,
+      "figure": {
+        "top": 221,
+        "bottom": 950,
+        "height": 728
+      },
+      "pngSize": [
+        390,
+        1225
+      ]
+    },
+    {
+      "file": "v11-en-390-review.png",
+      "sha256": "ad81de760aebf9c22516608d94462622902382c64a298d9869b2878e9de347e5",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": 77,
+      "scrollWidth": 390,
+      "review": {
+        "top": 329,
+        "bottom": 873,
+        "height": 543
+      },
+      "pngSize": [
+        390,
+        881
+      ]
+    },
+    {
+      "file": "v11-en-320-entry.png",
+      "sha256": "6cc5eb3f3ae013c250a70857276550da6968a063f3832202d4b416deb57fe057",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 1,
+      "scrollWidth": 320,
+      "pngSize": [
+        320,
+        799
+      ]
+    },
+    {
+      "file": "v11-en-320-negotiation.png",
+      "sha256": "f3e3abbb29476974d788aab8856cc9117995ce37cfa14941bfb9372621200887",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 22,
+      "scrollWidth": 320,
+      "pngSize": [
+        320,
+        1429
+      ]
+    },
+    {
+      "file": "v11-en-320-circle.png",
+      "sha256": "e907213a7c5325af984af3652b260f7a6b8306d43cec66f8eadf0f8751232fa3",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 54,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 283,
+        "bottom": 1144,
+        "height": 860
+      },
+      "pngSize": [
+        320,
+        1111
+      ]
+    },
+    {
+      "file": "v11-en-320-organization.png",
+      "sha256": "75f48354ed5bd2d93b5f498fd759792339212f588afc5c6e9ad3402ec05ce8f0",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 55,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 283,
+        "bottom": 1236,
+        "height": 952
+      },
+      "pngSize": [
+        320,
+        1203
+      ]
+    },
+    {
+      "file": "v11-en-320-detail.png",
+      "sha256": "95ae233b5d96a99ebc589c737c4a2546a553e655e902356f9f4e68bfb12b6f2d",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 56,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 283,
+        "bottom": 1236,
+        "height": 952
+      },
+      "pngSize": [
+        320,
+        768
+      ]
+    },
+    {
+      "file": "v11-en-320-follow-entry.png",
+      "sha256": "78625d841b480cc745b91ecbf604f7ad0df0bf8a35bcd35ee953812a16a80c37",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 57,
+      "scrollWidth": 320,
+      "figure": {
+        "top": 283,
+        "bottom": 1236,
+        "height": 952
+      },
+      "pngSize": [
+        320,
+        1295
+      ]
+    },
+    {
+      "file": "v11-en-320-review.png",
+      "sha256": "a82d79fe95f5592ab23003d2040af6fc5ec03e95da7b7cf839df5e30c142640c",
+      "viewport": [
+        320,
+        768
+      ],
+      "actions": 77,
+      "scrollWidth": 320,
+      "review": {
+        "top": 405,
+        "bottom": 999,
+        "height": 593
+      },
+      "pngSize": [
+        320,
+        1007
+      ]
+    }
+  ],
+  "planRevision": "18"
+}

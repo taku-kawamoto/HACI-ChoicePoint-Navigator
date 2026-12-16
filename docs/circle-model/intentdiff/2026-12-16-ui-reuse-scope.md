@@ -97,3 +97,7 @@
 ## v1.0の実装証拠（2026-12-16）
 
 背景処理の適合部分を維持し、中央WHYと環の読み順、要約、同一図のフォローへUIを整理。主デモは既存UC-013へ編集した。実装対象`96fc139`。[PX-01〜13・画面比較・試験](../reports/product-pass-v1.0.md)と[背景由来](../reports/v1.0-background-provenance.csv)を追加した。旧参照・旧測定は変更しない。初見者テストとWeb公開は未実施。
+
+## v1.1 Phase Aの実装証拠
+
+[実装 15d8ce9](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/15d8ce9137d2e095ed6c36f5506733a31dfeb724) では、v1.0の背景処理を維持し、企業向けの番号・キーワード・半円の読順に合わせて画面とガイドを改修した。双方の目的確認、同一版の承認、共有同意、実施報告、本人の次の選択を別々に扱う。比較対象は同じUC-013を操作したv1.0。初見者による理解確認とPhase Bは未実施。[実測・比較画像・受入結果](../reports/phase-a-v1.1.md) と [採否・根拠](../reports/v1.1-background-provenance.csv) を参照。

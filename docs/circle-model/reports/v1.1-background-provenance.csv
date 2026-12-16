@@ -1,0 +1,13 @@
+source,source_path,disposition,connection,reason,evidence
+main-v05 via v1.0,src/domain/access.ts,unchanged,src/circle/model.ts#projectCircle;Sharing.tsx,受け手・目的・項目・版と撤回を確認した投影だけを使う,tests/domain/access.test.ts;tests/e2e/circle-followup-history.spec.ts
+main-v05 via v1.0,src/domain/foothold.ts;src/domain/revisionEvents.ts,unchanged,src/circle/model.ts#evaluatePlan;decidePlan;setConsent,本人と組織の承認を同じ版に限定し共有の許可とは別に記録する,tests/domain/foothold.test.ts;tests/domain/circle-model.test.ts
+circle-v1.0,src/circle/model.ts#assessResponse;requiredIds;chooseGoal;evaluatePlan,unchanged,src/circle/circleReading.tsx;Organization.tsx;CircleApp.tsx,組織の引受条件を依頼IDで確認し本人の最終選択が対象とする行動と条件だけを表示する,tests/e2e/circle-model.spec.ts;tests/e2e/circle-selection.spec.ts
+circle-v1.0,src/circle/model.ts#newCircle;editDraft;setOrgContext;setResponse;confirmPurpose;decidePlan;setConsent;projectCircle,unchanged,src/circle/CircleApp.tsx;Sharing.tsx;Organization.tsx,状態の初期化・目的確認・再承認・共有範囲を画面の選択と分離する,tests/domain/circle-model.test.ts;tests/e2e/circle-enterprise.spec.ts
+circle-v1.0,src/circle/model.ts#setFollowup;addObservation;compareObservations,unchanged,src/circle/FollowUp.tsx;ProductReview.tsx,観察時点と計画版に沿って報告者と比較可能性を維持する,tests/e2e/circle-product.spec.ts;tests/e2e/circle-followup-history.spec.ts
+main-v05 and prototype-v07 via v1.0,src/circle/catalog.ts;src/demo/gallery.ts,unchanged,src/circle/CircleApp.tsx;circleReading.tsx,36件の選択肢IDと元データの制約を維持し静的データは計測対象外とする,tests/domain/circle-catalog.test.ts;tests/domain/circle-keywords.test.ts
+main-v05 via v1.0,src/demo/playback.ts,unchanged,src/circle/CircleGuide.tsx,停止・再開・巻戻し・破棄を既存の再生制御に委ねる,tests/domain/playback.test.ts;tests/e2e/circle-autoplay.spec.ts
+circle-v1.0,src/circle/CircleApp.tsx;CircleDiagram.tsx;CircleGuide.tsx;Organization.tsx;FollowUp.tsx;ProductReview.tsx;CSS,adapted_ui_excluded,React and DOM,表示順・ナビ・ガイド対象・組織画面の表示範囲と経過の初期表示を改修,tests/e2e/circle-enterprise.spec.ts;tests/e2e/circle-autoplay.spec.ts
+circle-v1.1,src/circle/circleReading.tsx;Enrollment.tsx,new_ui_excluded,src/circle/CircleDiagram.tsx;CircleApp.tsx,番号と詳細の表示・本人による任意参加を追加し新しい許可や送信経路は作らない,tests/e2e/circle-enterprise.spec.ts
+v1.0 catalog IDs and UC-013 demo wording,src/circle/keywords.ts;src/circle/demoConditions.ts,new_static_and_presentation_excluded,src/circle/circleReading.tsx;CircleGuide.tsx,日英の短い見出しを元IDに対応させ編集後の自由文には固定回答の要約を流用しない,tests/domain/circle-keywords.test.ts;tests/e2e/circle-enterprise.spec.ts
+prototype-v07,docs/circle-model/reference/prototype-v07/dist/engine.js,unused,none,入力の有無だけでは引受条件を確定できない,tests/e2e/circle-model.spec.ts
+enterprise-v2,docs/circle-model/enterprise-v2/fixtures,unused,none,Phase Bの設計確認だけに用い観察値や共有許可をPhase Aへ補完しない,docs/circle-model/enterprise-v2/CODEX_PROMPT.md
