@@ -493,7 +493,8 @@ export default function CircleApp() {
       content = <>
         <p hidden className="circle-result-version" data-testid="circle-revision" data-revision={state.revision}>{t('計画版', 'Plan revision')} {state.revision} ·
           {' '}{state.choice.kind ? t(...choiceCopy[state.choice.kind]) : t('未選択', 'Not selected')}</p>
-        <CircleDiagram item={item} lang={lang} state={state} planText={planText} printable={!guided} />
+        <CircleDiagram item={item} lang={lang} state={state} planText={planText} printable={!guided}
+          key={guided && agreed ? 'guided-reply' : 'choice'} initialSide={guided && agreed ? 'organization' : 'worker'} />
 
         <fieldset className="circle-stage-fields" disabled={guided}>
           {state.choice.alternative && <section className="circle-note" data-testid="chosen-alternative">

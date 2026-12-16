@@ -62,7 +62,7 @@ async function recordEvidence(page: Page, lang: Language, stage: 'diagram' | 'fo
   if (process.env.HACI_CIRCLE_CAPTURE !== '1') return;
   const directory = 'test-results/circle-v11';
   await mkdir(directory, { recursive: true });
-  await page.screenshot({ path: join(directory, `autodemo-${lang}-${stage}.png`), fullPage: true, animations: 'disabled' });
+  await page.screenshot({ path: join(directory, `autodemo-${lang}-${stage}.png`), fullPage: false, animations: 'disabled' });
 }
 
 async function expectAppliedExample(page: Page, stage: Stage, lang: Language) {
@@ -122,13 +122,22 @@ for (const lang of ['ja', 'en'] as const) {
       await expect(page.getByTestId('circle-guide-result')).not.toBeVisible();
       await expectPositionedTarget(page, stage);
 
+      if (lang === 'en' && stage === 'diagram') {
+        await expect(page.getByTestId('circle-half-worker')).toHaveAttribute('aria-pressed', 'true');
+      }
       // No step button is pressed: normal autoplay timers must perform the visible example.
       await page.clock.runFor(2_000);
       await reachPhase(page, stage, 'comparison', 'running');
       await expect(page.getByTestId('circle-guide-result')).toBeVisible();
       await expectAppliedExample(page, stage, lang);
       await expectPositionedTarget(page, stage);
-      if (stage === 'diagram') await recordEvidence(page, lang, stage);
+      if (stage === 'diagram') {
+        const figure = page.getByTestId('circle-figure');
+        const toolbar = guide(page);
+        expect((await figure.boundingBox())!.y).toBeGreaterThan((await toolbar.boundingBox())!.height);
+        if (lang === 'en') await expect(page.getByTestId('circle-half-organization')).toHaveAttribute('aria-pressed', 'true');
+        await recordEvidence(page, lang, stage);
+      }
       if (index < stages.length - 1) {
         await page.clock.runFor(7_000);
         await reachPhase(page, stages[index + 1], 'prompt', 'running');

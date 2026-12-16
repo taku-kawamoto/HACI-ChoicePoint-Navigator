@@ -131,9 +131,24 @@ html:has(.circle-app) { font-size: 100%; color-scheme: light; background: #f7f7f
 .circle-footer details { margin-block: 6px; }
 .circle-footer .circle-link-button { min-height: 32px; padding-block: 2px; }
 .circle-guide {
-  position: sticky; top: 0; z-index: 3; box-sizing: border-box; width: calc(100% - 36px); max-width: 704px;
-  max-height: min(254px, 32vh); overflow: auto; margin: 5px auto 18px; padding: 11px 14px;
-  border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; background: white; font-size: .875rem;
+  position: sticky; top: 0; z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, auto);
+  gap: 0 24px;
+  margin-bottom: 16px;
+  padding: 12px max(32px, (100% - 1136px) / 2);
+  border-block: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: white;
+  font-size: 14px;
+  line-height: 1.5;
+  max-height: 42vh;
+  overflow: auto;
+}
+.circle-guide > [aria-live] {
+  grid-row: span 2;
+  min-height: 0;
+  overflow: auto;
 }
 .circle-guide strong { color: var(--accent); }
 .circle-guide p { margin-block: 2px; }
@@ -243,7 +258,12 @@ html:has(.circle-app) { font-size: 100%; color-scheme: light; background: #f7f7f
 .circle-enrollment small { color: var(--muted); font-size: 14px; }
 .circle-enrollment [role=status]:not(:empty) { margin-block: 12px; color: var(--accent); font-weight: 650; }
 .circle-org-option { height: 100%; }
-.circle-app .circle-guide { max-width: 960px; }
+@media (max-width: 940px) {
+  .circle-guide { display: flex; flex-direction: column; padding: 8px 16px; }
+  .circle-guide .circle-actions, .circle-guide .circle-checkbox { flex: none; }
+  .circle-guide > [aria-live] { max-height: 21vh; }
+  .circle-guide .circle-actions { margin: 6px 0 0; }
+}
 .circle-app .circle-guide button { font-size: 14px; }
 .circle-guided .circle-stage-fields button:disabled { cursor: default; }
 .circle-app .circle-guide button:focus-visible { outline-offset: 1px; }

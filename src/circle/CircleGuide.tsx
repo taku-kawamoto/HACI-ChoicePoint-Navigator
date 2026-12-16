@@ -64,7 +64,7 @@ const guidance: Record<Step, { purpose: Copy; operation: Copy; result: Copy; tar
     purpose: ['01から左右を比べ、03の目的と05の行動を確認します。', 'Compare the two sides from 01. Check the aim at 03 and actions at 05.'],
     operation: ['架空の操作を実演：目的確認→本人承認→組織承認。', 'Simulated actions: confirm purpose, worker approval, then department approval.'],
     result: ['06に次の担当を表示。計画の共有・実施は別です。番号を選ぶと停止して詳細を読めます。', '06 shows the owners. Sharing and delivery remain separate. Select a number to pause and inspect.'],
-    target: '[data-testid="circle-purpose"]',
+    target: '[data-testid="circle-figure"]',
   },
   'follow-up': {
     purpose: ['組織の実施と本人の変化を別々に確かめます。', 'Review delivery and personal experience separately.'],
@@ -152,6 +152,7 @@ export function CircleGuide({ lang, target, onStage, onSample, onReset, onHands 
     if (element && (snapshot.status !== 'paused' || key !== positionKey.current)) {
       position(element, stage, key !== positionKey.current);
     }
+    if (key !== positionKey.current) panel.current?.querySelector('[aria-live]')?.scrollTo(0, 0);
     positionKey.current = key;
   }, [snapshot.phase, snapshot.index, snapshot.status, manual, lang]);
 
@@ -207,22 +208,22 @@ export function CircleGuide({ lang, target, onStage, onSample, onReset, onHands 
   return <aside ref={panel} className="circle-guide" aria-label={t('架空の自動デモ', 'Fictional automatic demo')} data-testid="circle-guide"
     data-phase={snapshot.phase} data-status={snapshot.status} data-index={snapshot.index} data-stage={stage} data-mode={manual ? 'manual' : 'auto'}>
     <div aria-live="polite">
-      <strong>{t('架空の使用例・自動デモ', 'Fictional example · automatic demo')} · {snapshot.index < 5 ? t('本人の希望', 'Worker’s wish') : snapshot.index < 7 ? t('組織の回答', 'Department reply') : t('合意・フォロー', 'Agreement and follow-up')}</strong>
+      <strong>{t('自動デモ（架空）', 'Simulated demo')} · {snapshot.index < 5 ? t('本人の希望', 'Worker’s wish') : snapshot.index < 7 ? t('組織の回答', 'Department reply') : t('合意・フォロー', 'Agreement and follow-up')}</strong>
       {!showing && <p data-testid="circle-guide-purpose"><b>{t('目的', 'Purpose')}</b> · {t(...copy.purpose)}</p>}
       <p data-testid="circle-guide-operation"><b>{t('操作', 'Action')}</b> · {t(...copy.operation)}</p>
       {showing && <p data-testid="circle-guide-result"><b>{t('結果', 'Result')}</b> · {t(...copy.result)}</p>}
-      {completed && <p role="status">{t('デモは完了しました。結果を見直すか、自分で操作できます。', 'The demo is complete. Review the results or try it yourself.')}</p>}
+      {completed && <p role="status">{t('デモ終了。手動で試すこともできます。', 'Demo complete. Try hands-on mode to start fresh.')}</p>}
       {snapshot.status === 'error' && <p role="alert">{t('この手順を確認できませんでした。', 'This step could not be verified.')}</p>}
     </div>
     <div className="circle-actions">
-      <button type="button" data-testid="circle-guide-previous" onClick={() => engine?.previous()} disabled={!snapshot.index || snapshot.phase === 'rebuilding'}>{t('前へ', 'Previous')}</button>
-      <button type="button" data-testid="circle-guide-pause" onClick={() => engine?.pause()} disabled={snapshot.status !== 'running'}>{t('一時停止', 'Pause')}</button>
-      <button type="button" data-testid="circle-guide-run" disabled={!waitingForAction && snapshot.status !== 'error'} onClick={() => {
+      <button type="button" data-testid="circle-guide-previous" onClick={() => engine?.previous()} disabled={!snapshot.index || snapshot.phase === 'rebuilding'}>{t('前へ', 'Back')}</button>
+      {snapshot.status === 'running' && <button type="button" data-testid="circle-guide-pause" onClick={() => engine?.pause()} >{t('一時停止', 'Pause')}</button>}
+      {snapshot.status !== 'running' && <button type="button" data-testid="circle-guide-run" disabled={!waitingForAction && snapshot.status !== 'error'} onClick={() => {
         if (snapshot.status === 'error') engine?.retry();
         else engine?.resume();
-      }}>{snapshot.status === 'error' ? t('再試行', 'Retry') : completed ? t('再生完了', 'Completed') : advanceLabel}</button>
+      }}>{snapshot.status === 'error' ? t('再試行', 'Retry') : completed ? t('再生完了', 'Completed') : advanceLabel}</button>}
       <button type="button" data-testid="circle-guide-restart" onClick={() => engine?.restart()} disabled={!engine}>{t('最初から', 'Restart')}</button>
-      <button type="button" data-testid="circle-hands-switch" onClick={() => { engine?.dispose(); clearTarget(); onHands(); }}>{t('自分で操作する', 'Try it yourself')}</button>
+      <button type="button" data-testid="circle-hands-switch" onClick={() => { engine?.dispose(); clearTarget(); onHands(); }}>{t('手動へ', 'Hands-on')}</button>
     </div>
     <label className="circle-checkbox"><input type="checkbox" data-testid="circle-guide-manual" checked={manual} onChange={event => {
       const value = event.target.checked;

@@ -5,11 +5,11 @@ import './circle-diagram.css';
 
 const sides = ['worker', 'organization'] as const;
 
-export function CircleDiagram(props: DiagramProps) {
+export function CircleDiagram(props: DiagramProps & { initialSide?: Side }) {
   const { item, lang, state, preview = false, printable = false } = props;
   const t = translation(lang);
   const names = { worker: t('本人', 'Worker'), organization: t('組織', 'Department') };
-  const [side, setSide] = useState<Side>('worker');
+  const [side, setSide] = useState<Side>(props.initialSide ?? 'worker');
   const [detail, inspect] = useState<{ number: string; side: Side } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const figure = useRef<HTMLElement>(null);
