@@ -241,9 +241,16 @@ test('CM-07/10/16 UC-036 can stop using the keyboard at 390px with reduced motio
 });
 
 test('CM-01/10 guided and hands-on sessions do not share choices, and switching cases clears recorded state', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install({ time: new Date('2027-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2027-01-01T00:00:01Z'));
   await enterCircle(page, 'ja', 'guided');
   const guide = page.getByTestId('circle-guide');
   const runExample = page.getByTestId('circle-guide-run');
+  await page.clock.runFor(100);
+  await expect(guide).toHaveAttribute('data-phase', 'prompt');
+  await page.getByTestId('circle-guide-manual').check();
+  await expect(guide).toHaveAttribute('data-mode', 'manual');
   await expect(guide).toHaveAttribute('data-phase', 'prompt');
   await page.keyboard.press('Escape');
   await expect(guide).toHaveAttribute('data-status', 'paused');
@@ -251,8 +258,12 @@ test('CM-01/10 guided and hands-on sessions do not share choices, and switching 
     await expect(step(page, stage)).toBeVisible();
     await expect(guide).toHaveAttribute('data-phase', 'prompt');
     await runExample.click();
+    await page.clock.runFor(100);
     await expect(guide).toHaveAttribute('data-phase', 'comparison');
-    if (index < 6) await runExample.click();
+    if (index < 6) {
+      await runExample.click();
+      await page.clock.runFor(100);
+    }
   }
   await expect(page.getByTestId('final-choice')).toHaveValue('hold');
   await expect(request(page, 'UC-008-R2').getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'free_unconfirmed');

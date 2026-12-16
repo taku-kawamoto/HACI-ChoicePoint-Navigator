@@ -10,9 +10,9 @@ import { FollowUp } from './FollowUp';
 import { contextLabels, OrgContextFields, OrgReplyFields, ResponseSummary } from './Organization';
 import { ScopeControls, type ShareValues } from './Sharing';
 import {
-  assessResponse, chooseGoal, circleDepartment, confirmPurpose, decidePlan, editDraft, evaluatePlan, goalAvailability,
-  newCircle, projectCircle, requiredIds, setConsent, setOrgContext, setResponse,
-  type Choice, type CirclePlanText, type CircleState,
+  addObservation, assessResponse, chooseGoal, circleDepartment, confirmPurpose, decidePlan, editDraft, evaluatePlan, goalAvailability,
+  newCircle, projectCircle, requiredIds, setConsent, setFollowup, setOrgContext, setResponse,
+  type Choice, type CirclePlanText, type CircleState, type ObservationInput,
 } from './model';
 import { choiceCopy, screenTitles, translation, type Step, type Translate } from './text';
 import './circle.css';
@@ -184,7 +184,6 @@ export default function CircleApp() {
   const [formGoal, setFormGoal] = useState('');
   const [formAlternative, setFormAlternative] = useState('');
   const [example, setExample] = useState<Step | ''>('');
-  const [guideDone, setGuideDone] = useState(false);
   const questionRoot = useRef<HTMLElement>(null);
   const shell = useRef<HTMLElement>(null);
   const item = caseById.get(state.caseId)!;
@@ -204,7 +203,7 @@ export default function CircleApp() {
   const proposal = projectCircle(state, item, 'proposal', circleDepartment);
   const canReviewRequests = Boolean(proposal.fields.conditions);
   const orgSide = step === 'org-context' || step === 'org-reply';
-  const guided = mode === 'guided' && !guideDone;
+  const guided = mode === 'guided';
   const scheme = palette.colors.find(entry => entry.id === color)?.onDark.hex;
   const initialEntry = step === 'language' || step === 'rationale' || step === 'intro';
   const next = (value: Step | EntryStep) => setStep(value);
@@ -222,7 +221,7 @@ export default function CircleApp() {
 
   function start(nextMode: Mode) {
     reset();
-    setChosen(false); setGuideDone(false); setMode(nextMode); next('why');
+    setChosen(false); setMode(nextMode); next('why');
   }
 
   function pick(id: string) {
@@ -252,6 +251,20 @@ export default function CircleApp() {
         setFormChoice('hold'); setFormGoal('UC-008-G2');
         setState(current => chooseGoal(current, demoCase, 'hold', 'UC-008-G2'));
       }
+      if (target === 'follow-up') setState(current => {
+        if (current.observations.length > 0) return current;
+        const followup = setFollowup(current, 'wellbeing', {
+          wellbeing: t('仕事の負担', 'Workload burden'), learning: '', period: '2027-01',
+        });
+        const baseline: ObservationInput = {
+          phase: 'baseline', at: '2027-01-04', organization: 'unknown', workerDelivery: 'unknown',
+          wellbeing: 'unknown', learning: 'unanswered', learningEvidence: '', learningArtifact: '', next: null,
+        };
+        return addObservation(addObservation(followup, baseline), {
+          ...baseline, phase: 'followup', at: '2027-01-31', organization: 'not_delivered', workerDelivery: 'not_delivered',
+          wellbeing: 'unchanged', next: 'hold',
+        });
+      });
     });
   }
 
@@ -295,8 +308,8 @@ export default function CircleApp() {
         <p>{t('架空の本人と部署が、希望、条件、次の選択を整理します。', 'See a fictional worker and department review needs, conditions and next steps.')}</p>
         <Palette t={t} value={color} onChange={setColor} />
         <div className="circle-columns">
-          <section className="circle-note"><h2>{t('ガイドを見る', 'Guided walkthrough')}</h2><p>{t('UC-008で組織の模擬回答を確認します。', 'Walk through a simulated department reply in UC-008.')}</p>
-            <button className="primary" data-testid="enter-guided" type="button" onClick={() => start('guided')}>{t('ガイドを見る', 'Watch the guided demo')}</button></section>
+          <section className="circle-note"><h2>{t('自動デモを見る', 'Watch the automatic demo')}</h2><p>{t('約90秒で、UC-008の希望・模擬回答・本人の再選択から、図と架空フォローまで進みます。途中で止めて確認できます。', 'In about 90 seconds, watch UC-008 move from wishes and a simulated reply to the worker’s choice, circle and fictional follow-up. Pause whenever you want.')}</p>
+            <button className="primary" data-testid="enter-guided" type="button" onClick={() => start('guided')}>{t('自動デモを見る', 'Watch the automatic demo')}</button></section>
           <section className="circle-note"><h2>{t('自分で操作する', 'Hands-on')}</h2><p>{t('36件の架空ケースから選び、自分で入力を試せます。', 'Choose from 36 fictional cases and try the controls.')}</p>
             <button data-testid="enter-hands-on" type="button" onClick={() => start('hands-on')}>{t('自分で操作する', 'Try it yourself')}</button></section>
         </div>
@@ -304,11 +317,11 @@ export default function CircleApp() {
       break;
     case 'why':
       content = <>
-        <div className="circle-options">{whyGroups.map(option => <button key={option.id} data-testid="worker-goal" data-goal-id={option.id}
+        <div className="circle-options">{whyGroups.map(option => <div className="circle-option" key={option.id}><button data-testid="worker-goal" data-goal-id={option.id}
           type="button" aria-pressed={state.draft.whyId === option.id}
           onClick={() => setState(current => editDraft(current, { whyId: option.id }))}>
           <strong>{option.label[lang]}</strong><span>{option.statement[lang]}</span>
-        </button>)}</div>
+        </button></div>)}</div>
         <label>{t('架空ケースへの補足（任意）', 'Fictional note (optional)')}
           <textarea maxLength={200} value={state.draft.whyNote} onChange={event => setState(current => editDraft(current, { whyNote: event.target.value }))} />
         </label>
@@ -352,7 +365,7 @@ export default function CircleApp() {
           <span><strong>{request.role[lang]} · {request.subject[lang]}</strong><br />{request.question[lang]}
             {needed.includes(request.id) && <small> · {t('選んだ行動に必要', 'Required for a selected action')}</small>}</span>
         </label>)}
-        {!state.draft.noShare && selectedRequests.length > 0 && <div className="circle-neutral">
+        {!state.draft.noShare && selectedRequests.length > 0 && <div className="circle-neutral" data-guide-request-preview>
           <h2>{t('依頼の共有プレビュー', 'Preview the proposed request')}</h2>
           <p>{t('宛先 · 部署責任者 ／ 目的 · 調整への回答 ／ 依頼版', 'Recipient · department lead / purpose · respond to the request / request rev.')} {state.requestRevision}</p>
           <p className="circle-preline">{fields.conditions}</p>
@@ -364,7 +377,7 @@ export default function CircleApp() {
             {[t('WHYを添える', 'Include the stated aim'), t('方法を添える', 'Include the method'), t('行動を添える', 'Include selected actions')][index]}
           </label>)}
           <ul>{previewFields.filter(field => fields[field]).map(field => <li key={field}>{fields[field]}</li>)}</ul>
-          <button type="button" data-testid="proposal-share-consent" onClick={() => setState(current =>
+          <button type="button" data-testid="proposal-share-consent" data-shared={canReviewRequests} onClick={() => setState(current =>
             setConsent(current, item, 'proposal', circleDepartment, fields, canReviewRequests ? 'revoked' : 'approved'))}>
             {canReviewRequests ? t('依頼の共有同意を撤回する', 'Withdraw request-sharing consent') : t('この範囲を部署へ示すことに同意', 'Consent to show these fields to the department')}
           </button>
@@ -475,15 +488,22 @@ export default function CircleApp() {
       break;
     }
     case 'follow-up':
-      content = <FollowUp key={state.caseId} lang={lang} item={item} state={state} change={setState}
-        currentCircle={<details className="circle-note">
-          <summary>{t('現在の図', 'Current circle')} · {t('計画版', 'Plan revision')} {state.revision}</summary>
-          <Diagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} />
-        </details>} />;
+      content = <>
+        {guided && <p className="circle-note" data-testid="circle-guide-followup-intro">
+          {t('ここからは後日の架空記録です。この例は保留中なので、依頼した条件と本人の状態を再確認します。', 'The following observations are fictional later records. This case remains on hold, so they review the requested conditions and the worker’s experience.')}
+        </p>}
+        <div className={`circle-followup-content${guided ? ' circle-guided-followup' : ''}`}>
+          <FollowUp key={state.caseId} lang={lang} item={item} state={state} change={setState}
+            currentCircle={<details className="circle-note">
+              <summary>{t('現在の図', 'Current circle')} · {t('計画版', 'Plan revision')} {state.revision}</summary>
+              <Diagram item={item} lang={lang} state={state} planText={planText} commitments={planCommitments} />
+            </details>} />
+        </div>
+      </>;
       break;
   }
 
-  return <main ref={shell} className={`circle-app circle-shell${orgSide ? ' circle-organization' : ''}`}
+  return <main ref={shell} className={`circle-app circle-shell${orgSide ? ' circle-organization' : ''}${guided ? ' circle-guided' : ''}`}
     style={scheme && !orgSide ? { '--circle-accent': scheme } as CSSProperties : undefined}>
     <header className="circle-header">
       <DemoBrand version="Circle v0.8" />
@@ -499,8 +519,7 @@ export default function CircleApp() {
       </div>
     </header>
     {guided && <CircleGuide lang={lang} target={questionRoot} onReset={() => flushSync(() => { reset(); setChosen(false); })}
-      onStage={value => flushSync(() => next(value))} onSample={sample}
-      onFinish={() => { setGuideDone(true); next('diagram'); }} onHands={() => start('hands-on')} />}
+      onStage={value => flushSync(() => next(value))} onSample={sample} onHands={() => start('hands-on')} />}
     {initialEntry ? <div className="circle-onboarding">{content}</div> :
       <section ref={questionRoot} className="circle-screen" data-testid="circle-step" data-step={step} data-guide-applied={example}
         data-case-id={chosen ? item.id : undefined}>

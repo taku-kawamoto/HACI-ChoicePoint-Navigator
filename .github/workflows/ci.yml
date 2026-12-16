@@ -32,6 +32,28 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          HACI_CIRCLE_CAPTURE: ${{ github.ref == 'refs/heads/alter/circle-model' && '1' || '0' }}
+      - name: Record verified preview source
+        if: github.ref == 'refs/heads/alter/circle-model'
+        run: |
+          node --input-type=module -e "import { writeFileSync } from 'node:fs'; writeFileSync('dist/source.json', JSON.stringify({ repository: process.env.GITHUB_REPOSITORY, commit: process.env.GITHUB_SHA, workflow_run: process.env.GITHUB_RUN_ID, entry: '/?model=circle', fictional_demo: true }, null, 2) + '\n');"
+      - name: Save verified Alter preview
+        if: github.ref == 'refs/heads/alter/circle-model'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: circle-alter-preview
+          path: dist
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save verified Circle screenshots
+        if: github.ref == 'refs/heads/alter/circle-model'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: circle-alter-evidence
+          path: docs/circle-model/reports/evidence
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload static demo for GitHub Pages
         if: inputs.upload-pages
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
