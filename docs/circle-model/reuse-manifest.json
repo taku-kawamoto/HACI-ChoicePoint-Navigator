@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "status": "pre_implementation",
+  "status": "verified_application_scope",
   "policy": "docs/circle-model/REUSE_POLICY.md",
   "metric": "connected_acceptance_checked_source_token_retention",
   "metric_label_ja": "接続・受入経路確認済み対象ソースの既存トークン一致率",
@@ -14,11 +14,12 @@
       "id": "prototype-v07",
       "source_commit": "8c9c7aa76190ac9efb19ca6f81eeddf0151a7365",
       "snapshot_manifest": "docs/circle-model/reference/prototype-v07/SOURCE.json",
-      "snapshot_root": "docs/circle-model/reference/prototype-v07"
+      "snapshot_root": "docs/circle-model/reference/prototype-v07",
+      "snapshot_commit": "73e3c1ad44233ff1a9d1d9a8a27e85c73fc70dd2"
     }
   ],
-  "application_target_commit": null,
-  "circle_entrypoint": null,
+  "application_target_commit": "c21c7ef7199aeee58adf5778049d0efdaea32ed0",
+  "circle_entrypoint": "src/circle/CircleApp.tsx",
   "tokenizer": {
     "library": "typescript",
     "baseline_version": "5.9.3",
@@ -27,7 +28,7 @@
     "preserve_literal_and_jsx_text": true
   },
   "matching": {
-    "algorithm": null,
+    "algorithm": "left-to-right-longest-unclaimed-block-v1",
     "minimum_contiguous_block_tokens": 8,
     "source_precedence": [
       "main-v05",
@@ -37,8 +38,279 @@
     "deduplicate_origin_positions": true,
     "canonicalize_shared_origin_main_first": true
   },
-  "file_mappings": [],
-  "acceptance_evidence": [],
+  "file_mappings": [
+    {
+      "target_path": "src/circle/CircleApp.tsx",
+      "disposition": "adapted",
+      "status": "verified",
+      "baselines": {
+        "prototype-v07": [
+          "dist/app.js"
+        ]
+      },
+      "connection": "src/main.tsx の ?model=circle が遅延読み込みする入口",
+      "acceptance_ids": [
+        "CM-01",
+        "CM-02",
+        "CM-07",
+        "CM-09",
+        "CM-10",
+        "CM-16"
+      ],
+      "evidence": [
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "試作の一問一答と四区画・再選択をReactへ接続。部署欄は明示回答を使い、本人の依頼を引受として転記しない。"
+    },
+    {
+      "target_path": "src/circle/CircleGuide.tsx",
+      "disposition": "adapted",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/components/AutoDemo.tsx"
+        ]
+      },
+      "connection": "CircleAppのガイド選択と独立した架空セッション",
+      "acceptance_ids": [
+        "CM-01",
+        "CM-10",
+        "CM-16"
+      ],
+      "evidence": [
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "既存の再生状態をCircleの一問一答へ接続。既存の4ペイン向けの案内を持ち込まない。"
+    },
+    {
+      "target_path": "src/circle/FollowUp.tsx",
+      "disposition": "new",
+      "status": "verified",
+      "baselines": {},
+      "connection": "図から開く観察・比較。観察ID指定のScopeControlsを呼び出す",
+      "acceptance_ids": [
+        "CM-11",
+        "CM-12",
+        "CM-13",
+        "CM-14",
+        "CM-15",
+        "CM-16"
+      ],
+      "evidence": [
+        "tests/domain/circle-model.test.ts",
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "新しい観察版と独立した報告の比較を追加。旧軌跡とは記録と判定基準が異なる。"
+    },
+    {
+      "target_path": "src/circle/Organization.tsx",
+      "disposition": "adapted",
+      "status": "verified",
+      "baselines": {
+        "prototype-v07": [
+          "dist/app.js"
+        ]
+      },
+      "connection": "CircleAppの組織の現状・回答フォーム",
+      "acceptance_ids": [
+        "CM-03",
+        "CM-04",
+        "CM-05",
+        "CM-06",
+        "CM-07"
+      ],
+      "evidence": [
+        "tests/domain/circle-model.test.ts",
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "試作の組織回答に現状2尺度と未確認、引受と本人への依頼、ケース別の構造化条件を追加。"
+    },
+    {
+      "target_path": "src/circle/Sharing.tsx",
+      "disposition": "new",
+      "status": "verified",
+      "baselines": {},
+      "connection": "計画の図とFollowUpで同意・撤回・宛先別の投影結果を表示",
+      "acceptance_ids": [
+        "CM-08",
+        "CM-09",
+        "CM-15"
+      ],
+      "evidence": [
+        "tests/domain/circle-model.test.ts",
+        "tests/e2e/circle-model.spec.ts",
+        "tests/e2e/governance.spec.ts"
+      ],
+      "reason": "記録ごとの選択を表示する共用UI。共有投影と履歴は既存ドメインへ委譲する。"
+    },
+    {
+      "target_path": "src/circle/catalog.ts",
+      "disposition": "new",
+      "status": "verified",
+      "baselines": {},
+      "connection": "CircleAppから参照される安定IDでのカタログ結合",
+      "acceptance_ids": [
+        "CM-10"
+      ],
+      "evidence": [
+        "tests/domain/circle-catalog.test.ts",
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "試作の選択肢と本体の出典・限界をIDで照合する薄い接続。元のデータは別集計。"
+    },
+    {
+      "target_path": "src/circle/model.ts",
+      "disposition": "adapted",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/demo/plan.ts"
+        ],
+        "prototype-v07": [
+          "dist/engine.js"
+        ]
+      },
+      "connection": "CircleApp・Organization・Sharing・FollowUpが同じ型付き状態を使う",
+      "acceptance_ids": [
+        "CM-03",
+        "CM-04",
+        "CM-05",
+        "CM-06",
+        "CM-07",
+        "CM-08",
+        "CM-09",
+        "CM-10",
+        "CM-11",
+        "CM-12",
+        "CM-13",
+        "CM-14",
+        "CM-15"
+      ],
+      "evidence": [
+        "tests/domain/circle-model.test.ts",
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "必要依頼IDと目標の依存を試作から継承。非空欄による充足判定を構造化し、実施と観察を追記型の別状態へ拡張。"
+    },
+    {
+      "target_path": "src/components/LanguageEntry.tsx",
+      "disposition": "adapted",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/components/Welcome.tsx"
+        ]
+      },
+      "connection": "CircleAppと既存Welcomeが日英の言語選択を共用",
+      "acceptance_ids": [
+        "CM-01",
+        "CM-10",
+        "CM-16",
+        "CM-17"
+      ],
+      "evidence": [
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "既存の入口から言語選択部を抽出し、版表示と入口の説明文を引数で受け取る。"
+    },
+    {
+      "target_path": "src/demo/playback.ts",
+      "disposition": "unchanged",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/demo/playback.ts"
+        ]
+      },
+      "connection": "CircleGuideが既存Playbackで実演・待機・一時停止を行う",
+      "acceptance_ids": [
+        "CM-01",
+        "CM-10",
+        "CM-16",
+        "CM-17"
+      ],
+      "evidence": [
+        "tests/domain/playback.test.ts",
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "再生と読み手ペースの操作前後ゲートを同じ実装で処理する。"
+    },
+    {
+      "target_path": "src/domain/access.ts",
+      "disposition": "unchanged",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/domain/access.ts"
+        ]
+      },
+      "connection": "model.tsのprojectCircleがbuildSharePreviewを呼び出す",
+      "acceptance_ids": [
+        "CM-08",
+        "CM-09",
+        "CM-15",
+        "CM-17"
+      ],
+      "evidence": [
+        "tests/domain/circle-model.test.ts",
+        "tests/domain/access.test.ts",
+        "tests/e2e/circle-model.spec.ts",
+        "tests/e2e/governance.spec.ts"
+      ],
+      "reason": "宛先、目的、版、項目、同意の積集合を使う。観察は別の対象IDと指標版で照会。"
+    },
+    {
+      "target_path": "src/domain/foothold.ts",
+      "disposition": "adapted",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/domain/foothold.ts"
+        ]
+      },
+      "connection": "model.tsが共同計画のapproveVersionを呼び出す",
+      "acceptance_ids": [
+        "CM-07",
+        "CM-08",
+        "CM-09",
+        "CM-17"
+      ],
+      "evidence": [
+        "tests/domain/circle-model.test.ts",
+        "tests/domain/foothold.test.ts",
+        "tests/e2e/circle-model.spec.ts"
+      ],
+      "reason": "数量付き資源の既存判定を保持し、組織が明示した非数量の引受を評価する型付き分岐を追加。"
+    },
+    {
+      "target_path": "src/domain/revisionEvents.ts",
+      "disposition": "adapted",
+      "status": "verified",
+      "baselines": {
+        "main-v05": [
+          "src/demo/plan.ts"
+        ]
+      },
+      "connection": "Circleモデルと既存planが承認記録・同意記録の生成を共用",
+      "acceptance_ids": [
+        "CM-08",
+        "CM-14",
+        "CM-15",
+        "CM-17"
+      ],
+      "evidence": [
+        "tests/domain/circle-model.test.ts",
+        "tests/domain/foothold.test.ts",
+        "tests/e2e/circle-model.spec.ts",
+        "tests/e2e/governance.spec.ts"
+      ],
+      "reason": "版付きの記録生成を固定ケースの計画管理から抽出し、ケースIDと主体を呼び元から受ける。"
+    }
+  ],
+  "acceptance_evidence": [
+    "CM-01〜17 [ブラウザー試験とドメイン試験] reports/validation.md",
+    "CM-18 tests/tools/measure-circle-reuse.test.mjs と固定アプリcommitからの再計算"
+  ],
   "exclusions": [
     "data_and_translation_only",
     "documentation",
@@ -50,6 +322,64 @@
     "unconnected_legacy_code",
     "type_only_files"
   ],
-  "scope_complete": false,
-  "note": "候補表は使用実績ではない。実装・接続確認後に対象と根拠を登録する。"
+  "scope_complete": true,
+  "note": "統合マイルストーンの実績。接続範囲はCircleの入口からの実行用importでたどり、対象と根拠をファイル単位で固定した。",
+  "milestone": "integrated-v0.8",
+  "excluded_files": [
+    {
+      "path": "src/main.tsx",
+      "reason": "旧モデルを含むVite全体の起動口。分母の起点はクエリ分岐後に遅延読み込みするCircleApp。"
+    },
+    {
+      "path": "src/demo/plan.ts",
+      "reason": "旧デモ用のアダプター。Circleから実際に呼ぶ抽出先 revisionEvents.ts を対象にし、旧アダプターは重ねて数えない。"
+    },
+    {
+      "path": "src/demo/gallery.ts",
+      "reason": "既存ギャラリーの静的ケース・出典ラベル経由で参照。Circleで使わない旧集計関数はコード率の対象外。"
+    },
+    {
+      "path": "src/demo/galleryData.json",
+      "reason": "本文・日英訳・研究資料の静的データ。36ケースを別集計。"
+    },
+    {
+      "path": "src/circle/catalog.en.json",
+      "reason": "Circle選択肢の英語翻訳。コード分子・分母の対象外。"
+    },
+    {
+      "path": "src/circle/circle.css",
+      "reason": "Circleの表示スタイル。実行用ソースの率から除外。"
+    },
+    {
+      "path": "docs/circle-model/reference/palette.json",
+      "reason": "元の6色とラベルの表示設定であり、ケース・判断・共有には使わない。"
+    },
+    {
+      "path": "src/circle/text.ts",
+      "reason": "日英の状態文言、言語選択ヘルパー、翻訳型のみ。翻訳資産として扱う。"
+    },
+    {
+      "path": "src/services/questions.ts",
+      "reason": "Circleからは型のみ参照。旧質問生成と固定設定は未接続。"
+    },
+    {
+      "path": "src/demo/caseRecap.ts",
+      "reason": "旧軌跡の総括。Circleで追記する観察と版の比較では未使用。"
+    },
+    {
+      "path": "src/domain/referenceFrame.ts",
+      "reason": "旧導線の描画ゲート専用。Circleには未接続で、既存回帰試験の対象。"
+    },
+    {
+      "path": "docs/circle-model/reference/prototype-v07/case_circle_catalog.json",
+      "reason": "操作選択肢の固定データ。既存36IDの対応を別集計。"
+    }
+  ],
+  "non_code_reuse": [
+    "ケースは36ID。既存mainギャラリーの36件と試作の36件を同じIDで結合。主張の範囲と不足は既存出典とともに保持。",
+    "v0.7の一問一答・四区画を設計参照にし、Circle用のスタイルを用意。配色やスタイルはコード率から除外。",
+    "日英の事例表示・出典と固定操作文言、旧回帰試験、追加テスト、比較画像は別集計。",
+    "試作の参照試験12件は、元のCommonJS境界を設定した一時コピーで実行。改訂版の合格数には加えない。"
+  ],
+  "unused_module_count": 2
 }
