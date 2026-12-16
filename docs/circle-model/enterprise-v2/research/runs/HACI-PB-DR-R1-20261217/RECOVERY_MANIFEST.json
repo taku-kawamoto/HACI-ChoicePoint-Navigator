@@ -1,0 +1,35 @@
+{
+  "run_id": "HACI-PB-DR-R1-20261217",
+  "protocol_commit": "62548ba37f65866ea4503bd23f47caa20eedac0c",
+  "research_status": "completed_report_available",
+  "report_archive": "REPORT_RECOVERED.md",
+  "archive_provenance": "Complete extracted text read from ChatGPT Library, file_000000000e188212ae92d8b3ca0445e5, 72 lines. Not guaranteed byte-identical to original Markdown; citations separately preserved from report metadata.",
+  "report_chars": 6855,
+  "reported_counts": {
+    "README": 20,
+    "SearchLog": 9,
+    "Evidence": 15,
+    "Claims": 15,
+    "CasePairs": 6,
+    "DialogueTurns": 77,
+    "Milestones": 44,
+    "MeetingChanges": 18,
+    "AssetsAndBarriers": 18,
+    "Requirements": 18,
+    "Codebook": 149
+  },
+  "reported_main_demo": {
+    "template": "UC-013",
+    "cycles": 6,
+    "goals_per_cycle": 4,
+    "milestone_rows": 24,
+    "observation_fields": 48
+  },
+  "reported_zip_sha256": "7acf69440e52289d22421a6546403259010f21e0167e2e050bda9f7ef5fc66c3",
+  "zip_hash_verified": false,
+  "original_dataset_status": "not_accessible_in_current_container_or_library_search",
+  "remote_dataset_save": "not_completed",
+  "report_archive_status": "report_text_saved_only",
+  "requirements_reconciliation": "pending_dataset_readback",
+  "note": "Report states local files were generated and checked; independent readback of binaries not achieved. Do not treat reported counts as independently verified."
+}
