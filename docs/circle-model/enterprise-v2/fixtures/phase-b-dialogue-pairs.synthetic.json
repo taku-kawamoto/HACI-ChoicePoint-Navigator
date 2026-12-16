@@ -1,0 +1,601 @@
+{
+  "schema_version": "haci.phaseb.dialogue.v0.1",
+  "synthetic": true,
+  "note": "架空の対比会話。引用・逐語録・観測されたBefore/Afterではない。BAD/GOODはプロセスの差、人物評価ではない。根拠は構成要素または設計仮説。",
+  "pairs": [
+    {
+      "pair_id": "PB-PAIR-013",
+      "template_id": "UC-013",
+      "context": {
+        "ja": "勤務内の受講許可はあるが問い合わせで学習枠が消える。本人は自宅学習で補わず試したい。部署は通常業務も維持したい。",
+        "en": "Learning during work is permitted, but inquiries interrupt the time. The worker wants to avoid after-hours study; the department needs to maintain normal operations."
+      },
+      "choice_point_ja": "勤務内の学習枠と代替担当を調整するか、保留するか",
+      "source_ids": [
+        "E04",
+        "E06",
+        "E07",
+        "H01",
+        "H02"
+      ],
+      "turns": [
+        {
+          "turn_id": "PB-PAIR-013-before-1",
+          "before_after": "before",
+          "order": 1,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "許可はあるのですが、問い合わせで教材を開けません。",
+            "en": "I have permission, but inquiries leave no time to open the material."
+          },
+          "issue_or_repair_code": "reality",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-013-before-2",
+          "before_after": "before",
+          "order": 2,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "次の面談までに4回やってみて。空いた時間でできるでしょう。",
+            "en": "Try four times before our next meeting. You should be able to use spare time."
+          },
+          "issue_or_repair_code": "resource_unconfirmed",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-013-before-3",
+          "before_after": "before",
+          "order": 3,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "分かりました。",
+            "en": "Okay."
+          },
+          "issue_or_repair_code": "unresolved_conditions",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-013-after-1",
+          "before_after": "after",
+          "order": 1,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "勤務外には持ち出さず、勤務内の学習時間がほしいです。",
+            "en": "I want learning time during work, not after hours."
+          },
+          "issue_or_repair_code": "context_confirmed",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-013-after-2",
+          "before_after": "after",
+          "order": 2,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "問い合わせの交代要員が必要です。学習時間を維持できる手順を作りたい。",
+            "en": "We need someone to cover inquiries. I want a process that protects learning time."
+          },
+          "issue_or_repair_code": "org_purpose",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-013-after-3",
+          "before_after": "after",
+          "order": 3,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "共有するのは時間と代替当番の希望だけです。",
+            "en": "I will share only the requested time and coverage."
+          },
+          "issue_or_repair_code": "share_confirmed",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-013-after-4",
+          "before_after": "after",
+          "order": 4,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "30分枠を4回試す案です。通常業務の調整と代替担当を事前確認します。",
+            "en": "I propose four 30-minute slots. I will confirm workload adjustments and coverage first."
+          },
+          "issue_or_repair_code": "conditional_commitment",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-013-after-5",
+          "before_after": "after",
+          "order": 5,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "担当と期日が確定したら試します。難しければ目標は保留します。",
+            "en": "I will try once the owner and dates are confirmed; otherwise I will defer the goal."
+          },
+          "issue_or_repair_code": "choice_conditional",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-013-after-6",
+          "before_after": "after",
+          "order": 6,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "面談で交代担当を確認しました。合意した2週間で、提供できた枠と中断を別に振り返ります。",
+            "en": "We confirmed coverage at the meeting. We will review delivered slots and interruptions separately over the agreed two weeks."
+          },
+          "issue_or_repair_code": "meeting_reagreement",
+          "source_ids": [
+            "E04",
+            "E06",
+            "E07",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        }
+      ]
+    },
+    {
+      "pair_id": "PB-PAIR-025",
+      "template_id": "UC-025",
+      "context": {
+        "ja": "復職後。専門職・権限者が確認した限定業務を開始したが、割り込みの多い仕事に困っている。",
+        "en": "After returning to work, a worker has started limited duties agreed by appropriate professionals and decision makers, but interruptions are difficult."
+      },
+      "choice_point_ja": "既存の許可条件の内側で限定業務を維持・再調整するか",
+      "source_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "H01",
+        "H02"
+      ],
+      "turns": [
+        {
+          "turn_id": "PB-PAIR-025-before-1",
+          "before_after": "before",
+          "order": 1,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "復職できたのだから、来週から元の仕事量に戻そう。",
+            "en": "You have returned, so let's go back to your original workload next week."
+          },
+          "issue_or_repair_code": "premature_load_increase",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E03",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-025-before-2",
+          "before_after": "before",
+          "order": 2,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "今の条件でも割り込みが多いです。",
+            "en": "There are already too many interruptions."
+          },
+          "issue_or_repair_code": "unresolved_conditions",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E03",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-025-before-3",
+          "before_after": "before",
+          "order": 3,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "次回まで様子を見て。",
+            "en": "See how it goes until next time."
+          },
+          "issue_or_repair_code": "no_review_condition",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E03",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-025-after-1",
+          "before_after": "after",
+          "order": 1,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "今の限定業務を維持し、割り込み対応の窓口を変更できるか話したい。",
+            "en": "I want to keep the limited duties and discuss changing who handles interruptions."
+          },
+          "issue_or_repair_code": "context_confirmed",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E03",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-025-after-2",
+          "before_after": "after",
+          "order": 2,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "通常担当が不足しています。代替窓口の確保が必要です。",
+            "en": "Our usual coverage is insufficient. We need an alternate contact."
+          },
+          "issue_or_repair_code": "resource_constraint",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E03",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-025-after-3",
+          "before_after": "after",
+          "order": 3,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "今の就業条件は確認済みの範囲から変えず、窓口を議題にしたいです。",
+            "en": "I want the existing authorized conditions unchanged and coverage on the agenda."
+          },
+          "issue_or_repair_code": "scope_confirmed",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E03",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-025-after-4",
+          "before_after": "after",
+          "order": 4,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "面談後、権限者に確認します。承認前に変更せず、必要なら専門職へ再相談します。",
+            "en": "I will check with the decision maker after the meeting. We will not change duties before approval, and will consult the relevant professional if needed."
+          },
+          "issue_or_repair_code": "authority_pending",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E03",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-025-after-5",
+          "before_after": "after",
+          "order": 5,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "条件が合わないときは維持・縮小や再相談を選びたいです。",
+            "en": "If conditions do not fit, I want the option to maintain, reduce, or seek further advice."
+          },
+          "issue_or_repair_code": "maintain_or_reduce",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E03",
+            "H01",
+            "H02"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        }
+      ]
+    },
+    {
+      "pair_id": "PB-PAIR-003",
+      "template_id": "UC-003",
+      "context": {
+        "ja": "本人は面談後の振り返りを私的に続けたい。組織共有を望まない。",
+        "en": "The worker wants private reflection after the consultation without organizational sharing."
+      },
+      "choice_point_ja": "非共有で続けるか、終了するか",
+      "source_ids": [
+        "E01",
+        "E02",
+        "E07",
+        "H01"
+      ],
+      "turns": [
+        {
+          "turn_id": "PB-PAIR-003-before-1",
+          "before_after": "before",
+          "order": 1,
+          "speaker_role": "coordinator",
+          "utterance": {
+            "ja": "フォローのため面談内容を上司に渡します。",
+            "en": "We will send the consultation notes to your manager for follow-up."
+          },
+          "issue_or_repair_code": "assumed_consent",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-003-before-2",
+          "before_after": "before",
+          "order": 2,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "共有は希望していません。",
+            "en": "I do not want to share this."
+          },
+          "issue_or_repair_code": "refusal_ignored",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-003-after-1",
+          "before_after": "after",
+          "order": 1,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "自分の記録だけにしたいです。",
+            "en": "I want this to remain my own record."
+          },
+          "issue_or_repair_code": "no_share",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-003-after-2",
+          "before_after": "after",
+          "order": 2,
+          "speaker_role": "occupational_health",
+          "utterance": {
+            "ja": "共有しなくても既存の健康支援は続きます。任意フォローは終了も選べます。",
+            "en": "Existing health support continues without sharing. You can also stop optional follow-up."
+          },
+          "issue_or_repair_code": "private_route",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-003-after-3",
+          "before_after": "after",
+          "order": 3,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "今回は私的な振り返りだけにします。",
+            "en": "I will keep only private reflection this time."
+          },
+          "issue_or_repair_code": "private_close",
+          "source_ids": [
+            "E01",
+            "E02",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        }
+      ]
+    },
+    {
+      "pair_id": "PB-PAIR-006",
+      "template_id": "UC-006",
+      "context": {
+        "ja": "本人は健康支援を受けたいが、任意育成の追加負担は望まない。",
+        "en": "The worker wants health support but not the added burden of optional development."
+      },
+      "choice_point_ja": "任意育成を見送り、既存支援は継続するか",
+      "source_ids": [
+        "E01",
+        "E07",
+        "H01"
+      ],
+      "turns": [
+        {
+          "turn_id": "PB-PAIR-006-before-1",
+          "before_after": "before",
+          "order": 1,
+          "speaker_role": "manager",
+          "utterance": {
+            "ja": "せっかくなら育成目標も決めよう。参加しないとフォローしづらいです。",
+            "en": "Let's set a development goal too. It is hard to follow up if you do not join."
+          },
+          "issue_or_repair_code": "coerced_participation",
+          "source_ids": [
+            "E01",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-006-before-2",
+          "before_after": "before",
+          "order": 2,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "今は負担を増やしたくないです。",
+            "en": "I do not want more demands now."
+          },
+          "issue_or_repair_code": "preference_unresolved",
+          "source_ids": [
+            "E01",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-006-after-1",
+          "before_after": "after",
+          "order": 1,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "任意育成は見送ります。",
+            "en": "I decline optional development."
+          },
+          "issue_or_repair_code": "decline",
+          "source_ids": [
+            "E01",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-006-after-2",
+          "before_after": "after",
+          "order": 2,
+          "speaker_role": "occupational_health",
+          "utterance": {
+            "ja": "分かりました。健康支援は別の経路で続けます。",
+            "en": "Understood. Health support continues through its separate pathway."
+          },
+          "issue_or_repair_code": "care_separate",
+          "source_ids": [
+            "E01",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        },
+        {
+          "turn_id": "PB-PAIR-006-after-3",
+          "before_after": "after",
+          "order": 3,
+          "speaker_role": "worker",
+          "utterance": {
+            "ja": "今回は終了します。",
+            "en": "I will finish here."
+          },
+          "issue_or_repair_code": "closed",
+          "source_ids": [
+            "E01",
+            "E07",
+            "H01"
+          ],
+          "synthetic": true,
+          "evidence_directness": "design_example_not_transcript"
+        }
+      ]
+    }
+  ]
+}

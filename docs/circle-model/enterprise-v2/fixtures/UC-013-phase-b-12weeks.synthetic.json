@@ -1,0 +1,1160 @@
+{
+  "schema_version": "haci.phaseb.case.v0.1",
+  "synthetic": true,
+  "case_id": "DEMO-PB-013-12W",
+  "template_id": "UC-013",
+  "based_on": "UC-013-enterprise.synthetic.json (independent extension, not the same case history)",
+  "note": "全て合成データ。効果の実証、実際の面談や職場記録ではない。D0/D1/D3を含む監査用fixtureをそのまま各ロールに表示しない。",
+  "day_zero": "2027-01-04",
+  "duration_days": 84,
+  "context": {
+    "worker": {
+      "ja": "勤務内の受講許可はあるが問い合わせで中断される。勤務外の学習は希望しない。",
+      "en": "Learning is allowed during work but interrupted by inquiries; no after-hours study wanted.",
+      "classification": "D1",
+      "source": "simulated_transcript_confirmed"
+    },
+    "organization": {
+      "ja": "問い合わせ窓口を維持しながら学習枠を確保する手順がない。",
+      "en": "No repeatable process exists to protect learning time while maintaining inquiry coverage.",
+      "classification": "D3",
+      "source": "simulated_text_confirmed"
+    },
+    "shared": {
+      "ja": "勤務内の学習枠と代替当番を調整する。",
+      "en": "Arrange learning slots and inquiry coverage during work.",
+      "classification": "D2"
+    }
+  },
+  "purposes": [
+    {
+      "id": "P-W-1",
+      "side": "worker",
+      "ja": "勤務外の負担を増やさず教材を試す",
+      "en": "Try learning materials without adding after-hours work"
+    },
+    {
+      "id": "P-O-1",
+      "side": "organization",
+      "ja": "学習枠と代替当番を継続調整できるようにする",
+      "en": "Learn to provide learning slots and alternate coverage reliably"
+    },
+    {
+      "id": "P-S-1",
+      "side": "shared",
+      "ja": "通常業務を無理に圧縮せず勤務内の学習機会を成立させる",
+      "en": "Enable learning within work hours without compressing normal duties",
+      "confirmed_by": [
+        "demo_worker",
+        "demo_manager"
+      ]
+    }
+  ],
+  "commitments": [
+    {
+      "id": "C1",
+      "owner": "demo_manager",
+      "action": "30分枠、代替当番・業務量確認",
+      "state": "specified_in_demo"
+    },
+    {
+      "id": "C2",
+      "owner": "demo_training_coordinator",
+      "action": "教材と質問先を用意",
+      "state": "specified_in_demo"
+    }
+  ],
+  "pre_meeting": {
+    "snapshot_id": "S-PRE",
+    "state": "conditional",
+    "agree": [
+      "勤務内の学習"
+    ],
+    "difference": [
+      "代替当番を確保できるか"
+    ],
+    "unknown": [
+      "当番の決裁"
+    ],
+    "classification": "D2"
+  },
+  "meeting": {
+    "id": "MEET-01",
+    "status": "held_in_simulation",
+    "date": "2027-01-04",
+    "participant_roles": [
+      "worker",
+      "manager",
+      "training_coordinator"
+    ],
+    "outcomes": [
+      "初回2週の代替担当を確認",
+      "枠を確保できなければ未提供と記録",
+      "再折衝・保留を選択可"
+    ],
+    "classification": "D2"
+  },
+  "post_meeting": {
+    "snapshot_id": "S-POST",
+    "prior_snapshot_id": "S-PRE",
+    "state": "approved_in_demo",
+    "change": "当番の責任者と初回確認日を明示",
+    "purpose_ids": [
+      "P-W-1",
+      "P-O-1",
+      "P-S-1"
+    ],
+    "plan_revision": 1
+  },
+  "cycles": [
+    {
+      "cycle_id": "CYCLE-1",
+      "plan_revision": 1,
+      "context_revision": 1,
+      "period": {
+        "start": "2027-01-04",
+        "end": "2027-01-18",
+        "boundary": "start_inclusive_end_exclusive; review_at_end"
+      },
+      "review_day": 14,
+      "review_date": "2027-01-18",
+      "purpose_ids": [
+        "P-W-1",
+        "P-O-1",
+        "P-S-1"
+      ],
+      "goals": [
+        {
+          "id": "G1-W",
+          "purpose_id": "P-W-1",
+          "side": "worker",
+          "definition": "勤務内で教材を試行した回数（中断ありも含む）",
+          "unit": "count",
+          "target": 4,
+          "owner": "demo_worker",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "id": "G1-O",
+          "purpose_id": "P-O-1",
+          "side": "organization",
+          "definition": "中断なしに30分利用可能だった学習枠の回数",
+          "unit": "count",
+          "target": 4,
+          "owner": "demo_manager",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "OBS-1-W-self",
+          "goal_id": "G1-W",
+          "purpose_id": "P-W-1",
+          "reporter": "worker",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 3,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-01-04",
+            "end": "2027-01-18",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 1,
+          "context_revision": 1,
+          "observed_at": "2027-01-18",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "not_shared",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-1-W-other",
+          "goal_id": "G1-W",
+          "purpose_id": "P-W-1",
+          "reporter": "manager",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 2,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-01-04",
+            "end": "2027-01-18",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 1,
+          "context_revision": 1,
+          "observed_at": "2027-01-18",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-1-O-self",
+          "goal_id": "G1-O",
+          "purpose_id": "P-O-1",
+          "reporter": "manager",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 3,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-01-04",
+            "end": "2027-01-18",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 1,
+          "context_revision": 1,
+          "observed_at": "2027-01-18",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-1-O-other",
+          "goal_id": "G1-O",
+          "purpose_id": "P-O-1",
+          "reporter": "worker",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 2,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-01-04",
+            "end": "2027-01-18",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 1,
+          "context_revision": 1,
+          "observed_at": "2027-01-18",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "D2_demo_grant_after_confirmation",
+          "evidence_refs": []
+        }
+      ],
+      "reflection": {
+        "worker": {
+          "achieved": "教材を3回試した。",
+          "not_achieved": "1回は試行できなかった。",
+          "classification": "D1"
+        },
+        "organization": {
+          "achieved": "利用可能な枠を3回提供したと報告。",
+          "not_achieved": "1枠は提供できなかった。",
+          "classification": "D3"
+        },
+        "reconciliation": "問い合わせが入り1枠中断。本人は中断を含む3回の試行、担当者は2回を確認。",
+        "classification": "D2_demo_confirmed_summary"
+      },
+      "reframe": {
+        "decision": "maintain_change_conditions",
+        "proposed_next": "代替窓口と中断時の扱いを明示。回数目標を維持。",
+        "confirmation": "fictional_both_confirmed_only_if_next_cycle_exists",
+        "next_plan_revision": 2
+      }
+    },
+    {
+      "cycle_id": "CYCLE-2",
+      "plan_revision": 2,
+      "context_revision": 2,
+      "period": {
+        "start": "2027-01-18",
+        "end": "2027-02-01",
+        "boundary": "start_inclusive_end_exclusive; review_at_end"
+      },
+      "review_day": 28,
+      "review_date": "2027-02-01",
+      "purpose_ids": [
+        "P-W-1",
+        "P-O-1",
+        "P-S-1"
+      ],
+      "goals": [
+        {
+          "id": "G2-W",
+          "purpose_id": "P-W-1",
+          "side": "worker",
+          "definition": "勤務内で教材を試行した回数（中断ありも含む）",
+          "unit": "count",
+          "target": 4,
+          "owner": "demo_worker",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "id": "G2-O",
+          "purpose_id": "P-O-1",
+          "side": "organization",
+          "definition": "中断なしに30分利用可能だった学習枠の回数",
+          "unit": "count",
+          "target": 4,
+          "owner": "demo_manager",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "OBS-2-W-self",
+          "goal_id": "G2-W",
+          "purpose_id": "P-W-1",
+          "reporter": "worker",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 4,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-01-18",
+            "end": "2027-02-01",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 2,
+          "context_revision": 2,
+          "observed_at": "2027-02-01",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "not_shared",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-2-W-other",
+          "goal_id": "G2-W",
+          "purpose_id": "P-W-1",
+          "reporter": "manager",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 4,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-01-18",
+            "end": "2027-02-01",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 2,
+          "context_revision": 2,
+          "observed_at": "2027-02-01",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-2-O-self",
+          "goal_id": "G2-O",
+          "purpose_id": "P-O-1",
+          "reporter": "manager",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 4,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-01-18",
+            "end": "2027-02-01",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 2,
+          "context_revision": 2,
+          "observed_at": "2027-02-01",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-2-O-other",
+          "goal_id": "G2-O",
+          "purpose_id": "P-O-1",
+          "reporter": "worker",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 4,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-01-18",
+            "end": "2027-02-01",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 2,
+          "context_revision": 2,
+          "observed_at": "2027-02-01",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "D2_demo_grant_after_confirmation",
+          "evidence_refs": []
+        }
+      ],
+      "reflection": {
+        "worker": {
+          "achieved": "教材を4回試した。",
+          "not_achieved": "目標回数は報告上実施。",
+          "classification": "D1"
+        },
+        "organization": {
+          "achieved": "利用可能な枠を4回提供したと報告。",
+          "not_achieved": "部署報告では予定枠を提供。",
+          "classification": "D3"
+        },
+        "reconciliation": "事前に代替担当を指定し4枠を確保したとの双方報告。",
+        "classification": "D2_demo_confirmed_summary"
+      },
+      "reframe": {
+        "decision": "maintain",
+        "proposed_next": "同条件を試行継続。繁忙時の代替手順を確認。",
+        "confirmation": "fictional_both_confirmed_only_if_next_cycle_exists",
+        "next_plan_revision": 3
+      }
+    },
+    {
+      "cycle_id": "CYCLE-3",
+      "plan_revision": 3,
+      "context_revision": 3,
+      "period": {
+        "start": "2027-02-01",
+        "end": "2027-02-15",
+        "boundary": "start_inclusive_end_exclusive; review_at_end"
+      },
+      "review_day": 42,
+      "review_date": "2027-02-15",
+      "purpose_ids": [
+        "P-W-1",
+        "P-O-1",
+        "P-S-1"
+      ],
+      "goals": [
+        {
+          "id": "G3-W",
+          "purpose_id": "P-W-1",
+          "side": "worker",
+          "definition": "勤務内で教材を試行した回数（中断ありも含む）",
+          "unit": "count",
+          "target": 4,
+          "owner": "demo_worker",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "id": "G3-O",
+          "purpose_id": "P-O-1",
+          "side": "organization",
+          "definition": "中断なしに30分利用可能だった学習枠の回数",
+          "unit": "count",
+          "target": 4,
+          "owner": "demo_manager",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "OBS-3-W-self",
+          "goal_id": "G3-W",
+          "purpose_id": "P-W-1",
+          "reporter": "worker",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 2,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-02-01",
+            "end": "2027-02-15",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 3,
+          "context_revision": 3,
+          "observed_at": "2027-02-15",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "not_shared",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-3-W-other",
+          "goal_id": "G3-W",
+          "purpose_id": "P-W-1",
+          "reporter": "manager",
+          "perspective": "other",
+          "state": "unobserved",
+          "actual": null,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-02-01",
+            "end": "2027-02-15",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 3,
+          "context_revision": 3,
+          "observed_at": "2027-02-15",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-3-O-self",
+          "goal_id": "G3-O",
+          "purpose_id": "P-O-1",
+          "reporter": "manager",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 2,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-02-01",
+            "end": "2027-02-15",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 3,
+          "context_revision": 3,
+          "observed_at": "2027-02-15",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-3-O-other",
+          "goal_id": "G3-O",
+          "purpose_id": "P-O-1",
+          "reporter": "worker",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 2,
+          "target": 4,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-02-01",
+            "end": "2027-02-15",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 3,
+          "context_revision": 3,
+          "observed_at": "2027-02-15",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "D2_demo_grant_after_confirmation",
+          "evidence_refs": []
+        }
+      ],
+      "reflection": {
+        "worker": {
+          "achieved": "教材を2回試した。",
+          "not_achieved": "2回は試行できなかった。",
+          "classification": "D1"
+        },
+        "organization": {
+          "achieved": "利用可能な枠を2回提供したと報告。",
+          "not_achieved": "2枠は提供できなかった。",
+          "classification": "D3"
+        },
+        "reconciliation": "繁忙で2枠のみ。担当者は本人の試行回数を観測していない。",
+        "classification": "D2_demo_confirmed_summary"
+      },
+      "reframe": {
+        "decision": "reduce",
+        "proposed_next": "本人の希望で次周期は3枠に縮小。業務の引受範囲を再確認。",
+        "confirmation": "fictional_both_confirmed_only_if_next_cycle_exists",
+        "next_plan_revision": 4
+      }
+    },
+    {
+      "cycle_id": "CYCLE-4",
+      "plan_revision": 4,
+      "context_revision": 4,
+      "period": {
+        "start": "2027-02-15",
+        "end": "2027-03-01",
+        "boundary": "start_inclusive_end_exclusive; review_at_end"
+      },
+      "review_day": 56,
+      "review_date": "2027-03-01",
+      "purpose_ids": [
+        "P-W-1",
+        "P-O-1",
+        "P-S-1"
+      ],
+      "goals": [
+        {
+          "id": "G4-W",
+          "purpose_id": "P-W-1",
+          "side": "worker",
+          "definition": "勤務内で教材を試行した回数（中断ありも含む）",
+          "unit": "count",
+          "target": 3,
+          "owner": "demo_worker",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "id": "G4-O",
+          "purpose_id": "P-O-1",
+          "side": "organization",
+          "definition": "中断なしに30分利用可能だった学習枠の回数",
+          "unit": "count",
+          "target": 3,
+          "owner": "demo_manager",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "OBS-4-W-self",
+          "goal_id": "G4-W",
+          "purpose_id": "P-W-1",
+          "reporter": "worker",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 2,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-02-15",
+            "end": "2027-03-01",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 4,
+          "context_revision": 4,
+          "observed_at": "2027-03-01",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "not_shared",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-4-W-other",
+          "goal_id": "G4-W",
+          "purpose_id": "P-W-1",
+          "reporter": "manager",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 2,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-02-15",
+            "end": "2027-03-01",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 4,
+          "context_revision": 4,
+          "observed_at": "2027-03-01",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-4-O-self",
+          "goal_id": "G4-O",
+          "purpose_id": "P-O-1",
+          "reporter": "manager",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 3,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-02-15",
+            "end": "2027-03-01",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 4,
+          "context_revision": 4,
+          "observed_at": "2027-03-01",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-4-O-other",
+          "goal_id": "G4-O",
+          "purpose_id": "P-O-1",
+          "reporter": "worker",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 2,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-02-15",
+            "end": "2027-03-01",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 4,
+          "context_revision": 4,
+          "observed_at": "2027-03-01",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "D2_demo_grant_after_confirmation",
+          "evidence_refs": []
+        }
+      ],
+      "reflection": {
+        "worker": {
+          "achieved": "教材を2回試した。",
+          "not_achieved": "1回は試行できなかった。",
+          "classification": "D1"
+        },
+        "organization": {
+          "achieved": "利用可能な枠を3回提供したと報告。",
+          "not_achieved": "部署報告では予定枠を提供。",
+          "classification": "D3"
+        },
+        "reconciliation": "部署は3枠提供と報告、本人は2枠利用可と報告。",
+        "classification": "D2_demo_confirmed_summary"
+      },
+      "reframe": {
+        "decision": "change_conditions",
+        "proposed_next": "中断の定義を確認し、3枠を維持する条件を再折衝。",
+        "confirmation": "fictional_both_confirmed_only_if_next_cycle_exists",
+        "next_plan_revision": 5
+      }
+    },
+    {
+      "cycle_id": "CYCLE-5",
+      "plan_revision": 5,
+      "context_revision": 5,
+      "period": {
+        "start": "2027-03-01",
+        "end": "2027-03-15",
+        "boundary": "start_inclusive_end_exclusive; review_at_end"
+      },
+      "review_day": 70,
+      "review_date": "2027-03-15",
+      "purpose_ids": [
+        "P-W-1",
+        "P-O-1",
+        "P-S-1"
+      ],
+      "goals": [
+        {
+          "id": "G5-W",
+          "purpose_id": "P-W-1",
+          "side": "worker",
+          "definition": "勤務内で教材を試行した回数（中断ありも含む）",
+          "unit": "count",
+          "target": 3,
+          "owner": "demo_worker",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "id": "G5-O",
+          "purpose_id": "P-O-1",
+          "side": "organization",
+          "definition": "中断なしに30分利用可能だった学習枠の回数",
+          "unit": "count",
+          "target": 3,
+          "owner": "demo_manager",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "OBS-5-W-self",
+          "goal_id": "G5-W",
+          "purpose_id": "P-W-1",
+          "reporter": "worker",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 3,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-03-01",
+            "end": "2027-03-15",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 5,
+          "context_revision": 5,
+          "observed_at": "2027-03-15",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "not_shared",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-5-W-other",
+          "goal_id": "G5-W",
+          "purpose_id": "P-W-1",
+          "reporter": "manager",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 3,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-03-01",
+            "end": "2027-03-15",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 5,
+          "context_revision": 5,
+          "observed_at": "2027-03-15",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-5-O-self",
+          "goal_id": "G5-O",
+          "purpose_id": "P-O-1",
+          "reporter": "manager",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 3,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-03-01",
+            "end": "2027-03-15",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 5,
+          "context_revision": 5,
+          "observed_at": "2027-03-15",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-5-O-other",
+          "goal_id": "G5-O",
+          "purpose_id": "P-O-1",
+          "reporter": "worker",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 3,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-03-01",
+            "end": "2027-03-15",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 5,
+          "context_revision": 5,
+          "observed_at": "2027-03-15",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "D2_demo_grant_after_confirmation",
+          "evidence_refs": []
+        }
+      ],
+      "reflection": {
+        "worker": {
+          "achieved": "教材を3回試した。",
+          "not_achieved": "目標回数は報告上実施。",
+          "classification": "D1"
+        },
+        "organization": {
+          "achieved": "利用可能な枠を3回提供したと報告。",
+          "not_achieved": "部署報告では予定枠を提供。",
+          "classification": "D3"
+        },
+        "reconciliation": "交代前の業務確認手順を試したと双方が報告。",
+        "classification": "D2_demo_confirmed_summary"
+      },
+      "reframe": {
+        "decision": "maintain",
+        "proposed_next": "手順を文書化し次の機会に再利用できるか検討。",
+        "confirmation": "fictional_both_confirmed_only_if_next_cycle_exists",
+        "next_plan_revision": 6
+      }
+    },
+    {
+      "cycle_id": "CYCLE-6",
+      "plan_revision": 6,
+      "context_revision": 6,
+      "period": {
+        "start": "2027-03-15",
+        "end": "2027-03-29",
+        "boundary": "start_inclusive_end_exclusive; review_at_end"
+      },
+      "review_day": 84,
+      "review_date": "2027-03-29",
+      "purpose_ids": [
+        "P-W-1",
+        "P-O-1",
+        "P-S-1"
+      ],
+      "goals": [
+        {
+          "id": "G6-W",
+          "purpose_id": "P-W-1",
+          "side": "worker",
+          "definition": "勤務内で教材を試行した回数（中断ありも含む）",
+          "unit": "count",
+          "target": 3,
+          "owner": "demo_worker",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        },
+        {
+          "id": "G6-O",
+          "purpose_id": "P-O-1",
+          "side": "organization",
+          "definition": "中断なしに30分利用可能だった学習枠の回数",
+          "unit": "count",
+          "target": 3,
+          "owner": "demo_manager",
+          "depends_on": [
+            "C1",
+            "C2"
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "OBS-6-W-self",
+          "goal_id": "G6-W",
+          "purpose_id": "P-W-1",
+          "reporter": "worker",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 3,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-03-15",
+            "end": "2027-03-29",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 6,
+          "context_revision": 6,
+          "observed_at": "2027-03-29",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "not_shared",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-6-W-other",
+          "goal_id": "G6-W",
+          "purpose_id": "P-W-1",
+          "reporter": "manager",
+          "perspective": "other",
+          "state": "unobserved",
+          "actual": null,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-03-15",
+            "end": "2027-03-29",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 6,
+          "context_revision": 6,
+          "observed_at": "2027-03-29",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-6-O-self",
+          "goal_id": "G6-O",
+          "purpose_id": "P-O-1",
+          "reporter": "manager",
+          "perspective": "self",
+          "state": "reported",
+          "actual": 3,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-03-15",
+            "end": "2027-03-29",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 6,
+          "context_revision": 6,
+          "observed_at": "2027-03-29",
+          "evidence_status": "fictional_report",
+          "classification": "D3",
+          "shared_projection": "D3_to_worker_only_when_authorized",
+          "evidence_refs": []
+        },
+        {
+          "id": "OBS-6-O-other",
+          "goal_id": "G6-O",
+          "purpose_id": "P-O-1",
+          "reporter": "worker",
+          "perspective": "other",
+          "state": "reported",
+          "actual": 3,
+          "target": 3,
+          "unit": "count",
+          "reference_period": {
+            "start": "2027-03-15",
+            "end": "2027-03-29",
+            "boundary": "start_inclusive_end_exclusive; review_at_end"
+          },
+          "plan_revision": 6,
+          "context_revision": 6,
+          "observed_at": "2027-03-29",
+          "evidence_status": "fictional_report",
+          "classification": "D1",
+          "shared_projection": "D2_demo_grant_after_confirmation",
+          "evidence_refs": []
+        }
+      ],
+      "reflection": {
+        "worker": {
+          "achieved": "教材を3回試した。",
+          "not_achieved": "目標回数は報告上実施。",
+          "classification": "D1"
+        },
+        "organization": {
+          "achieved": "利用可能な枠を3回提供したと報告。",
+          "not_achieved": "部署報告では予定枠を提供。",
+          "classification": "D3"
+        },
+        "reconciliation": "本人は3回試行と報告。担当者は本人の試行を未観測。枠の提供は双方3と報告。",
+        "classification": "D2_demo_confirmed_summary"
+      },
+      "reframe": {
+        "decision": "close",
+        "proposed_next": "本人は今回終了。部署手順は試行済み・別ケース再利用は未確認。",
+        "confirmation": "fictional_both_confirmed_only_if_next_cycle_exists",
+        "next_plan_revision": null
+      }
+    }
+  ],
+  "delivery_checkpoint": {
+    "day": 30,
+    "date": "2027-02-03",
+    "case_status": "reported_partial_in_first_cycle; later_reported_provided_in_second_cycle",
+    "verified_status": "fictional_report_only",
+    "note": "独立の30日研究評価は未実施。架空報告から真の履行確認割合を算出しない。"
+  },
+  "optional_outcomes": [
+    {
+      "day": 42,
+      "date": "2027-02-15",
+      "wellbeing": null,
+      "status": "declined",
+      "classification": "D1"
+    },
+    {
+      "day": 84,
+      "date": "2027-03-29",
+      "wellbeing": null,
+      "status": "unobserved",
+      "classification": "D1"
+    }
+  ],
+  "assets": [
+    {
+      "id": "AS-W1",
+      "kind": "worker_learning",
+      "classification": "D1",
+      "state": "confirmed_in_demo",
+      "description": "中断が少ない時間帯と教材の試行方法を確認",
+      "source_refs": [
+        "OBS-6-W-self"
+      ]
+    },
+    {
+      "id": "AS-O1",
+      "kind": "manager_learning",
+      "classification": "D3",
+      "state": "tested",
+      "description": "学習枠前に代替当番と容量を確認する",
+      "source_refs": [
+        "OBS-5-O-self"
+      ]
+    },
+    {
+      "id": "AS-D1",
+      "kind": "department_procedure",
+      "classification": "D3",
+      "state": "tested",
+      "description": "学習枠・中断・代替担当を確認する手順案",
+      "reuse_event_refs": [],
+      "source_refs": [
+        "OBS-5-O-self",
+        "OBS-6-O-self"
+      ]
+    }
+  ],
+  "grants": [
+    {
+      "id": "DEMO-GRANT-O-OBS",
+      "purpose": "condition_review",
+      "grantor": "demo_worker",
+      "recipient": "demo_manager",
+      "field_allowlist": [
+        "goal_id",
+        "actual",
+        "unit",
+        "reference_period",
+        "state"
+      ],
+      "resources": [
+        "OBS-1-O-other",
+        "OBS-2-O-other",
+        "OBS-3-O-other",
+        "OBS-4-O-other",
+        "OBS-5-O-other",
+        "OBS-6-O-other"
+      ],
+      "status": "fictional_grant",
+      "exclude": [
+        "worker_trial_self",
+        "private_reflection",
+        "wellbeing",
+        "clinical_context"
+      ],
+      "note": "観測ごとに明示同意を模擬。担当者の他者観測は自身の観測であり本人自己記録の閲覧ではない。"
+    }
+  ],
+  "final_state": "closed_in_demo",
+  "future_ai": {
+    "state": "concept_only",
+    "observed_population_data": false,
+    "show_frequency": false,
+    "reason": "no real dataset"
+  }
+}

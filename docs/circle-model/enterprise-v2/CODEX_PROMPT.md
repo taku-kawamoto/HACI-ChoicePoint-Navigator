@@ -1,3 +1,6 @@
+# Current Phase B entry (2026-12-17 JST)
+For a newly authorized Phase B task, use [PHASE_B_CODEX_PROMPT.md](PHASE_B_CODEX_PROMPT.md). The original Phase A instructions below are historical. Phase A is accepted as a fictional pilot; Phase B requirements and synthetic fixtures have been specified, not implemented. No Phase C or publication authorized.
+
 # Codex handoff — HACI Circle v1.1 / Enterprise v2.0
 repository: taku-kawamoto/HACI-ChoicePoint-Navigator
 branch: alter/circle-model
