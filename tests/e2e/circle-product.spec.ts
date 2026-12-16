@@ -64,6 +64,8 @@ for (const lang of ['ja','en'] as const) for (const width of [390,1280]) {
     }
     await page.evaluate(()=>{document.documentElement.style.zoom='1';});
     await page.getByTestId('open-organization-preview').click();
+    await expect(page.getByTestId('worker-wish')).toHaveCount(0);
+    await expect(page.getByTestId('circle-diagram')).toHaveCount(0);
     await expect(page.getByTestId('follow-up-share-preview')).toHaveAttribute('data-fields','');
     await expect(page.getByTestId('organization-preview')).not.toContainText(lang==='ja'?'選んだ活動を試した':'Tried the activity');
   });

@@ -568,7 +568,7 @@ export default function CircleApp() {
 </p>
           <h1 tabIndex={-1}>{step === 'org-context' ? orgContextTitle(contextQuestion, lang)
             : step === 'org-reply' ? orgReplyTitle(replyQuestion, lang) : t(...screenTitles[step])}</h1>
-          {chosen && !orgSide && !initialEntry && <p className="circle-wish" data-testid="worker-wish">{t('本人の希望', 'Worker’s wish')} · {purpose}</p>}
+          {chosen && !orgSide && !initialEntry && !['diagram', 'proposal', 'follow-up'].includes(step) && <p className="circle-wish" data-testid="worker-wish">{t('本人の希望', 'Worker’s wish')} · {purpose}</p>}
           <fieldset disabled={guided} className="circle-stage-fields">{content}</fieldset>
           {!guided && <div className="circle-nav">
             <button type="button" className="circle-link-button" data-testid="circle-back" onClick={goBack}>{t('← 戻る', '← Back')}</button>

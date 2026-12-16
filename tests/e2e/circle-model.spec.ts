@@ -47,7 +47,7 @@ async function organizationRoute(page: Page, id: string, actions: string[], requ
 
 async function recordEvidence(page: Page, filename: string) {
   if (process.env.HACI_CIRCLE_CAPTURE !== '1') return;
-  const dir = 'docs/circle-model/reports/v09-evidence';
+  const dir = 'docs/circle-model/reports/v10-evidence';
   await mkdir(dir, { recursive: true });
   await page.screenshot({ path: join(dir, filename), fullPage: true, animations: 'disabled' });
 }

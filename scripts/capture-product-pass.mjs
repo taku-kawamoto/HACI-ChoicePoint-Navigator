@@ -3,9 +3,10 @@ import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 const output = 'docs/circle-model/reports/v10-evidence';
 await mkdir(output, { recursive: true });
-const manifest = { case: 'UC-013', before: '7b5155d (v0.9 UI)', after: 'working tree; see product-pass-v1.0.md for implementation SHA', tone: 'teal', language: 'ja', reducedMotion: 'reduce', images: [] };
+const manifest = { case: 'UC-013', before: '7b5155d (v0.9 UI)', after: execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(), tone: 'teal', language: 'ja', reducedMotion: 'reduce', images: [] };
 async function serve(root) {
   root = resolve(root);
   const server = createServer(async (req,res) => {
@@ -27,7 +28,14 @@ async function capture(page, version, width, name) {
   const filename = `${version}-${width}-${name}.png`;
   const bytes = await page.screenshot({path:`${output}/${filename}`,fullPage:true,animations:'disabled'});
   manifest.images.push({file:filename,width,state:name,sha256:createHash('sha256').update(bytes).digest('hex')});
-  if (name === 'circle' || name === 'follow-up') await page.getByTestId('circle-diagram').screenshot({path:`${output}/${version}-${width}-${name}-artifact.png`,animations:'disabled'});
+  if (name === 'circle' || name === 'follow-up') {
+    const diagram = page.getByTestId('circle-diagram');
+    const closed = diagram.locator('xpath=ancestor::details[not(@open)][1]');
+    if (!await diagram.isVisible()) await closed.locator(':scope > summary').click();
+    const file = `${version}-${width}-${name}-artifact.png`;
+    const data = await diagram.screenshot({path:`${output}/${file}`,animations:'disabled'});
+    manifest.images.push({file,width,state:name+' (artifact; old collapsed circle opened for this crop only)',sha256:createHash('sha256').update(data).digest('hex')});
+  }
 }
 try {
   for (const width of [1280,390]) for (const [version, site] of [['v09',before],['v10',after]]) {
