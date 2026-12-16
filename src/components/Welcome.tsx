@@ -2,6 +2,7 @@ import type { Language } from '../services/questions';
 import { tutorialPanes } from '../demo/tutorialContent';
 import { ResearchBackground } from './FollowUpWhy';
 import { RepresentativeDialogues } from './CaseRecap';
+import { DemoBrand, LanguageEntry as SharedLanguageEntry } from './LanguageEntry';
 
 export type WorkMode = 'auto' | 'hands-on';
 
@@ -40,24 +41,10 @@ const copy = {
   },
 };
 
-export function DemoBrand() {
-  return <div className="welcome-brand brand">
-    <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-    <span><strong>HACI</strong><small>Choice Point Navigator · v0.5</small></span>
-  </div>;
-}
+export { DemoBrand } from './LanguageEntry';
 
 export function LanguageEntry({ onLanguage }: { onLanguage: (lang: Language) => void }) {
-  return <main className="welcome" data-stage="language" data-testid="language-selection">
-    <DemoBrand />
-    <h1><span lang="ja">言語を選択</span><span className="welcome-en-title" lang="en">Choose your language</span></h1>
-    <div className="welcome-choices welcome-languages">
-      {(['ja', 'en'] as const).map(lang => <section className="surface mode-card" key={lang} lang={lang}>
-        <p>{copy[lang].why}</p>
-        <button type="button" onClick={() => onLanguage(lang)}>{lang === 'ja' ? '日本語' : 'English'}</button>
-      </section>)}
-    </div>
-  </main>;
+  return <SharedLanguageEntry onLanguage={onLanguage} descriptions={{ ja: copy.ja.why, en: copy.en.why }} />;
 }
 
 export function WhyEntry({ lang, onNext, onBack }: { lang: Language; onNext: () => void; onBack: () => void }) {

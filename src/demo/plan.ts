@@ -1,3 +1,4 @@
+import { approvalEvent, sharingGrant } from '../domain/revisionEvents';
 import type { ApprovalEvent, FootholdInput } from '../domain/foothold';
 import type { AccessRecord, Purpose, Recipient, ShareField, ShareGrant, ViewerRole } from '../domain/access';
 import type { Language, Localized, ScenarioRole } from '../services/questions';
@@ -42,7 +43,7 @@ export function editOrganization(state: PlanState, edit: OrganizationEdit): Plan
   const { requirement, hours, confirmsTime, outsideWorkHours, ...fields } = edit;
   return {
     ...updatePlan(state, { ...fields,
-      resources: state.proposal.resources.map(resource => resource.id === 'time'
+      resources: state.proposal.resources.map(resource => resource.id === 'time' && resource.kind !== 'commitment'
         ? { ...resource, quantity: hours, confirmedBy: confirmsTime ? managerId : undefined } : resource),
       constraints: state.proposal.constraints.map(constraint => constraint.id === 'within-work-hours'
         ? { ...constraint, status: outsideWorkHours ? 'conflict' : 'satisfied' } : constraint),
@@ -60,17 +61,13 @@ export function setSupport(state: PlanState, choices: Support[], at: string, rea
 }
 
 export function recordDecision(state: PlanState, role: 'worker' | 'organization', action: ApprovalEvent['action']): PlanState {
-  const { caseId, version } = state.proposal;
-  return { ...state, events: [...state.events, {
-    caseId, version, actorId: role === 'worker' ? workerId : managerId, action, role,
-  }] };
+  const actorId = role === 'worker' ? workerId : managerId;
+  return { ...state, events: [...state.events, approvalEvent(state.proposal, role, actorId, action)] };
 }
 
 export function recordGrant(state: PlanState, recipient: Recipient, purpose: Purpose, fields: ShareField[], status: ShareGrant['status']) {
-  const { caseId, version } = state.proposal;
-  return { ...state, grants: [...state.grants, {
-    caseId, version, recipientId: recipient.id, recipientRole: recipient.role, purpose, status, fields,
-  }] };
+  const grant = sharingGrant(state.proposal, recipient, purpose, fields, status);
+  return { ...state, grants: [...state.grants, grant] };
 }
 
 export function accessRecords(state: PlanState, role: ScenarioRole, language: Language): AccessRecord[] {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { approveVersion, proposeFoothold, type ApprovalEvent, type FootholdInput } from '../../src/domain/foothold';
 
-const proposal: FootholdInput = {
+const proposal = {
   caseId: 'sample',
   version: 1,
   personalGoal: 'Learn to visualize data',
@@ -22,7 +22,7 @@ const proposal: FootholdInput = {
     { id: 'time', label: 'Study time', ownerId: 'manager', quantity: 2, unit: 'hours/week', confirmedBy: 'manager' },
     { id: 'data', label: 'Sample data', ownerId: 'analyst', quantity: 1, unit: 'dataset', confirmedBy: 'manager' },
   ],
-};
+} satisfies FootholdInput;
 
 const worker: ApprovalEvent = { caseId: 'sample', version: 1, actorId: 'worker', role: 'worker', action: 'approve' };
 const organization: ApprovalEvent = { caseId: 'sample', version: 1, actorId: 'manager', role: 'organization', action: 'approve' };
@@ -54,6 +54,19 @@ describe('non-compensatory foothold gate', () => {
       reasons: expect.arrayContaining(['constraint_unknown', 'resource_owner_missing', 'resource_quantity_invalid', 'resource_authority_unconfirmed']),
     });
     expect(approveVersion(incomplete, [worker, organization]).status).toBe('conditional_missing_resource');
+  });
+
+  it('requires the policy to explicitly permit a nonquantified commitment per resource', () => {
+    const commitments: FootholdInput = {
+      ...proposal,
+      resources: [
+        { kind: 'commitment', id: 'time', label: 'Adjust meeting order', ownerId: 'manager', confirmedBy: 'manager' },
+        proposal.resources[1],
+      ],
+    };
+    expect(proposeFoothold(commitments).reasons).toContain('resource_quantity_invalid');
+    const policy = { ...commitments.policy, commitmentResourceIds: ['time'] };
+    expect(proposeFoothold({ ...commitments, policy }).status).toBe('ready_for_approval');
   });
 
   it('T11 does not interpret empty requirements or empty answers as fulfillment', () => {

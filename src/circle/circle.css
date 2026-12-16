@@ -1,0 +1,88 @@
+.circle-app {
+  --circle-accent: #78e1cc;
+  --circle-line: #34475b;
+  --circle-panel: #131e2c;
+  --circle-muted: #b8c8d7;
+  color: #f2f7fc;
+  overflow-wrap: anywhere;
+}
+.circle-shell { width: min(1090px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 48px; }
+.circle-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+.circle-header .welcome-brand { margin: 0; }
+.circle-header a { margin-inline: 7px; }
+.circle-app .brand-mark { flex: 0 0 auto; }
+.circle-app h1 { font-size: clamp(1.7rem, 4.7vw, 3rem); margin: 4px 0 14px; max-width: 26ch; line-height: 1.25; }
+.circle-app h2 { line-height: 1.38; }
+.circle-app p, .circle-app li { line-height: 1.65; }
+.circle-app button, .circle-app select, .circle-app input:not([type=checkbox]) { min-height: 42px; }
+.circle-app select, .circle-app input:not([type=checkbox]), .circle-app textarea {
+  width: 100%; min-width: 0; margin: 5px 0 0; padding: 7px 10px; border: 1px solid #526479;
+  border-radius: 7px; color: #f2f7fc; background: #0d1723;
+}
+.circle-app input[type=checkbox] { accent-color: #78e1cc; width: 18px; height: 18px; margin: 3px 0; }
+.circle-app textarea { min-height: 72px; resize: vertical; }
+.circle-app label { display: block; }
+.circle-app label.circle-checkbox { display: flex; align-items: flex-start; gap: 10px; padding-block: 5px; }
+.circle-app button[aria-pressed=true] { background: #22374a; border-color: var(--circle-accent); box-shadow: inset 0 0 0 1px var(--circle-accent); color: #fff; }
+.circle-app :focus-visible { outline: 2px solid #f8fafc; outline-offset: 3px; }
+.circle-app button.primary { background: var(--circle-accent); color: #101a23; border-color: var(--circle-accent); }
+.circle-app button.primary:hover { filter: brightness(1.08); }
+.circle-app details > summary { cursor: pointer; min-height: 28px; }
+.circle-app details > :is(p, label) { margin-block: 8px; }
+.circle-app footer { padding: 24px 0 0; color: var(--circle-muted); font-size: .86rem; }
+.circle-step-name { color: var(--circle-accent); font-size: .86rem; font-weight: 700; letter-spacing: .04em; }
+.circle-screen, .circle-onboarding {
+  border: 1px solid var(--circle-line); border-radius: 18px; min-width: 0;
+  padding: clamp(16px, 4vw, 38px);
+  background: linear-gradient(145deg, #172332, #101824 68%);
+}
+.circle-onboarding > :is(p, a, button, div), .circle-onboarding > div > :is(p, div, fieldset) { margin-block: 15px; }
+.circle-onboarding > a { display: block; }
+.circle-stage-fields { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; display: grid; gap: 13px; }
+.circle-stage-fields:disabled :is(button, input, select, textarea) { opacity: .8; }
+.circle-stage-fields:disabled button[aria-pressed=true] { opacity: 1; }
+.circle-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.circle-actions span { color: var(--circle-muted); }
+.circle-guide { padding: 14px 18px; margin-bottom: 12px; border: 1px solid var(--circle-accent); border-radius: 12px; background: #152635; }
+.circle-guide p { margin: 5px 0 9px; }
+.circle-options, .circle-columns, .circle-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.circle-options button { text-align: start; padding: 13px; }
+.circle-options button span { display: block; font-weight: 400; color: var(--circle-muted); }
+.circle-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.circle-cases article, .circle-note, .circle-reply, .circle-scope, .circle-neutral, .circle-question, .circle-comparison {
+  padding: 13px 15px; border: 1px solid var(--circle-line); border-radius: 11px; background: var(--circle-panel); min-width: 0;
+}
+.circle-cases article { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.circle-cases article button { margin-top: auto; }
+.circle-note > * + *, .circle-reply > * + *, .circle-scope > * + *, .circle-neutral > * + *, .circle-question > * + *, .circle-comparison > * + * { margin-top: 8px; }
+.circle-organization, .circle-neutral { --circle-accent: #bbcede; background-color: #182334; }
+.circle-organization { background-color: transparent; }
+.circle-palette { min-width: 0; border: 1px solid var(--circle-line); border-radius: 10px; }
+.circle-palette button { border-bottom: 3px solid var(--swatch); }
+.circle-palette .circle-actions { margin-top: 8px; }
+.circle-list { margin: 8px 0 0; }
+.circle-list > div { display: contents; }
+.circle-list dt { position: static; font-weight: 700; white-space: normal; color: #d3e5ed; }
+.circle-list dd { margin-inline: 0; }
+.circle-preline { white-space: pre-line; }
+.circle-condition { border-inline-start: 2px solid #a0b5ca; padding: 5px 10px; background: #0e1824; }
+.circle-condition ul { margin: 5px 0; padding-inline-start: 1.5rem; }
+.circle-diagram > p { color: var(--circle-muted); margin: 0 0 12px; }
+.circle-sectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.circle-sectors > section { min-width: 0; padding: 15px 18px; border: 1px solid var(--circle-line); background: #152838; }
+.circle-sectors > section:nth-child(1) { border-top-left-radius: 42px; }
+.circle-sectors > section:nth-child(2) { border-top-right-radius: 42px; }
+.circle-sectors > section:nth-child(4) { border-bottom-left-radius: 42px; }
+.circle-sectors > section:nth-child(5) { border-bottom-right-radius: 42px; }
+.circle-sectors > section:nth-child(2), .circle-sectors > section:nth-child(5) { background: #192435; }
+.circle-shared-purpose { grid-column: 1 / -1; text-align: center; border: 1px solid var(--circle-accent); border-radius: 24px; padding: 8px 14px; }
+.circle-shared-purpose strong { color: var(--circle-accent); }
+@media (max-width: 670px) {
+  .circle-shell { width: calc(100% - 28px); padding-top: 17px; }
+  .circle-options, .circle-columns, .circle-cases, .circle-sectors { grid-template-columns: minmax(0, 1fr); }
+  .circle-sectors > section { border-radius: 12px !important; }
+  .circle-header { margin-bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .circle-app *, .circle-app *::before, .circle-app *::after { transition: none !important; animation: none !important; }
+}

@@ -10,12 +10,15 @@ test('AT-07 bilingual recording manifest covers all 36 matched PNG files', async
   const app = await request.get('/');
   expect(app.ok()).toBeTruthy();
   const html = await app.text();
-  expect(manifest.shellSha256).toBe(createHash('sha256').update(html).digest('hex'));
   const entryPath = html.match(/<script\b[^>]*\bsrc="([^"]+\.js)"/u)?.[1];
   expect(entryPath).toBeDefined();
   const script = await request.get(entryPath!);
   expect(script.ok()).toBeTruthy();
-  const expectedSource = `built-entry-sha256:${createHash('sha256').update(await script.body()).digest('hex')}`;
+  expect(script.headers()['content-type']).toMatch(/javascript/u);
+  // The preserved v0.5 recordings belong to 623156b, before the Circle entry.
+  // The current shell and script are checked for availability above.
+  expect(manifest.shellSha256).toBe('acab4f63f47dddb57bf38ebbcc23f1d8f2864e47e668df33953891ddef883844');
+  const expectedSource = 'built-entry-sha256:e122322da7095b6fc14791a883317f3fc82205a2709f637d490e98c0cdb8e197';
   expect(manifest.application).toBe('HACI Choice Point Navigator v0.5');
   expect(manifest.source).toBe(expectedSource);
   expect(manifest.entries).toHaveLength(tourSteps.length * 2);

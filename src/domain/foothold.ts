@@ -6,19 +6,23 @@ export interface ConstraintCheck {
   readonly confirmedBy?: string;
 }
 
-export interface FootholdResource {
+interface FootholdResourceIdentity {
   readonly id: string;
   readonly label: string;
   readonly ownerId: string;
-  readonly quantity: number;
-  readonly unit: string;
   readonly confirmedBy?: string;
 }
+
+export type FootholdResource = FootholdResourceIdentity & (
+  | { readonly kind?: 'quantified'; readonly quantity: number; readonly unit: string }
+  | { readonly kind: 'commitment'; readonly quantity?: never; readonly unit?: never }
+);
 
 export interface FootholdPolicy {
   readonly workerId: string;
   readonly organizationApproverIds: readonly string[];
   readonly requiredResourceIds: readonly string[];
+  readonly commitmentResourceIds?: readonly string[];
   readonly requiredConstraintIds: readonly string[];
 }
 
@@ -92,7 +96,7 @@ function present(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function validDate(value: string): boolean {
+export function validDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const time = Date.parse(value);
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
@@ -141,10 +145,13 @@ function evaluateResources(input: FootholdInput, reasons: Set<GateReason>): void
     if (!suppliedIds.has(id)) reasons.add('required_resource_missing');
   }
 
-  for (const { id, label, ownerId, quantity, unit, confirmedBy } of resources) {
+  for (const { id, label, ownerId, kind, quantity, unit, confirmedBy } of resources) {
     if (!present(id) || !present(label)) reasons.add('resource_description_missing');
     if (!present(ownerId)) reasons.add('resource_owner_missing');
-    if (!Number.isFinite(quantity) || quantity <= 0 || !present(unit)) reasons.add('resource_quantity_invalid');
+    const validAmount = kind === 'commitment'
+      ? policy.commitmentResourceIds?.includes(id) === true
+      : typeof quantity === 'number' && Number.isFinite(quantity) && quantity > 0 && present(unit);
+    if (!validAmount) reasons.add('resource_quantity_invalid');
     if (!organizationCanApprove(policy, confirmedBy)) reasons.add('resource_authority_unconfirmed');
   }
 }
