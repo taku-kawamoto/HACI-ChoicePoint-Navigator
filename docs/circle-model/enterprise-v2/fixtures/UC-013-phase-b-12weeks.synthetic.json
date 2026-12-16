@@ -4,7 +4,7 @@
   "case_id": "DEMO-PB-013-12W",
   "template_id": "UC-013",
   "based_on": "UC-013-enterprise.synthetic.json (independent extension, not the same case history)",
-  "note": "全て合成データ。効果の実証、実際の面談や職場記録ではない。D0/D1/D3を含む監査用fixtureをそのまま各ロールに表示しない。",
+  "note": "全て合成データ。効果の実証、実際の面談や職場記録ではない。D0/D1/D3を含む監査用fixtureをそのまま各ロールに表示しない。 audit_only_reconciliationは投影前の架空監査メモ。本人の未共有試行回数・私的反省を組織用shared_summary、議題、検索、印刷へ転記しない。shared_summaryは本人・組織が別途確認した調整条件のみ。",
   "day_zero": "2027-01-04",
   "duration_days": 84,
   "context": {
@@ -256,8 +256,17 @@
           "not_achieved": "1枠は提供できなかった。",
           "classification": "D3"
         },
-        "reconciliation": "問い合わせが入り1枠中断。本人は中断を含む3回の試行、担当者は2回を確認。",
-        "classification": "D2_demo_confirmed_summary"
+        "audit_only_reconciliation": "問い合わせが入り1枠中断。本人は中断を含む3回の試行、担当者は2回を確認。",
+        "shared_summary": {
+          "classification": "D2",
+          "text": "代替窓口の確保と中断時の扱いを再確認する。",
+          "status": "separately_confirmed_in_fictional_demo",
+          "source_observation_ids": [
+            "OBS-1-O-self",
+            "OBS-1-O-other"
+          ],
+          "grant_ref": "DEMO-GRANT-O-OBS"
+        }
       },
       "reframe": {
         "decision": "maintain_change_conditions",
@@ -415,8 +424,17 @@
           "not_achieved": "部署報告では予定枠を提供。",
           "classification": "D3"
         },
-        "reconciliation": "事前に代替担当を指定し4枠を確保したとの双方報告。",
-        "classification": "D2_demo_confirmed_summary"
+        "audit_only_reconciliation": "事前に代替担当を指定し4枠を確保したとの双方報告。",
+        "shared_summary": {
+          "classification": "D2",
+          "text": "代替担当を指定し、双方が利用可能だった枠を4回と報告した。",
+          "status": "separately_confirmed_in_fictional_demo",
+          "source_observation_ids": [
+            "OBS-2-O-self",
+            "OBS-2-O-other"
+          ],
+          "grant_ref": "DEMO-GRANT-O-OBS"
+        }
       },
       "reframe": {
         "decision": "maintain",
@@ -574,8 +592,17 @@
           "not_achieved": "2枠は提供できなかった。",
           "classification": "D3"
         },
-        "reconciliation": "繁忙で2枠のみ。担当者は本人の試行回数を観測していない。",
-        "classification": "D2_demo_confirmed_summary"
+        "audit_only_reconciliation": "繁忙で2枠のみ。担当者は本人の試行回数を観測していない。",
+        "shared_summary": {
+          "classification": "D2",
+          "text": "繁忙により利用可能な枠を双方2回と報告した。次の調整案を確認する。",
+          "status": "separately_confirmed_in_fictional_demo",
+          "source_observation_ids": [
+            "OBS-3-O-self",
+            "OBS-3-O-other"
+          ],
+          "grant_ref": "DEMO-GRANT-O-OBS"
+        }
       },
       "reframe": {
         "decision": "reduce",
@@ -733,8 +760,17 @@
           "not_achieved": "部署報告では予定枠を提供。",
           "classification": "D3"
         },
-        "reconciliation": "部署は3枠提供と報告、本人は2枠利用可と報告。",
-        "classification": "D2_demo_confirmed_summary"
+        "audit_only_reconciliation": "部署は3枠提供と報告、本人は2枠利用可と報告。",
+        "shared_summary": {
+          "classification": "D2",
+          "text": "部署と本人の利用可能枠の報告が3回と2回で異なる。定義と中断を確認する。",
+          "status": "separately_confirmed_in_fictional_demo",
+          "source_observation_ids": [
+            "OBS-4-O-self",
+            "OBS-4-O-other"
+          ],
+          "grant_ref": "DEMO-GRANT-O-OBS"
+        }
       },
       "reframe": {
         "decision": "change_conditions",
@@ -892,8 +928,17 @@
           "not_achieved": "部署報告では予定枠を提供。",
           "classification": "D3"
         },
-        "reconciliation": "交代前の業務確認手順を試したと双方が報告。",
-        "classification": "D2_demo_confirmed_summary"
+        "audit_only_reconciliation": "交代前の業務確認手順を試したと双方が報告。",
+        "shared_summary": {
+          "classification": "D2",
+          "text": "双方が利用可能な枠を3回と報告した。代替担当確認手順を検討する。",
+          "status": "separately_confirmed_in_fictional_demo",
+          "source_observation_ids": [
+            "OBS-5-O-self",
+            "OBS-5-O-other"
+          ],
+          "grant_ref": "DEMO-GRANT-O-OBS"
+        }
       },
       "reframe": {
         "decision": "maintain",
@@ -1051,8 +1096,17 @@
           "not_achieved": "部署報告では予定枠を提供。",
           "classification": "D3"
         },
-        "reconciliation": "本人は3回試行と報告。担当者は本人の試行を未観測。枠の提供は双方3と報告。",
-        "classification": "D2_demo_confirmed_summary"
+        "audit_only_reconciliation": "本人は3回試行と報告。担当者は本人の試行を未観測。枠の提供は双方3と報告。",
+        "shared_summary": {
+          "classification": "D2",
+          "text": "双方が利用可能な枠を3回と報告した。別ケースへの手順再利用は未確認。",
+          "status": "separately_confirmed_in_fictional_demo",
+          "source_observation_ids": [
+            "OBS-6-O-self",
+            "OBS-6-O-other"
+          ],
+          "grant_ref": "DEMO-GRANT-O-OBS"
+        }
       },
       "reframe": {
         "decision": "close",
