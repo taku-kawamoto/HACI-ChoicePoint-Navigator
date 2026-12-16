@@ -8,7 +8,7 @@ for (const lang of ['ja','en'] as const) for (const width of [390,1280]) {
     await page.setViewportSize({width,height:960});
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.goto('/?model=circle');
-    await expect(page.getByTestId('language-selection')).toContainText('面談後、本人の希望を調整案へ');
+    await expect(page.getByTestId('language-selection')).toContainText('面談後、本人の希望を調整案にし、組織の回答とその後の変化を一枚で確かめます。');
     await selectLanguage(page,lang);
     await page.getByTestId('why-start-case').click(); await page.getByTestId('enter-hands-on').click();
     await page.locator('[data-goal-id="why-01"]').focus(); await page.keyboard.press('Enter');

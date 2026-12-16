@@ -298,7 +298,7 @@ export default function CircleApp() {
     case 'language':
       content = <div className="circle-intro" data-testid="language-selection">
         <div className="circle-orb" aria-hidden="true">◎</div>
-        <p className="circle-eyebrow">HACI Circle</p><p lang="ja">面談後、本人の希望を調整案へ。組織の回答と変化を一枚に。</p><p lang="en">After a consultation, bring wishes, work adjustments and later changes into one circle.</p>
+        <p className="circle-eyebrow">HACI Circle</p><p lang="ja">面談後、本人の希望を調整案にし、組織の回答とその後の変化を一枚で確かめます。</p><p lang="en">After a consultation, bring wishes, work adjustments and later changes into one circle.</p>
         <h1 tabIndex={-1}><span lang="ja">言語を選択</span><span lang="en" className="circle-language-sub">Choose your language</span></h1>
         <div className="circle-entry-actions">
           {(['ja', 'en'] as const).map(selection => <button key={selection} type="button" lang={selection}
