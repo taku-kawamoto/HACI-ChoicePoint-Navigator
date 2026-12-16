@@ -1,3 +1,7 @@
+## Current design direction — Enterprise Case & Reciprocal Development (2026-12-16 JST)
+
+**Next task reference: [enterprise-v2/CODEX_PROMPT.md](docs/circle-model/enterprise-v2/CODEX_PROMPT.md).** The new design supersedes previous visual and scope guidance for Phase A only: numbered Circle, keyword overview, mobile half-circle pages, original enterprise editorial design. Preserve the v1.0 domain/governance contracts and UC-013 autoplay. Phase B is a specified future synthetic case/follow-up system; do not automatically implement it before A review. Phase C live enterprise data/AI/auth/DB/dispatch is not authorized. Prior instructions below are retained for historical/domain context; reuse rates are provenance, not goals.
+
 **Next UX implementation: [PRODUCT_EXPERIENCE_v1.0.md](docs/circle-model/PRODUCT_EXPERIENCE_v1.0.md) and [CODEX_PRODUCT_PASS_PROMPT.md](docs/circle-model/CODEX_PRODUCT_PASS_PROMPT.md). These supersede v0.9 only for first-use product experience and demonstration sequencing; preserve its domain/governance contracts. No new functionality or reuse-rate target.**
 
 # HACI Circle Model — Alter development

@@ -1,0 +1,276 @@
+{
+  "schema_version": "haci.case.concept.v2.0",
+  "synthetic": true,
+  "case_id": "DEMO-CASE-013-A",
+  "template_id": "UC-013",
+  "note": "架空の設計例。実際の面談・会社・効果・同意を示さない。表示権限ごとの投影が必要。",
+  "clinical_episode": {
+    "classification": "D0",
+    "episode_id": "DEMO-EP-A",
+    "referral_route": "voluntary_self_consultation",
+    "interview_type": "non_statutory_demo",
+    "date": "2027-01-04",
+    "private_context": "架空の本人相談。業務中の学習枠が失われることについて相談。健康情報なし。",
+    "legal_route": "not_applicable_to_fictional_case"
+  },
+  "case_context": {
+    "classification": "D1",
+    "choice_point": "勤務内で学ぶための条件を調整するか、今は希望の整理にとどめるか。",
+    "confirmed_by": "demo_worker",
+    "source": "fictional worker statement"
+  },
+  "purposes": [
+    {
+      "id": "P-W-1",
+      "side": "worker",
+      "wording": "生活時間を圧迫せず、勤務内で一単元を学ぶ",
+      "state": "confirmed_in_demo"
+    },
+    {
+      "id": "P-O-1",
+      "side": "organization",
+      "wording": "学習機会を継続できるよう、通常業務・代替担当・教育支援を調整する",
+      "state": "confirmed_in_demo"
+    },
+    {
+      "id": "P-S-1",
+      "side": "shared",
+      "wording": "業務量を圧縮せず勤務内の学習機会を成立させる",
+      "links": [
+        "P-W-1",
+        "P-O-1"
+      ],
+      "state": "both_confirmed_in_demo"
+    }
+  ],
+  "plan": {
+    "revision": 1,
+    "status": "approved_in_demo",
+    "share_status": "separate_not_assumed",
+    "selected_goal": "勤務内の一単元を試し、気づきを一つ残す",
+    "template_goal_id": "UC-013-G1",
+    "commitments": [
+      {
+        "id": "C1",
+        "request_template_id": "UC-013-R1",
+        "owner_role": "line_manager",
+        "commitment": "勤務内30分、問い合わせ当番を外し代替担当の容量を確認",
+        "start": "2027-01-05",
+        "review": "2027-01-31",
+        "intent": "yes",
+        "conditions_state": "specified"
+      },
+      {
+        "id": "C2",
+        "request_template_id": "UC-013-R2",
+        "owner_role": "training_coordinator",
+        "commitment": "教材一単元と勤務内の質問先を用意",
+        "start": "2027-01-05",
+        "review": "2027-01-31",
+        "intent": "yes",
+        "conditions_state": "specified"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M0",
+      "purpose_id": "P-S-1",
+      "owner_role": "worker_and_org_each",
+      "action": "初回の基準を記録",
+      "due": "2027-01-04"
+    },
+    {
+      "id": "M1-W",
+      "purpose_id": "P-W-1",
+      "owner_role": "worker",
+      "action": "教材一単元を勤務内で試す",
+      "depends_on": [
+        "C1",
+        "C2"
+      ],
+      "due": "2027-01-31"
+    },
+    {
+      "id": "M1-O",
+      "purpose_id": "P-O-1",
+      "owner_role": "line_manager",
+      "action": "学習枠の確保と実際に外す業務の確認",
+      "depends_on": [
+        "C1"
+      ],
+      "due": "2027-01-31"
+    },
+    {
+      "id": "M2-O",
+      "purpose_id": "P-O-1",
+      "owner_role": "line_manager",
+      "action": "代替担当の容量確認と枠の再調整手順を試作",
+      "due": "2027-02-07"
+    }
+  ],
+  "indicators": [
+    {
+      "id": "I-W-L",
+      "version": 1,
+      "subject_side": "worker",
+      "aspect": "learning",
+      "wording": "一単元を試したか",
+      "unit": "categorical",
+      "allowed": [
+        "not_started",
+        "tried",
+        "unknown"
+      ]
+    },
+    {
+      "id": "I-W-WB",
+      "version": 1,
+      "subject_side": "worker",
+      "aspect": "wellbeing",
+      "wording": "本人が選んだ仕事の負担の変化",
+      "unit": "categorical",
+      "allowed": [
+        "unknown",
+        "improved",
+        "unchanged",
+        "worse",
+        "mixed"
+      ]
+    },
+    {
+      "id": "I-O-D",
+      "version": 1,
+      "subject_side": "organization",
+      "aspect": "delivery",
+      "wording": "学習枠の実際の提供",
+      "unit": "categorical",
+      "allowed": [
+        "unknown",
+        "partial",
+        "reported_delivered",
+        "not_delivered"
+      ]
+    },
+    {
+      "id": "I-O-A",
+      "version": 1,
+      "subject_side": "organization",
+      "aspect": "support_practice",
+      "wording": "支援手順を作り実際に試したか",
+      "unit": "categorical",
+      "allowed": [
+        "unobserved",
+        "drafted",
+        "tested",
+        "reused"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "O1",
+      "indicator_id": "I-W-L",
+      "indicator_version": 1,
+      "plan_revision": 1,
+      "context_revision": 1,
+      "purpose_id": "P-W-1",
+      "reporter": "worker",
+      "observed_at": "2027-01-04",
+      "reference_period": "2027-01",
+      "value": "not_started",
+      "evidence_status": "fictional_report",
+      "classification": "D1"
+    },
+    {
+      "id": "O2",
+      "indicator_id": "I-W-L",
+      "indicator_version": 1,
+      "plan_revision": 1,
+      "context_revision": 1,
+      "purpose_id": "P-W-1",
+      "reporter": "worker",
+      "observed_at": "2027-01-31",
+      "reference_period": "2027-01",
+      "value": "tried",
+      "evidence_status": "fictional_report",
+      "classification": "D1"
+    },
+    {
+      "id": "O3",
+      "indicator_id": "I-W-WB",
+      "indicator_version": 1,
+      "plan_revision": 1,
+      "context_revision": 1,
+      "purpose_id": "P-W-1",
+      "reporter": "worker",
+      "observed_at": "2027-01-31",
+      "reference_period": "2027-01",
+      "value": "unchanged",
+      "evidence_status": "fictional_report",
+      "classification": "D1"
+    },
+    {
+      "id": "O4",
+      "indicator_id": "I-O-D",
+      "indicator_version": 1,
+      "plan_revision": 1,
+      "context_revision": 1,
+      "purpose_id": "P-O-1",
+      "reporter": "department",
+      "observed_at": "2027-01-31",
+      "reference_period": "2027-01",
+      "value": "reported_delivered",
+      "evidence_status": "fictional_report",
+      "classification": "D3"
+    },
+    {
+      "id": "O5",
+      "indicator_id": "I-O-D",
+      "indicator_version": 1,
+      "plan_revision": 1,
+      "context_revision": 1,
+      "purpose_id": "P-O-1",
+      "reporter": "worker",
+      "observed_at": "2027-01-31",
+      "reference_period": "2027-01",
+      "value": "partial",
+      "evidence_status": "fictional_report",
+      "classification": "D1"
+    },
+    {
+      "id": "O6",
+      "indicator_id": "I-O-A",
+      "indicator_version": 1,
+      "plan_revision": 1,
+      "context_revision": 1,
+      "purpose_id": "P-O-1",
+      "reporter": "line_manager",
+      "observed_at": "2027-01-31",
+      "reference_period": "2027-01",
+      "value": "drafted",
+      "evidence_status": "fictional_self_report",
+      "classification": "D3"
+    }
+  ],
+  "assets": [
+    {
+      "id": "A1",
+      "side": "organization",
+      "purpose_id": "P-O-1",
+      "title": "学習枠と代替容量の事前確認手順",
+      "version": 1,
+      "state": "draft_only_not_reuse_verified",
+      "source_observation_ids": [
+        "O6"
+      ],
+      "classification": "D3"
+    }
+  ],
+  "next_choice": "change_conditions",
+  "sharing": {
+    "worker_observations": [],
+    "export_status": "not_selected",
+    "note": "本人のO3/O5は組織へ未共有。報告差を示す全体像は権限のある監査用架空資料であり、部署向け投影へ転記しない。"
+  }
+}

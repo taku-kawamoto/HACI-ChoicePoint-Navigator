@@ -1,0 +1,43 @@
+{
+  "schema_version": "haci.personal-followup.v0.1",
+  "synthetic": true,
+  "export_alias": "demo-export-random-7f12",
+  "purpose": "personal_learning_reflection",
+  "generated_at": "2027-01-31T18:00:00+09:00",
+  "consent_state": "fictional_example_only",
+  "recipient_class": "personal_ai_optional",
+  "selected_goal": "無理なく一単元を学び、気づきを一つ残す",
+  "selected_actions": [
+    "選んだ一単元を試す",
+    "残したい気づきを自分用に整理する"
+  ],
+  "milestones": [
+    {
+      "alias": "m-learning",
+      "action": "本人が選んだ学習を試す",
+      "state": "tried",
+      "review_window": "next personal review"
+    }
+  ],
+  "selected_observations": [
+    {
+      "alias": "o-1",
+      "aspect": "learning_activity",
+      "value": "tried",
+      "source": "fictional_worker_report",
+      "period": "first follow-up"
+    }
+  ],
+  "next_choice": "本人が次の方法を選ぶ",
+  "organization_conditions_included": false,
+  "notes": "架空の最小持出例。社内の条件・関係者・面談経緯・健康状態は含めていない。",
+  "assistant_guidance": [
+    "本人が選んだ目標と振り返りだけを扱う",
+    "条件の提供や改善、健康状態、組織の承認を推定しない",
+    "提案は本人が確認するまで確定しない"
+  ],
+  "limitations": [
+    "外部AIの保存・学習利用・削除等の条件は実際の提供先で別途確認が必要",
+    "外部コピーの事後消去をHACIは保証しない"
+  ]
+}

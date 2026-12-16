@@ -1,3 +1,7 @@
+# 次の設計：Circle v1.1 / Enterprise v2.0
+
+企業内の面談背景→折衝→双方の実行・観測→レポート・任意の個人AI引継ぎを設計した。**現段階は要件定義のみ。** [統合仕様書](enterprise-v2/ENTERPRISE_CASE_REQUIREMENTS.md) · [UI設計と公開資料の分析](enterprise-v2/DESIGN_SYSTEM.md) · [データ契約](enterprise-v2/DATA_CONTRACT.md) · [Codex実装指示](enterprise-v2/CODEX_PROMPT.md) · [判断記録](enterprise-v2/DECISION_RECORD.md)。最初にA（番号・キーワード・半円・UI）を実装し確認する。Bは設計済み・次工程、実データ運用Cは別審査。現行v1.0と過去の実装報告を以下に保存。
+
 # HACI Circle v1.0 — 本人の希望・組織の引受・実施後の変化
 
 `alter/circle-model`でv1.0のUI/UX改訂を実装しました。主自動デモは既存UC-013。中央WHYの円と一行要約で双方の行動・未確認・次の担当を読み、同じ図で「計画時／今回の確認」を切り替えます。同意・権限・同一版承認・改版・36ケースは維持しています。
