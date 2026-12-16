@@ -1,7 +1,7 @@
 {
-  "commit": "15d8ce9137d2e095ed6c36f5506733a31dfeb724",
+  "commit": "00a22bf390893371891b965f0d31807d2e3d62bf",
   "browser": "159.0.8154.60",
-  "source": "Playwright, tests/e2e/circle-*.spec.ts with HACI_CIRCLE_CAPTURE=1, production build on a separate local port. CSS zoom 2 for zoom200.",
+  "source": "Playwright, tests/e2e/circle-*.spec.ts with HACI_CIRCLE_CAPTURE=1, local production build. CSS zoom 2 for zoom200.",
   "images": [
     {
       "file": "autodemo-en-diagram.png",
@@ -25,7 +25,7 @@
         1280,
         720
       ],
-      "sha256": "922de1b8cb720a733b69d0c15c799ad53c1591c4427b10fab522ccf35f7e05e8"
+      "sha256": "fc634ba3044c6b96f9434e2173a37bb5af9cc57a00ff5155192724f9fb1b0f4b"
     },
     {
       "file": "autodemo-ja-follow-up.png",

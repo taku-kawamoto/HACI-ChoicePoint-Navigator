@@ -3,7 +3,7 @@
 **対象は架空の面談後に職場の条件を調整する画面。** 既存のUC-013「勤務内の学習枠を実際に確保する」を使い、本人の希望、組織の引受、未確認の条件、次の担当者を番号で追えるようにした。コードと比較画像は `alter/circle-model` に提出。初見者の理解確認は未実施。Phase B・C、mainへの統合、既存Webサイトへの配信は行っていない。
 
 - 比較元 [v1.0 2e91cf5](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/2e91cf53a3c6f982d92c52b2bb523b0edda26c8c) に続く[要件版 dd54877](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/dd54877657584ba2e05c2ff291776b8a5933be66) を起点とした。
-- [画面・受入テスト 59f49bc](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/59f49bc1fbf9db4d2a38b8163e227282f7d82ec1) と [ガイド注視位置と半円実演 15d8ce9](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/15d8ce9137d2e095ed6c36f5506733a31dfeb724) を実装。後者が撮影・検証対象。[実装差分と全変更ファイル](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/compare/dd54877657584ba2e05c2ff291776b8a5933be66...15d8ce9137d2e095ed6c36f5506733a31dfeb724)
+- [画面・受入テスト 59f49bc](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/59f49bc1fbf9db4d2a38b8163e227282f7d82ec1) と [ガイド注視位置と半円実演 15d8ce9](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/15d8ce9137d2e095ed6c36f5506733a31dfeb724) に続き [PCの折返し 00a22bf](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/00a22bf390893371891b965f0d31807d2e3d62bf) を修正。撮影・検証対象はこの修正版。[実装差分と全変更ファイル](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/compare/dd54877657584ba2e05c2ff291776b8a5933be66...00a22bf390893371891b965f0d31807d2e3d62bf)
 - [業務要件](../enterprise-v2/ENTERPRISE_CASE_REQUIREMENTS.md)・[デザイン仕様](../enterprise-v2/DESIGN_SYSTEM.md)・[実装範囲](../enterprise-v2/CODEX_PROMPT.md)・[判断記録](../enterprise-v2/DECISION_RECORD.md) を適用。[データ契約](../enterprise-v2/DATA_CONTRACT.md) と [架空ケース](../enterprise-v2/fixtures/UC-013-enterprise.synthetic.json)・[持出し例](../enterprise-v2/fixtures/portable-followup.synthetic.json) は次工程の境界を確認するために読んだ。
 
 ## 画面を試す
@@ -94,10 +94,10 @@ Node.js 24で `npm ci`、`npm run dev` の順で実行し、表示されたロ�
 
 ## 背景処理の再利用と次工程の境界
 
-[由来・接続・採否のCSV](v1.1-background-provenance.csv) は [再利用規約 v2](../REUSE_POLICY.md) に従う。v1.0の `2e91cf53a3c6f982d92c52b2bb523b0edda26c8c` と実装版 `15d8ce9137d2e095ed6c36f5506733a31dfeb724` の間で、以下の比較に差分がないことを確認した。呼出し元と試験をCSVに対応づけた。
+[由来・接続・採否のCSV](v1.1-background-provenance.csv) は [再利用規約 v2](../REUSE_POLICY.md) に従う。v1.0の `2e91cf53a3c6f982d92c52b2bb523b0edda26c8c` と実装版 `00a22bf390893371891b965f0d31807d2e3d62bf` の間で、以下の比較に差分がないことを確認した。呼出し元と試験をCSVに対応づけた。
 
 ```sh
-git diff --exit-code 2e91cf5 15d8ce9 -- src/domain src/demo src/circle/model.ts src/circle/catalog.ts
+git diff --exit-code 2e91cf5 00a22bf -- src/domain src/demo src/circle/model.ts src/circle/catalog.ts
 ```
 
 - **そのまま使用**　既存のケース取得、引受条件の判定、最終選択、同一版承認、同意・撤回・権限、観察ごとの投影、再生制御。UC-008の回答期限と決定権限、UC-034の学習保留、UC-003等の非共有経路も維持した。
@@ -114,7 +114,7 @@ npm test
 npm run build
 npx playwright install chromium
 HACI_CIRCLE_CAPTURE=1 npm run test:e2e -- --workers=1
-HACI_CAPTURE_OUTPUT="$(mktemp -d)" node scripts/capture-phase-a.mjs 15d8ce9137d2e095ed6c36f5506733a31dfeb724
+HACI_CAPTURE_OUTPUT="$(mktemp -d)" node scripts/capture-phase-a.mjs 00a22bf390893371891b965f0d31807d2e3d62bf
 ```
 
 手元のChromeで確認する場合は `HACI_CHROME` に実行ファイルを指定する。撮影には新旧両コミットのGit履歴が必要。CIの保存先は `circle-alter-preview` と `circle-alter-evidence`。比較画像はこの報告に固定し、CIによる再撮影分は `test-results/circle-v11` に分けて旧版の証拠を保護する。
@@ -125,6 +125,8 @@ HACI_CAPTURE_OUTPUT="$(mktemp -d)" node scripts/capture-phase-a.mjs 15d8ce9137d2
 | 既存の非公開フィクスチャを使ったローカルVitest | 139件成功。非公開資料の有無により生成されるテスト数が変わる。公開CIに資料を含めない。 |
 | 型チェックと本番ビルド | 成功。既存の別画面用TrajectoryCanvasに500 kB超のVite警告あり。比較撮影の新版とビルドのJS・CSSのSHA-256が全件一致。 |
 | CircleのChromium試験 | 36件成功。新規のEC-A01/02に8件。自動デモ3件を含む。追加画像11枚を保存。 |
-| 全体Chromium試験 | 最終ビルドで68件すべて成功（1ワーカー、5.6分）。初回の59f49bcでは67件成功。旧v0.4英語ガイドのAT-02/07が比較表示を待つ5秒でタイムアウトした。最終ビルドでは撮影と並行せず、旧テストの待ち時間・判定を変えずに全件再実行した。タイムアウトの原因は特定していない。 |
+| 全体Chromium試験 | 15d8ce9で68件すべて成功（1ワーカー、5.6分）。初回の59f49bcでは67件成功。旧v0.4英語ガイドのAT-02/07が比較表示を待つ5秒でタイムアウトした。15d8ce9では撮影と並行せず、旧テストの待ち時間・判定を変えずに全件再実行した。タイムアウトの原因は特定していない。 |
 
-上記はローカル結果。提出コミットのGitHub Actions結果は[AlterブランチのCI履歴](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/workflows/ci.yml?query=branch%3Aalter%2Fcircle-model)で確認できる。Pagesの配信対象はmainに限定される。
+上表はローカル結果。**CIで判明した表示差**　[初回のActions実行](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/runs/49825723488) では67件成功。英語1280pxで組織が記入した任意の引受文を用いるテストの図が720.09pxになり、上限700pxを超えた。比較画像の固定回答とは入力が異なる。記録上、01・04・05でキーワードの折返しが増えていた。修正版では、PCの矢印を見出しと同じ行に配置してその下の幅をキーワードに戻し、上下余白を調整した。文字サイズとテストの基準は維持した。修正版の手元で、日英各17幅（320〜1440px）での詳細の開閉と版・共有状態の維持、印刷用の原文10項目と本人メモの非表示も確認した。
+
+提出コミットのGitHub Actions結果は[AlterブランチのCI履歴](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/workflows/ci.yml?query=branch%3Aalter%2Fcircle-model)で確認できる。Pagesの配信対象はmainに限定される。
