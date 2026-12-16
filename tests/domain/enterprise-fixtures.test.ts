@@ -198,7 +198,12 @@ describe('PB-AT14 · traceability of the available contracts', () => {
     const spec = read('PHASE_B_INTEGRATED_REQUIREMENTS.md');
     const addition = read('PHASE_B_R2_INTEGRATION.md');
     const contracts = [read('PHASE_B_DATA_AND_METRICS.md'), read('DATA_CONTRACT.md')].join('\n');
-    const requirements = [...spec.matchAll(/^B\d{2}-\d{2}/gm), ...addition.matchAll(/R2-N\d{2}/g)].map(m => m[0]);
+    // A definition is a list item. Later prose can refer back to it, but may
+    // never introduce an unknown identifier or duplicate a definition.
+    const definitions = [...addition.matchAll(/^- (R2-N\d{2})\b/gm)].map(m => m[1]);
+    expect(definitions.slice().sort()).toEqual(['R2-N11', 'R2-N14', 'R2-N17']);
+    for (const [reference] of addition.matchAll(/R2-N\d+/g)) expect(definitions).toContain(reference);
+    const requirements = [...spec.matchAll(/^B\d{2}-\d{2}/gm)].map(m => m[0]).concat(definitions);
     const entities = [...contracts.matchAll(/^\| ([A-Z][a-zA-Z]+) \|/gm)].map(m => m[1]);
     const gates = [read('PHASE_B_CODEX_PROMPT.md'), read('ENTERPRISE_CASE_REQUIREMENTS.md'), read('MILESTONE_REFRAMING_SPEC.md')].join('\n');
     const accepted = new Set(gates.match(/PB-AT\d{2}|EC-B\d{2}|MB\d{2}/g));
