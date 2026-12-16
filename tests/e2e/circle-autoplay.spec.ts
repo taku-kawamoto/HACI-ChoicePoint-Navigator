@@ -85,7 +85,7 @@ async function expectAppliedExample(page: Page, stage: Stage, lang: Language) {
     await expect(reply.getByTestId('org-worker-request')).not.toHaveValue('');
     await expect(reply.getByTestId('circle-condition-review')).toHaveAttribute('data-status', 'free_unconfirmed');
     const assessment = reply.getByTestId('circle-condition-review');
-    await expect(reply.locator('details').filter({ has: assessment }).locator(':scope > summary')).toBeVisible();
+    await expect(reply.locator('details:has([data-testid="circle-condition-review"]) > summary')).toBeVisible();
     const unconfirmed = lang === 'ja' ? '未確認' : 'Unconfirmed';
     await expect(assessment.locator('[data-condition="authority"]')).toContainText(unconfirmed);
     await expect(assessment.locator('[data-condition="responseDeadline"]')).toContainText(unconfirmed);

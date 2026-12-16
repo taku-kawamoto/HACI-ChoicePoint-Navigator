@@ -84,3 +84,11 @@
 - [v0.8のCI実行](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/actions/runs/49773878134)：単体120件合格・3件スキップ、画面53件合格。これはv0.9の実装・参照一致の証拠ではない。
 
 今回の画面基準の調査は保存ソース、会話で共有された画像、既存CI画像による。v0.7の現行ライブ描画・端末ごとの実フォントは今回ブラウザで再測定していない。
+
+## 7. v0.9の是正実装と受入証拠
+
+是正の対象アプリcommitは `f95214b809ab8044118db69da56e4691b2bf65b1`、作業先は `alter/circle-model`。参照のライトテーマと丸い6色、中央に置く一問一答、縦のケースカード、同心楕円と中央WHYを実装した。日英の入口、組織の依頼別回答、フォロー、自動案内を同じ見た目に揃えた。 [実装コミット](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/f95214b809ab8044118db69da56e4691b2bf65b1) · [画面対応](../reports/v0.9-reference-map.md)
+
+- **参照との比較**。導入、本人のWHY、提案、組織の一依頼への回答、保留時のサークルを1280pxと390pxで対応させた。本人側は同じTeal、組織側は中立色とし、UC-008の共通段階を比較した。追加した言語・モード、共有同意、組織尺度、フォロー、案内の理由は検証報告に記録した。 [比較画像と差の説明](../reports/v0.9-validation.md#参照画像と改訂後の画像) · [撮影の来歴](../reports/v09-evidence/comparison-manifest.json)
+- **状態の受入**。本人が組織に出す依頼、組織が本人に尋ねる情報、組織自身の引受、決定権限、回答期限を区別する。最終選択と図を結び、計画と観察の共有同意は記録ごとに確認する。UI-01〜14の結果と確認範囲は検証報告に記録した。 [受入結果](../reports/v0.9-validation.md#受入結果)
+- **背景処理の採用**。同意・権限、版、組織の回答条件、本人の再選択、観察、36ケースの出典、再生制御を接続した。画面やDOM操作を伴う案内はv0.9のUIとして改修し、v2の率はN/Aとした。 [由来報告](../reports/v0.9-background-provenance.md) · [対応表](../reports/v0.9-background-provenance.csv)

@@ -1,0 +1,306 @@
+{
+  "comparison": "Circle v0.7 archive and Alter v0.9",
+  "referenceSource": "8c9c7aa76190ac9efb19ca6f81eeddf0151a7365",
+  "case": "UC-008",
+  "pairedLanguage": "ja",
+  "workerColor": "teal",
+  "organizationColor": "neutral",
+  "reducedMotion": "reduce",
+  "deviceScaleFactor": 1,
+  "recordedAt": "2026-12-16T11:00:45.345Z",
+  "images": [
+    {
+      "file": "v07-1280-01-intro.png",
+      "version": "v07",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "Teal selected, before starting the worker questions",
+      "sha256": "2967bdf7611d91cbf5a5aacc00791cbdce339497e620338cb3916e6c7e33c87a",
+      "bytes": 118089
+    },
+    {
+      "file": "v07-1280-02-worker.png",
+      "version": "v07",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "Worker aim why-02 selected",
+      "sha256": "cf46a48e567f0e539c5787bd49b44ca563e57825ae0459a0f14f5dc44e7141a1",
+      "bytes": 121000
+    },
+    {
+      "file": "v07-1280-03-proposal.png",
+      "version": "v07",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "UC-008 W1 and R2, before sending the request",
+      "sha256": "8a744ef0bb5c2e9f53d4773b12a7d54be940111040f18c283ef7cd2f9b7c629e",
+      "bytes": 247581
+    },
+    {
+      "file": "v07-1280-04-organization.png",
+      "version": "v07",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "R2 at the organization intent question",
+      "sha256": "9e27adc4bff49d5b92b96ca76c8195dae85690f62adce86bac70fffd7f142e29",
+      "bytes": 81871
+    },
+    {
+      "file": "v07-1280-05-circle.png",
+      "version": "v07",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "R2 unconfirmed and worker holds",
+      "sha256": "e6351cae57a82c0396b51e7b0af498acf71912066c97f9b6e655dab821ec35f6",
+      "bytes": 289600
+    },
+    {
+      "file": "v09-1280-01-intro.png",
+      "version": "v09",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "Teal selected, before starting the worker questions",
+      "sha256": "0e233a61142d6dfa113d4a10ad74653a312b44e5c4e98fa0a40f23bb82b2fc5b",
+      "bytes": 100991
+    },
+    {
+      "file": "v09-1280-02-worker.png",
+      "version": "v09",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "Worker aim why-02 selected",
+      "sha256": "c71ba89c82f7d9028baef33b363703fbbed684d51708d3132f599444e3033669",
+      "bytes": 112840
+    },
+    {
+      "file": "v09-1280-03-proposal.png",
+      "version": "v09",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "UC-008 W1 and R2, before request-sharing consent",
+      "sha256": "f06735d27596d5ed4086be717fa44044fa7ae1e3c082851d9ce38323aaa36cf3",
+      "bytes": 282926
+    },
+    {
+      "file": "v09-1280-06-context.png",
+      "version": "v09",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "Organization workload, no value chosen",
+      "sha256": "5bec18620a708478e9538df7f17c5a91d99a9338104af906eaf3ed3be00e7813",
+      "bytes": 86803
+    },
+    {
+      "file": "v09-1280-04-organization.png",
+      "version": "v09",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "R2 at the organization intent question",
+      "sha256": "6bd5106119bfa7839e09a0795d9945a8fdcd6c078a2680c81688f62ea46cd12f",
+      "bytes": 103383
+    },
+    {
+      "file": "v09-1280-05-circle.png",
+      "version": "v09",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "R2 unconfirmed and worker holds",
+      "sha256": "860a12c550fbad18d568be3198a5deb1be06925e0e6b58dbe46991f42c2e1851",
+      "bytes": 340212
+    },
+    {
+      "file": "v09-1280-07-follow-up.png",
+      "version": "v09",
+      "viewport": {
+        "width": 1280,
+        "height": 960
+      },
+      "language": "ja",
+      "state": "First voluntary follow-up screen after the worker holds",
+      "sha256": "ca922cc89496ae08b8c0d73e12f0274d59ac429c74f9c74046fd80ce79384f97",
+      "bytes": 115789
+    },
+    {
+      "file": "v07-390-01-intro.png",
+      "version": "v07",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "Teal selected, before starting the worker questions",
+      "sha256": "baa4a39f614906d68431ed72e2527a942c32c6e459780bca83f86838f3c8f4b0",
+      "bytes": 95092
+    },
+    {
+      "file": "v07-390-02-worker.png",
+      "version": "v07",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "Worker aim why-02 selected",
+      "sha256": "250019feb3867d29ede481ef93803b34b1e82c7386cd2a98604ddb1c61201e08",
+      "bytes": 97555
+    },
+    {
+      "file": "v07-390-03-proposal.png",
+      "version": "v07",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "UC-008 W1 and R2, before sending the request",
+      "sha256": "0ed90dfcc422ed0d421a13982ca76bacd180ad03d9e5ebb1408624577ed0996d",
+      "bytes": 213814
+    },
+    {
+      "file": "v07-390-04-organization.png",
+      "version": "v07",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "R2 at the organization intent question",
+      "sha256": "79078272f1c3624ab9c65584cb23ccfe5ffd7d182393689770781741b777ca34",
+      "bytes": 66788
+    },
+    {
+      "file": "v07-390-05-circle.png",
+      "version": "v07",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "R2 unconfirmed and worker holds",
+      "sha256": "7e40cb0ca21dfdce6da876755453c7db04872831e1c8c04e94ee81a91f608897",
+      "bytes": 256265
+    },
+    {
+      "file": "v09-390-01-intro.png",
+      "version": "v09",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "Teal selected, before starting the worker questions",
+      "sha256": "2ebbf6ac92724bac8543f026c90b7feec61a483ebf9bb30287929337b9b0299a",
+      "bytes": 81588
+    },
+    {
+      "file": "v09-390-02-worker.png",
+      "version": "v09",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "Worker aim why-02 selected",
+      "sha256": "ea9e774e04d4b4c0fc2c80a734f97d07c0157a91c1e72bd56cc3130b24d63a76",
+      "bytes": 99769
+    },
+    {
+      "file": "v09-390-03-proposal.png",
+      "version": "v09",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "UC-008 W1 and R2, before request-sharing consent",
+      "sha256": "98c4dcbb787250491a734dd9600df4330bbc5f95d16803b7145358795e109722",
+      "bytes": 242708
+    },
+    {
+      "file": "v09-390-04-organization.png",
+      "version": "v09",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "R2 at the organization intent question",
+      "sha256": "ad61d27034d990f4f7517be1cd8377163ed931f287af5ad0f9a02a8b09d815fe",
+      "bytes": 89609
+    },
+    {
+      "file": "v09-390-05-circle.png",
+      "version": "v09",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ja",
+      "state": "R2 unconfirmed and worker holds",
+      "sha256": "2190219bc16574dd1923605be5b2443d31ae99f4eafdc1d54f38a0b52c870391",
+      "bytes": 292752
+    },
+    {
+      "file": "v09-390-08-guide.png",
+      "version": "v09",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "en",
+      "state": "English autoplay prompt at R2 organization intent",
+      "sha256": "1b59cbd261052ade5268d7d89a3cc30d3be8fc769f9b37e5268fdec510a20561",
+      "bytes": 64277
+    },
+    {
+      "file": "v09-390-09-guide-follow-up.png",
+      "version": "v09",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "en",
+      "state": "English autoplay finished at fictional follow-up",
+      "sha256": "78c1d02aea81bc74aec7be33b7c06280bcaf66c095ce40374ae1d341489575a7",
+      "bytes": 182039
+    }
+  ],
+  "browser": "159.0.8154.60",
+  "alterBuild": {
+    "CircleApp-Cyd7WLv4.css": "e68719ef8b4d4e38e2ac92490cfe7a45a7d417b56067eba36898b4c07c9094cc",
+    "CircleApp-DK9p0NTa.js": "c21e70017cc638cb174ea84391392b19c8fa63d121d5b6b54cc10e49e86ad344"
+  }
+}
