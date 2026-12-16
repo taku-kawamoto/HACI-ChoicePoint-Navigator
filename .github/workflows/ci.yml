@@ -31,7 +31,7 @@ jobs:
       - run: npm run test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --workers=1
         env:
           HACI_CIRCLE_CAPTURE: ${{ github.ref == 'refs/heads/alter/circle-model' && '1' || '0' }}
       - name: Retain failed browser checks
