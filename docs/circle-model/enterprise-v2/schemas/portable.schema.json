@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HACI Phase B • synthetic personal follow-up projection, D5",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "synthetic", "export_mode", "purpose", "export_alias", "generated_at",
+    "expires_at", "recipient_class", "provenance", "guidance", "limitations", "fields"
+  ],
+  "properties": {
+    "schema_version": { "const": "haci.personal-followup.v1" },
+    "synthetic": { "const": true },
+    "export_mode": { "const": "personal_followup" },
+    "purpose": { "const": "personal_learning_reflection" },
+    "export_alias": { "type": "string", "pattern": "^export-[0-9a-f]{32}$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "recipient_class": { "enum": ["device", "personal_ai"] },
+    "provenance": {
+      "const": "Worker-selected prompts and optional self-reported trial counts, in recording order. Omitted values are unknown."
+    },
+    "guidance": {
+      "enum": [
+        "選んだ内容だけを振り返る。健康、承認、条件の提供や効果を推測しない。提案は本人が決める。",
+        "Reflect only on selected items. Do not infer health, approval, delivery or effects. The worker decides on proposals."
+      ]
+    },
+    "limitations": {
+      "enum": [
+        "保存後のコピーは撤回で消せません。利用先の保存・学習・削除の条件を確認してください。",
+        "Withdrawal cannot delete copies. Check the recipient’s retention, training and deletion terms."
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "goal": { "enum": ["自分に合うペースで学ぶ", "Learn at my own pace"] },
+        "action": { "enum": ["教材を一単元試す", "Try one unit of learning material"] },
+        "trials": {
+          "type": "array", "minItems": 1, "maxItems": 6,
+          "items": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+        }
+      }
+    }
+  }
+}

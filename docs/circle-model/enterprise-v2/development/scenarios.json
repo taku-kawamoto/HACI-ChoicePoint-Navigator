@@ -1,0 +1,66 @@
+{
+  "source": "HACI development scenarios · synthetic · not the R1 or R2 dialogue archive",
+  "synthetic": true,
+  "cases": [
+    {
+      "pair": "PAIR-001", "template": "UC-025", "sources": ["E01","E02","E03"],
+      "title": ["限定業務の負荷を見直す","Review the workload of limited duties"],
+      "worker": ["確認済みの業務範囲で割り込みを減らしたい","Reduce interruptions within the agreed duties"],
+      "org": ["副担当が不在でも確認先を確保する","Maintain a contact when cover is absent"],
+      "shared": ["既存の範囲で、続けられる分担を探す","Find a sustainable split within existing limits"],
+      "before": ["締切が迫り、次の業務を増やす案が出た。副担当の空きは未確認。","A deadline prompts more tasks. Backup availability is uncertain."],
+      "after": ["今の範囲を維持。副担当がいない日は縮小し、変更は専門職に再相談。","Maintain the current scope. Reduce it without cover and consult the professional before changes."],
+      "resource": ["副担当と相談先","Backup and consultation route"], "remove": ["追加の受付を延期","Defer extra intake"]
+    },
+    {
+      "pair": "PAIR-002", "template": "UC-013", "sources": ["E02","E07","H01","H02"],
+      "title": ["勤務時間内に学ぶ","Learn during work hours"],
+      "worker": ["勤務外の負担を増やさず教材を試す","Try learning materials without adding after-hours work"],
+      "org": ["学習枠と代替当番を継続調整できるようにする","Learn to provide learning slots and alternate coverage reliably"],
+      "shared": ["通常業務を無理に圧縮せず勤務内の学習機会を成立させる","Enable learning within work hours without compressing normal duties"],
+      "before": ["受講は許可されたが、問い合わせ当番は変わらず時間を確保できない。","Study is allowed but enquiries still interrupt it."],
+      "after": ["30分枠と代替当番を別々に確認。繁忙日の確保は次回も見直す。","Check the 30-minute slot and cover separately. Review peak days again."],
+      "resource": ["30分枠と代替当番","30 minutes and cover"], "remove": ["定例集計の一部を延期","Defer part of the regular report"]
+    },
+    {
+      "pair": "PAIR-003", "template": "UC-007", "sources": ["E02","E04"],
+      "title": ["集中時間と緊急連絡","Focus time and urgent calls"],
+      "worker": ["中断を減らして一つの仕事に集中する","Work on one task with fewer interruptions"],
+      "org": ["緊急対応を途切れさせない","Keep emergency cover available"],
+      "shared": ["緊急時の連絡先と集中枠を両立する","Protect focus time with an urgent contact"],
+      "before": ["集中枠を置いた。緊急連絡の転送先は決まっていない。","A focus block is booked. Urgent calls have no assigned backup."],
+      "after": ["転送先と例外を設定。引受け容量が足りない日は保留。","Specify backup and exceptions. Defer on days without capacity."],
+      "resource": ["緊急窓口と転送先","Urgent desk and backup"], "remove": ["通常の折返しを後ろへ","Reschedule routine calls"]
+    },
+    {
+      "pair": "PAIR-004", "template": "UC-035", "sources": ["E02","H01"],
+      "title": ["柔軟勤務と応答時間","Flexible work and availability"],
+      "worker": ["勤務時間と応答の境界を決める","Agree when a response is expected"],
+      "org": ["窓口対応を引き継げるようにする","Maintain a clear handover"],
+      "shared": ["連絡可能な時間と例外を定める","Agree contact hours and exceptions"],
+      "before": ["勤務場所は柔軟だが、夕方の応答が誰の担当か曖昧。","Work location is flexible. Late calls have no clear owner."],
+      "after": ["連絡時間だけを共有。許可端末の不足で一部の日は調整不能。","Only availability is shared. Device shortages rule out some days."],
+      "resource": ["許可端末・当番表","Approved device and duty roster"], "remove": ["終業後の返信を翌日に","Move late replies to the next workday"]
+    },
+    {
+      "pair": "PAIR-005", "template": "UC-024", "sources": ["E04","H02"],
+      "title": ["新しい役割と既存業務","New role and current duties"],
+      "worker": ["既存業務を整理して新しい役割を試す","Make room to try a new role"],
+      "org": ["引継ぎ容量と決裁範囲を明確にする","Check handover capacity and decision authority"],
+      "shared": ["増やす業務と減らす業務を対にする","Pair new work with work to remove"],
+      "before": ["新しい役割が追加され、既存案件の締切は動かない。","The new role is added alongside fixed deadlines."],
+      "after": ["移管案は作成。決裁者の確認まで新しい担当は保留。","A transfer is proposed. The new role awaits authorization."],
+      "resource": ["移管先と決裁枠","Transfer capacity and authority"], "remove": ["既存案件を一件移管","Transfer one current assignment"]
+    },
+    {
+      "pair": "PAIR-006", "template": "UC-005", "sources": ["E02","H01"],
+      "title": ["相談先と共有範囲","Choose a contact and sharing scope"],
+      "worker": ["何を誰に伝えるかを自分で決める","Choose what to disclose and to whom"],
+      "org": ["調整に必要な機能条件だけを扱う","Use only relevant work conditions"],
+      "shared": ["窓口の役割と情報の扱いを確認する","Clarify the contact’s role and records policy"],
+      "before": ["調整の相談先と記録の扱いが分からず、希望を言いにくい。","Unclear record handling makes a request difficult."],
+      "after": ["本人は部署への共有を見送り、中立窓口で条件だけを確認。","The worker chooses no department sharing and checks terms with a neutral contact."],
+      "resource": ["中立の相談担当","Neutral contact"], "remove": ["重複する確認を省く","Remove duplicate enquiries"]
+    }
+  ]
+}

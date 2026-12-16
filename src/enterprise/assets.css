@@ -1,0 +1,62 @@
+/* Logical sizes also allow the HR view to reflow inside a narrow report column. */
+.pb-insights {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: stretch;
+  gap: 16px;
+  min-width: 0;
+}
+.pb-insights > * { min-width: 0; }
+.pb-insights :is(h2,h3,p) { margin-block: 0; }
+.pb-insights :is(ul,ol) { margin-block: 0; }
+.pb-insights > button { justify-self: start; }
+.pb-insights > fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
+.pb-insights legend { font-weight: 650; margin-bottom: 8px; max-width: 100%; }
+.pb-insights .pb-notice :is(p,button,ul) { margin-block-start: 8px; }
+.pb-insights small, .pb-insights .pb-muted { font-size: .875rem; color: var(--muted); }
+.pb-measures, .pb-choice-list, .pb-procedure-steps {
+  display: grid;
+  gap: 8px 24px;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 240px),1fr));
+}
+.pb-insights .pb-choice-list {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 180px),1fr));
+  gap: 4px 12px;
+}
+.circle-app .pb-choice-list label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.pb-measures article {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-block: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pb-measures article:first-child { border-top: 3px solid var(--accent); padding-top: 14px; }
+.pb-measures .pb-metric-value { color: var(--accent); font-size: 1.625rem; font-weight: 680; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.pb-metric-value span { font-size: 1rem; margin-inline-start: 4px; }
+.pb-insights .pb-export-options { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
+.pb-export-options > p { margin-top: 8px; }
+.pb-procedure-steps, .pb-future-steps { list-style: none; padding: 0; }
+.pb-procedure-steps li { display: grid; align-content: start; gap: 4px; padding-top: 8px; border-top: 2px solid var(--line); }
+.pb-procedure-steps li[data-recorded=true] { border-color: var(--accent); }
+.pb-procedure-steps span, .pb-future-steps b { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.pb-future-steps li { display: flex; gap: 16px; padding-block: 16px; border-top: 1px solid var(--line); }
+.pb-insights pre {
+  margin: 0;
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: .875rem/1.6 ui-monospace, monospace;
+  max-height: 44vh;
+  overflow-y: auto;
+}
+@media print {
+  .pb-insights :is(fieldset,button,label,textarea), [data-testid="pb-portable"] { display: none; }
+  .pb-measures article { break-inside: avoid; }
+}

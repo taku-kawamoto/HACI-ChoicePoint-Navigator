@@ -1,0 +1,8 @@
+b0fc26043932261d5de4e8b8798d4796b59254e7966b95757a3c1fbfeaa04bc1  fixtures/UC-013-enterprise.synthetic.json
+ea592671ff02ffa16d3663fe2167e04079e6dc479b368454c900f95455b6eca4  fixtures/UC-013-phase-b-12weeks.synthetic.json
+ffd2076dc1e5bde751167c33eb81953209f8216c8dad13803058ac197c42f4a9  fixtures/phase-b-dialogue-pairs.synthetic.json
+9c60b0973a92e0e31d15e246a8ba2063247c139c204291d6f3386a23f705dd7b  fixtures/portable-followup.synthetic.json
+9f62769e99b21d43b596a8f20cda6986cc0ac4007ca65e21e8879e79f7a92d0e  ../reference/prototype-v07/case_circle_catalog.json
+42978283dc9dc6af3a2c0a414acec4d52eb60cc2e1af530664e118611ff3704b  research/runs/HACI-PB-DR-R1-20261217/RECOVERY_MANIFEST.json
+2651315e68d0b7aefc7f46a397c0ba0eab052aa0b8e3ddc0296fcc41a86d5b8f  research/runs/HACI-PB-DR-R1-20261217/REPORT_RECOVERED.md
+c1164b5b9e3c7f5a096ab120f8a81e3818070894de7011c39cdb1a8ef1528385  research/runs/HACI-PB-DR-R1-20261217/SOURCE_LINKS.md

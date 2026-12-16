@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HACI Phase B local synthetic timeline",
+  "description": "Internal application state only. Never use as a sharing or personal export payload. The two arrays in observations are independent, append-only histories. Empty arrays indicate no entry. Cross-record constraints are enforced in cycles.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["caseId","template","planRevision","privateOnly","cycles","history","grants","checkpoints","followup","wellbeing"],
+  "properties": {
+    "caseId": {"$ref":"#/$defs/key"},
+    "template": {"type":"string","pattern":"^UC-[0-9]{3}$"},
+    "planRevision": {"type":"integer"},
+    "privateOnly": {"type":"boolean"},
+    "cycles": {"type":"array","minItems":6,"maxItems":6,"items":{"$ref":"#/$defs/cycle"}},
+    "history": {"type":"array","items":{"$ref":"#/$defs/cycle"}},
+    "grants": {"type":"array","items":{"$ref":"#/$defs/grant"}},
+    "checkpoints": {"type":"array","items":{"$ref":"#/$defs/checkpoint"}},
+    "followup": {"type":"array","items":{"$ref":"#/$defs/participation"}},
+    "wellbeing": {"type":"array","items":{"$ref":"#/$defs/optional"}}
+  },
+  "allOf": [
+    {
+      "if":{"properties":{"privateOnly":{"const":true}}},
+      "then":{"properties":{"cycles":{"type":"array","items":{"type":"object","properties":{"goals":{"type":"array","maxItems":1}}}},"grants":{"type":"array","maxItems":0}}},
+      "else":{
+        "if":{"properties":{"template":{"const":"UC-013"}}},
+        "then":{"properties":{"cycles":{"type":"array","items":{"type":"object","properties":{"goals":{"type":"array","minItems":4}}}}}}
+      }
+    }
+  ],
+  "$defs": {
+    "key":{"type":"string","minLength":1},
+    "day":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "side":{"enum":["W","O"]},
+    "rev":{"type":"integer","minimum":1},
+    "instant":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T.*(Z|[+-][0-9]{2}:[0-9]{2})$"},
+    "adjustment":{"enum":["same","cover","scope","contact"]},
+    "cycle":{
+      "type":"object","additionalProperties":false,
+      "required":["number","revision","contextRevision","purposeIds","start","end","goals","approvals","decisions"],
+      "properties":{
+        "number":{"type":"integer","minimum":1,"maximum":6},
+        "revision":{"$ref":"#/$defs/rev"},"contextRevision":{"$ref":"#/$defs/rev"},
+        "purposeIds":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/key"}},
+        "start":{"$ref":"#/$defs/day"},"end":{"$ref":"#/$defs/day"},
+        "goals":{"type":"array","minItems":1,"maxItems":4,"items":{"$ref":"#/$defs/goal"}},
+        "approvals":{"type":"array","maxItems":2,"items":{"$ref":"#/$defs/approval"}},
+        "decisions":{"type":"array","items":{"$ref":"#/$defs/decision"}},
+        "fixture":{"type":"integer","minimum":0,"maximum":5},"adjustment":{"$ref":"#/$defs/adjustment"}
+      }
+    },
+    "approval":{
+      "type":"object","additionalProperties":false,
+      "required":["actor","recordedAt","revision"],"properties":{"actor":{"$ref":"#/$defs/side"},"recordedAt":{"$ref":"#/$defs/instant"},"revision":{"$ref":"#/$defs/rev"}}
+    },
+    "decision":{
+      "type":"object","additionalProperties":false,
+      "required":["actor","recordedAt","decision","reason","changes","basedOn"],
+      "properties":{"recordedAt":{"$ref":"#/$defs/instant"},
+        "actor":{"const":"W"},"decision":{"enum":["maintain","reduce","change","alternative","hold","close"]},
+        "reason":{"$ref":"#/$defs/key"},"changes":{"type":"string"},"basedOn":{"type":"array","items":{"$ref":"#/$defs/key"}},
+        "nextRevision":{"$ref":"#/$defs/rev"},"adjustment":{"$ref":"#/$defs/adjustment"}
+      }
+    },
+    "goal":{
+      "type":"object","additionalProperties":false,
+      "required":["key","id","purposeId","side","owner","unit","target","definition","dependencies","source","observations","supply"],
+      "properties":{
+        "id":{"$ref":"#/$defs/key"},"purposeId":{"$ref":"#/$defs/key"},"key":{"enum":["trial","slot","cover","task"]},
+        "side":{"$ref":"#/$defs/side"},"owner":{"enum":["worker","manager","training","coordinator"]},
+        "unit":{"enum":["count","minutes","ordinal"]},"target":{"type":"integer","minimum":1},
+        "definition":{"type":"string"},"dependencies":{"type":"array","items":{"$ref":"#/$defs/key"}},
+        "source":{"enum":["pilot","development","manual"]},
+        "observations":{
+          "type":"object","additionalProperties":false,"required":["W","O"],
+          "properties":{
+            "W":{"type":"array","items":{"$ref":"#/$defs/observation","type":"object","properties":{"actor":{"const":"W"},"classification":{"const":"D1"}}}},
+            "O":{"type":"array","items":{"$ref":"#/$defs/observation","type":"object","properties":{"actor":{"const":"O"},"classification":{"const":"D3"}}}}
+          }
+        },
+        "supply":{"type":"array","items":{"$ref":"#/$defs/supply"}}
+      },
+      "if":{"properties":{"unit":{"const":"ordinal"}}},
+      "then":{"properties":{"target":{"const":3}}}
+    },
+    "supply":{
+      "type":"object","additionalProperties":false,
+      "required":["actor","recordedAt","stage"],"properties":{"recordedAt":{"$ref":"#/$defs/instant"},"actor":{"const":"O"},"stage":{"enum":["planned","offered","delivered"]}}
+    },
+    "observation":{
+      "type":"object","additionalProperties":false,
+      "required":["actor","recordedAt","id","goalId","revision","perspective","classification","state","actual","observedAt","achieved","obstacle","evidence"],
+      "properties":{"actor":{"$ref":"#/$defs/side"},"recordedAt":{"$ref":"#/$defs/instant"},
+        "id":{"$ref":"#/$defs/key"},"goalId":{"$ref":"#/$defs/key"},"revision":{"$ref":"#/$defs/rev"},
+        "perspective":{"enum":["self","other"]},"classification":{"enum":["D1","D3"]},"replaces":{"$ref":"#/$defs/key"},
+        "state":{"enum":["reported","partial","not_provided","unobserved","no_opportunity","not_applicable","declined","not_due"]},
+        "actual":{"type":["integer","null"],"minimum":0},"observedAt":{"$ref":"#/$defs/day"},
+        "achieved":{"type":"string"},"obstacle":{"type":"string"},"evidence":{"type":"string"}
+      },
+      "if":{"properties":{"state":{"const":"reported"}}},
+      "then":{"properties":{"actual":{"type":"integer"}}},
+      "else":{"properties":{"actual":{"type":"null"}}}
+    },
+    "grant":{
+      "type":"object","additionalProperties":false,
+      "required":["actor","recordedAt","caseId","revision","id","recipient","purpose","allow"],
+      "properties":{"actor":{"$ref":"#/$defs/side"},"recordedAt":{"$ref":"#/$defs/instant"},
+        "caseId":{"$ref":"#/$defs/key"},"revision":{"$ref":"#/$defs/rev"},"id":{"$ref":"#/$defs/key"},
+        "recipient":{"$ref":"#/$defs/side"},"purpose":{"const":"condition_review"},"allow":{"type":"boolean"}
+      }
+    },
+    "checkpoint":{
+      "type":"object","additionalProperties":false,
+      "required":["actor","recordedAt","scheduled","performed","by","result","delay","unresolved","minutes","transferred"],
+      "properties":{"recordedAt":{"$ref":"#/$defs/instant"},
+        "actor":{"const":"O"},"scheduled":{"$ref":"#/$defs/day"},"performed":{"anyOf":[{"const":""},{"$ref":"#/$defs/day"}]},
+        "by":{"enum":["","manager","training","coordinator"]},"result":{"enum":["pending","reported","partial","confirmed","unavailable"]},
+        "delay":{"type":"string"},"unresolved":{"type":"string"},"minutes":{"type":["integer","null"],"minimum":0},
+        "transferred":{"type":"string"}
+      }
+    },
+    "participation":{
+      "type":"object","additionalProperties":false,
+      "required":["actor","recordedAt","track"],"properties":{"recordedAt":{"$ref":"#/$defs/instant"},"actor":{"const":"W"},"track":{"enum":["none","learning","wellbeing","both"]}}
+    },
+    "optional":{
+      "type":"object","additionalProperties":false,
+      "required":["actor","recordedAt","day","state"],"properties":{"recordedAt":{"$ref":"#/$defs/instant"},"actor":{"const":"W"},"day":{"enum":[42,84]},"state":{"enum":["unobserved","declined","unchanged","better","worse"]}}
+    }
+  }
+}

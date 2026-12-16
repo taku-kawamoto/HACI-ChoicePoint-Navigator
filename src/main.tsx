@@ -11,6 +11,7 @@ import './styles.css';
 import './onboarding.css';
 import './components/golden-circle.css';
 
+const Enterprise = lazy(() => import('./enterprise/Enterprise'));
 const CircleApp = lazy(() => import('./circle/CircleApp'));
 
 const CandidateGallery = lazy(async () => {
@@ -130,7 +131,9 @@ function App() {
   </>;
 }
 
-const circleRequested = new URLSearchParams(window.location.search).get('model') === 'circle';
+const model = new URLSearchParams(window.location.search).get('model');
 createRoot(document.getElementById('root')!).render(<StrictMode>
-  {circleRequested ? <Suspense fallback={<p role="status">読み込み中 / Loading</p>}><CircleApp /></Suspense> : <App />}
+  {model === 'enterprise' || model === 'circle' ? <Suspense fallback={<p role="status">読み込み中 / Loading</p>}>
+    {model === 'enterprise' ? <Enterprise /> : <CircleApp />}
+  </Suspense> : <App />}
 </StrictMode>);

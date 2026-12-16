@@ -8,16 +8,31 @@ const sides = ['worker', 'organization'] as const;
 export function CircleDiagram(props: DiagramProps & { initialSide?: Side }) {
   const { item, lang, state, preview = false, printable = false } = props;
   const t = translation(lang);
+  const version = item.id + ' · ' + (preview ? t('依頼案', 'Request') : t('計画', 'Plan')) + ' v' +
+    (preview ? state.requestRevision : state.revision);
+  const { whyNote, whatNote } = state.draft;
+  return <NumberedCircle view={circleReading(props)} lang={lang} version={version} preview={preview} printable={printable}
+    whyNote={whyNote} whatNote={whatNote} initialSide={props.initialSide} />;
+}
+
+// Phase B passes a projected view. The renderer never reads a private case.
+type Overview = Pick<ReturnType<typeof circleReading>, 'pairs' | 'planStatus' | 'outstanding' | 'purposeStatus' |
+  'sharedPurpose' | 'shortPurpose' | 'approved' | 'nextAction'> & {
+    initial: { id:string; label:Record<'ja'|'en',string> }[];
+    specified: { request:{id:string}; reply:{owner:string;startDate:string;reviewDate:string} }[];
+  };
+export function NumberedCircle({ view, lang, version, preview=false, printable=false, whyNote='', whatNote='', initialSide }: {
+  view:Overview; lang:DiagramProps['lang']; version:string; preview?:boolean; printable?:boolean;
+  whyNote?:string; whatNote?:string; initialSide?:Side;
+}) {
+  const t = translation(lang);
   const names = { worker: t('本人', 'Worker'), organization: t('組織', 'Department') };
-  const [side, setSide] = useState<Side>(props.initialSide ?? 'worker');
+  const [side, setSide] = useState<Side>(initialSide ?? 'worker');
   const [detail, inspect] = useState<{ number: string; side: Side } | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const figure = useRef<HTMLElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
-  const view = circleReading(props);
   const pair = view.pairs.find(row => row.number === detail?.number);
-  const version = item.id + ' · ' + (preview ? t('依頼案', 'Request') : t('計画', 'Plan')) + ' v' +
-    (preview ? state.requestRevision : state.revision);
   useLayoutEffect(() => {
     if (detail && !dialog.current?.open) dialog.current?.showModal();
   }, [detail]);
@@ -133,14 +148,14 @@ export function CircleDiagram(props: DiagramProps & { initialSide?: Side }) {
     {printable && <div className="circle-paper">
       {view.pairs.map(row => <div key={row.number}>{sides.map(actor => evidence(row, actor))}</div>)}
     </div>}
-    {(state.draft.whyNote.trim() || state.draft.whatNote.trim() || (!preview && view.initial.length > 0)) &&
+    {(whyNote.trim() || whatNote.trim() || (!preview && view.initial.length > 0)) &&
       <details className="circle-note circle-initial-intent" data-testid="circle-initial-intent">
         <summary>{preview ? t('本人だけの補足', 'Worker’s private notes')
           : t('再選択前の行動候補と補足', 'Initial action candidates and notes')}</summary>
         {!preview && <p>{t('再選択前の希望です。今回の選択は05で確認できます。', 'Initial wishes. See 05 for the current choice.')}</p>}
         {!preview && view.initial.map(option => <p key={option.id}>{option.label[lang]}</p>)}
-        {state.draft.whyNote && <p>{t('目的への補足', 'Note on purpose')} · {state.draft.whyNote}</p>}
-        {state.draft.whatNote && <p>{t('行動への補足', 'Note on actions')} · {state.draft.whatNote}</p>}
+        {whyNote && <p>{t('目的への補足', 'Note on purpose')} · {whyNote}</p>}
+        {whatNote && <p>{t('行動への補足', 'Note on actions')} · {whatNote}</p>}
       </details>}
   </div>;
 }
