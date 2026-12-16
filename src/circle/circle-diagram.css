@@ -284,3 +284,7 @@
 }
 .circle-ring-direction span { white-space: normal; }
 .circle-view-switch { flex-wrap: wrap; }
+/* Isolate the review from the legacy global two-column definition-list style. */
+.circle-product-review dl { grid-template-columns: minmax(0, 1fr); }
+.circle-product-review dt { color: #374f51; font-weight: 650; }
+.circle-product-review dd { min-width: 0; }

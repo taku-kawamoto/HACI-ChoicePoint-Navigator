@@ -52,6 +52,11 @@ for (const lang of ['ja','en'] as const) for (const width of [390,1280]) {
     await expect(review).toBeVisible(); await expect(review).toHaveAttribute('data-comparable','true');
     await expect(review).toContainText(lang==='ja'?'一部提供':'Partial delivery');
     await expect(review).not.toContainText(lang==='ja'?'ウェルビーイング':'Worker wellbeing');
+    // A legacy global dl grid must not squeeze the delivery report into a vertical strip.
+    if (width === 1280) {
+      expect(await review.locator('dd').first().evaluate(element => element.getBoundingClientRect().width)).toBeGreaterThan(400);
+      expect(await review.evaluate(element => element.getBoundingClientRect().height)).toBeLessThan(400);
+    }
     await page.getByTestId('circle-view-plan').click(); await expect(review).toHaveCount(0);
     await page.getByTestId('circle-view-review').click(); await expect(review).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
