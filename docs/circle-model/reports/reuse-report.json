@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "status": "not_measured_pre_implementation",
+  "prepared_date_jst": "2026-12-16",
+  "measurement_tool_status": "to_be_implemented_by_codex",
+  "application_target_commit": null,
+  "sources": [
+    {
+      "id": "main-v05",
+      "repository": "taku-kawamoto/HACI-ChoicePoint-Navigator",
+      "commit": "623156bcb96af3904f5bf6c8e54f79c2bc72ff4b"
+    },
+    {
+      "id": "prototype-v07",
+      "source_commit": "8c9c7aa76190ac9efb19ca6f81eeddf0151a7365",
+      "snapshot_manifest": "docs/circle-model/reference/prototype-v07/SOURCE.json",
+      "snapshot_root": "docs/circle-model/reference/prototype-v07"
+    }
+  ],
+  "scope_complete": false,
+  "scoped_files": null,
+  "total_target_tokens": null,
+  "matched_main_tokens": null,
+  "matched_prototype_tokens": null,
+  "unmatched_tokens": null,
+  "retained_source_percentage": null,
+  "module_counts": {
+    "unchanged": null,
+    "adapted": null,
+    "new": null,
+    "unused": null
+  },
+  "command": null,
+  "tool_versions": null,
+  "measurement_script_sha256": null,
+  "manifest_sha256": null,
+  "acceptance_evidence": [],
+  "exclusions": [
+    "data_and_translation_only",
+    "documentation",
+    "tests",
+    "styles_and_assets",
+    "dependencies_and_lockfiles",
+    "build_output",
+    "reference_snapshots",
+    "unconnected_legacy_code",
+    "type_only_files"
+  ],
+  "reason": "このcommitは要件定義と参照資産の格納段階。Circle v0.8実装と接続・受入経路確認および計測は未実施。",
+  "limitations": [
+    "コードの由来保持の代理指標であり、実行カバレッジ・完成率・工数削減率・AI寄与率ではない。",
+    "接続確認はファイル単位。全行・全分岐の実行を保証しない。",
+    "書き換えによって一致しなくなった設計・責務の再利用は対応表に記録する。"
+  ]
+}

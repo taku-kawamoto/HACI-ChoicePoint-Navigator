@@ -1,0 +1,50 @@
+{
+  "source_id": "prototype-v07",
+  "source_commit": "8c9c7aa76190ac9efb19ca6f81eeddf0151a7365",
+  "origin": "https://haci-v06-action-preview.dappledlime.chatgpt.site/",
+  "snapshot_status": "reference_only_known_audit_findings",
+  "files": [
+    {
+      "path": "docs/circle-model/reference/prototype-v07/dist/index.html",
+      "source_path": "dist/index.html",
+      "sha256": "45bf95bd6eb32dc23cb3d5aac62c91cefaa64e09a50b0474637137b16c76825e",
+      "bytes": 2435
+    },
+    {
+      "path": "docs/circle-model/reference/prototype-v07/dist/app.js",
+      "source_path": "dist/app.js",
+      "sha256": "d120931315c9f1956b10bdf3e0868fbb4aa4dc912c7867498b534d433fd3886f",
+      "bytes": 31678
+    },
+    {
+      "path": "docs/circle-model/reference/prototype-v07/dist/engine.js",
+      "source_path": "dist/engine.js",
+      "sha256": "0d90e66dfa6dd35d90d59daf5e41339c76ca654403856d24c49eb21b83fce1c3",
+      "bytes": 2566
+    },
+    {
+      "path": "docs/circle-model/reference/prototype-v07/dist/styles.css",
+      "source_path": "dist/styles.css",
+      "sha256": "54668abcdfe5f1aae9c9fbbccaaab0f23ff36bde010dcfec2581f0c0bba35fe8",
+      "bytes": 14999
+    },
+    {
+      "path": "docs/circle-model/reference/prototype-v07/dist/case-catalog.js",
+      "source_path": "dist/case-catalog.js",
+      "sha256": "8c060d18c4013c6b37a2f69e410376ca19d08b9d5286c73051d9790883623e7c",
+      "bytes": 193470
+    },
+    {
+      "path": "docs/circle-model/reference/prototype-v07/tests/domain.test.cjs",
+      "source_path": "tests/domain.test.cjs",
+      "sha256": "35d17e1f2e5f8bdc6c60e3d17625cb7a47e38d130a4491656f8ac9da32bea73f",
+      "bytes": 13414
+    },
+    {
+      "path": "docs/circle-model/reference/prototype-v07/case_circle_catalog.json",
+      "source_path": "case_circle_catalog.json",
+      "sha256": "9f62769e99b21d43b596a8f20cda6986cc0ac4007ca65e21e8879e79f7a92d0e",
+      "bytes": 193442
+    }
+  ]
+}

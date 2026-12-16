@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "status": "pre_implementation",
+  "policy": "docs/circle-model/REUSE_POLICY.md",
+  "metric": "connected_acceptance_checked_source_token_retention",
+  "metric_label_ja": "接続・受入経路確認済み対象ソースの既存トークン一致率",
+  "sources": [
+    {
+      "id": "main-v05",
+      "repository": "taku-kawamoto/HACI-ChoicePoint-Navigator",
+      "commit": "623156bcb96af3904f5bf6c8e54f79c2bc72ff4b"
+    },
+    {
+      "id": "prototype-v07",
+      "source_commit": "8c9c7aa76190ac9efb19ca6f81eeddf0151a7365",
+      "snapshot_manifest": "docs/circle-model/reference/prototype-v07/SOURCE.json",
+      "snapshot_root": "docs/circle-model/reference/prototype-v07"
+    }
+  ],
+  "application_target_commit": null,
+  "circle_entrypoint": null,
+  "tokenizer": {
+    "library": "typescript",
+    "baseline_version": "5.9.3",
+    "strategy": "parser_aware_leaf_tokens",
+    "exclude_trivia": true,
+    "preserve_literal_and_jsx_text": true
+  },
+  "matching": {
+    "algorithm": null,
+    "minimum_contiguous_block_tokens": 8,
+    "source_precedence": [
+      "main-v05",
+      "prototype-v07"
+    ],
+    "deduplicate_target_positions": true,
+    "deduplicate_origin_positions": true,
+    "canonicalize_shared_origin_main_first": true
+  },
+  "file_mappings": [],
+  "acceptance_evidence": [],
+  "exclusions": [
+    "data_and_translation_only",
+    "documentation",
+    "tests",
+    "styles_and_assets",
+    "dependencies_and_lockfiles",
+    "build_output",
+    "reference_snapshots",
+    "unconnected_legacy_code",
+    "type_only_files"
+  ],
+  "scope_complete": false,
+  "note": "候補表は使用実績ではない。実装・接続確認後に対象と根拠を登録する。"
+}

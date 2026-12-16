@@ -1,0 +1,510 @@
+{
+  "schemaVersion": "1.0",
+  "name": "HACI circle v0.7 candidate palette",
+  "status": "design_proposal_not_implemented",
+  "authoringPurpose": "Six section identities; never diagnoses, personality, desirability, agreement, or psychological state.",
+  "colorSpace": "sRGB",
+  "backgrounds": {
+    "light": "#FFFFFF",
+    "dark": "#0F172A"
+  },
+  "formula": {
+    "linearThreshold": 0.04045,
+    "relativeLuminance": "0.2126R + 0.7152G + 0.0722B",
+    "contrast": "(max(L1,L2)+0.05)/(min(L1,L2)+0.05)",
+    "normalTextAaMinimum": 4.5,
+    "largeTextAaMinimum": 3,
+    "meaningfulNonTextAaMinimum": 3,
+    "rounding": "Classify with raw ratios; displayed values may be rounded."
+  },
+  "colors": [
+    {
+      "id": "blue",
+      "order": 1,
+      "onLight": {
+        "hex": "#1D4ED8",
+        "relativeLuminance": 0.10667857181794133,
+        "againstWhite": 6.701618401398807,
+        "againstDark": 2.663913982220976,
+        "normalTextAA": {
+          "white": true,
+          "dark": false
+        },
+        "largeTextAndNonTextAA": {
+          "white": true,
+          "dark": false
+        }
+      },
+      "onDark": {
+        "hex": "#60A5FA",
+        "relativeLuminance": 0.3629919104331542,
+        "againstWhite": 2.5424226806252426,
+        "againstDark": 7.021859543278343,
+        "normalTextAA": {
+          "white": false,
+          "dark": true
+        },
+        "largeTextAndNonTextAA": {
+          "white": false,
+          "dark": true
+        }
+      },
+      "filledLabelOnLight": "#FFFFFF",
+      "filledLabelOnDark": "#0F172A"
+    },
+    {
+      "id": "teal",
+      "order": 2,
+      "onLight": {
+        "hex": "#0F766E",
+        "relativeLuminance": 0.14184213847720065,
+        "againstWhite": 5.473250081210842,
+        "againstDark": 3.2617795090857915,
+        "normalTextAA": {
+          "white": true,
+          "dark": false
+        },
+        "largeTextAndNonTextAA": {
+          "white": true,
+          "dark": true
+        }
+      },
+      "onDark": {
+        "hex": "#2DD4BF",
+        "relativeLuminance": 0.514064433478461,
+        "againstWhite": 1.8614894641111859,
+        "againstDark": 9.590457161958637,
+        "normalTextAA": {
+          "white": false,
+          "dark": true
+        },
+        "largeTextAndNonTextAA": {
+          "white": false,
+          "dark": true
+        }
+      },
+      "filledLabelOnLight": "#FFFFFF",
+      "filledLabelOnDark": "#0F172A"
+    },
+    {
+      "id": "green",
+      "order": 3,
+      "onLight": {
+        "hex": "#15803D",
+        "relativeLuminance": 0.15934694312737335,
+        "againstWhite": 5.0155974781114745,
+        "againstDark": 3.5594034491216173,
+        "normalTextAA": {
+          "white": true,
+          "dark": false
+        },
+        "largeTextAndNonTextAA": {
+          "white": true,
+          "dark": true
+        }
+      },
+      "onDark": {
+        "hex": "#4ADE80",
+        "relativeLuminance": 0.5525691083297639,
+        "againstWhite": 1.7425387154519936,
+        "againstDark": 10.245129594360224,
+        "normalTextAA": {
+          "white": false,
+          "dark": true
+        },
+        "largeTextAndNonTextAA": {
+          "white": false,
+          "dark": true
+        }
+      },
+      "filledLabelOnLight": "#FFFFFF",
+      "filledLabelOnDark": "#0F172A"
+    },
+    {
+      "id": "amber",
+      "order": 4,
+      "onLight": {
+        "hex": "#B45309",
+        "relativeLuminance": 0.15909534581060447,
+        "againstWhite": 5.02163257594014,
+        "againstDark": 3.5551256873176054,
+        "normalTextAA": {
+          "white": true,
+          "dark": false
+        },
+        "largeTextAndNonTextAA": {
+          "white": true,
+          "dark": true
+        }
+      },
+      "onDark": {
+        "hex": "#FBBF24",
+        "relativeLuminance": 0.5789820793721787,
+        "againstWhite": 1.669363936486175,
+        "againstDark": 10.694213869609083,
+        "normalTextAA": {
+          "white": false,
+          "dark": true
+        },
+        "largeTextAndNonTextAA": {
+          "white": false,
+          "dark": true
+        }
+      },
+      "filledLabelOnLight": "#FFFFFF",
+      "filledLabelOnDark": "#0F172A"
+    },
+    {
+      "id": "rose",
+      "order": 5,
+      "onLight": {
+        "hex": "#BE123C",
+        "relativeLuminance": 0.1170600649936416,
+        "againstWhite": 6.285164560662439,
+        "againstDark": 2.8404244297326815,
+        "normalTextAA": {
+          "white": true,
+          "dark": false
+        },
+        "largeTextAndNonTextAA": {
+          "white": true,
+          "dark": false
+        }
+      },
+      "onDark": {
+        "hex": "#FB7185",
+        "relativeLuminance": 0.34012939384198054,
+        "againstWhite": 2.6914147371969004,
+        "againstDark": 6.633141565386918,
+        "normalTextAA": {
+          "white": false,
+          "dark": true
+        },
+        "largeTextAndNonTextAA": {
+          "white": false,
+          "dark": true
+        }
+      },
+      "filledLabelOnLight": "#FFFFFF",
+      "filledLabelOnDark": "#0F172A"
+    },
+    {
+      "id": "violet",
+      "order": 6,
+      "onLight": {
+        "hex": "#7C3AED",
+        "relativeLuminance": 0.13425622774770365,
+        "againstWhite": 5.698586217871195,
+        "againstDark": 3.132800712395783,
+        "normalTextAA": {
+          "white": true,
+          "dark": false
+        },
+        "largeTextAndNonTextAA": {
+          "white": true,
+          "dark": true
+        }
+      },
+      "onDark": {
+        "hex": "#A78BFA",
+        "relativeLuminance": 0.3358285501372504,
+        "againstWhite": 2.7214160269541607,
+        "againstDark": 6.560016839092561,
+        "normalTextAA": {
+          "white": false,
+          "dark": true
+        },
+        "largeTextAndNonTextAA": {
+          "white": false,
+          "dark": true
+        }
+      },
+      "filledLabelOnLight": "#FFFFFF",
+      "filledLabelOnDark": "#0F172A"
+    }
+  ],
+  "neutralText": {
+    "light": {
+      "primary": "#0F172A",
+      "secondary": "#475569",
+      "primaryContrast": 17.85253496299567,
+      "secondaryContrast": 7.577663953533317
+    },
+    "dark": {
+      "primary": "#F8FAFC",
+      "secondary": "#CBD5E1",
+      "primaryContrast": 17.062933971317335,
+      "secondaryContrast": 12.024320295980338
+    }
+  },
+  "sectionSeparation": {
+    "light": "#FFFFFF",
+    "dark": "#0F172A",
+    "recommendedCssGapPx": 2,
+    "requiredVisibleCues": [
+      "section number",
+      "What/How/Why label",
+      "side or actor label"
+    ],
+    "rationale": "Adjacent hues do not reach 3:1 against each other; use explicit neutral separators and labels."
+  },
+  "pairwiseContrast": {
+    "light": {
+      "min": 1.0012032659827674,
+      "max": 1.3361555488942807,
+      "allPairsBelowThree": true,
+      "pairs": [
+        {
+          "a": "blue",
+          "b": "teal",
+          "contrast": 1.2244312432214344
+        },
+        {
+          "a": "blue",
+          "b": "green",
+          "contrast": 1.3361555488942807
+        },
+        {
+          "a": "blue",
+          "b": "amber",
+          "contrast": 1.334549730601137
+        },
+        {
+          "a": "blue",
+          "b": "rose",
+          "contrast": 1.0662598149526374
+        },
+        {
+          "a": "blue",
+          "b": "violet",
+          "contrast": 1.1760142156631812
+        },
+        {
+          "a": "teal",
+          "b": "green",
+          "contrast": 1.0912458794982263
+        },
+        {
+          "a": "teal",
+          "b": "amber",
+          "contrast": 1.0899343985130474
+        },
+        {
+          "a": "teal",
+          "b": "rose",
+          "contrast": 1.1483422952367597
+        },
+        {
+          "a": "teal",
+          "b": "violet",
+          "contrast": 1.0411704441267742
+        },
+        {
+          "a": "green",
+          "b": "amber",
+          "contrast": 1.0012032659827674
+        },
+        {
+          "a": "green",
+          "b": "rose",
+          "contrast": 1.2531237979306495
+        },
+        {
+          "a": "green",
+          "b": "violet",
+          "contrast": 1.1361729570086803
+        },
+        {
+          "a": "amber",
+          "b": "rose",
+          "contrast": 1.25161776884597
+        },
+        {
+          "a": "amber",
+          "b": "violet",
+          "contrast": 1.134807481768878
+        },
+        {
+          "a": "rose",
+          "b": "violet",
+          "contrast": 1.102934012115442
+        }
+      ]
+    },
+    "dark": {
+      "min": 1.0111470333214072,
+      "max": 1.6302113442575248,
+      "allPairsBelowThree": true,
+      "pairs": [
+        {
+          "a": "blue",
+          "b": "teal",
+          "contrast": 1.3658001990568265
+        },
+        {
+          "a": "blue",
+          "b": "green",
+          "contrast": 1.459033683487353
+        },
+        {
+          "a": "blue",
+          "b": "amber",
+          "contrast": 1.5229888612406226
+        },
+        {
+          "a": "blue",
+          "b": "rose",
+          "contrast": 1.0586023943646605
+        },
+        {
+          "a": "blue",
+          "b": "violet",
+          "contrast": 1.0704026705287648
+        },
+        {
+          "a": "teal",
+          "b": "green",
+          "contrast": 1.0682629014806928
+        },
+        {
+          "a": "teal",
+          "b": "amber",
+          "contrast": 1.1150890608248156
+        },
+        {
+          "a": "teal",
+          "b": "rose",
+          "contrast": 1.4458393609452862
+        },
+        {
+          "a": "teal",
+          "b": "violet",
+          "contrast": 1.4619561804791454
+        },
+        {
+          "a": "green",
+          "b": "amber",
+          "contrast": 1.0438339282204954
+        },
+        {
+          "a": "green",
+          "b": "rose",
+          "contrast": 1.5445365507984021
+        },
+        {
+          "a": "green",
+          "b": "violet",
+          "contrast": 1.5617535511962832
+        },
+        {
+          "a": "amber",
+          "b": "rose",
+          "contrast": 1.6122396551000309
+        },
+        {
+          "a": "amber",
+          "b": "violet",
+          "contrast": 1.6302113442575248
+        },
+        {
+          "a": "rose",
+          "b": "violet",
+          "contrast": 1.0111470333214072
+        }
+      ]
+    }
+  },
+  "focus": {
+    "light": {
+      "inner": "#FFFFFF",
+      "outer": "#0F172A"
+    },
+    "dark": {
+      "inner": "#0F172A",
+      "outer": "#F8FAFC"
+    },
+    "recommendedInnerWidthPx": 2,
+    "recommendedOuterWidthPx": 2,
+    "selectedAlsoUses": [
+      "aria-pressed or aria-current as appropriate",
+      "visible selected label",
+      "persistent shape/outline change"
+    ]
+  },
+  "statuses": [
+    {
+      "id": "unconfirmed",
+      "labelJa": "未確認",
+      "labelEn": "Unconfirmed",
+      "icon": "circle-question",
+      "colorDependency": false
+    },
+    {
+      "id": "confirmed",
+      "labelJa": "確認済み",
+      "labelEn": "Confirmed",
+      "icon": "check-circle",
+      "colorDependency": false
+    },
+    {
+      "id": "needs_adjustment",
+      "labelJa": "要調整",
+      "labelEn": "Needs adjustment",
+      "icon": "arrows-left-right",
+      "colorDependency": false
+    },
+    {
+      "id": "held",
+      "labelJa": "保留",
+      "labelEn": "On hold",
+      "icon": "pause-circle",
+      "colorDependency": false
+    },
+    {
+      "id": "declined",
+      "labelJa": "今回は見送る",
+      "labelEn": "Declined for now",
+      "icon": "minus-circle",
+      "colorDependency": false
+    },
+    {
+      "id": "withdrawn",
+      "labelJa": "撤回済み",
+      "labelEn": "Withdrawn",
+      "icon": "arrow-rotate-left",
+      "colorDependency": false
+    }
+  ],
+  "constraints": [
+    "Use onLight variants on white and onDark variants on #0F172A; do not exchange the variants.",
+    "For solid colored fills, pair onLight fills with white labels and onDark fills with #0F172A labels.",
+    "Do not infer psychological state, health, ability, preference, risk, or intent from color or selection.",
+    "Keep status labels and icons independent of the six hue identities; do not make green imply approved or rose imply rejected.",
+    "Keep actor names and direction words visible; color never determines who is allowed to approve or view.",
+    "Ratios assume opaque solid colors. Recalculate for transparency, gradients, overlays, new surfaces and disabled appearance.",
+    "These calculations do not establish whole-interface WCAG conformance or color-vision usability; validate rendered states and keyboard focus."
+  ],
+  "sources": [
+    {
+      "id": "wcag22-relative-luminance",
+      "url": "https://www.w3.org/TR/WCAG22/#dfn-relative-luminance"
+    },
+    {
+      "id": "wcag22-contrast-ratio",
+      "url": "https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio"
+    },
+    {
+      "id": "wcag22-text",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    },
+    {
+      "id": "wcag22-non-text",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+    },
+    {
+      "id": "wcag22-use-of-color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+    }
+  ],
+  "checkedAtUtc": "2026-12-15 16:06:49 UTC"
+}
