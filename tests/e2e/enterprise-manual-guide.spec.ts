@@ -30,7 +30,7 @@ for (const lang of ['en', 'ja'] as const) {
       await expect(id('manual-guide').locator('dt').first()).toHaveText(lang === 'ja' ? '目的' : 'Purpose');
       await press('guide-toggle');
       await expect(marker).toHaveCount(0);
-      await press('open-UC-013');
+      await press('open-UC-013', 'consult-skip');
       await expect(id('guide-toggle')).toHaveAttribute('aria-expanded', 'false');
       await press('guide-toggle');
       await screen('context');
@@ -116,7 +116,7 @@ test('UX-10 · showing and updating guidance does not scroll, focus a target, ma
   await page.setViewportSize({ width: 390, height: 700 });
   await page.goto('/?model=enterprise');
   const { id, marker, press, screen } = session(page);
-  await press('lang-en', 'start-hand', 'open-UC-013');
+  await press('lang-en', 'start-hand', 'open-UC-013', 'consult-skip');
   await id('guide-toggle').focus();
   await page.evaluate(() => window.scrollTo(0, 200));
   const before = await page.evaluate(() => window.scrollY);
@@ -143,7 +143,7 @@ for (const lang of ['ja', 'en'] as const) {
     await page.setViewportSize({ width: lang === 'en' ? 320 : 1280, height: 812 });
     const { id, marker, press, screen, view, role } = session(page);
     await page.goto('/?model=enterprise');
-    await press('lang-' + lang, 'start-hand', 'open-UC-013', 'sample');
+    await press('lang-' + lang, 'start-hand', 'open-UC-013', 'consult-skip', 'sample');
     await id('edit-current').fill('Unshared account 9397');
     await press('confirm', 'choice-request');
     await id('recipient').selectOption('H');
@@ -202,7 +202,7 @@ for (const width of [1280, 320]) {
     const { id, press, screen } = session(page);
     await page.setViewportSize({ width, height: 600 });
     await page.goto('/?model=enterprise');
-    await press(width === 320 ? 'lang-ja' : 'lang-en', 'start-hand', 'open-UC-013', 'sample');
+    await press(width === 320 ? 'lang-ja' : 'lang-en', 'start-hand', 'open-UC-013', 'consult-skip', 'sample');
     const scroll = () => page.evaluate(() => window.scrollY);
     const guide = id('manual-guide');
     const chip = id('guide-chip');

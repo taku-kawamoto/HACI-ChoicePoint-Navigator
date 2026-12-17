@@ -10,7 +10,7 @@ async function approvedCase(page: Page, lang: 'ja' | 'en') {
   };
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/?model=enterprise');
-  await press('lang-' + lang, 'start-hand', 'open-UC-013', 'sample', 'confirm', 'choice-request', 'grant');
+  await press('lang-' + lang, 'start-hand', 'open-UC-013', 'consult-skip', 'sample', 'confirm', 'choice-request', 'grant');
   await actor('O');
   await press('sample', 'confirm', 'offer-sample', 'freeze');
   await actor('W');

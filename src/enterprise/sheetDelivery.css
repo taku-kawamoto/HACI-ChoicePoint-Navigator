@@ -1,0 +1,8 @@
+.pb .sheet-delivery { overflow-wrap: anywhere; }
+.pb .sheet-sections { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: .9rem 1.4rem; margin: 1.1rem 0; }
+.pb .sheet-sections section { border-top: 1px solid var(--line); min-width: 0; padding-top: .6rem; }
+.pb .sheet-sections h3 { margin: 0 0 .35rem; }
+.pb .sheet-sections p { margin: .28rem 0; }
+.pb .sheet-frame { display: block; margin: 1rem 0; width: 100%; aspect-ratio: 16 / 10; min-height: 16rem; border: 1px solid var(--line); }
+.pb .sheet-role { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+@media print { .pb .sheet-frame, .pb .sheet-role { display: none; } }

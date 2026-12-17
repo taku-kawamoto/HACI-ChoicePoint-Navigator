@@ -1,5 +1,4 @@
 import { translation, type Copy } from '../circle/text';
-import clinical from '../../docs/circle-model/enterprise-v2/fixtures/UC-013-enterprise.synthetic.json';
 import { assetReportRows, type AssetsState } from './assets';
 import { authority, choices, contextRows, intent, labels, recipients, uses } from './choices';
 import { requestName } from './scenarios';
@@ -45,12 +44,6 @@ export interface Row {
   version?: number;
   cycle?: number;
 }
-export function clinicalView(s: Case, role: Account) {
-  if (role !== 'H' || !visibleCases([s], role).length || s.template !== clinical.template_id) return '';
-  return s.lang === 'ja'
-    ? clinical.clinical_episode.private_context
-    : 'Fictional voluntary consultation about interrupted learning time. No health details.';
-}
 export function report(s: Case, role: Account, timelines: Timeline[], assets: AssetsState): Row[] {
   const t = translation(s.lang);
   const label = (table: Record<string, Copy>, id: string) =>
@@ -63,7 +56,6 @@ export function report(s: Case, role: Account, timelines: Timeline[], assets: As
   if (role === 'X') return s.events.map((e) => ({ section: 1, text: e.at + ' · ' + e.actor + ' · ' + e.type }));
   if (!visibleCases([s], role).length) return [];
   if (role === 'A' || role === 'H') {
-    if (role === 'H') add(1, clinicalView(s, role));
     Object.values(projection(s, role, role === 'A' ? 'resource' : 'consult')).forEach((text) => add(2, text));
     if (role === 'A') externalTerms(s).forEach((text) => add(4, text));
     return rows;

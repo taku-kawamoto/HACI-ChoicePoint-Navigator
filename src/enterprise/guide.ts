@@ -1,7 +1,7 @@
 import type { Account } from './case';
 type Frame = [stage:string, role:Account, ja:string, en:string, view?:string, cycle?:number];
 export const frames:Frame[]=[
-  ['board','W','面談後に何を調整するか。勤務内の学習を希望する架空のケースを開きます。','Open a fictional request for learning time during paid work.'],
+  ['board','W','① 任意の予防保健面談。Cさんと保健師が、勤務内の学習を妨げる条件と希望を確かめます。次に、本人が調整に進むか決めます。','01 · In a voluntary consultation, C and the nurse discuss interrupted training. C decides whether to pursue workplace adjustments.'],
   ['worker','W','本人が文字起こしの整理案を確認。私的な原文を残したまま、依頼と目的、方法だけを選んで共有します。','The worker reviews a mock transcript and shares only a work request, aim and method.','context'],
   ['org','O','窓口の業務を止められない職場の事情を、担当者自身が記録します。','The coordinator independently records the need to keep enquiries covered.','context'],
   ['circle','W','サークル03「目的」を比較。本人は勤務内の学習を希望し、職場は交代要員を調整します。代替担当は未確定です。','Circle 03 · The worker wants training on duty. The workplace is arranging cover. No backup is confirmed yet.'],
@@ -21,18 +21,18 @@ export const frames:Frame[]=[
   ['hr','R','ここだけは独立した架空の集計です。個人を表示せず、少数の集団は秘匿します。','A separate synthetic cohort illustrates operations. Small cells are suppressed.'],
   ['report','W','本人に見える情報を、調整から次の行動まで時系列で読みます。','Read the worker’s authorized history from initial request to next action.'],
   ['export','W','本人が選んだ安全な項目だけをプレビュー。この実演ではファイルを出力しません。','Preview selected safe fields only. The demonstration downloads nothing.'],
-  ['future','W','ここからは将来構想。選択頻度は効果や推奨順位を示しません。','Future concept only. Choice frequency does not establish effectiveness or rank options.'],
+  ['future','W','⑩ この体験で各自に残る学びを確認します。本人・職場・人事は、それぞれ許可された成果物を確認して保存できます。','Review the learning each party can keep. Worker, workplace and HR can confirm and save their own authorized sheet.','finish'],
 ];
 
 // The same stage key selects the script, visible target and recovery state.
 // These targets live in the same role-scoped screens used during hands-on operation.
 const guideTargets: Record<string, string> = {
-  board: 'pb-open-UC-013', worker: 'pb-guided-selection', org: 'pb-original',
+  board: 'pb-consult-dialogue', worker: 'pb-guided-selection', org: 'pb-original',
   agenda: 'pb-agenda', diff: 'pb-diff', plan: 'pb-track',
   rate: 'pb-goal-trial', reframe: 'pb-results-1', cycle2: 'pb-counterpart',
   cycle3: 'pb-results-3', cycle4: 'pb-counterpart', cycle5: 'pb-results-5',
   cycle6: 'pb-goal-trial', assets: 'pb-procedure', hr: 'pb-hr',
-  report: 'pb-history', export: 'pb-export-json', future: 'pb-future',
+  report: 'pb-history', export: 'pb-export-json', future: 'sheet-delivery',
 };
 export function guideSelector(stage: string): string {
   if (stage === 'circle') return '.circle-pair[data-number="03"] .circle-cell';

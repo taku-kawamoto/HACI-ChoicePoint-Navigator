@@ -66,7 +66,7 @@ for (const lang of ['ja', 'en']) {
         }
         await page.getByRole('searchbox').fill('ＰＡＩＲ－００２');
         await expect(cases).toHaveCount(1);
-        await click('open-UC-013');
+        await click('open-UC-013', 'consult-skip');
         await expect(id('original')).toHaveValue('');
         await id('account').selectOption('O');
         await expect(id('empty')).toBeVisible();
@@ -116,7 +116,7 @@ for (const lang of ['ja', 'en']) {
         await id('jump').selectOption('17');
         await expect(id('trend')).toHaveCount(0);
         await expect(id('hr')).toBeVisible();
-        await click('switch', 'open-UC-013');
+        await click('switch', 'open-UC-013', 'consult-skip');
         await expect(id('original')).toHaveValue('');
       },
     );

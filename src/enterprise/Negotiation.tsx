@@ -43,7 +43,7 @@ import {
 
 export type Props = { s: Case; role: Side; guided: boolean; update: (s: Case) => void; go: (page: string) => void };
 export { choices, intent } from './choices';
-export function ContextView({ s, role, guided, update, go }: Props) {
+export function ContextView({ s, role, guided, update, go, initialPicks }: Props & { initialPicks?: import('./choices').Picks }) {
   const t = translation(s.lang),
     p = scenario(s.template, s.lang),
     own = context(s, role);
@@ -121,7 +121,7 @@ export function ContextView({ s, role, guided, update, go }: Props) {
             </details>
           </div>
         )}
-        <ContextPicker s={s} role={role} own={own} onCommit={commit}>
+        <ContextPicker s={s} role={role} own={own} initialPicks={initialPicks} onCommit={commit}>
           {inputPanel}
         </ContextPicker>
       </>

@@ -25,6 +25,9 @@ import { createAssets, demoAssets, effectEvidence, type AssetsState } from './as
 import { Assets, Future, Portable } from './AssetViews';
 import { Cycles } from './CycleViews';
 import { R3Timeline } from './R3Timeline';
+import { Consultation, ConsultationDialogue } from './ConsultationView';
+import { consultationLabels, ownConsultation, professionalNote, reviewConsultation, type ConsultationPath } from './consultation';
+import { SheetDelivery, type SheetEvent } from './SheetDelivery';
 import { FinishView } from './FinishView';
 import { finishSummary } from './finish';
 import { ManualGuide } from './ManualGuide';
@@ -34,7 +37,7 @@ import { report, type Row } from './report';
 import { frames, guideSelector, visibleGuideTarget } from './guide';
 import '../circle/circle.css';
 import './enterprise.css';
-import { caseLabel, matchesCase, workerOrder } from './intro';
+import { caseLabel, journey, matchesCase, workerOrder } from './intro';
 import { IntroductionMap, Tutorial } from './Tutorial';
 
 const actors: Record<Account, Copy> = {
@@ -47,7 +50,9 @@ const actors: Record<Account, Copy> = {
   outside: ['別の担当者（割当なし）', 'Other coordinator · unassigned'],
 };
 const names: Record<string, Copy> = {
-  finish: ['終了時の振り返り', 'Session review'],
+  finish: ['⑩ 学習成果物の引渡し', '10 · Learning sheet handoff'],
+  consult: ['01　予防保健面談', '01　Preventive health consultation'],
+  clinical: ['担当する予防保健相談', 'Assigned professional consultation'],
   board: ['調整するケースを選ぶ', 'Choose a case'],
   context: ['現状と課題を話す', 'Describe the situation'],
   choice: ['次の行動を選ぶ', 'Choose a next step'],
@@ -62,7 +67,7 @@ const names: Record<string, Copy> = {
   reframe: ['次の条件を見直す', 'Review the next conditions'],
   timeline: ['12週間の経過', 'Twelve weeks in review'],
   assets: ['学びと支援手順', 'Learning and support procedures'],
-  hr: ['組織の運用を見直す', 'Review operations'],
+  hr: ['⑩ 組織学習成果物', '10 · Organizational learning outcomes'],
   report: ['調整の記録', 'Case report'],
   export: ['自分の記録を持ち出す', 'Take a personal copy'],
   future: ['将来のAIアシスト', 'Future AI assistance'],
@@ -172,6 +177,7 @@ function History({ rows, lang, guided }: { rows: Row[]; lang: Language; guided: 
 
 interface Bundle {
   s: Case;
+  consultation?: ConsultationPath;
   timelines: Timeline[];
   assets: AssetsState;
 }
@@ -192,7 +198,7 @@ function example(lang: Language, index: number): Bundle {
   };
 }
 const chapters = [
-  ['context', 'choice', 'share', 'outcome'],
+  ['consult', 'context', 'choice', 'share', 'outcome'],
   ['offers', 'circle', 'agenda', 'diff', 'decision'],
   ['plan', 'rate', 'reframe'],
   ['timeline', 'assets'],
@@ -202,11 +208,11 @@ function pages(s: Case, role: Account) {
   if (role === 'R') return ['hr'];
   if (role === 'X') return ['audit'];
   if (role === 'A') return ['decision', 'report'];
-  if (role === 'H') return ['report'];
+  if (role === 'H') return professionalNote(s, role, 'consult') ? ['report', 'clinical'] : ['report'];
   if (role !== 'W' && role !== 'O') return [];
   const list = ['context'];
   if (role === 'W')
-    list.push('choice', ...(joint(lastChoice(s)?.kind) ? ['share'] : []), ...(lastChoice(s) ? ['outcome'] : []));
+    list.push('consult', 'choice', ...(joint(lastChoice(s)?.kind) ? ['share'] : []), ...(lastChoice(s) ? ['outcome'] : []));
   if (role === 'O' && context(s, 'O')?.status === 'confirmed') list.push('offers');
   if (current(s)) list.push('circle', 'agenda', ...(current(s)?.stage === 'post' ? ['diff'] : []));
   if (ready(s, role)) list.push('plan', 'rate', 'reframe', 'timeline', 'assets');
@@ -239,7 +245,7 @@ function Start({
     <div className="circle-app pb">
       <header className="pb-top">
         <Brand />
-        <span>v2.2　·　{t('架空ケース', 'Fictional pilot')}</span>
+        <span>v2.3　·　{t('架空ケース', 'Fictional pilot')}</span>
       </header>
       <main className={'pb-intro' + (lang ? ' ux-entry' : '')}>
         <div className="pb-lead">
@@ -251,13 +257,13 @@ function Start({
           </h1>
           <p>
             {t(
-              '本人が希望を伝え、職場が支援の条件を返します。その後、約束した支援が実際に届いたかを両者で確かめます。',
-              'Bring worker priorities and workplace resources together. Follow what each person observed over twelve weeks.',
+              'まず産業保健専門職との架空の任意相談を体験できます。本人が希望すれば職場と条件を調整し、それぞれが学びを1枚に残せます。',
+              'Start with an optional occupational health consultation. If the worker chooses, negotiate conditions with the workplace and keep a learning sheet for each party.',
             )}
           </p>
           {!lang && (
             <p lang="en">
-              Compare a worker’s goals, the workplace offer and what each side observed over twelve weeks.
+              Explore a voluntary consultation, workplace adjustments, and separate worker and workplace learning sheets.
             </p>
           )}
           <div className="pb-actions">
@@ -282,6 +288,9 @@ function Start({
               ))
             )}
           </div>
+          {lang && <details className="pb-journey" data-testid="pb-journey"><summary>{t('相談から成果物までの10工程', 'Ten steps from consultation to learning sheets')}</summary>
+            <ol>{journey.map(label=><li key={label[1]}>{t(label[0], label[1])}</li>)}</ol>
+            <p>{t('相談・調整・共有・フォローへの参加はそれぞれ任意です。人事は⑩で許可された組織手順と集計を見ます。', 'Consultation, adjustment, sharing and follow-up are each optional. HR uses reviewed procedures and aggregates at step 10.')}</p></details>}
           {lang && (
             <section className="ux-shortcuts">
               <p>{t('説明をスキップして始める', 'Skip the tour')}</p>
@@ -407,12 +416,16 @@ function Session({
   const [filter, setFilter] = useState('');
   const [stage, actor, ja, en, route, cycle] = frames[index];
   const stopped = index === frames.length - 1;
-  const role = guided ? actor : who;
+  const [demoSheetRole, setDemoSheetRole] = useState<'W'|'O'|'R'>('W');
+  const [sheetLog, setSheetLog] = useState<SheetEvent[]>([]);
+  const recordSheetEvent = (entry: SheetEvent) => setSheetLog(events => [...events, entry]);
+  const role = guided ? (stopped ? demoSheetRole : actor) : who;
   const record = useMemo(
     () => (guided ? example(lang, index) : records[active]),
     [guided, index, lang, records, active],
   );
   const { s, timelines, assets } = record;
+  const personalRoute = ownConsultation(s, role, record.consultation);
   const company = role === 'R' || role === 'X';
   const authorized = company || visibleCases([s], role).length > 0;
   const available = authorized ? pages(s, role) : [];
@@ -506,7 +519,7 @@ function Session({
   // A view event contains the authorized role and section, never the body or search text.
   const lastView = useRef('');
   useEffect(() => {
-    if (guided || !authorized || company || page === 'board' || finishing) {
+    if (guided || !authorized || company || page === 'board' || page === 'consult' || page === 'clinical' || finishing) {
       lastView.current = '';
       return;
     }
@@ -541,6 +554,7 @@ function Session({
   function board() {
     return (
       <>
+        {guided && <ConsultationDialogue s={s} />}
         {!guided && (
           <div className="pb-tools pb-board-meta">
             <input
@@ -577,7 +591,7 @@ function Session({
                   setOpenedCase(true);
                   turn(1);
                   setFilter('');
-                  go(pickRecord ? 'report' : pages(x, role)[0]);
+                  go(pickRecord ? 'report' : worker && !records[k].consultation ? 'consult' : pages(x, role)[0]);
                   setPickRecord(false);
                 }}
               >
@@ -615,6 +629,13 @@ function Session({
       const pick = !guided && !company && !scopedCase && list.length > 0;
       const summary = finishSummary(lang, role, scopedCase ? s : undefined, scopedCase ? timeline : undefined,
         scopedCase && ready(s, role) ? assets : undefined);
+      if (!guided && scopedCase && personalRoute && personalRoute.status !== 'not_started') {
+        const consultation = t(...consultationLabels[personalRoute.status]);
+        if (personalRoute.status === 'deferred' || personalRoute.status === 'declined') {
+          summary.held.push(consultation);
+          if (!consent) summary.reason = consultation;
+        } else summary.done.push(consultation);
+      }
       if (role === 'R') summary.done.push(t('人事用の架空集計を開きました。', 'Opened the synthetic aggregate for HR.'));
       if (role === 'X') {
         const events = Object.values(records).flatMap(record => record.s.events.filter(e => e.actor === 'X'));
@@ -637,26 +658,61 @@ function Session({
             : role === 'R' ? t('組織の集計を確認', 'Review the aggregate')
             : role === 'X' ? t('監査記録を確認', 'Review the audit log') : t('調整の記録を確認', 'Review case records')}
           onRecords={() => {
-            if (guided) { pause(true); step(frames.findIndex(frame => frame[0] === 'report')); }
+            if (guided) {
+              pause(true);
+              const target = role === 'R' ? 'hr' : role === 'O' ? 'assets' : 'report';
+              step(frames.findIndex(frame => frame[0] === target));
+            }
             else if (company) go(available[0]);
             else if (scopedCase) go('report');
             else { setPickRecord(pick); go('board'); }
           }}
           onReplay={() => { if (guided) { setMissing(undefined); step(0); pause(false); } else leave(replay); }}
-          onHome={() => leave(home)} />
+          onHome={() => leave(home)}>
+          {guided && <label className="sheet-role">{t('架空の成果物を確認する役割','Review the fictional sheet as')}
+            <select data-testid="sheet-demo-role" value={demoSheetRole} onChange={e => setDemoSheetRole(e.target.value as typeof demoSheetRole)}>
+              {(['W','O','R'] as const).map(k => <option value={k} key={k}>{t(...actors[k])}</option>)}
+            </select>
+          </label>}
+          {!guided && (scopedCase || role === 'R') && <p className="pb-notice" data-testid="sheet-handoff-scope">
+            {role === 'R' ? t('人事は審査済みの組織学習資産と独立集計を制度改善に利用します。', 'HR uses reviewed organizational learning and independent aggregates to improve procedures.')
+              : role === 'W' ? t('本人は自分で確認した調整と学びを保存できます。この操作で職場や人事には送信されません。','You can keep your reviewed adjustments and learning. This action sends nothing to the workplace or HR.')
+              : role === 'O' ? t('職場は許可された条件と、自ら確認した手順を保存できます。人事への公開には別の審査が必要です。','The workplace can keep authorized terms and its own reviewed procedures. Release to HR requires separate review.')
+              : t('この役割では、許可された記録を画面で確認できます。','This role can review its authorized records on screen.')}
+          </p>}
+          {(role === 'W' || role === 'O' || role === 'R') && <SheetDelivery
+            input={role === 'R' ? {role,lang} : {role,lang,demonstrationEnded:guided,s:scopedCase ? s : undefined,
+              timeline:scopedCase ? timelines.find(value => value.planRevision === plan) : undefined,
+              assets:scopedCase ? assets : undefined,
+              consultationExit: scopedCase && (personalRoute?.status === 'declined' || personalRoute?.status === 'deferred')
+                ? personalRoute.status : undefined}}
+            onEvent={recordSheetEvent} history={sheetLog} />}
+        </FinishView>
         {!guided && scopedCase && worker && consent?.kind === 'stop' && (
           <p className="pb-panel" data-testid="pb-outcome">{t(
             '健康支援は引き続き利用できます。別の担当者や専門職への相談も選べます。',
             'Health support remains available. You can still consult another contact or professional.',
           )}</p>
         )}
-        {guided && <Future lang={lang} />}
+        {guided && worker && <details className="pb-panel"><summary>{t('補足　将来のAIアシスト','Optional · Future AI assistance')}</summary><Future lang={lang} /></details>}
       </>;
     }
     if (page === 'board') return board();
     if (!authorized) return null;
+    if (page === 'consult' && worker && !guided) return <Consultation s={s} path={personalRoute} save={(status, picks, next) => {
+      const route = reviewConsultation(s, role, status, picks);
+      if (route) { put({ consultation: route }); go(next); }
+    }} />;
+    if (page === 'clinical' && role === 'H') return <section className="pb-panel" data-testid="pb-professional-note">
+      <h2>{t('専門職専用の相談記録', 'Professional consultation record')}</h2>
+      <p>{professionalNote(s, role, 'consult')}</p>
+      <p className="pb-muted">{t('元の架空ケースに含まれる参考記録です。本人の今回の選択はこの記録を変更しません。', 'Reference record from the original fictional case. The worker’s current choices do not change this record.')}</p>
+    </section>;
     if (page === 'hr')
-      return <Assets role="R" lang={lang} value={createAssets('aggregate')} guided={guided} onChange={() => {}} />;
+      return <>
+        <SheetDelivery input={{ role:'R', lang }} onEvent={recordSheetEvent} history={sheetLog} />
+        <Assets role="R" lang={lang} value={createAssets('aggregate')} guided={guided} onChange={() => {}} />
+      </>;
     if (page === 'audit')
       return (
         <section className="pb-panel" data-guide-audit onClick={event => {
@@ -744,7 +800,7 @@ function Session({
     if (!side) return null;
     switch (page) {
       case 'context':
-        return <ContextView {...props} />;
+        return <ContextView {...props} initialPicks={personalRoute && personalRoute.contextRevision === (context(s, 'W')?.revision ?? 0) ? personalRoute.functional : undefined} />;
       case 'choice':
         return <ChoiceView {...props} />;
       case 'share':

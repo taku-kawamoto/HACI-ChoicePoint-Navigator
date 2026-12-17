@@ -1,3 +1,7 @@
+# HACI Enterprise v2.3　予防保健面談と学習成果物
+
+架空の任意相談から、本人・職場それぞれが成果を横1枚のPDFとして持ち帰るまでを操作できます。人事は組織学習成果物と独立集計を確認できます。 [日英の検品手順と検証範囲](reports/enterprise-v2.3.md)
+
 # HACI Enterprise v2.2　Phase Bの検品版
 
 `alter/circle-model` の `/?model=enterprise` から開けます。手動版で保留理由を記録し、「終了して振り返る」から本人に見える結果を確かめられます。詳細デモの場面5では、依頼ごとに決裁の状態と次の確認事項を比較できます。 [検品手順と画面例](reports/enterprise-v2.2.md) · [手動操作一覧](reports/v2.2-manual-operations.md) · [R3の受領・検証](reports/phase-b-r3.md)

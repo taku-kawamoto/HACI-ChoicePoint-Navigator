@@ -28,7 +28,7 @@ for (const lang of ['ja', 'en'] as const) {
       const { id, press, actor, view } = controls(page);
       const privateMarker = 'PRIVATE-UX09-' + width;
       await page.goto('/?model=enterprise');
-      await press('lang-' + lang, 'start-hand', 'open-UC-013');
+      await press('lang-' + lang, 'start-hand', 'open-UC-013', 'consult-skip');
       await unavailable(page, id('pick-next'), lang === 'ja' ? /未定/ : /Undecided/);
       await expect(id('picker').locator('span[data-operation-state="editable"]').first()).toBeVisible();
       await unavailable(page, id('prepare'), lang === 'ja' ? /模擬文字/ : /simulated transcript/);

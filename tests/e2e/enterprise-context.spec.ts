@@ -9,7 +9,7 @@ async function openCase(page: Page, lang: 'ja' | 'en', width: number) {
   const press = async (...keys: string[]) => {
     for (const key of keys) await id(key).click();
   };
-  await press('lang-' + lang, 'start-hand', 'open-UC-013');
+  await press('lang-' + lang, 'start-hand', 'open-UC-013', 'consult-skip');
   return {
     id,
     press,

@@ -45,7 +45,7 @@ jobs:
       - name: Record verified preview source
         if: github.ref == 'refs/heads/alter/circle-model'
         run: |
-          node --input-type=module -e "import { writeFileSync } from 'node:fs'; writeFileSync('dist/source.json', JSON.stringify({ repository: process.env.GITHUB_REPOSITORY, commit: process.env.GITHUB_SHA, workflow_run: process.env.GITHUB_RUN_ID, entry: '/?model=circle', fictional_demo: true }, null, 2) + '\n');"
+          node --input-type=module -e "import { writeFileSync } from 'node:fs'; writeFileSync('dist/source.json', JSON.stringify({ repository: process.env.GITHUB_REPOSITORY, commit: process.env.GITHUB_SHA, workflow_run: process.env.GITHUB_RUN_ID, entry: '/?model=circle', enterprise_entry: '/?model=enterprise', enterprise_version: '2.3', fictional_demo: true }, null, 2) + '\n');"
       - name: Save verified Alter preview
         if: github.ref == 'refs/heads/alter/circle-model'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

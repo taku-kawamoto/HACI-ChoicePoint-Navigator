@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { translation, type Copy } from '../circle/text';
 import type { Language } from '../services/questions';
 import {
-  addBarrier, advanceProcedure, availableMetrics, barrierText, issueFile, learningFor, portableLabels, previewFile,
+  addBarrier, advanceProcedure, organizationRelease, barrierText, issueFile, learningFor, learningPhrases, selectLearningPhrase, portableLabels, previewFile,
   procedureName, procedureScope, recordLearning, responseText, reviewLearning, stageText,
-  type AssetsState, type Selection,
+  type AssetsState, type D4Release, type Selection,
 } from './assets';
 import './assets.css';
 
@@ -15,14 +15,19 @@ type AssetsProps = {
   role: 'W' | 'O' | 'R';
   lang: Language;
   guided: boolean;
+  d4Release?: D4Release;
 };
 
-function Dashboard({ lang }: { lang: Language }) {
+function Dashboard({ lang, release }: { lang: Language; release?: D4Release }) {
   const t = translation(lang);
-  const metrics = availableMetrics(lang);
+  const { allowedProcedure, metrics } = organizationRelease(lang, release);
+  if (!allowedProcedure && !metrics.length) return <p className="pb-notice" data-testid="pb-hr-empty">
+    {t('この時点で閲覧できる組織学習資料はありません。','No organizational learning material is available at this time.')}
+  </p>;
   return <section className="pb-panel pb-insights" data-testid="pb-hr">
     <p className="pb-tag">{t('人事・組織改善  /  独立した架空集計', 'HR & operations  /  Independent synthetic cohort')}</p>
     <h2>{t('調整が届いたかを確かめる', 'Did the agreed changes reach the workplace?')}</h2>
+    {metrics.length > 0 && <>
     <OperationStatus t={t} state="readonly">{t('独立した架空の集計を閲覧できます。', 'You can inspect the independent fictional aggregate.')}</OperationStatus>
     <p>{metrics[0].period} · {t('全社の運用例', 'Company-wide example')}</p>
     <details className="pb-meta"><summary>{t('集計データの出所', 'Aggregate data source')}</summary>{metrics[0].sourceBatch}</details>
@@ -46,14 +51,15 @@ function Dashboard({ lang }: { lang: Language }) {
       <p>{t('この試作では10件未満のセル・差し引きで推測できる小集団を秘匿し、絞り込みや部署間の照合を許可していません。10件以上でも匿名性は保証されません。',
         'This pilot suppresses cells below ten and small groups inferable by subtraction. It offers no subgroup filters or cross-tabs. Larger cells do not guarantee anonymity.')}</p>
     </details>
-    <section className="pb-notice">
+    </>}
+    {allowedProcedure && <section className="pb-notice">
       <h3>{t('審査済みの手順例', 'Reviewed procedure example')}</h3>
       <details className="pb-meta"><summary>{t('手順の版', 'Procedure version')}</summary>v1</details>
       <strong>{t(...procedureName)}</strong>
       <p>{t(...procedureScope)}</p>
       <p className="pb-muted">{t('組織改善担当が確認した架空のひな形です。個別の相談記録や担当者のメモは含みません。',
         'Synthetic template reviewed by operations. Case records and personal notes are excluded.')}</p>
-    </section>
+    </section>}
   </section>;
 }
 
@@ -158,6 +164,15 @@ function Learning(props: AssetsProps) {
         {current.sources[0]?.startsWith('OBS-') && <small>{role === 'W'
           ? t('第6周期の本人報告を使った架空例', 'Example using the worker’s cycle 6 report')
           : t('第5周期の担当者報告を使った架空例', 'Example using the coordinator’s cycle 5 report')}</small>}
+        {!guided && current.state !== 'candidate' && role !== 'R' && (
+          <label>{t('自分のPDFに残す学び（任意）','Learning to include in your PDF (optional)')}
+            <select data-testid="pb-learning-sheet-phrase" value={current.sheetPhrase ?? ''}
+              onChange={e => onChange(selectLearningPhrase(value, role, current.version, e.target.value))}>
+              <option value="">{t('定型文を追加しない','Do not add a phrase')}</option>
+              {Object.entries(learningPhrases[role]).map(([key,words])=><option key={key} value={key}>{t(...words)}</option>)}
+            </select>
+          </label>
+        )}
         {!guided && current.state === 'candidate' && <button type="button" data-testid="pb-learning-review"
           onClick={() => onChange(reviewLearning(value, role))}>{t('内容を確認した', 'Confirm entry')}</button>}
       </div>}
@@ -180,7 +195,7 @@ function Learning(props: AssetsProps) {
 }
 
 export function Assets(props: AssetsProps) {
-  if (props.role === 'R') return <Dashboard lang={props.lang}/>;
+  if (props.role === 'R') return <Dashboard lang={props.lang} release={props.d4Release}/>;
   if (props.role !== 'W' && props.role !== 'O') return null;
   return <Learning key={props.role + props.value.caseId} {...props}/>;
 }

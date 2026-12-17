@@ -3,6 +3,7 @@ import { translation } from '../circle/text';
 import type { Language } from '../services/questions';
 import type { Side } from './cycles';
 import { r3Activity, r3Checkpoints, r3Periods, r3ReviewDates } from './r3';
+import { SheetDelivery } from './SheetDelivery';
 import { TrendView } from './TrendView';
 
 export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'demo' | 'home'; close: () => void }) {
@@ -105,6 +106,7 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
             ))}</ul>
           </section>
         )}
+        <SheetDelivery input={{role:viewer, lang, r3Review:{period:through, withdrawn}}} />
         <small>
           {t(
             'R3の新規合成例です。支援の効果は未検証です。',

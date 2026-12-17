@@ -70,18 +70,21 @@ export function ContextPicker({
   s,
   role,
   own,
+  initialPicks,
   onCommit,
   children,
 }: {
   s: Case;
   role: Side;
   own?: Context;
+  initialPicks?: Picks;
   onCommit: (draft: Context, status: 'confirmed' | 'rejected') => void;
   children: ReactNode;
 }) {
   const t = translation(s.lang);
   const previous = own?.status === 'confirmed' && own.source === 'selection' ? own : undefined;
-  const [answers, setAnswers] = useState<Picks>(previous?.picks ?? {});
+  const initial = { ...previous?.picks, ...initialPicks };
+  const [answers, setAnswers] = useState<Picks>(initial);
   const [selectedAt, setSelectedAt] = useState(previous?.selectedAt);
   const [note, setNote] = useState(previous?.note ?? '');
   const [step, setStep] = useState(0);

@@ -26,6 +26,7 @@ type Barrier = keyof typeof barrierText;
 type Response = keyof typeof responseText;
 type Learning = {
   owner: Owner; purposeId: 'P-W-1' | 'P-O-1'; classification: 'D1' | 'D3';
+  sheetPhrase?: string;
   version: number; text: Copy; state: Exclude<Stage, 'reuse_verified'>; sources: string[]; recordedAt: string;
 };
 export type ReuseProof = { caseId: string; applied: boolean };
@@ -60,6 +61,28 @@ export function recordLearning(state: AssetsState, role: Viewer, text: string) {
   return addLearning(state, role, [text.trim(), text.trim()], 'candidate', ['author_entry']);
 }
 
+// Optional safe wording for a PDF. The private source text stays in the
+// author's record; another role cannot approve or label it for export.
+export const learningPhrases:Record<Owner, Record<string, Copy>> = {
+  W: {
+    conditions: ['自分に合う作業条件を整理した', 'Identified work conditions that suit me'],
+    support: ['必要な支援を言葉にした', 'Put the support I need into words'],
+    goal: ['無理のない目標に見直した', 'Revised a goal to a manageable scope'],
+  },
+  O: {
+    cover: ['代替担当と余力を確かめた', 'Checked backup cover and capacity'],
+    workload: ['減らす業務と引き受ける業務を整理した', 'Distinguished work to remove from work to take on'],
+    authority: ['別途の決裁が必要な条件を整理した', 'Identified conditions that need separate authority'],
+  },
+};
+export function selectLearningPhrase(a:AssetsState, role:Viewer, version:number, phrase:string):AssetsState {
+  if(role!=='W'&&role!=='O') return a;
+  const item=learningFor(a,role).at(-1);
+  if(!item||item.version!==version||item.state==='candidate'||(phrase&&!Object.hasOwn(learningPhrases[role],phrase))) return a;
+  if((item.sheetPhrase??'')===phrase) return a;
+  return {...a,learning:[...a.learning,{...item,version:version+1,sheetPhrase:phrase,recordedAt:new Date().toISOString()}]};
+}
+
 export function reviewLearning(state: AssetsState, role: Viewer) {
   const last = learningFor(state, role).at(-1);
   if (!last || last.state !== 'candidate') return state;
@@ -92,13 +115,14 @@ export function addBarrier(state: AssetsState, role: Viewer, reasons: Barrier[],
 // Localized projection of the three assets in UC-013-phase-b-12weeks.synthetic.json.
 // The lead-in steps are a demonstration. Only the final tested state has pilot references.
 // Empty reuse_event_refs stay empty unless the user explicitly records a demonstration.
+export const pilotLearning = {
+  W: {text: ['中断が少ない時間帯と教材の試行方法を確認', 'Identified a quieter time and a way to try the materials.'], sources: ['OBS-6-W-self']},
+  O: {text: ['学習枠前に代替当番と容量を確認する', 'Check alternate cover and capacity before each learning slot.'], sources: ['OBS-5-O-self']},
+} satisfies Record<Owner, {text: Copy; sources: string[]}>;
+
 export function demoAssets(caseId: string): AssetsState {
-  const worker = addLearning(createAssets(caseId), 'W',
-    ['中断が少ない時間帯と教材の試行方法を確認', 'Identified a quieter time and a way to try the materials.'],
-    'confirmed', ['OBS-6-W-self']);
-  let state = addLearning(worker, 'O',
-    ['学習枠前に代替当番と容量を確認する', 'Check alternate cover and capacity before each learning slot.'],
-    'tested', ['OBS-5-O-self']);
+  const worker = addLearning(createAssets(caseId), 'W', pilotLearning.W.text, 'confirmed', pilotLearning.W.sources);
+  let state = addLearning(worker, 'O', pilotLearning.O.text, 'tested', pilotLearning.O.sources);
   for (const step of ['candidate', 'confirmed', 'tested'] as const) {
     state = advanceProcedure(state, 'O', step, undefined, step === 'tested' ? ['OBS-5-O-self', 'OBS-6-O-self'] : ['simulated_step']);
   }
@@ -283,4 +307,28 @@ export function issueFile(preview: ReturnType<typeof previewFile>, selection: Se
   const json = JSON.stringify(checked, null, 2);
   return checked && preview.json === json && preview.hash === consentHash && hashText(json) === consentHash
     && selectionScope(selection) === preview.scope ? json : null;
+}
+
+// This v2.3 synthetic teaching release applies solely to the two existing fictional D4 examples. Case
+// or personal procedure events cannot issue a D4 release. Owner permission and
+// the independent organizational review must refer to the same template version.
+export interface D4Release {
+  templateVersion: number;
+  ownerAuthorizedVersion: number | null;
+  separatelyReviewedVersion: number | null;
+  batch: 'D4-DEMO-Q1' | null;
+}
+export const teachingD4Release: Readonly<D4Release> = Object.freeze({
+  templateVersion: 1,
+  ownerAuthorizedVersion: 1,
+  separatelyReviewedVersion: 1,
+  batch: 'D4-DEMO-Q1',
+});
+export function organizationRelease(lang: Language, release: D4Release = teachingD4Release) {
+  const allowedProcedure =
+    release.templateVersion === 1 &&
+    release.ownerAuthorizedVersion === 1 &&
+    release.separatelyReviewedVersion === 1;
+  const metrics = release.batch === 'D4-DEMO-Q1' ? availableMetrics(lang) : [];
+  return {allowedProcedure,metrics};
 }

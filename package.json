@@ -3,7 +3,9 @@
   "version": "0.5.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22.12"},
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "vite",
     "test": "vitest run",
@@ -13,6 +15,8 @@
   },
   "dependencies": {
     "@noble/hashes": "2.0.1",
+    "@pdf-lib/fontkit": "1.1.1",
+    "pdf-lib": "1.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "three": "0.187.0"
@@ -24,6 +28,7 @@
     "@types/react-dom": "19.3.0",
     "@types/three": "0.187.0",
     "@vitejs/plugin-react": "6.3.1",
+    "es-module-lexer": "2.3.2",
     "typescript": "5.9.3",
     "vite": "8.4.3",
     "vitest": "5.1.2"

@@ -77,10 +77,13 @@ for (const lang of ['ja', 'en']) {
       }
       if (stage === 'export') await expect(id('export-json')).toBeVisible();
     }
+    await expect(page.getByTestId('sheet-delivery')).toBeVisible();
+    const optionalFuture = page.locator('details').filter({has:id('future')});
+    await optionalFuture.locator('summary').first().click();
     await expect(id('future')).toBeVisible();
     await expect(id('demo')).toHaveAttribute('data-status', 'completed');
     expect(downloads).toEqual([]);
-    await press('switch', 'open-UC-013');
+    await press('switch', 'open-UC-013', 'consult-skip');
     await expect(id('original')).toHaveValue('');
     await expect(id('view').locator('option[value="plan"]')).toHaveCount(0);
     await role('O');
@@ -125,7 +128,7 @@ test('PB-AT02/03/10 · corrections, recipient, title, search and print respect a
   await page.setViewportSize({ width: 320, height: 800 });
   const secret = 'UNSHARED_728';
   await page.goto('/?model=enterprise');
-  await press('lang-en', 'start-hand', 'open-UC-013', 'sample', 'reject');
+  await press('lang-en', 'start-hand', 'open-UC-013', 'consult-skip', 'sample', 'reject');
   await role('O');
   await expect(id('empty')).toBeVisible();
   await role('W');
@@ -192,7 +195,7 @@ test('PB-AT09/13 · six pairs and four exceptions allow private paths and stoppi
     'decline',
   ];
   for (const [i, code] of cases.entries()) {
-    await press('open-UC-' + code);
+    await press('open-UC-' + code, 'consult-skip');
     await expect(id('original')).toHaveValue('');
     await press('sample', 'confirm');
     const source = id('comparison').locator('details').first();

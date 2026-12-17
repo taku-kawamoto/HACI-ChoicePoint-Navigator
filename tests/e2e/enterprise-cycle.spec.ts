@@ -6,7 +6,7 @@ async function openJointPlan(page: Page) {
     for (const key of steps) await control(key).click();
   };
   await page.goto('/?model=enterprise');
-  await press('lang-en', 'start-hand', 'open-UC-013', 'sample', 'confirm', 'choice-request', 'grant');
+  await press('lang-en', 'start-hand', 'open-UC-013', 'consult-skip', 'sample', 'confirm', 'choice-request', 'grant');
   await control('account').selectOption('O');
   await press('sample', 'confirm', 'offer-sample', 'freeze');
   await control('account').selectOption('W');

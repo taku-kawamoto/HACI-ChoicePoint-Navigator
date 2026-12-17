@@ -30,7 +30,24 @@ const periodGuide = cue('.pb-periods', '確認したい周期を選びます。�
 const reviewPlan = cue(view, '「表示する画面」から「実行と振り返りを設定」を開き、参加の選択と対象周期の計画を確認します。',
   'Use View to open Set up follow-up and check participation and the plan for the period.');
 
+const sheetCues = [
+  cue('[data-testid="sheet-preview"]', '必要なら、自分の役割で掲載できる項目を開きます。', 'Open the contents available to your role if you want a sheet.'),
+  cue('[data-testid="sheet-confirm"]', '掲載内容を読み、この役割として確認します。', 'Read the entries and confirm them in this role.'),
+  cue('[data-testid="sheet-generate"]', '確認した内容でPDFを作成できます。', 'Generate the PDF from the entries you confirmed.'),
+  cue('[data-testid="sheet-download"]', '端末に残したい場合だけダウンロードしてください。', 'Download only if you want to keep a local copy.'),
+];
 export const manualGuidance: Record<string, PageGuide> = {
+  consult: {
+    purpose: ['専門職との相談を試すか、ご自身で次の行動を決めます。', 'Choose whether to try a consultation.'],
+    complete: ['本人が次の進み方を選ぶ。共有には別の同意が必要。', 'The worker selects the next step. Sharing requires separate consent.'],
+    cues: [cue(id('consult-confirm'), '自分の希望だけ選び、確認して②へ進みます。', 'Choose your own wishes and confirm to open step 02.'),
+      cue('[data-consult-routes]', '相談する、相談済み、省略などから選びます。', 'Choose a rehearsal, a prior consultation, or another route.')],
+  },
+  clinical: {
+    purpose: ['担当相談の専門職記録を確認します。', 'Review the professional record for the assigned consultation.'],
+    complete: ['担当範囲の記録を確認する。', 'The assigned record has been reviewed.'],
+    cues: [cue(id('professional-note'), '本人相談の記録を読みます。', 'Read the assigned consultation record.')],
+  },
   board: {
     purpose: ['担当するケースを開きます。', 'Open a case available to your role.'],
     complete: ['選んだケースの画面が開く。', 'The selected case opens.'],
@@ -213,7 +230,7 @@ export const manualGuidance: Record<string, PageGuide> = {
   hr: {
     purpose: ['架空の集計から、職場の支援手順を見直します。', 'Review workplace support procedures using a fictional cohort.'],
     complete: ['母数・欠測・集計条件を確かめる。', 'Check the denominators, missing data and reporting conditions.'],
-    cues: [cue(id('hr') + ' summary', '集計の定義と、少数の集団が秘匿される条件を確認します。',
+    cues: [...sheetCues, cue(id('hr') + ' summary', '集計の定義と、少数の集団が秘匿される条件を確認します。',
       'Read the metric definitions and when small groups are suppressed.')],
   },
   audit: {
@@ -256,6 +273,6 @@ export const manualGuidance: Record<string, PageGuide> = {
   finish: {
     purpose: ['今回の体験で実際に記録された内容を振り返ります。', 'Review what was actually recorded in this session.'],
     complete: ['記録を見直すか、入口・再体験を選ぶ。', 'Revisit the records, return home or start a new session.'],
-    cues: [cue('[data-manual-finish-action], ' + id('end-home'), '表示された結果を確認し、次に進む項目を選んでください。', 'Review the summary and choose where to go next.')],
+    cues: [...sheetCues, cue('[data-manual-finish-action], ' + id('end-home'), '表示された結果を確認し、次に進む項目を選んでください。', 'Review the summary and choose where to go next.')],
   },
 };

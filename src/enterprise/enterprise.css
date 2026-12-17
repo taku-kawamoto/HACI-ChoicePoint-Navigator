@@ -147,3 +147,9 @@
 .pb-finish-lists ul { margin: .6rem 0 0; padding-inline-start: 1.2rem; }
 .pb-finish-lists li + li { margin-top: .45rem; }
 @media print { .pb-finish .pb-actions { display: none; } }
+.pb .pb-journey { margin: 14px 0; }
+.pb .pb-journey summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+.pb .pb-journey ol { padding-inline-start: 1.6em; line-height: 1.6; }
+.pb .pb-consult-dialogue { display: grid; gap: .7rem; list-style: none; padding: 0; }
+.pb .pb-consult-dialogue li { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: baseline; }
+.pb .pb-consult-dialogue strong { min-width: 3.8em; color: var(--accent); }

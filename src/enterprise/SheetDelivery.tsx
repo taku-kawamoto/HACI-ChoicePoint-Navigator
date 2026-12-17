@@ -1,0 +1,144 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import { sha256 } from '@noble/hashes/sha2.js';
+import { bytesToHex } from '@noble/hashes/utils.js';
+import { translation } from '../circle/text';
+import { OperationButton } from './OperationState';
+import { projectLearningSheet } from './learningSheet';
+import { sheetSections } from './sheetPreview';
+import './sheetDelivery.css';
+
+type Input = Parameters<typeof projectLearningSheet>[0];
+type Projection = NonNullable<ReturnType<typeof projectLearningSheet>>;
+type Stage = 'draft' | 'previewed' | 'confirmed' | 'generating' | 'generated' | 'download_requested' | 'failed';
+export type SheetEvent = {
+  role: Input['role']; scopeVersion: string; type: Stage | 'invalidated'; createdAt: string; pdfHash?: string;
+};
+type Props = { input: Input; history?: SheetEvent[]; onEvent?: (event: SheetEvent) => void };
+
+export function SheetDelivery({ input, onEvent, history }: Props) {
+  const [openedAt] = useState(() => new Date().toISOString());
+  const facts = { ...input, now: openedAt };
+  const projection = projectLearningSheet(facts);
+  const t = translation(input.lang);
+  if (!projection) return <p className="pb-notice" data-testid="sheet-unavailable">
+    {t('この表示範囲で作成できる成果物はありません。自分が閲覧できる記録を選んでください。',
+      'There is no sheet available in this view. Choose a record available to your role.')}
+  </p>;
+  return <AuthorizedSheet key={projection.scopeKey} input={facts} projection={projection} onEvent={onEvent} history={history} />;
+}
+
+function AuthorizedSheet({ input, projection, onEvent, history }: Props & { projection: Projection }) {
+  const { sheet, scopeKey } = projection;
+  const t = translation(input.lang);
+  const [stage, setStage] = useState<Stage>('draft');
+  const [file, setFile] = useState<{url: string; name: string; hash: string}>();
+  const [showPdf, setShowPdf] = useState(false);
+  const urlRef = useRef(''), active = useRef(false), changed = useRef(false);
+  const callback = useRef(onEvent);
+  callback.current = onEvent;
+  function event(type: SheetEvent['type'], pdfHash?: string) {
+    callback.current?.({ role: input.role, scopeVersion: scopeKey, type, createdAt: new Date().toISOString(), pdfHash });
+  }
+  useLayoutEffect(() => {
+    active.current = true;
+    return () => {
+      active.current = false;
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      if (changed.current) event('invalidated');
+    };
+  }, [scopeKey]);
+  function valid() {
+    return active.current && projectLearningSheet(input)?.scopeKey === scopeKey;
+  }
+  function record(next: Stage, hash?: string) {
+    changed.current = true;
+    setStage(next);
+    event(next, hash);
+  }
+  async function generate() {
+    if (!valid() || !['confirmed','failed'].includes(stage)) return;
+    record('generating');
+    try {
+      const { renderLearningPdf, learningPdfFilename } = await import('./learningPdf');
+      const bytes = await renderLearningPdf(sheet);
+      if (!valid()) return;
+      const hash = bytesToHex(sha256(bytes));
+      const url = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      urlRef.current = url;
+      setFile({url, hash, name: learningPdfFilename(sheet)});
+      record('generated', hash);
+    } catch {
+      if (valid()) record('failed');
+    }
+  }
+  function download() {
+    if (!valid() || !file || !['generated','download_requested'].includes(stage)) return;
+    const a = document.createElement('a');
+    a.href = file.url;
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    record('download_requested', file.hash);
+  }
+  const readyFile = !!file && (stage === 'generated' || stage === 'download_requested');
+  const reviewing = stage !== 'draft';
+  const status = {
+    draft: t('未生成。まず掲載内容を確認してください。', 'No PDF generated. Review the sheet contents first.'),
+    previewed: t('プレビュー中。この役割で掲載内容を確認してください。', 'Preview ready. Confirm the contents in this role.'),
+    confirmed: t('掲載内容を確認しました。PDFを作成できます。', 'Contents confirmed. You can generate the PDF.'),
+    generating: t('PDFを作成中です。', 'Generating the PDF.'),
+    generated: t('PDFを作成しました。表示またはダウンロードできます。','PDF generated. You can view or download it.'),
+    download_requested: t('ダウンロードを開始しました。保存先はお使いのブラウザで確認してください。','Download requested. Check your browser for the saved file.'),
+    failed: t('PDFを作成できませんでした。もう一度作成してください。','PDF generation failed. Try generating it again.'),
+  };
+  return <section className="pb-panel sheet-delivery" data-testid="sheet-delivery" data-state={stage} data-role={input.role}>
+    <p className="pb-tag">{t('工程10　学習成果物', 'Step 10 · Learning outcome')}</p>
+    <h2>{sheet.title}</h2>
+    <p>{t('この役割に許可された内容を、横1ページのPDFで保存できます。',
+      'Save a one-page landscape PDF containing the information available to this role.')}</p>
+    <div className="pb-actions">
+      <button data-testid="sheet-preview" aria-expanded={reviewing} disabled={reviewing} onClick={() => record('previewed')}>
+        {reviewing ? t('掲載内容を表示中','Contents displayed') : t('掲載内容をプレビュー','Preview contents')}
+      </button>
+    </div>
+    {reviewing && <>
+      <div className="sheet-sections" data-testid="sheet-contents">
+        {sheetSections(sheet).map((section, i) => <section key={i}>
+          <h3>{section.title}</h3>
+          {section.lines.map((line, j) => <p key={j}>{line}</p>)}
+        </section>)}
+      </div>
+      <div className="pb-actions">
+        <OperationButton t={t} data-testid="sheet-confirm" disabled={stage !== 'previewed'} confirmed={stage !== 'previewed'}
+          reason={t('この役割と表示範囲について確認済みです。','Confirmed for this role and scope.')}
+          onClick={() => { if (valid()) record('confirmed'); }}>
+          {t('この役割として内容を確認','Confirm contents in this role')}
+        </OperationButton>
+        <OperationButton t={t} data-testid="sheet-generate" disabled={!['confirmed','failed'].includes(stage)}
+          confirmed={readyFile} reason={status[stage]} onClick={generate}>{t('PDFを作成','Generate PDF')}</OperationButton>
+      </div>
+    </>}
+    <p role="status" data-testid="sheet-status">{status[stage]}</p>
+    {!!history?.some(e => e.role === input.role && e.scopeVersion === scopeKey) && <details className="pb-meta">
+      <summary>{t('この成果物の操作記録','Activity for this sheet')}</summary>
+      {history.filter(e => e.role === input.role && e.scopeVersion === scopeKey).map((entry, i) =>
+        <p key={i}>{new Date(entry.createdAt).toLocaleTimeString(input.lang)} · {entry.type === 'invalidated'
+          ? t('以前のプレビューは失効しました。','Previous preview invalidated.') : status[entry.type]}</p>)}
+    </details>}
+    {readyFile && file && <>
+      <div className="pb-actions">
+        <button onClick={() => setShowPdf(v => !v)} aria-expanded={showPdf} data-testid="sheet-view-pdf">
+          {showPdf ? t('PDF表示を閉じる','Close PDF view') : t('実際のPDFを表示','View the PDF')}
+        </button>
+        <button className="primary" data-testid="sheet-download" onClick={download}>{t('PDFをダウンロード','Download PDF')}</button>
+      </div>
+      {showPdf && <iframe className="sheet-frame" title={sheet.title} src={file.url + '#toolbar=0'} />}
+      <details className="pb-meta"><summary>{t('ファイルの確認情報','File verification')}</summary>
+        <p>{file.name}</p><p>SHA-256 · {file.hash}</p>
+      </details>
+      <p className="pb-muted">{t('保存したコピーは、同意の撤回後も端末に残ります。','A downloaded copy remains on the device after consent is withdrawn.')}</p>
+    </>}
+  </section>;
+}

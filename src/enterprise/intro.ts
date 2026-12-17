@@ -2,6 +2,19 @@ import { translation } from '../circle/text';
 import type { Language } from '../services/questions';
 import { scenario, templates } from './scenarios';
 
+export const journey = [
+  ['予防保健面談', 'Preventive health consultation'],
+  ['本人の現状と希望', 'Worker situation and wishes'],
+  ['選択行動・共有', 'Personal choice and sharing'],
+  ['職場の状況と提供条件', 'Workplace situation and terms'],
+  ['事前折衝・共通目的', 'Negotiation and shared aim'],
+  ['双方の協議と再合意', 'Discussion and renewed agreement'],
+  ['実行計画と双方の行動', 'Plan and actions by each party'],
+  ['双方の評価と再調整', 'Bilateral review and adjustment'],
+  ['経時変化と学習資産', 'Trends and learning assets'],
+  ['学習成果物の引渡し', 'Learning sheets and handover'],
+] as const;
+
 const featured = ['UC-007', 'UC-035', 'UC-013'];
 // Only the worker can search the catalog. Never use workerOrder for case keys or authorization.
 export const workerOrder = [...featured, ...templates.filter((id) => !featured.includes(id))];
@@ -47,8 +60,8 @@ export function introduction(lang: Language): Scene[] {
       'overview',
       t('本人と職場で、働く条件を整える', 'Adjust work together'),
       t(
-        '本人が希望を選び、職場が用意できる条件を返します。合意した後も、実際に届いた支援を両者で確かめます。',
-        'The worker chooses what to ask for. The workplace offers support. Both check what was actually provided.',
+        '任意の予防保健面談から、希望する場合は職場との調整へ。双方が支援の実施を確認し、各自の学びをシートに残します。',
+        'Begin with an optional consultation. If the worker wishes, both sides negotiate support, check what was provided and keep their own learning sheets.',
       ),
       t('3人の例を見ていきましょう', 'Meet three workers'),
       t('操作は練習用です。選択や同意は記録されません。', 'This tour saves no decisions or consent.'),
@@ -61,7 +74,7 @@ export function introduction(lang: Language): Scene[] {
         'Calls keep interrupting a task. A wants a protected block of time with a route for urgent calls.',
       ),
       t('どの業務を調整する？', 'Which work needs to change?'),
-      t('Aさんが相談内容と共有する範囲を決めます。', 'A decides what to ask for and what to share.'),
+      t('① 任意相談でAさんが困り事を整理し、共有範囲を決めます。', '01 · A can use the consultation to clarify the difficulty and decide what to share.'),
     ),
     subject(
       'A',
@@ -82,7 +95,7 @@ export function introduction(lang: Language): Scene[] {
       t('合意した当番と、その日の提供報告・本人の観測を別々に確認します。代替担当の余力が不明なら、その日の枠は保留できます。',
         'Compare the agreed rota, delivery report and worker observation separately. Defer the block when backup capacity is unknown.'),
       t('次回の枠をどう決める？', 'How should the next block be arranged?'),
-      t('次回は窓口の担当者と余力を事前に確認します。', 'Check the contact person and capacity before the next block.'),
+      t('⑩ 次回の当番・余力の確認方法は、双方がそれぞれのシートで振り返れます。', '10 · Each side can review how to check cover and capacity in its own sheet.'),
     ),
     subject(
       'B',
@@ -93,8 +106,8 @@ export function introduction(lang: Language): Scene[] {
       ),
       t('職場に必要な情報は？', 'What does the workplace need?'),
       t(
-        'Bさんは私的な理由を伏せて、仕事の条件だけを相談できます。',
-        'B can discuss working hours while keeping personal reasons private.',
+        '① Bさんは任意相談で私的な理由を伏せ、仕事の条件だけを整理できます。',
+        '01 · B can explore work hours in a consultation and keep personal reasons private.',
       ),
     ),
     subject(
@@ -106,16 +119,16 @@ export function introduction(lang: Language): Scene[] {
       ),
       t('共有は本人が決める', 'B controls sharing'),
       t(
-        '共有を見送る、後で撤回する、自分だけで続けることもできます。',
-        'B can decline, withdraw later or continue privately.',
+        '⑩ 共有を見送っても、自分のシートで選択を振り返れます。共有の撤回も可能です。',
+        '10 · B can keep a personal sheet, decline sharing or withdraw later.',
       ),
     ),
     subject(
       'C',
       t('受講できる時間をつくりたい', 'C needs time for training'),
       t(
-        '受講の許可は出ましたが、問い合わせが続き、必要な研修に参加できません。勤務内の時間枠と代替当番を相談します。',
-        'C has permission for required training, but calls keep coming. C asks for time on duty and backup coverage.',
+        '① 任意相談で、問い合わせで途切れる研修について話せます。Cさんが希望すれば勤務内の学習枠を調整します。',
+        '01 · C can discuss how calls interrupt required training. C chooses whether to ask for protected study time.',
       ),
       t('許可の後に必要なこと', 'What comes after permission?'),
       t(
@@ -132,8 +145,8 @@ export function introduction(lang: Language): Scene[] {
       ),
       t('D42から次の条件へ', 'From day 42 to the next goal'),
       t(
-        'D42後の合意目標は3枠。D56は両者の報告に差があり、D84には終了を選びます。',
-        'The revised target is three slots after D42. Reports differ on D56. C chooses to finish on D84.',
+        'D42後は3枠。D56の報告差を保ち、D84で終了を選択。⑩で各自が学びを確認します。',
+        'Three slots after D42. Reports differ on D56. C finishes on D84. In step 10 each side reviews its learning.',
       ),
     ),
     subject(
@@ -153,8 +166,8 @@ export function introduction(lang: Language): Scene[] {
       'hr',
       t('支援が滞る場所を探す', 'Where does support stall?'),
       t(
-        '人事は共通の障壁や調整にかかる時間を集計から読み取り、配置する資源や研修制度の見直しに使います。',
-        'HR uses aggregate information about delays and barriers to review resources and access to training.',
+        '人事は⑩から審査済みの組織手順と集計を読み、資源や制度を見直します。',
+        'HR starts at step 10 with reviewed procedures and aggregates to improve resources and policies.',
       ),
       t('個人の記録は表示しない', 'No individual records'),
       t(

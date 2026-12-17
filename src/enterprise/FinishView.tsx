@@ -4,6 +4,7 @@ import type { FinishSummary } from './finish';
 
 type Props = {
   lang: Language;
+  children?: React.ReactNode;
   guided: boolean;
   summary: FinishSummary;
   recordsLabel: string;
@@ -12,7 +13,7 @@ type Props = {
   onHome: () => void;
 };
 
-export function FinishView({ lang, guided, summary, recordsLabel, onRecords, onReplay, onHome }: Props) {
+export function FinishView({ lang, guided, summary, recordsLabel, onRecords, onReplay, onHome, children }: Props) {
   const t = translation(lang);
   const sections = [
     [t('記録したこと', 'Recorded actions'), summary.done],
@@ -23,9 +24,12 @@ export function FinishView({ lang, guided, summary, recordsLabel, onRecords, onR
     <div className="pb-panel">
       <h2>{guided ? t('架空ケースの実演を終了しました', 'The fictional case demonstration has ended') : t('終了理由', 'Reason for ending')}</h2>
       <p data-testid="pb-end-reason">{guided
-        ? t('勤務内研修の相談から12週間の振り返りまでを実演しました。記録を開くと、本人に見える経過を確認できます。',
-            'The demo followed an on-duty training request through twelve weeks. Open the record to review it from the worker’s perspective.')
+        ? t('これで調整と振り返りの体験は終了です。本人には「個人の学習・調整力シート」、使用者には「職場の調整・組織学習シート」を、各自の成果物として渡す設計です。人事は許可された組織学習資産と集計を、次の制度・職場改善に活用できます。これは架空の実演で、実際の外部送付は行っていません。必要なPDFは、各役割の確認画面から保存できます。',
+            'This completes the adjustment and review. The worker keeps a Worker Learning Sheet, and the workplace keeps a separate Workplace Learning Sheet. HR can use authorized organizational learning and aggregates to improve workplace procedures. This is a fictional demonstration. Nothing has been sent externally. Save the PDF you need from the corresponding role’s review screen.')
         : summary.reason}</p>
+    </div>
+    {children}
+    <div className="pb-panel">
       <div className="pb-actions">
         <button className="primary" data-testid="pb-end-records" data-manual-finish-action onClick={onRecords}>{recordsLabel}</button>
         <button data-testid="pb-end-replay" onClick={onReplay}>{t('はじめから再体験', 'Start again')}</button>
