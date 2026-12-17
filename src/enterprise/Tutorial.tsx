@@ -211,11 +211,16 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
   const scene = scenes[index],
     last = index === scenes.length - 1;
   const heading = useRef<HTMLHeadingElement>(null);
+  const sceneBody = useRef<HTMLDivElement>(null);
   const goto = (i: number) => {
     setAuto(false);
     select(moveScene(i, 0, scenes.length));
   };
   const advance = (delta: number) => goto(index + delta);
+  useLayoutEffect(() => {
+    // Reset only the scene body. Keep keyboard focus on the same heading or control.
+    if (sceneBody.current) sceneBody.current.scrollTop = 0;
+  }, [index]);
   useLayoutEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, []);
@@ -301,7 +306,7 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
             </select>
           </label>
         </div>
-        <div key={index} className="ux-scene">
+        <div ref={sceneBody} className="ux-scene">
           <section className="ux-caption" aria-live="polite" aria-atomic="true">
             <div className="ux-subject">
               <Mark kind={scene.subject} />
