@@ -304,6 +304,27 @@
 .pb .pb-steps li {
   text-align: center;
 }
+/* Keep the desktop pager in its own row when system fonts wrap differently.
+   A tall scene can scroll independently without covering its text or controls. */
+@media (min-width: 801px) and (min-height: 600px) {
+  .ux-tour {
+    height: 100svh;
+  }
+  .ux-tour .pb-top,
+  .ux-tour .ux-progress,
+  .ux-tour .ux-pager {
+    flex-shrink: 0;
+  }
+  .ux-tour .ux-scene {
+    min-height: 0;
+    overflow-y: auto;
+    align-content: safe center;
+  }
+  .ux-tour[data-subject='start'] .ux-scene {
+    row-gap: 16px;
+    padding-block: 16px;
+  }
+}
 @media (max-width: 800px) {
   .pb .ux-entry,
   .ux-scene {
