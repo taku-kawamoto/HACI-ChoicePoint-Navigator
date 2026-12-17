@@ -107,3 +107,7 @@
 ## 2026-12-17　Phase Bの接続確認
 
 [実装 2e8d961](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/2e8d9616f8ef80130d2b009bc0c97e7c64f1c5a7)でAの番号付きサークルの表示を分離し、Bでも同じ操作を利用する。承認と日付検証は既存の関数を接続した。共有できる項目と役割はB固有の契約に合わせた。UIと背景処理の扱いは[由来記録](../reports/phase-b-background-provenance.csv)、比較結果と未確認事項は[検証報告](../reports/phase-b-r2.md)を参照。
+
+## 2026-12-17　Phase B v2.1
+
+[撮影版 a9af905](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/a9af905cc2e1d4acff841d15abc0b88b5877f46d)は、時限スクロールを廃止し、本人と職場の説明・選択入力・時系列表示を改修した。既存の共有判定、同一版承認、観測の閲覧制限を利用し、案内は独立した架空の表示とした。[背景処理の採否](../reports/ux-v21-background-provenance.csv)と[機能検証と原文照合の範囲](../reports/ux-v2.1.md)を参照。旧版の背景処理の使用率や合否を転用しない。

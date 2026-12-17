@@ -1,3 +1,11 @@
+# HACI Enterprise v2.1　Phase Bの操作ガイド
+
+`alter/circle-model` で `npm ci` と `npm run dev` を実行し、表示URLに `?model=enterprise` を付けます。言語を選んで「使い方を見る」へ進むと、本人3名、管理職、人事の例を自分のペースで確認できます。手動操作または12週間の詳細デモへ進み、場面16でD42の取り組みと次の目標を比較できます。従来の36ケースは `?model=circle` から開けます。
+
+[日英の操作手順と検証範囲](reports/ux-v2.1.md) · [改修前後の比較](reports/ux-v21-evidence/README.md) · [操作記録](reports/ux-v21-evidence/comparison-manifest.json) · [番号表示の調査](reports/ux-v21-audit.md)
+
+架空例に限った機能確認です。UX要件書の原文との照合、研究原本の照合、初見者による理解確認は保留しています。
+
 # HACI Enterprise v2.0　Phase Bの架空デモ
 
 2026-12-17 JST · `alter/circle-model` で `npm ci` → `npm run dev`。表示URLの末尾に `?model=enterprise` を付けると、架空の調整依頼から12週の経過、組織の支援手順までを日英で確認できます。従来の36ケースは `?model=circle` にあります。

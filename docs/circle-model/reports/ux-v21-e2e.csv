@@ -1,0 +1,106 @@
+index,suite,test,browser,duration,result
+1,tests/e2e/circle-autoplay.spec.ts,"EC-A04 Circle ja automatically demonstrates purpose, operation and result through the circle and fictional follow-up",Chrome 159.0.8154.60,4.4s,PASS
+2,tests/e2e/circle-autoplay.spec.ts,"EC-A04 Circle en automatically demonstrates purpose, operation and result through the circle and fictional follow-up",Chrome 159.0.8154.60,3.1s,PASS
+3,tests/e2e/circle-autoplay.spec.ts,"Circle autoplay freezes pending actions, resumes, replays previous steps and cancels before hands-on",Chrome 159.0.8154.60,1.1s,PASS
+4,tests/e2e/circle-enterprise.spec.ts,"EC-A01/02 · ja 1280px · paired order, evidence and unchanged consent",Chrome 159.0.8154.60,1.6s,PASS
+5,tests/e2e/circle-enterprise.spec.ts,"EC-A01/02 · ja 390px · paired order, evidence and unchanged consent",Chrome 159.0.8154.60,2.1s,PASS
+6,tests/e2e/circle-enterprise.spec.ts,"EC-A01/02 · ja 320px · paired order, evidence and unchanged consent",Chrome 159.0.8154.60,2.2s,PASS
+7,tests/e2e/circle-enterprise.spec.ts,"EC-A02 · ja · changes to free text, sharing bounds and optional follow-up",Chrome 159.0.8154.60,2.8s,PASS
+8,tests/e2e/circle-enterprise.spec.ts,"EC-A01/02 · en 1280px · paired order, evidence and unchanged consent",Chrome 159.0.8154.60,1.5s,PASS
+9,tests/e2e/circle-enterprise.spec.ts,"EC-A01/02 · en 390px · paired order, evidence and unchanged consent",Chrome 159.0.8154.60,2.1s,PASS
+10,tests/e2e/circle-enterprise.spec.ts,"EC-A01/02 · en 320px · paired order, evidence and unchanged consent",Chrome 159.0.8154.60,1.9s,PASS
+11,tests/e2e/circle-enterprise.spec.ts,"EC-A02 · en · changes to free text, sharing bounds and optional follow-up",Chrome 159.0.8154.60,2.9s,PASS
+12,tests/e2e/circle-followup-history.spec.ts,CM-13/14/15 en keeps each shared observation with its own report and hides newer private observations,Chrome 159.0.8154.60,2.3s,PASS
+13,tests/e2e/circle-followup-history.spec.ts,CM-13/14/15 ja keeps each shared observation with its own report and hides newer private observations,Chrome 159.0.8154.60,2.2s,PASS
+14,tests/e2e/circle-model.spec.ts,CM-03–07 UC-008 keeps an early-report request separate from decision authority and response deadline,Chrome 159.0.8154.60,2.3s,PASS
+15,tests/e2e/circle-model.spec.ts,CM-09 UC-003 can finish a private path without a department agreement,Chrome 159.0.8154.60,1.1s,PASS
+16,tests/e2e/circle-model.spec.ts,CM-09 UC-006 can finish a private path without a department agreement,Chrome 159.0.8154.60,1.2s,PASS
+17,tests/e2e/circle-model.spec.ts,CM-09 UC-010 can finish a private path without a department agreement,Chrome 159.0.8154.60,1.1s,PASS
+18,tests/e2e/circle-model.spec.ts,CM-02/07/11–15 UC-034 keeps a possible alternative and contradictory follow-up observations distinct,Chrome 159.0.8154.60,2.9s,PASS
+19,tests/e2e/circle-model.spec.ts,CM-07/10/16 UC-036 can stop using the keyboard at 390px with reduced motion,Chrome 159.0.8154.60,1.7s,PASS
+20,tests/e2e/circle-model.spec.ts,"CM-01/10 guided and hands-on sessions do not share choices, and switching cases clears recorded state",Chrome 159.0.8154.60,2.0s,PASS
+21,tests/e2e/circle-model.spec.ts,CM-05/08/14/15 UC-008 uses explicit conditions and separate plan and follow-up scopes,Chrome 159.0.8154.60,5.0s,PASS
+22,tests/e2e/circle-product.spec.ts,"PX-01–04/08–11 ja 390: UC-013 keeps wishes, owners, consent and later reports distinct",Chrome 159.0.8154.60,2.8s,PASS
+23,tests/e2e/circle-product.spec.ts,"PX-01–04/08–11 ja 1280: UC-013 keeps wishes, owners, consent and later reports distinct",Chrome 159.0.8154.60,3.4s,PASS
+24,tests/e2e/circle-product.spec.ts,"PX-01–04/08–11 en 390: UC-013 keeps wishes, owners, consent and later reports distinct",Chrome 159.0.8154.60,2.9s,PASS
+25,tests/e2e/circle-product.spec.ts,"PX-01–04/08–11 en 1280: UC-013 keeps wishes, owners, consent and later reports distinct",Chrome 159.0.8154.60,3.5s,PASS
+26,tests/e2e/circle-selection.spec.ts,CM-07 ja: UC-003 can replace writing with a no-record goal,Chrome 159.0.8154.60,1.5s,PASS
+27,tests/e2e/circle-selection.spec.ts,CM-07/08 ja: UC-034 defers learning in both the circle and shared plan,Chrome 159.0.8154.60,3.6s,PASS
+28,tests/e2e/circle-selection.spec.ts,CM-07 en: UC-003 can replace writing with a no-record goal,Chrome 159.0.8154.60,1.4s,PASS
+29,tests/e2e/circle-selection.spec.ts,CM-07/08 en: UC-034 defers learning in both the circle and shared plan,Chrome 159.0.8154.60,3.5s,PASS
+30,tests/e2e/circle-selection.spec.ts,CM-07: hold keeps a goal as a candidate without adopting its actions,Chrome 159.0.8154.60,1.3s,PASS
+31,tests/e2e/circle-selection.spec.ts,CM-07: stop keeps a goal as a candidate without adopting its actions,Chrome 159.0.8154.60,1.3s,PASS
+32,tests/e2e/circle-selection.spec.ts,CM-07: change keeps a goal as a candidate without adopting its actions,Chrome 159.0.8154.60,1.3s,PASS
+33,tests/e2e/circle-selection.spec.ts,CM-07: alternative keeps a goal as a candidate without adopting its actions,Chrome 159.0.8154.60,1.2s,PASS
+34,tests/e2e/circle-ui.spec.ts,"UI-01/03/05 keeps the light palette separate from the request, the department and its consent",Chrome 159.0.8154.60,1.6s,PASS
+35,tests/e2e/circle-ui.spec.ts,UI-04/08 keeps the ja concentric diagram and long notes readable at 390 px and 200% zoom,Chrome 159.0.8154.60,1.2s,PASS
+36,tests/e2e/circle-ui.spec.ts,UI-04/08 keeps the en concentric diagram and long notes readable at 390 px and 200% zoom,Chrome 159.0.8154.60,1.3s,PASS
+37,tests/e2e/enterprise-assets.spec.ts,"PB-AT08 · role-private learning, barrier response, transfer proof and independent D4 cells",Chrome 159.0.8154.60,2.3s,PASS
+38,tests/e2e/enterprise-assets.spec.ts,"PB-AT10/12 · optional D5 preview, change, withdrawal and exact local JSON with a selected zero",Chrome 159.0.8154.60,1.8s,PASS
+39,tests/e2e/enterprise-context.spec.ts,"B01 · ja 1280 · both roles review words, revise and grant only the request",Chrome 159.0.8154.60,2.2s,PASS
+40,tests/e2e/enterprise-context.spec.ts,"B01 · ja 390 · both roles review words, revise and grant only the request",Chrome 159.0.8154.60,2.1s,PASS
+41,tests/e2e/enterprise-context.spec.ts,"B01 · ja 320 · both roles review words, revise and grant only the request",Chrome 159.0.8154.60,2.1s,PASS
+42,tests/e2e/enterprise-context.spec.ts,"B01 · en 1280 · both roles review words, revise and grant only the request",Chrome 159.0.8154.60,2.2s,PASS
+43,tests/e2e/enterprise-context.spec.ts,"B01 · en 390 · both roles review words, revise and grant only the request",Chrome 159.0.8154.60,2.1s,PASS
+44,tests/e2e/enterprise-context.spec.ts,"B01 · en 320 · both roles review words, revise and grant only the request",Chrome 159.0.8154.60,2.1s,PASS
+45,tests/e2e/enterprise-context.spec.ts,"B01 · numeric IDs cannot confirm as text, manual editing and rejection remain possible",Chrome 159.0.8154.60,959ms,PASS
+46,tests/e2e/enterprise-context.spec.ts,"B01 · optional note, cancel, long text, 200% zoom and private route",Chrome 159.0.8154.60,1.1s,PASS
+47,tests/e2e/enterprise-cycle.spec.ts,"PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a smaller draft",Chrome 159.0.8154.60,3.2s,PASS
+48,tests/e2e/enterprise-flow.spec.ts,"PB-AT06/11/13 · ja · timed UC-013, pause, navigation and fresh manual session",Chrome 159.0.8154.60,1.0s,PASS
+49,tests/e2e/enterprise-flow.spec.ts,"PB-AT12 · ja 1280 · paired circle, keyboard, dialog focus and reflow",Chrome 159.0.8154.60,849ms,PASS
+50,tests/e2e/enterprise-flow.spec.ts,"PB-AT12 · ja 390 · paired circle, keyboard, dialog focus and reflow",Chrome 159.0.8154.60,923ms,PASS
+51,tests/e2e/enterprise-flow.spec.ts,"PB-AT12 · ja 320 · paired circle, keyboard, dialog focus and reflow",Chrome 159.0.8154.60,888ms,PASS
+52,tests/e2e/enterprise-flow.spec.ts,"PB-AT06/11/13 · en · timed UC-013, pause, navigation and fresh manual session",Chrome 159.0.8154.60,900ms,PASS
+53,tests/e2e/enterprise-flow.spec.ts,"PB-AT12 · en 1280 · paired circle, keyboard, dialog focus and reflow",Chrome 159.0.8154.60,881ms,PASS
+54,tests/e2e/enterprise-flow.spec.ts,"PB-AT12 · en 390 · paired circle, keyboard, dialog focus and reflow",Chrome 159.0.8154.60,920ms,PASS
+55,tests/e2e/enterprise-flow.spec.ts,"PB-AT12 · en 320 · paired circle, keyboard, dialog focus and reflow",Chrome 159.0.8154.60,885ms,PASS
+56,tests/e2e/enterprise-flow.spec.ts,"PB-AT02/03/10 · corrections, recipient, title, search and print respect active scope",Chrome 159.0.8154.60,1.3s,PASS
+57,tests/e2e/enterprise-flow.spec.ts,PB-AT09/13 · six pairs and four exceptions allow private paths and stopping,Chrome 159.0.8154.60,2.2s,PASS
+58,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · ja 1280 · manual tour first, untouched cases and alias search",Chrome 159.0.8154.60,1.0s,PASS
+59,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · ja 1280 · explicit locate, chart, provision, table and history",Chrome 159.0.8154.60,931ms,PASS
+60,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · ja 390 · manual tour first, untouched cases and alias search",Chrome 159.0.8154.60,994ms,PASS
+61,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · ja 390 · explicit locate, chart, provision, table and history",Chrome 159.0.8154.60,808ms,PASS
+62,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · ja 320 · manual tour first, untouched cases and alias search",Chrome 159.0.8154.60,979ms,PASS
+63,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · ja 320 · explicit locate, chart, provision, table and history",Chrome 159.0.8154.60,800ms,PASS
+64,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · ja · keyboard, opt-in timer, interruption, replay and exit",Chrome 159.0.8154.60,733ms,PASS
+65,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · en 1280 · manual tour first, untouched cases and alias search",Chrome 159.0.8154.60,1.1s,PASS
+66,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · en 1280 · explicit locate, chart, provision, table and history",Chrome 159.0.8154.60,875ms,PASS
+67,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · en 390 · manual tour first, untouched cases and alias search",Chrome 159.0.8154.60,1.0s,PASS
+68,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · en 390 · explicit locate, chart, provision, table and history",Chrome 159.0.8154.60,835ms,PASS
+69,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · en 320 · manual tour first, untouched cases and alias search",Chrome 159.0.8154.60,978ms,PASS
+70,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · en 320 · explicit locate, chart, provision, table and history",Chrome 159.0.8154.60,847ms,PASS
+71,tests/e2e/enterprise-ux.spec.ts,"Enterprise UX · en · keyboard, opt-in timer, interruption, replay and exit",Chrome 159.0.8154.60,694ms,PASS
+72,tests/e2e/enterprise-ux.spec.ts,Enterprise UX · ja · 200% CSS zoom leaves chart controls operable at 390px,Chrome 159.0.8154.60,606ms,PASS
+73,tests/e2e/enterprise-ux.spec.ts,Enterprise UX · en · 200% CSS zoom leaves chart controls operable at 390px,Chrome 159.0.8154.60,583ms,PASS
+74,tests/e2e/governance.spec.ts,T14 unregistered worker evidence remains out of role views and downloaded JSON and Markdown,Chrome 159.0.8154.60,3.2s,PASS
+75,tests/e2e/governance.spec.ts,"T15 no output for an unset recipient, mismatched purpose, revoked grant or stale plan revision",Chrome 159.0.8154.60,3.9s,PASS
+76,tests/e2e/governance.spec.ts,"T16 worker inspector, private answer, selection and export preview reset across role changes",Chrome 159.0.8154.60,3.4s,PASS
+77,tests/e2e/tutorial.spec.ts,tutorial ja explains four panes and waits for each purpose → operation → result transition,Chrome 159.0.8154.60,19.7s,PASS
+78,tests/e2e/tutorial.spec.ts,tutorial en explains four panes and waits for each purpose → operation → result transition,Chrome 159.0.8154.60,8.8s,PASS
+79,tests/e2e/tutorial.spec.ts,"tutorial retains explicit action gates across Escape, language, previous step and mode re-entry",Chrome 159.0.8154.60,5.9s,PASS
+80,tests/e2e/tutorial.spec.ts,tutorial keyboard flow keeps a distant control and its result uncovered at 390 px,Chrome 159.0.8154.60,5.2s,PASS
+81,tests/e2e/tutorial.spec.ts,tutorial never labels an unverified comparison as a result and retry requires another explicit action,Chrome 159.0.8154.60,4.4s,PASS
+82,tests/e2e/v04-acceptance.spec.ts,AT-01 ja requires an explicit language and then an explicit mode,Chrome 159.0.8154.60,619ms,PASS
+83,tests/e2e/v04-acceptance.spec.ts,AT-02/07 ja guided playback changes the live UI and presents nine verified comparison pairs,Chrome 159.0.8154.60,28.2s,PASS
+84,tests/e2e/v04-acceptance.spec.ts,AT-01 en requires an explicit language and then an explicit mode,Chrome 159.0.8154.60,519ms,PASS
+85,tests/e2e/v04-acceptance.spec.ts,AT-02/07 en guided playback changes the live UI and presents nine verified comparison pairs,Chrome 159.0.8154.60,38.0s,PASS
+86,tests/e2e/v04-acceptance.spec.ts,"AT-03 pause stops a prompt and comparison; replay, locale changes and restart stay isolated",Chrome 159.0.8154.60,17.4s,PASS
+87,tests/e2e/v04-acceptance.spec.ts,AT-04 guided agreement and consent are isolated while hands-on plans persist between modes,Chrome 159.0.8154.60,19.5s,PASS
+88,tests/e2e/v04-acceptance.spec.ts,AT-06 valid Personal AI consent never includes non-portable department resources,Chrome 159.0.8154.60,2.1s,PASS
+89,tests/e2e/v04-acceptance.spec.ts,AT-07 a missing comparison stops at the verified step and Retry recovers,Chrome 159.0.8154.60,5.6s,PASS
+90,tests/e2e/v04-acceptance.spec.ts,AT-08 keyboard-only through all comparison steps at 390 px without WebGL,Chrome 159.0.8154.60,14.9s,PASS
+91,tests/e2e/v04-acceptance.spec.ts,AT-07 an unavailable operation target stops with the current workspace unchanged and can be retried,Chrome 159.0.8154.60,8.0s,PASS
+92,tests/e2e/v04-acceptance.spec.ts,AT-03 Escape cancels animated scrolling in progress,Chrome 159.0.8154.60,5.2s,PASS
+93,tests/e2e/v04-assets.spec.ts,AT-07 bilingual recording manifest covers all 36 matched PNG files,Chrome 159.0.8154.60,146ms,PASS
+94,tests/e2e/v04-assets.spec.ts,AT-08 guide images and other assets retain the Pages subpath,Chrome 159.0.8154.60,4.1s,PASS
+95,tests/e2e/v05-why.spec.ts,WD-01/02/04/06/07/09 ja journey and on-hold candidate explanations,Chrome 159.0.8154.60,3.6s,PASS
+96,tests/e2e/v05-why.spec.ts,WD-01/02/04/06/07/09 en journey and on-hold candidate explanations,Chrome 159.0.8154.60,4.0s,PASS
+97,tests/e2e/v05-why.spec.ts,"WD-03/08 guided Escape and reopen preserve the choice boundary, and the recap stays isolated from hands-on",Chrome 159.0.8154.60,20.0s,PASS
+98,tests/e2e/v05-why.spec.ts,WD-08 recap accurately displays missing and keeps gallery available,Chrome 159.0.8154.60,1.7s,PASS
+99,tests/e2e/v05-why.spec.ts,WD-08 recap accurately displays rejected and keeps gallery available,Chrome 159.0.8154.60,1.1s,PASS
+100,tests/e2e/v05-why.spec.ts,WD-08 recap accurately displays revoked and keeps gallery available,Chrome 159.0.8154.60,1.9s,PASS
+101,tests/e2e/v05-why.spec.ts,"WD-05/08 support changes create a new revision, reset approval, and invalidate scoped sharing",Chrome 159.0.8154.60,4.5s,PASS
+102,tests/e2e/workspace.spec.ts,"the three-step portfolio tour, supported 3D and bilingual scenarios",Chrome 159.0.8154.60,2.2s,PASS
+103,tests/e2e/workspace.spec.ts,T17 keeps an edited answer separate from confirmed structured evidence,Chrome 159.0.8154.60,943ms,PASS
+104,tests/e2e/workspace.spec.ts,T18 uses item table and a 3×5 ordinal distribution with WebGL unavailable,Chrome 159.0.8154.60,1.1s,PASS
+105,tests/e2e/workspace.spec.ts,department edits create a new revision and require a concrete resource commitment,Chrome 159.0.8154.60,1.6s,PASS

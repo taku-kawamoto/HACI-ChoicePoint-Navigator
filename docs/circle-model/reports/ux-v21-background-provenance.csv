@@ -1,0 +1,15 @@
+source,source_path,disposition,connection,reason,evidence
+d901c09,src/enterprise/scenarios.ts#templates|scenario|caseKey,unchanged,src/enterprise/intro.ts|Tutorial.tsx|Enterprise.tsx,本人側の表示順を変更しても安定したケースキー・出典・担当範囲を維持,tests/domain/enterprise-intro.test.ts
+d901c09,src/enterprise/case.ts#visibleCases|projection|safeFields|access|grant,unchanged,src/enterprise/Enterprise.tsx|Negotiation.tsx|report.ts,表示用の選択文や私的な補足が共有項目に混ざらないよう既存の宛先・目的・版・項目・期限の許可を使用,tests/e2e/enterprise-context.spec.ts
+d901c09,src/enterprise/case.ts#saveContext|choose,adapted,src/enterprise/ContextPicker.tsx|Negotiation.tsx,確認時にも数字だけの説明を拒否し選択経路は有効なキーと表示文の一致を確認。改版時の失効は維持,tests/domain/enterprise-context.test.ts
+d901c09,src/enterprise/case.ts#suggest,unchanged,src/enterprise/Negotiation.tsx,元の模擬文字起こしと手動修正を補助経路として保存,tests/e2e/enterprise-context.spec.ts
+d901c09,src/domain/foothold.ts#approveVersion,unchanged,src/enterprise/case.ts,両者が同じ版を承認する条件を再利用,tests/domain/enterprise-case.test.ts
+d901c09,src/enterprise/cycles.ts#projectObservation|compareVisible|approved|isOpen|percentage,unchanged,src/enterprise/trend.ts|Tutorial.tsx,本人の観測と職場の提供報告を役割ごとに投影して未観測・ゼロ・非共有・計画案を区別,tests/domain/enterprise-trend.test.ts|tests/e2e/enterprise-cycle.spec.ts
+d901c09,src/enterprise/cycles.ts#describe,adapted,src/enterprise/TrendView.tsx,呼出側は表示に必要な4項目だけを渡す。ラベルと欠測表示は維持,tests/domain/enterprise-trend.test.ts
+d901c09,src/enterprise/assets.ts#availableMetrics|projectMetric,unchanged,src/enterprise/Tutorial.tsx,人事の架空集計は独立した既存標本の秘匿済み指標のみ,tests/e2e/enterprise-ux.spec.ts|tests/domain/enterprise-assets.test.ts
+d901c09,src/enterprise/report.ts#report,adapted,src/enterprise/Enterprise.tsx,役割で絞った記録に表示名を適用し確認した文章と補足は自分の記録に限定,tests/domain/enterprise-context.test.ts|tests/e2e/enterprise-flow.spec.ts
+a9af905,src/enterprise/intro.ts#moveScene|matchesCase|caseLabel,new,src/enterprise/Tutorial.tsx|Enterprise.tsx,説明位置の範囲と本人用表示順を独立させ旧参照番号からも検索可能にした,tests/domain/enterprise-intro.test.ts
+a9af905,src/enterprise/choices.ts#togglePick|validPicks|contextDraft|canConfirmContext,new,src/enterprise/ContextPicker.tsx|case.ts,複数選択・未定・不正な入力・表示文を同一規則で処理し模擬AIの推測を介さない,tests/domain/enterprise-context.test.ts
+a9af905,src/enterprise/trend.ts#trendPeriods|trendActivity,new,src/enterprise/CycleViews.tsx|TrendView.tsx,承認済みの周期と許可された観測を実数表・グラフ・詳細で共有し履歴から失効済みの値を復元しない,tests/domain/enterprise-trend.test.ts|tests/e2e/enterprise-cycle.spec.ts
+d901c09,src/enterprise/Enterprise.tsx#delayed-scroll,not-used,src/enterprise/Enterprise.tsx#locate,遅延スクロールで別の番号に移動する処理を廃止。DOMを操作する案内はUI扱い,tests/e2e/enterprise-ux.spec.ts
+d901c09,src/circle/catalog.ts|docs/circle-model/enterprise-v2/fixtures,excluded,src/enterprise/scenarios.ts|cycles.ts,36件と既存の合成例を維持。静的データと翻訳を算定対象から除外,tests/domain/enterprise-fixtures.test.ts|tests/domain/circle-catalog.test.ts
