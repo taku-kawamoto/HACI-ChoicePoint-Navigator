@@ -34,6 +34,9 @@ async function saveSheet(page: Page, info: TestInfo, name: string) {
   const pdf = await PDFDocument.load(bytes);
   expect(pdf.getPageCount()).toBe(1);
   expect(pdf.getPage(0).getSize()).toEqual({width:960,height:540});
+  expect(pdf.getAuthor()).toBe('Weave Circle · Powered by HACI');
+  expect(pdf.getSubject()).toMatch(/^Weave Circle v2\.4 · /);
+  expect(download.suggestedFilename()).toMatch(/^Weave-Circle-(worker|workplace|hr-organization)-learning-v2\.4-(ja|en)\.pdf$/);
   const sha = createHash('sha256').update(bytes).digest('hex');
   expect(generatedHash).toBe(sha);
   await expect(page.locator('.sheet-delivery details').filter({hasText:'SHA-256'})).toContainText(sha);
@@ -169,7 +172,7 @@ for (const [lang, width] of [['ja',320],['en',390]] as const) {
     await page.getByTestId('pb-start-hand').press('Enter');
     await page.getByTestId('pb-account').selectOption('R');
     await page.getByTestId('sheet-preview').press('Enter');
-    await expect(page.getByTestId('sheet-confirm')).toHaveAccessibleName(lang==='ja'?'この役割として内容を確認':'Confirm contents in this role');
+    await expect(page.getByTestId('sheet-confirm')).toHaveAccessibleName(lang==='ja'?'この立場で掲載内容を確認する':'Confirm the contents for this role');
     await page.getByTestId('sheet-confirm').press('Space');
     await expect(page.getByTestId('sheet-generate')).toBeEnabled();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);

@@ -120,7 +120,7 @@ const featured: Partial<Record<string, Record<Side, Partial<Menu>>>> = {
   },
 };
 const additional: Record<string, Copy> = {
-  other: ['その他', 'Other'], undecided: ['未定', 'Undecided'], unresolved: ['まだ整理できていない', 'Not yet clear'],
+  other: ['その他', 'Other'], undecided: ['まだ決めていない', 'Not sure yet'], unresolved: ['まだ整理できていない', 'Not yet clear'],
   none: ['該当なし', 'Not applicable'], declined: ['答えない', 'Prefer not to answer'],
 };
 const exclusive = new Set(['undecided', 'unresolved', 'none', 'declined', 'hold']);
@@ -215,27 +215,27 @@ export function canConfirmContext(s: Case, c: Context) {
 
 // Shared bilingual copy for controls and the role-filtered report. Do not display raw keys.
 export const choices: Record<Decision, Copy> = {
-  request: ['職場と条件を調整する', 'Request adjustments'],
-  alternative: ['範囲を絞って別案を相談', 'Seek a narrower alternative'],
-  private: ['自分だけで続ける', 'Continue privately'],
-  hold: ['今は保留', 'Hold'],
-  decline: ['今回は参加しない', 'Decline participation'],
-  consult: ['別の担当・専門職に相談', 'Consult another contact or professional'],
-  stop: ['途中で終了', 'Stop now'],
+  request: ['職場と働く条件を相談する', 'Discuss adjustments with the workplace'],
+  alternative: ['別の条件や方法を相談する', 'Explore a different arrangement'],
+  private: ['ご自身で整理・振り返りを続ける', 'Continue privately'],
+  hold: ['今回は保留する', 'Put this on hold'],
+  decline: ['今回の支援を見送る', 'Decline this support'],
+  consult: ['別の相談先を検討する', 'Consider another contact'],
+  stop: ['ここで終了する', 'End this review'],
 };
 export const agendaLabels: Record<AgendaKind, Copy> = {
-  alignment: ['一致点', 'Common ground'],
-  difference: ['相違点', 'Differences'],
-  unknown: ['未確認の条件', 'Unknowns'],
-  authority: ['決裁権限', 'Authority'],
-  resource: ['資源不足', 'Missing resources'],
-  next: ['次の判断', 'Next decision'],
+  alignment: ['一致している点', 'Common ground'],
+  difference: ['引き続き話し合う点', 'Points to discuss'],
+  unknown: ['まだ確認が必要なこと', 'Details to clarify'],
+  authority: ['決裁・担当範囲の確認', 'Approval and responsibility'],
+  resource: ['支援条件・資源の確認', 'Support and resources to confirm'],
+  next: ['次に確認すること', 'Next steps'],
 };
 
 export const intent: Record<Offer['intent'], Copy> = {
-  yes: ['対応可', 'Can provide'],
-  conditional: ['条件付き', 'Conditional'],
-  no: ['対応不可', 'Cannot provide'],
+  yes: ['提案された条件で対応可能', 'Can offer the proposed support'],
+  conditional: ['条件を確認したうえで対応', 'Conditional offer'],
+  no: ['この条件での対応は難しい', 'Cannot offer these terms'],
   unknown: ['未確認', 'Unconfirmed'],
 };
 export const labels: Record<Field, Copy> = {
@@ -244,12 +244,12 @@ export const labels: Record<Field, Copy> = {
   method: ['検討する方法', 'Proposed method'],
 };
 export const recipients: Record<Recipient, Copy> = {
-  O: ['職場調整担当', 'Coordinator'],
-  H: ['担当保健師', 'Assigned nurse'],
-  A: ['資源の決裁者', 'Resource approver'],
+  O: ['職場の調整担当', 'Workplace coordinator'],
+  H: ['担当保健師', 'Assigned occupational health nurse'],
+  A: ['資源・条件の決裁担当', 'Resource approver'],
 };
 export const uses: Record<Use, Copy> = {
-  meeting: ['調整・面談', 'Negotiation and meeting'],
+  meeting: ['働く条件の調整・面談', 'Workplace adjustment discussion'],
   consult: ['個別相談', 'Consultation'],
   resource: ['資源決裁', 'Resource authorization'],
 };

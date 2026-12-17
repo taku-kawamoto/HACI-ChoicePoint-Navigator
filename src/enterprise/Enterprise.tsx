@@ -1,3 +1,4 @@
+import { Brand } from './Brand';
 import { OperationButton, OperationStatus } from './OperationState';
 import { useLayoutEffect, useMemo, useState, useEffect, useRef, type CSSProperties } from 'react';
 import { CirclePalette, tones } from '../circle/Appearance';
@@ -37,39 +38,39 @@ import { report, type Row } from './report';
 import { frames, guideSelector, visibleGuideTarget } from './guide';
 import '../circle/circle.css';
 import './enterprise.css';
-import { caseLabel, journey, matchesCase, workerOrder } from './intro';
+import { caseLabel, journey, journeyGuidance, matchesCase, workerOrder } from './intro';
 import { IntroductionMap, Tutorial } from './Tutorial';
 
 const actors: Record<Account, Copy> = {
-  W: ['本人', 'Worker'],
-  O: ['職場調整担当', 'Coordinator'],
-  H: ['担当保健師', 'Assigned nurse'],
-  A: ['資源の決裁者', 'Resource approver'],
-  R: ['人事・組織改善', 'HR operations'],
-  X: ['運用監査', 'Auditor'],
+  W: ["本人", "Employee"],
+  O: ["職場の調整担当", "Workplace coordinator"],
+  H: ["担当保健師", "Assigned occupational health nurse"],
+  A: ["資源・条件の決裁担当", "Resource approver"],
+  R: ["人事・組織改善担当", "HR and organizational learning"],
+  X: ["運用監査担当", "Access and audit administrator"],
   outside: ['別の担当者（割当なし）', 'Other coordinator · unassigned'],
 };
 const names: Record<string, Copy> = {
-  finish: ['⑩ 学習成果物の引渡し', '10 · Learning sheet handoff'],
-  consult: ['01　予防保健面談', '01　Preventive health consultation'],
-  clinical: ['担当する予防保健相談', 'Assigned professional consultation'],
-  board: ['調整するケースを選ぶ', 'Choose a case'],
-  context: ['現状と課題を話す', 'Describe the situation'],
-  choice: ['次の行動を選ぶ', 'Choose a next step'],
-  share: ['共有範囲を決める', 'Set sharing scope'],
+  finish: ["⑩ 学びを持ち帰る", "10 · Take your learning forward"],
+  consult: ["01　働き方について相談する", "01 · Talk about your working conditions"],
+  clinical: ["担当する相談の記録", "Assigned consultation record"],
+  board: ["体験する事例を選ぶ", "Choose an example"],
+  context: ["今の働き方を振り返る", "Reflect on your working conditions"],
+  choice: ["次はどのように進めますか？", "How would you like to proceed?"],
+  share: ["職場に伝える内容を選ぶ", "Choose what to share"],
   outcome: ['今回の選択', 'Current choice'],
-  offers: ['職場からの回答', 'Workplace offer'],
-  circle: ['調整サークル', 'Adjustment circle'],
-  agenda: ['面談で確かめること', 'Meeting agenda'],
-  diff: ['変更点と再承認', 'Changes and approval'],
-  plan: ['実行と振り返りを設定', 'Set up follow-up'],
-  rate: ['実際にできたこと', 'Record observations'],
-  reframe: ['次の条件を見直す', 'Review the next conditions'],
-  timeline: ['12週間の経過', 'Twelve weeks in review'],
-  assets: ['学びと支援手順', 'Learning and support procedures'],
-  hr: ['⑩ 組織学習成果物', '10 · Organizational learning outcomes'],
+  offers: ["職場で整えられる条件を考える", "Explore available workplace support"],
+  circle: ["本人と職場の目的を見比べる", "Compare both perspectives"],
+  agenda: ["話し合いで確認したいこと", "Prepare for the discussion"],
+  diff: ["話し合いの前後で変わったこと", "What changed after the discussion"],
+  plan: ["取り組みと支援の計画を確認する", "Review the actions and support plan"],
+  rate: ["今回の取り組みを振り返る", "Review this period"],
+  reframe: ["次の条件を考える", "Consider the next arrangement"],
+  timeline: ["取り組みと支援の経過", "Progress and workplace support over time"],
+  assets: ["次の調整に活かせる学び", "Learning to carry forward"],
+  hr: ["組織の学びと職場改善", "Organizational learning and workplace improvement"],
   report: ['調整の記録', 'Case report'],
-  export: ['自分の記録を持ち出す', 'Take a personal copy'],
+  export: ["自分用の記録を保存する", "Save a personal copy"],
   future: ['将来のAIアシスト', 'Future AI assistance'],
   decision: ['資源の決裁', 'Resource approval'],
   audit: ['アクセスと変更の記録', 'Access and change log'],
@@ -95,12 +96,12 @@ function auditLabel(type: string, lang: Language) {
 }
 
 const sections: Copy[] = [
-  ['現状', 'Context'],
-  ['折衝と共有', 'Negotiation and consent'],
+  ["今の働き方", "Current working conditions"],
+  ["条件のすり合わせと共有", "Arrangements and sharing"],
   ['面談と変更', 'Meeting and changes'],
   ['目標と引受', 'Goals and commitments'],
   ['経過', 'Timeline'],
-  ['学びと次の行動', 'Learning and next action'],
+  ["次の調整に活かせる学び", "Learning to carry forward"],
 ];
 
 function History({ rows, lang, guided }: { rows: Row[]; lang: Language; guided: boolean }) {
@@ -150,7 +151,7 @@ function History({ rows, lang, guided }: { rows: Row[]; lang: Language; guided: 
         </label>
         {!guided && <button onClick={() => window.print()}>{t('表示内容を印刷', 'Print visible entries')}</button>}
       </div>
-      {!filtered.length && <p>{t('表示できる記録はありません。', 'No visible records.')}</p>}
+      {!filtered.length && <p>{t("条件に合う記録はありません。検索条件を変更できます。", "No records match this search. You can change the filters.")}</p>}
       {sections.map((title, i) => {
         const visible = filtered.filter((r) => r.section === i + 1);
         return (
@@ -221,14 +222,6 @@ function pages(s: Case, role: Account) {
   return list;
 }
 
-function Brand() {
-  return (
-    <span className="pb-brand">
-      <span className="pb-mark" aria-hidden="true" />
-      HACI <span>Enterprise</span>
-    </span>
-  );
-}
 type EnterpriseMode = 'demo' | 'hand' | 'tour' | 'r3';
 
 function Start({
@@ -244,79 +237,39 @@ function Start({
   return (
     <div className="circle-app pb">
       <header className="pb-top">
-        <Brand />
-        <span>v2.3　·　{t('架空ケース', 'Fictional pilot')}</span>
+        <Brand decorative />
+        <span className="pb-edition">v2.4 · {t("体験版・架空の事例を使用しています", "Interactive demo · Fictional examples")}</span>
       </header>
       <main className={'pb-intro' + (lang ? ' ux-entry' : '')}>
         <div className="pb-lead">
-          <p className="pb-tag">{lang ? t('はじめてのHACI', 'Meet HACI') : '日本語　/　English'}</p>
-          <h1>
-            {t('働く条件を、', 'Making work fit,')}
-            <br />
-            {t('一緒に整える。', 'together.')}
-          </h1>
-          <p>
-            {t(
-              'まず産業保健専門職との架空の任意相談を体験できます。本人が希望すれば職場と条件を調整し、それぞれが学びを1枚に残せます。',
-              'Start with an optional occupational health consultation. If the worker chooses, negotiate conditions with the workplace and keep a learning sheet for each party.',
-            )}
-          </p>
-          {!lang && (
-            <p lang="en">
-              Explore a voluntary consultation, workplace adjustments, and separate worker and workplace learning sheets.
-            </p>
-          )}
+          <p className="pb-tag">{lang ? t("対話と学びで、働き方を整える", "Workplace conversations and learning") : '日本語 / English'}</p>
+          <h1><span className="circle-sr">Weave Circle{lang !== 'en' && '（ウィーブ・サークル）'}　</span>{t("一人ひとりの希望を、職場の力に。", "Better ways to work, together.")}</h1>
+          {!lang && <p className="pb-english" lang="en">Better ways to work, together.</p>}
+          <p className="pb-hero-lead">{t("対話から、働き方を整える。経験から、人と組織が学び合う。", "Turn meaningful conversations into thoughtful workplace adjustments and lasting learning for people and teams.")}</p>
+          {!lang && <p lang="en">Turn meaningful conversations into thoughtful workplace adjustments and lasting learning for people and teams.</p>}
           <div className="pb-actions">
-            {lang ? (
-              <>
-                <button className="primary" data-testid="pb-tour-start" onClick={() => start('tour')}>
-                  {t('使い方を見る', 'Start the tour')}　→
-                </button>
-                <span className="pb-muted">{t('全11場面 · 自分のペースで', '11 scenes · At your pace')}</span>
-              </>
-            ) : (
-              (['ja', 'en'] as const).map((l) => (
-                <button
-                  data-testid={'pb-lang-' + l}
-                  className={l === 'ja' ? 'primary' : ''}
-                  lang={l}
-                  key={l}
-                  onClick={() => language(l)}
-                >
-                  {l === 'ja' ? '日本語' : 'English'} →
-                </button>
-              ))
-            )}
+            {lang ? <>
+              <button className="primary" data-testid="pb-tour-start" onClick={() => start('tour')}>{t("使い方を見る", "Take a guided tour")}</button>
+              <span className="pb-muted">{t("ご自身のペースで、3つの事例から体験できます。", "Explore three examples at your own pace.")}</span>
+            </> : (['ja','en'] as const).map(l =>
+              <button key={l} data-testid={'pb-lang-' + l} lang={l} className={l === 'ja' ? 'primary' : ''} onClick={() => language(l)}>
+                {l === 'ja' ? '日本語' : 'English'}
+              </button>)}
           </div>
-          {lang && <details className="pb-journey" data-testid="pb-journey"><summary>{t('相談から成果物までの10工程', 'Ten steps from consultation to learning sheets')}</summary>
-            <ol>{journey.map(label=><li key={label[1]}>{t(label[0], label[1])}</li>)}</ol>
-            <p>{t('相談・調整・共有・フォローへの参加はそれぞれ任意です。人事は⑩で許可された組織手順と集計を見ます。', 'Consultation, adjustment, sharing and follow-up are each optional. HR uses reviewed procedures and aggregates at step 10.')}</p></details>}
-          {lang && (
-            <section className="ux-shortcuts">
-              <p>{t('説明をスキップして始める', 'Skip the tour')}</p>
-              <button data-testid="pb-start-hand" onClick={() => start('hand')}>
-                <span>
-                  {t('手動で操作する', 'Try hands-on')}
-                  <small>{t('本人と職場の役割を切り替える', 'Switch between the worker and workplace')}</small>
-                </span>{' '}
-                →
-              </button>
-              <button data-testid="pb-start-demo" onClick={() => start('demo')}>
-                <span>
-                  {t('12週間の詳細デモ', '12-week demo')}
-                  <small>{t('Cさんの研修事例を順番に見る', 'Step through C’s training case')}</small>
-                </span>{' '}
-                ▷
-              </button>
-              <button data-testid="pb-start-r3" onClick={() => start('r3')}>
-                <span>
-                  {t('R3の観測記録を見る', 'Explore the R3 records')}
-                  <small>{t('12週間の目標・実績と共有範囲を比べる', 'Compare targets, reports and sharing over twelve weeks')}</small>
-                </span>{' '}
-                →
-              </button>
+          {lang && <>
+            <p>{t("働く人の希望を尊重し、職場が支えられる条件を一緒に考えます。調整の経験は、次の働き方を考えるための学びとして、それぞれの手元に残せます。", "Explore what matters to you at work, what support the workplace can offer, and what you can learn together. Keep a record of the experience to inform your next steps.")}</p>
+            <p className="pb-muted">{t("働く方・職場の支援担当者・人事の皆さまへ", "For employees, workplace support teams and HR")}</p>
+            <details className="pb-journey" data-testid="pb-journey">
+              <summary>{t("ご相談から学びを持ち帰るまで", "From conversation to lasting learning")}</summary>
+              <ol>{journey.map((heading, i) => <li key={heading[1]}><strong>{t(heading[0], heading[1])}</strong><p>{t(journeyGuidance[i][0], journeyGuidance[i][1])}</p></li>)}</ol>
+              <p>{t("相談、調整、共有、振り返りへの参加はそれぞれ任意です。", "Consultation, workplace adjustments, sharing and follow-up are each optional.")}</p>
+            </details>
+            <section className="ux-shortcuts" aria-label={t('体験方法を選ぶ','Choose an experience')}>
+              <button data-testid="pb-start-hand" onClick={() => start('hand')}><span>{t("自分で操作してみる", "Explore a case yourself")}<small>{t("本人と職場、それぞれの立場から調整を体験します。", "Try making adjustments from the employee and workplace perspectives.")}</small></span></button>
+              <button data-testid="pb-start-demo" onClick={() => start('demo')}><span>{t("12週間の調整を見る", "Follow a 12-week example")}<small>{t("研修機会を整える事例で、対話から成果物までをたどります。", "Follow a training example from the first conversation to the learning records.")}</small></span></button>
+              <button data-testid="pb-start-r3" onClick={() => start('r3')}><span>{t("調整の経過を詳しく見る", "Explore the adjustment record")}<small>{t("目標、実施の記録、共有範囲がどう変わったかを確認できます。", "Compare goals, reported progress and sharing permissions over time.")}</small></span></button>
             </section>
-          )}
+          </>}
         </div>
         {lang ? (
           <IntroductionMap lang={lang} />
@@ -328,8 +281,7 @@ function Start({
             </div>
             <div className="pb-disc">
               <div>
-                <strong>WHY</strong>
-                <span>{t('共通の目的', 'Shared aim')}</span>
+                <strong>Weave<br />Circle</strong>
               </div>
             </div>
             <div className="pb-track">
@@ -348,8 +300,8 @@ function Start({
             日本語 / English
           </button>
         )}
-        <a href="?model=circle">HACI Circle v1.1 ↗</a>
-        <span>{t('架空の実演 · 実録音・外部送信なし', 'Simulation · No recording or dispatch')}</span>
+        <a href="?model=circle">{t("従来のHACI Circleを開く", "Open the original HACI Circle")}</a>
+        <span>{t("実際の健康情報は入力しないでください。録音や外部送信は行いません。", "Use fictional information only. This demo does not record audio or send information externally.")}</span>
       </footer>
     </div>
   );
@@ -359,6 +311,7 @@ export default function Enterprise() {
     [mode, start] = useState<EnterpriseMode>(),
     [attempt, restart] = useState(0);
   useLayoutEffect(() => {
+    document.title = 'Weave Circle · Powered by HACI';
     document.documentElement.lang = lang ?? 'ja';
     if (mode !== 'hand') window.scrollTo(0, 0);
   }, [lang, mode]);
@@ -508,7 +461,7 @@ function Session({
     if (rect.top < inset || rect.bottom > innerHeight) window.scrollBy({ top: rect.top - top, behavior: 'instant' });
   }
   function leave(action: () => void) {
-    if (guided || !dirty.current || window.confirm(t('入口や別モードへ移ると、この手動体験の入力が消えます。移動しますか？', 'Leave this session and discard its inputs?'))) action();
+    if (guided || !dirty.current || window.confirm(action === home ? t("入口に戻ると、この体験中の入力は残りません。戻りますか？", "Returning to the entry will discard the inputs from this demo session. Return to the entry?") : t("画面を移ると、この体験中の入力は残りません。移動しますか？", "Leaving this session will discard the entries you made. Would you like to leave?"))) action();
   }
   function put(patch: Partial<Bundle>) {
     if (guided || !authorized) return;
@@ -571,7 +524,7 @@ function Session({
         )}
         {!choices.length && (
           <p className="pb-panel" data-testid="pb-empty">
-            {t('現在のアカウントで表示できるケースはありません。', 'No cases are visible to this account.')}
+            {t("この表示範囲に該当する記録はありません。", "There are no records available in this view.")}
           </p>
         )}
         <div className="pb-list">
@@ -656,7 +609,7 @@ function Session({
           recordsLabel={pick ? t('記録を確認するケースを選ぶ', 'Choose a case to review')
             : !company && !scopedCase ? t('閲覧できるケースを確認', 'Check available cases')
             : role === 'R' ? t('組織の集計を確認', 'Review the aggregate')
-            : role === 'X' ? t('監査記録を確認', 'Review the audit log') : t('調整の記録を確認', 'Review case records')}
+            : role === 'X' ? t('監査記録を確認', 'Review the audit log') : t("調整の記録を確認する", "View the adjustment record")}
           onRecords={() => {
             if (guided) {
               pause(true);
@@ -669,7 +622,7 @@ function Session({
           }}
           onReplay={() => { if (guided) { setMissing(undefined); step(0); pause(false); } else leave(replay); }}
           onHome={() => leave(home)}>
-          {guided && <label className="sheet-role">{t('架空の成果物を確認する役割','Review the fictional sheet as')}
+          {guided && <label className="sheet-role">{t("学習シートを確認する立場", "Choose whose learning sheet to review")}
             <select data-testid="sheet-demo-role" value={demoSheetRole} onChange={e => setDemoSheetRole(e.target.value as typeof demoSheetRole)}>
               {(['W','O','R'] as const).map(k => <option value={k} key={k}>{t(...actors[k])}</option>)}
             </select>
@@ -706,7 +659,7 @@ function Session({
     if (page === 'clinical' && role === 'H') return <section className="pb-panel" data-testid="pb-professional-note">
       <h2>{t('専門職専用の相談記録', 'Professional consultation record')}</h2>
       <p>{professionalNote(s, role, 'consult')}</p>
-      <p className="pb-muted">{t('元の架空ケースに含まれる参考記録です。本人の今回の選択はこの記録を変更しません。', 'Reference record from the original fictional case. The worker’s current choices do not change this record.')}</p>
+      <p className="pb-muted">{t("架空の事例に付属する専門職の参考記録です。今回の体験とは別に管理しています。", "This reference note belongs to the fictional case. It is kept separately from the current session.")}</p>
     </section>;
     if (page === 'hr')
       return <>
@@ -718,7 +671,7 @@ function Session({
         <section className="pb-panel" data-guide-audit onClick={event => {
           if ((event.target as Element).closest('button')) dirty.current = true;
         }}>
-          <h2>{t('本文を含まない操作履歴', 'Metadata only')}</h2>
+          <h2>{t("操作とアクセスの履歴", "Activity and access history")}</h2>
           <OperationStatus t={t} state="readonly">{t('履歴の内容は固定されています。', 'Existing audit entries are fixed.')}</OperationStatus>
           <OperationStatus t={t} state="editable">{t('担当アクセスを停止・再開するか、受付を記録できます。', 'Suspend or restore assigned access, or log a request.')}</OperationStatus>
           {Object.values(records).map(({ s: x }, index) => (
@@ -910,10 +863,10 @@ function Session({
     >
       <header className="pb-top">
         <Brand />
-        <span className="pb-demo-label">{t('架空の実演', 'Fictional pilot')}</span>
+        <span className="pb-demo-label">{t("体験版・架空の事例", "Interactive demo · Fictional example")}</span>
         <div className="pb-controls">
           <button onClick={() => leave(switchMode)} data-testid="pb-switch">
-            {guided ? t('手動で試す', 'Try hands-on') : t('自動デモ', 'Guided demo')}
+            {guided ? t("自分で操作してみる", "Explore a case yourself") : t('自動デモ', 'Guided demo')}
           </button>
           {guided ? <button onClick={() => leave(home)}>{t('入口へ', 'Home')}</button>
             : !finishing && <button data-testid="pb-finish" onClick={() => go('finish')}>{t('終了して振り返る', 'Finish and review')}</button>}
@@ -933,11 +886,11 @@ function Session({
                 {t(...actors[role])}
               </span>
               <button className="quiet" data-testid="pb-locate" onClick={(e) => locate(e.currentTarget)}>
-                {missing === index ? t('対象を再確認', 'Retry target') : t('対象へ', 'Locate')} ↓
+                {missing === index ? t('対象を再確認', 'Retry target') : t("確認する箇所へ移動", "Go to the relevant section")} ↓
               </button>
             </div>
             <p aria-live="polite">{t(ja, en)}</p>
-            {missing === index && <p role="alert" data-testid="pb-missing-target">{t('対象を表示できないため停止しました。再確認するか、別の場面を選んでください。', 'Target unavailable. Retry or select another scene.')}</p>}
+            {missing === index && <p role="alert" data-testid="pb-missing-target">{t("案内先を確認できませんでした。画面を確認してから再試行できます。", "The guided section is not available. Review the screen and try again.")}</p>}
           </div>
           <div className="pb-actions">
             <button
@@ -1008,15 +961,16 @@ function Session({
       ) : (
         <div className="pb-bar">
           <label>
-            {t('架空アカウント', 'Demo account')}
-            <select data-testid="pb-account" value={role} onChange={(e) => handle(e.target.value as Account)}>
+            {t("体験する立場", "Demo role")}
+            <select aria-describedby="pb-account-scope" data-testid="pb-account" value={role} onChange={(e) => handle(e.target.value as Account)}>
               {Object.entries(actors).map(([k, v]) => (
                 <option value={k} key={k}>
-                  {k} · {t(...v)}
+                  {t(...v)}
                 </option>
               ))}
             </select>
           </label>
+          <small id="pb-account-scope">{t('この立場で確認できる記録のみ表示しています。', 'This view shows only the records available to this role.')}</small>
           {showCase && !finishing && (
             <label>
               {t('表示する画面', 'View')}
@@ -1036,7 +990,7 @@ function Session({
                 setFilter('');
               }}
             >
-              {t('ケース一覧', 'Cases')}
+              {t("事例の一覧", "Examples")}
             </button>
           )}
           {worker && (
@@ -1067,7 +1021,7 @@ function Session({
       >
         {!guided && !finishing && page !== 'board' && (
           <ol className="pb-steps">
-            {[t('希望', 'Aim'), t('折衝', 'Terms'), t('実行', 'Action'), t('経過', 'Review'), t('記録', 'Report')].map(
+            {[t('希望', 'Aim'), t("条件の相談", "Discussion"), t('実行', 'Action'), t('経過', 'Review'), t('記録', 'Report')].map(
               (label, i) => (
                 <li key={label} aria-current={phase === i ? 'step' : undefined}>
                   {label}
@@ -1105,7 +1059,7 @@ function Session({
             'Simulated roles only. No authentication or dispatch. Returning home clears this session.',
           )}
         </span>
-        <a href="?model=circle">Circle v1.1 ↗</a>
+        <a href="?model=circle">{t("従来のHACI Circleを開く", "Open the original HACI Circle")}</a>
       </footer>
     </div>
   );

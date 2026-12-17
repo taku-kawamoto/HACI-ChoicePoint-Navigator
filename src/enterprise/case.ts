@@ -376,9 +376,9 @@ export function agenda(s: Case, role: Account, snap = current(s)) {
         ...base,
         status: authorized ? t('決裁確認済み', 'Authorized')
           : external ? t('別途決裁待ち', 'Awaiting separate approval') : t('権限未確認', 'Authority unconfirmed'),
-        check: authorized ? t('決裁はこの版の条件に適用', 'Authorization applies to the terms of this version')
-          : external ? t('決裁者が提供条件を確認する', 'The resource approver reviews the proposed terms')
-          : t('誰に決裁権限があるか確認する', 'Identify who can authorize these terms'),
+        check: authorized ? t('この版の条件について決裁を確認しました。', 'Approval is recorded for the terms of this version.')
+          : external ? t('別途、決裁担当による確認が必要です。', 'A separate resource approval is required.')
+          : t('誰がこの条件を決められるか確認します。', 'Confirm who has authority to agree these terms.'),
       });
     }
     const needs: string[] = [];
@@ -388,8 +388,8 @@ export function agenda(s: Case, role: Account, snap = current(s)) {
   }
   const signed = (side: Side) => s.signoffs.some((entry) => entry.revision === snap.revision && entry.role === side);
   const aimStatus = signed('W') && signed('O')
-    ? t('双方が確認した共通目的', 'Shared aim confirmed by both parties')
-    : t('双方で確認する共通目的案', 'Proposed shared aim for joint review');
+    ? t('双方が確認した共通目的', 'Shared purpose confirmed by both parties')
+    : t('共通目的の案', 'Proposed shared purpose');
   const next: Copy = snap.meeting?.state === 'deferred'
     ? ['本人が保留を選択', 'The worker deferred the discussion']
     : snap.meeting?.state === 'other'
@@ -410,7 +410,7 @@ export function agenda(s: Case, role: Account, snap = current(s)) {
     kind,
     wording: items[kind].length || kind === 'alignment' || kind === 'next'
       ? wording[kind]
-      : t('この版で該当する記録はありません。', 'No matching entry in this version.'),
+      : t('この版では該当する記録はありません。', 'There are no corresponding entries in this version.'),
     items: items[kind],
     source: snap.id + ' · ' + snap.grantId + ' · v' + snap.revision,
   }));

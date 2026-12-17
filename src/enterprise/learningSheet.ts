@@ -1,3 +1,4 @@
+import { sheetQuantity } from './sheetPreview';
 import { translation } from '../circle/text';
 import { validDate } from '../domain/foothold';
 import { hashText } from '../services/evidence';
@@ -23,7 +24,7 @@ import {
   barrierText,
   learningFor,
   learningPhrases,
-  pilotLearning,
+  pilotLearningWording,
   procedureName,
   procedureScope,
   responseText,
@@ -45,7 +46,10 @@ import { requestName, scenario, templates } from './scenarios';
 import { trendPeriods, type Metric, type Period } from './trend';
 import { r3Activity, r3Periods } from './r3';
 
+type CirclePart = 'employee' | 'workplace' | 'shared-proposed' | 'shared-confirmed' | 'how' | 'what';
+
 export interface SheetLine {
+  circlePart?: CirclePart;
   label: string;
   text: string;
 }
@@ -100,17 +104,17 @@ function blank(role: LearningSheetDTO['role'], lang: Language, created: string):
   const t = translation(lang);
   const title =
     role === 'W'
-      ? t('個人の学習・調整力シート', 'Worker Learning Sheet')
+      ? t('私の働き方と学びの記録', 'My work and learning record')
       : role === 'O'
-        ? t('職場の調整・組織学習シート', 'Workplace Learning Sheet')
-        : t('人事の組織学習サマリー', 'Organizational Learning Summary');
+        ? t('職場の支援と学びの記録', 'Workplace support and learning record')
+        : t('組織の学びと職場改善サマリー', 'Organizational learning and improvement summary');
   return {
     role,
     lang,
     title,
     period: '',
     created,
-    version: '2.3',
+    version: '2.4',
     closure: '',
     golden: [],
     negotiations: [],
@@ -118,10 +122,7 @@ function blank(role: LearningSheetDTO['role'], lang: Language, created: string):
     learning: [],
     points: [],
     chartTitle: '',
-    footer: t(
-      '架空の記録。査定・診断・効果測定には使用しません。',
-      'Fictional record. For learning, not appraisal, diagnosis or evidence of effect.',
-    ),
+    footer: t('架空の調整記録です。学習・振り返りのための資料であり、個人査定、診断、介入効果の証明には使用しません。', 'Fictional adjustment record for reflection and learning, not performance appraisal, diagnosis or proof of intervention effectiveness.'),
     nextUse: t(
       '次回の相談で、続ける条件と未確認の点を見直す。',
       'At the next review, revisit the conditions and outstanding questions.',
@@ -129,6 +130,7 @@ function blank(role: LearningSheetDTO['role'], lang: Language, created: string):
   };
 }
 const line = (label: string, text: string): SheetLine => ({ label, text });
+const circleLine = (circlePart: CirclePart, label: string, text: string): SheetLine => ({circlePart, label, text});
 const scoped = (sheet: LearningSheetDTO, scope: unknown): LearningSheetProjection => ({
   sheet,
   scopeKey: hashText(JSON.stringify([scope, sheet])),
@@ -153,7 +155,7 @@ function organizationSheet(lang: Language, created: string, release: D4Release) 
       line(t('定義', 'Definition'), metrics[0].definition),
       line(
         t('集計の制限', 'Suppression'),
-        t('少数セルと差し引きで識別可能な数値は秘匿。', 'Small cells and inferable complements are withheld.'),
+        t('個人の推測につながる少人数の集計などは表示しません。', 'Small or inferable groups are withheld to reduce the risk of identifying individuals.'),
       ),
     ];
     sheet.activity = metrics
@@ -225,11 +227,11 @@ function addSeries(sheet: LearningSheetDTO, periods: Period[], role: Side, templ
     const g = different.goals[key]!;
     sheet.activity.push(
       line(
-        t('報告差', 'Two reports'),
+        t('双方の報告の違い', 'Differences between reports'),
         'D' +
           different.day +
           ' · ' +
-          t('本人 ', 'Worker ') +
+          t('本人 ', 'Employee ') +
           g.W!.actual +
           ' / ' +
           t('職場 ', 'workplace ') +
@@ -242,7 +244,7 @@ function addSeries(sheet: LearningSheetDTO, periods: Period[], role: Side, templ
   );
   if (changed)
     sheet.activity.push(
-      line(t('目標の変更', 'Revised target'), changed.period + ' · ' + changed.target + ' ' + changed.unit),
+      line(t('次回に向けた目標の変更', 'Target revised for the next period'), changed.period + ' · ' + sheetQuantity(changed.target, changed.unit)),
     );
 }
 
@@ -255,7 +257,7 @@ function r3Sheet(input: LearningSheetInput, role: Side, created: string) {
     t = translation(input.lang);
   sheet.closure = t('R3の観測時点で振り返り', 'Review as of the selected R3 date');
   sheet.golden = [
-    line('WHAT', t('勤務内研修の目標と記録を確認。', 'Review the goals and reports for on-duty training.')),
+    circleLine('what', t('具体的な行動（WHAT）', 'Actions (WHAT)'), t('勤務内研修の目標と記録を確認。', 'Review the goals and reports for on-duty training.')),
     line(
       'WHY / HOW',
       t('目的・方法の原文は観測資料の対象外。', 'Aim and method statements are outside this observation record.'),
@@ -319,35 +321,36 @@ function addNegotiation(sheet: LearningSheetDTO, s: Case, role: Side) {
   const allowed = projection(localized, 'O', 'meeting');
   const choice = lastChoice(s);
   if (role === 'W') {
-    sheet.golden.push(line('P · WHY', own ?? t('目的は未確認。', 'Aim unconfirmed.')));
+    sheet.golden.push(circleLine('employee', t('本人の目的（WHY）', 'Employee purpose (WHY)'), own ?? t('目的は未確認。', 'Aim unconfirmed.')));
     if (snap)
       sheet.golden.push(
-        line(
-          'O · WHY',
+        circleLine(
+          'workplace', t('職場の目的（WHY）', 'Workplace purpose (WHY)'),
           snap.organization === p.org ? shown.org : t('職場が調整目的を提示。', 'Workplace submitted its aim.'),
         ),
       );
   } else {
-    sheet.golden.push(line('O · WHY', own ?? t('目的は未確認。', 'Aim unconfirmed.')));
-    if (allowed.aim) sheet.golden.push(line('P · WHY', allowed.aim));
+    sheet.golden.push(circleLine('workplace', t('職場の目的（WHY）', 'Workplace purpose (WHY)'), own ?? t('目的は未確認。', 'Aim unconfirmed.')));
+    if (allowed.aim) sheet.golden.push(circleLine('employee', t('本人の目的（WHY）', 'Employee purpose (WHY)'), allowed.aim));
   }
   if (snap) {
     const signed = (['W', 'O'] as const).every((side) =>
       s.signoffs.some((v) => v.revision === snap.revision && v.role === side),
     );
     sheet.golden.push(
-      line(
-        'S · ' + (signed ? t('確認済み', 'Reviewed') : t('候補', 'Proposed')),
+      circleLine(
+        signed ? 'shared-confirmed' : 'shared-proposed',
+        signed ? t('確認済み共通目的', 'Confirmed shared purpose') : t('共通目的の案', 'Proposed shared purpose'),
         snap.shared === p.shared
           ? shown.shared
           : t('共通目的の文面は調整記録で確認。', 'Consult the case record for the shared wording.'),
       ),
     );
   }
-  if (allowed.method) sheet.golden.push(line('HOW', allowed.method));
-  else if (role === 'W' && own) sheet.golden.push(line('HOW', t('方法は未確認。', 'Method unconfirmed.')));
-  if (role === 'W' && choice) sheet.golden.push(line('WHAT', t(...choices[choice.kind])));
-  else if (role === 'O' && allowed.request) sheet.golden.push(line('WHAT', allowed.request));
+  if (allowed.method) sheet.golden.push(circleLine('how', t('取り組む方法（HOW）', 'Approach (HOW)'), allowed.method));
+  else if (role === 'W' && own) sheet.golden.push(circleLine('how', t('取り組む方法（HOW）', 'Approach (HOW)'), t('方法は未確認。', 'Method unconfirmed.')));
+  if (role === 'W' && choice) sheet.golden.push(circleLine('what', t('具体的な行動（WHAT）', 'Actions (WHAT)'), t(...choices[choice.kind])));
+  else if (role === 'O' && allowed.request) sheet.golden.push(circleLine('what', t('具体的な行動（WHAT）', 'Actions (WHAT)'), allowed.request));
   if (!snap) {
     sheet.negotiations.push(
       line(t('折衝', 'Negotiation'), t('現行の共有案は未確定。', 'No current shared proposal.')),
@@ -422,7 +425,7 @@ function addNegotiation(sheet: LearningSheetDTO, s: Case, role: Side) {
       unresolved
         ? t(...agendaLabels[unresolved]) + ' · ' + t('未解決', 'open')
         : agreed
-          ? t('同一版を双方承認', 'Same version approved by both')
+          ? t('双方が承認した計画版', 'Plan version approved by both parties')
           : gaps
             ? t('提供条件または担当・権限の確認待ち', 'Provision, owner or authority awaiting review')
             : t('双方の承認は未確認', 'Joint approval unconfirmed'),
@@ -440,14 +443,12 @@ function addLearning(
   const t = translation(sheet.lang),
     c = a && a.caseId === s.id ? a : undefined,
     own = c && learningFor(c, role).at(-1);
-  const author = role === 'W' ? t('本人の学び', 'Worker learning') : t('担当者の学び', 'Coordinator learning');
-  if (!own) sheet.learning.push(line(author, t('未確認', 'Unconfirmed')));
+  const author = role === 'W' ? t('本人の学び', 'Employee learning') : t('担当者の学び', 'Coordinator learning');
+  if (!own) sheet.learning.push(line(t('まだ確認できていないこと', 'What remains unconfirmed'),
+    role === 'W' ? t('本人の学びはまだ確認していません。', 'Employee learning has not been confirmed.')
+      : t('担当者の学びはまだ確認していません。', 'Coordinator learning has not been confirmed.')));
   else {
-    const fixture = s.template === 'UC-013' ? pilotLearning[role] : undefined;
-    const canonical =
-      fixture &&
-      own.text.every((v, i) => v === fixture.text[i]) &&
-      own.sources.some((ref) => fixture.sources.includes(ref));
+    const canonical = s.template === 'UC-013' ? pilotLearningWording(own) : undefined;
     const chosen =
       own.sheetPhrase && Object.hasOwn(learningPhrases[role], own.sheetPhrase)
         ? learningPhrases[role][own.sheetPhrase]
@@ -458,12 +459,15 @@ function addLearning(
         : chosen
           ? t(...chosen)
           : canonical
-            ? t(...fixture.text)
+            ? t(...canonical)
             : t(
                 '確認した自由記述は権限内の記録で参照。',
                 'See the authorized record for the reviewed private wording.',
               );
-    sheet.learning.push(line(author, [t(...stageText[own.state]), wording].filter(Boolean).join(' · ')));
+    const state = own.state === 'confirmed'
+      ? role === 'W' ? t('本人が確認した学び', 'Learning you confirmed') : t('担当者が確認した学び', 'Learning confirmed by the coordinator')
+      : t(...stageText[own.state]);
+    sheet.learning.push(line(author, [state, wording].filter(Boolean).join(' · ')));
     const sources = (timeline?.cycles ?? []).filter(
       (cycle) =>
         own.sources.some((ref) => cycle.goals.some((g) => g.observations[role].at(-1)?.id === ref)) &&
@@ -476,7 +480,7 @@ function addLearning(
       : own.sources.includes('author_entry')
         ? t('作成者自身の記録', 'Author entry')
         : t('出典に対応する観測は未確認', 'Observation link unconfirmed');
-    sheet.learning.push(line(t('根拠', 'Basis'), basis));
+    sheet.learning.push(line(t('学びにつながった記録', 'Records supporting this learning'), basis));
   }
   if (role === 'O' && c) {
     const proc = c.procedure.filter((p) => p.owner === 'O' && p.classification === 'D3').at(-1);
@@ -494,10 +498,7 @@ function addLearning(
       sheet.learning.push(
         line(
           t('人事への公開', 'Release to HR'),
-          t(
-            '職場内の記録。組織学習用の公開は別途審査。',
-            'Workplace record. Separate review is required for release to HR.',
-          ),
+          t('組織学習に利用するには別途審査・許可が必要です。', 'Separate review and permission are required before organizational use.'),
         ),
       );
       sheet.nextUse = t(...procedureScope);

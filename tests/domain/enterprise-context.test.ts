@@ -112,10 +112,10 @@ describe('PB B01 · private choice labels and explicit review', () => {
     for (const role of ['O', 'R', 'H', 'X', 'A', 'outside'] as const) expect(rows(role)).not.toContain('PRIVATE_W');
     expect(rows('W')).not.toContain('PRIVATE_O');
     expect(rows('W')).not.toMatch(/ · (request|meeting|aim)( · |$)/);
-    expect(rows('W')).toContain(lang === 'ja' ? '職場と条件を調整する' : 'Request adjustments');
+    expect(rows('W')).toContain(lang === 'ja' ? '職場と働く条件を相談する' : 'Discuss adjustments with the workplace');
     const revision = contextDraft(done, 'W', { ...picked, desired: ['undecided'] });
     const changed = confirm(done, revision);
-    expect(context(changed, 'W')!.desired).toBe(lang === 'ja' ? '未定' : 'Undecided');
+    expect(context(changed, 'W')!.desired).toBe(lang === 'ja' ? 'まだ決めていない' : 'Not sure yet');
     expect(access(changed, 'O', 'meeting')).toBeUndefined();
     expect(context(done, 'W')!.desired).toBe(c.desired);
   });

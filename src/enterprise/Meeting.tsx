@@ -1,3 +1,4 @@
+import { meetings } from './report';
 import { OperationButton, OperationStatus } from './OperationState';
 import { agendaLabels, authority } from './choices';
 import { validDate } from '../domain/foothold';
@@ -28,13 +29,13 @@ import { intent, OfferFields, type Props } from './Negotiation';
 const results: Record<Outcome, Copy> = {
   resolved: ['解決', 'Resolved'],
   different: ['相違が続く', 'Still different'],
-  pending: ['保留', 'Open'],
+  pending: ['引き続き確認', 'Still open'],
 };
 const states: Record<Meeting['state'], Copy> = {
-  held: ['人同士の面談を模擬記録', 'Simulate a human meeting'],
-  deferred: ['保留', 'Defer'],
+  held: ['面談を行ったことを記録する', 'Record that a meeting took place'],
+  deferred: ['今回は話し合いを保留する', 'Defer the discussion'],
   other: ['別の担当・経路を希望', 'Seek a different contact'],
-  not_held: ['今回は開催せず文面で確認', 'Review in writing without a meeting'],
+  not_held: ['面談を行わず文面で確認する', 'Review in writing without a meeting'],
 };
 const kinds = Object.keys(agendaLabels) as AgendaKind[];
 function purposeSigned(s: Case, role: Side, v: number) {
@@ -45,7 +46,7 @@ function SnapshotSource({ s, p }: { s: Case; p: Snapshot }) {
   const t = translation(s.lang);
   return (
     <details className="pb-meta pb-record-source">
-      <summary>{t('記録の出所・版を確認', 'Inspect source and version')}</summary>
+      <summary>{t('記録の詳細・参照元', 'Record details and sources')}</summary>
       <p>{t('記録', 'Record')} · {p.id} · v{p.revision}</p>
       <p>{t('共有記録', 'Sharing record')} · {p.grantId}</p>
       <p>{t('目的の参照', 'Aim references')} · {p.purposeRefs.join(' / ')}</p>
@@ -114,16 +115,16 @@ export function CircleView({ s, role, go, guided }: Props) {
     ],
     [
       'WHY',
-      t('本人の目的', 'Personal aim'),
+      t('本人が大切にしたい目的', 'What matters to the employee'),
       s1,
       worker ? own!.desired : s1,
-      t('支援目的', 'Support aim'),
+      t('職場が大切にしたい目的', 'What matters to the workplace'),
       support,
       p.organization,
     ],
     [
       'HOW',
-      t('検討する方法', 'Method'),
+      t('どのような方法で進めるか', 'How to proceed'),
       p.fields.method ? words.method : t('依頼の範囲', 'Request scope'),
       p.fields.method ?? p.fields.request!,
       t('業務の見直し', 'Work changes'),
@@ -132,7 +133,7 @@ export function CircleView({ s, role, go, guided }: Props) {
     ],
     [
       'WHAT',
-      t('本人の選択', 'Worker choice'),
+      t('具体的に取り組むこと', 'Actions to take'),
       approved ? t('この版で進む', 'Proceed on this version') : t('調整を希望', 'Adjustment requested'),
       p.fields.request!,
       t('組織の回答', 'Workplace response'),
@@ -167,7 +168,7 @@ export function CircleView({ s, role, go, guided }: Props) {
           pairs,
           sharedPurpose,
           shortPurpose: p.shared,
-          purposeStatus: sharedPurpose ? t('双方が確認', 'Confirmed by both') : t('共通目的案', 'Shared proposal'),
+          purposeStatus: sharedPurpose ? t('双方が確認', 'Confirmed by both') : t('共通目的の案', 'Proposed shared purpose'),
           approved,
           planStatus: badge,
           initial: [],
@@ -191,6 +192,9 @@ export function CircleView({ s, role, go, guided }: Props) {
           ))}
         </div>
       )}
+      {!guided && worker && pre && <p className="pb-muted">
+        {t('職場が大切にしたい目的', 'What matters to the workplace')} · {t('職場の調整担当が変更する項目です。この画面では内容を確認できます。', 'The workplace coordinator can edit this item. You can review it here.')}
+      </p>}
       <SnapshotSource s={s} p={p} />
       {!guided && (
         <button data-testid="pb-circle-continue" className="primary" onClick={() => go(pre ? 'agenda' : 'diff')}>
@@ -288,19 +292,19 @@ export function AgendaView(props: Props) {
     <>
       <div className="pb-notice">
         {t(
-          '許可された調整情報から作った議題案です。開催と決定は人が確認します。',
-          'Agenda based on authorized adjustments. People confirm whether a meeting occurs and what is decided.',
+          '共有を許可された内容から、確認したい点を整理しました。面談の実施や決定は、関係する方が確認します。', 'These discussion points use information you are authorized to view. The people involved decide whether to meet and what to agree.',
         )}
       </div>
       {!guided && <OperationStatus t={t} state={edit ? 'editable' : 'readonly'}>
-        {edit ? t('相談経路と確認できた結果を本人が記録します。', 'The worker records the chosen route and reviewed outcomes.')
+        {edit ? t('相談経路と確認できた結果を本人が記録します。', 'The employee records the chosen route and reviewed outcomes.')
           : t('この議題と記録は、閲覧できる範囲で確認できます。', 'Review the agenda and records available to this account.')}
       </OperationStatus>}
       <Feedback {...props} />
       {edit && (
         <section className="pb-panel">
+          <h2>{t('話し合いの内容を確認する', 'Review the discussion')}</h2>
           <label>
-            {t('本人が選ぶ相談経路', 'Worker’s preferred route')}
+            {t('どの方法で確認しますか？', 'How would you like to review the terms?')}
             <select
               data-testid="pb-meeting-state"
               value={form.state}
@@ -354,7 +358,7 @@ export function AgendaView(props: Props) {
                       <dl>
                         <dt>{t('現在の状態', 'Current status')}</dt><dd>{item.status}</dd>
                         <dt>{t('確認事項', 'Check')}</dt><dd>{item.check}</dd>
-                        <dt>{t('依頼の担当', 'Request owner')}</dt><dd>{item.owner}</dd>
+                        <dt>{t('調整を担当する方', 'Responsible contact')}</dt><dd>{item.owner}</dd>
                       </dl>
                     </li>
                   ))}
@@ -420,14 +424,14 @@ export function AgendaView(props: Props) {
               go('diff');
             }}
           >
-            {t('選んだ経路と結果を記録', 'Record route and outcome')} →
+            {t('話し合いで確認した内容を記録する', 'Record the discussion outcomes')} →
           </OperationButton>
         </section>
       ) : (
         !guided && (
           <p>
             {p.stage === 'pre'
-              ? t('本人が面談の希望を選び、記録します。', 'The worker selects and records the meeting route.')
+              ? t('ご自身で選ぶ項目です。現在の立場では変更できません。', 'The employee makes this choice. It cannot be changed in this role.')
               : t('面談後の版を確認できます。', 'Review the revised version.')}
           </p>
         )
@@ -483,14 +487,14 @@ export function DiffView(props: Props) {
   const t = translation(s.lang),
     approved = gate?.status === 'approved';
   if (!before || !m) return null;
-  const sideLabel = (side: Side) => side === 'W' ? t('本人', 'Worker') : t('職場調整担当', 'Coordinator');
+  const sideLabel = (side: Side) => side === 'W' ? t('本人', 'Employee') : t('職場の調整担当', 'Workplace coordinator');
   const signed = purposeSigned(s, role, p.revision);
   const voted = role === 'W' ? gate?.workerApproved : gate?.organizationApproved;
   function approvalReason() {
-    if (voted) return t('この版の承認を記録しました。改版時は再承認します。', 'Your approval was recorded for this revision. Review a new revision separately.');
+    if (voted) return t('この版の承認を記録しました。実施状況は別に確認します。', 'Approval is recorded for this version. Delivery will be reviewed separately.');
     if (!gate) return t('今回は相談を保留、または別の相談経路を選んでいます。計画を進める場合は新しい案で経路を確認してください。', 'The meeting was deferred or another contact was chosen. To proceed later, review the route in a new proposal.');
     if (!purposeSigned(s, 'W', p.revision) || !purposeSigned(s, 'O', p.revision))
-      return t('本人と職場調整担当が同じ版の目的をそれぞれ確認すると、計画条件を照合できます。', 'Both the worker and coordinator must confirm the aim for this revision.');
+      return t('必要な条件と関係者の確認がそろうと、この版を承認できます。', 'You can approve this version once the required terms and participant confirmations are in place.') + ' ' + t('まず、本人と職場の調整担当がこの版の目的を確認します。', 'First, the employee and the workplace coordinator each confirm the purpose of this version.');
     if (p.offers.some(o => o.authority === 'external') && !s.authority.includes(p.revision))
       return t('別途決裁の条件があります。決裁者がこの版の資源を確認してください。', 'The designated approver must confirm external resource terms for this revision.');
     return t('未解決の議題と各回答を見直してください。全依頼に引受け、担当、提供資源、再配分、期間、期限、権限の確定が必要です。', 'Review unresolved agenda items and replies. Confirm acceptance, owner, resources, deferred work, duration, valid due dates and authority for every request.');
@@ -498,10 +502,11 @@ export function DiffView(props: Props) {
   return (
     <>
       <section className="pb-notice" data-testid="pb-change">
-        <h2>
-          {m.state === 'held' ? t('模擬面談を記録', 'Simulated meeting recorded') : t(...states[m.state])} · {m.date}{' '}
+        <h2>{t('話し合いの前後で変わったこと', 'What changed after the discussion')}</h2>
+        <p>
+          {t(...meetings[m.state])} · {m.date}{' '}
           {m.time}
-        </h2>
+        </p>
         <p>
           {m.change}　{t('理由', 'Reason')} · {m.reason}
         </p>
@@ -533,10 +538,11 @@ export function DiffView(props: Props) {
             ? t('同一版を双方承認', 'Both approved the same revision')
             : t('新しい版を人が確認', 'Human review of the new version')}
         </h2>
-        <p>{t('承認しても提供の完了にはなりません。', 'Approval does not establish delivery.')}</p>
+        {gate?.status === 'ready_for_approval' && <p>{t('関係する方の確認を待っています。', 'Waiting for the relevant participants to confirm.')}</p>}
+        <p>{t('承認後に、支援が実際に提供されたかを振り返ります。', 'After approval, the participants review which support was actually provided.')}</p>
         {(['W', 'O'] as const).map((r) => (
           <p key={r}>
-            {r === 'W' ? t('本人', 'Worker') : t('職場', 'Workplace')} ·{' '}
+            {r === 'W' ? t('本人', 'Employee') : t('職場', 'Workplace')} ·{' '}
             {purposeSigned(s, r, p.revision) ? t('目的確認済み', 'Aim confirmed') : t('目的確認待ち', 'Aim pending')} ·{' '}
             {(r === 'W' ? gate?.workerApproved : gate?.organizationApproved)
               ? t('計画承認済み', 'Plan approved')
@@ -545,19 +551,19 @@ export function DiffView(props: Props) {
         ))}
         {!guided && (
           <div className="pb-actions">
-            <OperationButton t={t} reason={t("この版の目的を確認しました。改版時は再確認します。", "You confirmed the aim for this revision. A new revision needs a new confirmation.")} confirmed={signed}
+            <OperationButton t={t} reason={t('この版についてすでに確認しています。', 'You have already confirmed this version.')} confirmed={signed}
               data-testid="pb-purpose"
               disabled={signed}
               onClick={() => update(confirm(s, role, 'purpose', p.revision))}
             >
-              {t('この目的を確認', 'Confirm this aim')}
+              {t('この版の目的を確認する', 'Confirm the purpose of this version')}
             </OperationButton>
             <OperationButton t={t} reason={approvalReason()} confirmed={Boolean(voted)}
               data-testid="pb-approve"
               disabled={voted || gate?.status !== 'ready_for_approval'}
               onClick={() => update(confirm(s, role, 'plan', p.revision))}
             >
-              {t('この版を承認', 'Approve this revision')}
+              {t('この版の計画を承認する', 'Approve this plan version')}
             </OperationButton>
             <button onClick={() => go('circle')}>{t('更新したサークル', 'Updated circle')}</button>
             {approved && (

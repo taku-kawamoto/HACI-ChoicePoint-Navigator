@@ -69,7 +69,7 @@ for (const lang of ['ja', 'en']) {
       if (stage === 'rate') await expect(id('cycles')).toContainText('75%');
       if (stage.startsWith('cycle')) await expect(id('cycles')).toHaveAttribute('data-cycle', stage.slice(-1));
       if (stage === 'cycle4') await expect(id('counterpart')).toBeVisible();
-      if (stage === 'cycle6') await expect(id('cycles')).toContainText(/未観測|Not observed|Unobserved/i);
+      if (stage === 'cycle6') await expect(id('cycles')).toContainText(lang === 'ja' ? '実施状況は未確認です' : 'Not observed');
       if (stage === 'hr') await expect(id('hr')).toBeVisible();
       if (stage === 'timeline' || stage === 'report' || stage === 'export') {
         const panel = id(stage === 'timeline' ? 'trend' : stage === 'report' ? 'history' : 'export-json');
@@ -158,7 +158,7 @@ test('PB-AT02/03/10 · corrections, recipient, title, search and print respect a
   await page.emulateMedia({ media: 'screen' });
   await role('H');
   await expect(id('history')).not.toContainText(secret);
-  await page.getByRole('button', { name: 'Cases', exact: true }).click();
+  await page.getByRole('button', { name: 'Examples', exact: true }).click();
   await expect(id('assigned')).not.toContainText('2027-01-18');
   await role('W');
   await press('open-UC-013');

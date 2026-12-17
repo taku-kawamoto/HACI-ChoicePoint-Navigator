@@ -12,6 +12,7 @@ import subprocess
 from pathlib import Path
 
 import pdfplumber
+from pdfminer.pdftypes import resolve1
 from PIL import Image
 
 
@@ -19,9 +20,9 @@ SENTINELS = ("PRIVATE_EXCLUDED_SENTINEL", "D0_CONSULT_ONLY_CANARY_731",
              "D1_WORKER_SOURCE_CANARY_419", "W_PRIVATE_EXAMPLE_DO_NOT_EXPORT",
              "SYNTHETIC_PRIVATE_CLOSURE_NOTE")
 ROLES = {"worker": "W", "workplace": "O", "hr-organization": "R"}
-TITLES = {"W": ("個人の学習・調整力シート", "Worker Learning Sheet"),
-          "O": ("職場の調整・組織学習シート", "Workplace Learning Sheet"),
-          "R": ("人事の組織学習サマリー", "Organizational Learning Summary")}
+TITLES = {"W": ("私の働き方と学びの記録", "My work and learning record"),
+          "O": ("職場の支援と学びの記録", "Workplace support and learning record"),
+          "R": ("組織の学びと職場改善サマリー", "Organizational learning and improvement summary")}
 EARLY = {"deferred", "hold", "private", "decline", "stop"}
 
 
@@ -32,7 +33,7 @@ def compact(text):
 def browser_evidence(path, body, text, sentinels):
     receipt = json.loads(path.with_suffix(".pdf.receipt.json").read_text(encoding="utf-8"))
     match = re.fullmatch(r"(guided|deferred|hold|private|stop|decline|pre-agreement)-"
-                         r"(HACI-(worker|workplace|hr-organization)-learning-v2\.3-(ja|en)\.pdf)", path.name)
+                         r"(Weave-Circle-(worker|workplace|hr-organization)-learning-v2\.4-(ja|en)\.pdf)", path.name)
     assert match, ("unexpected browser filename", path)
     route, filename, slug, lang = match.groups()
     role = ROLES[slug]
@@ -50,13 +51,13 @@ def browser_evidence(path, body, text, sentinels):
     if role == "R":
         expected = ["2027-03-31", "78/120", "18/60"]
         withheld = ["D14", "D84", "Golden Circle", "UC-013", "desk-UC",
-                    "Coordinator learning", "担当者の学び", "Worker learning", "本人の学び"]
+                    "Coordinator learning", "担当者の学び", "Employee learning", "本人の学び"]
     elif route == "guided":
         expected = ["2027-03-29", "D14", "D56", "D84",
-                    {"W": ("本人の学び", "Worker learning"), "O": ("担当者の学び", "Coordinator learning")}[role][lang == "en"]]
+                    {"W": ("本人の学び", "Employee learning"), "O": ("担当者の学び", "Coordinator learning")}[role][lang == "en"]]
         withheld = ["78/120", "18/60", "UC-013",
                     *({"W": ["担当者の学び", "Coordinator learning"],
-                       "O": ["中断が少ない時間帯", "quieter time"]}[role])]
+                       "O": ["中断の少ない時間帯", "quieter time"]}[role])]
     else:
         assert role == ("O" if route == "pre-agreement" else "W"), path
         expected = ["2027-01-04"]
@@ -67,6 +68,48 @@ def browser_evidence(path, body, text, sentinels):
         assert all(compact(marker) not in value for value in (compact(text), preview)), (path, marker)
     return dict(source="Playwright download + UI preview receipt", role=role, route=route, language=lang,
                 source_receipt=path.name + ".receipt.json", expected_markers=expected, withheld_markers=withheld)
+
+
+def guided_chart(page, role, lang, text):
+    """Sample the painted table cells independently against the published UC-013 pilot."""
+    rings = [curve for curve in page.curves if 110 < curve["top"] < 240 and curve["x0"] < 125]
+    if role == "R":
+        assert not rings and not re.search(r"D(14|28|42|56|70|84)", text)
+        return {"circle_radii_pt": [], "chart_rows": [], "scope": "reviewed organization aggregates only"}
+    radii = [round(curve["width"] / 2) for curve in rings]
+    assert radii == [43, 29, 15], (role, radii)
+    assert all(abs(curve["x0"] + curve["width"] / 2 - 75) < 0.1 for curve in rings)
+    source = Path(__file__).resolve().parents[2] / "docs/circle-model/enterprise-v2/fixtures/UC-013-phase-b-12weeks.synthetic.json"
+    pilot = json.loads(source.read_text(encoding="utf-8"))
+    allowed_peer = {ref for grant in pilot["grants"] if role == "O" and
+                    (grant["purpose"], grant["grantor"], grant["recipient"], grant["status"]) ==
+                    ("condition_review", "demo_worker", "demo_manager", "fictional_grant")
+                    for ref in grant["resources"]}
+    rows = []
+    for i, cycle in enumerate(pilot["cycles"]):
+        goal = next(g for g in cycle["goals"] if g["side"] == {"O": "organization", "W": "worker"}[role])
+        observations = [entry for entry in cycle["observations"] if entry["goal_id"] == goal["id"]]
+        own = next(entry for entry in observations if entry["perspective"] == "self")
+        peer = next((entry for entry in observations if entry["perspective"] == "other" and entry["id"] in allowed_peer), None)
+        top = 326 + 16 * i
+        def cell(left, right):
+            return compact(page.crop((left, top, right, top + 14)).extract_text() or "")
+        # The guided scenario begins its follow-up on the second joint plan version.
+        revision = 2 + cycle["plan_revision"] - pilot["cycles"][0]["plan_revision"]
+        assert cell(31, 103) == f'd{cycle["review_day"]}v{revision}', (role, i, "day/version")
+        target = cell(104, 155)
+        assert target == str(goal["target"]) + ("回" if lang == "ja" else "times"), (role, i, target)
+        own_cell, peer_cell = cell(156, 237), cell(238, 322)
+        assert re.match(r"^\d+", own_cell).group() == str(own["actual"]), (own, own_cell)
+        if peer:
+            assert re.match(r"^\d+", peer_cell).group() == str(peer["actual"]), (peer, peer_cell)
+        else:
+            assert not peer_cell, ("unexpected peer data", role, i, peer_cell)
+        rows.append(dict(day=cycle["review_day"], approved_plan=revision, goal_id=goal["id"], target=goal["target"],
+                         own_observation=own["id"], own=own["actual"], shared_observation=peer and peer["id"],
+                         shared=peer and peer["actual"]))
+    return {"circle_radii_pt": radii, "chart_rows": rows, "fixture": source.name,
+            "fixture_sha256": hashlib.sha256(source.read_bytes()).hexdigest()}
 
 
 def verify(path, output, browser=False, sentinels=SENTINELS):
@@ -80,12 +123,21 @@ def verify(path, output, browser=False, sentinels=SENTINELS):
         page = doc.pages[0]
         assert (page.width, page.height) == (960, 540), path
         text = page.extract_text() or ""
+        assert doc.metadata["Author"] == "Weave Circle · Powered by HACI", path
+        assert compact(doc.metadata["Title"]) in compact(text), path
+        assert doc.metadata["Subject"].startswith("Weave Circle v2.4 · "), path
+        assert all(compact(marker) in compact(text) for marker in ("Weave Circle", "Powered by HACI")), path
+        for ref in resolve1(page.page_obj.resources["Font"]).values():
+            descendant = resolve1(resolve1(ref)["DescendantFonts"][0])
+            assert "FontFile2" in resolve1(descendant["FontDescriptor"]), (path, "font not embedded")
         assert text and not any(x in text for x in ("\ufffd", "(cid:")), path
         body = path.read_bytes()
         for secret in sentinels:
             assert compact(secret) not in compact(text), path
             assert all(secret.encode(codec) not in body for codec in ("utf-8", "utf-16be", "utf-16le")), path
         acquisition = browser_evidence(path, body, text, sentinels) if browser else {}
+        if acquisition.get("route") == "guided":
+            acquisition["chart_facts"] = guided_chart(page, acquisition["role"], acquisition["language"], text)
         metadata = path.with_suffix(".pdf.json")
         if metadata.exists():
             record = json.loads(metadata.read_text(encoding="utf-8"))

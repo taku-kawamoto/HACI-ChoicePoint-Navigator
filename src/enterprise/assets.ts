@@ -7,8 +7,8 @@ type Owner = 'W' | 'O';
 type Viewer = Owner | 'R';
 type Stage = 'candidate' | 'confirmed' | 'tested' | 'reuse_verified';
 export const stageText: Record<Stage, Copy> = {
-  candidate: ['候補', 'Candidate'], confirmed: ['確認済み', 'Reviewed'],
-  tested: ['試行済み', 'Tested'], reuse_verified: ['別ケースで再利用を確認', 'Reuse verified in another case'],
+  candidate: ['次回試したい方法', 'Approach to explore'], confirmed: ['確認済み', 'Reviewed'],
+  tested: ['試した記録がある方法', 'Approach tried'], reuse_verified: ['別の事例でも活用した記録あり', 'Use in another case recorded'],
 };
 export const barrierText = {
   knowledge: ['支援方法の情報不足', 'Support knowledge gap'], authority: ['決裁権限', 'Approval authority'],
@@ -119,6 +119,20 @@ export const pilotLearning = {
   W: {text: ['中断が少ない時間帯と教材の試行方法を確認', 'Identified a quieter time and a way to try the materials.'], sources: ['OBS-6-W-self']},
   O: {text: ['学習枠前に代替当番と容量を確認する', 'Check alternate cover and capacity before each learning slot.'], sources: ['OBS-5-O-self']},
 } satisfies Record<Owner, {text: Copy; sources: string[]}>;
+
+const pilotLearningSummary: Record<Owner, Copy> = {
+  W: ['中断の少ない時間帯と、教材を試す方法を確認しました。', 'Identified a quieter time and a way to try the learning materials.'],
+  O: ['学習枠の前に代替担当と対応余力を確認する方法を試しました。', 'Tried checking alternate cover and capacity before the learning slot.'],
+};
+
+export function pilotLearningWording(record: Learning): Copy | undefined {
+  const fixture = pilotLearning[record.owner];
+  const expectedStage = record.owner === 'W' ? 'confirmed' : 'tested';
+  if (record.state !== expectedStage
+    || !record.text.every((value, i) => value === fixture.text[i])
+    || !record.sources.some(source => fixture.sources.includes(source))) return undefined;
+  return pilotLearningSummary[record.owner];
+}
 
 export function demoAssets(caseId: string): AssetsState {
   const worker = addLearning(createAssets(caseId), 'W', pilotLearning.W.text, 'confirmed', pilotLearning.W.sources);

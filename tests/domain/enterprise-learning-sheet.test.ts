@@ -52,10 +52,10 @@ describe('FINAL-AT03/05/07–13 · learning sheet boundaries', () => {
       expect(o.points[3].peer?.value).not.toBeNull();
       expect(w.points[0].own?.value).toBe(3);
       expect(w.golden.map((r) => r.label).join(' ')).toMatch(/WHY.*HOW.*WHAT/);
-      expect(w.negotiations.map((r) => r.text).join(' ')).toMatch(/条件付き|Conditional/i);
-      expect(w.learning.map((r) => r.text).join(' ')).toMatch(/教材の試行|try the materials/);
-      expect(o.learning.map((r) => r.text).join(' ')).toMatch(/学習枠前|alternate cover/);
-      expect(o.learning.map((r) => r.text).join(' ')).toMatch(/試行|[Tt]ested/);
+      expect(w.negotiations.map((r) => r.text).join(' ')).toMatch(/条件付き|条件を確認したうえで対応|Conditional/i);
+      expect(w.learning.map((r) => r.text).join(' ')).toMatch(/教材を試す方法|try the learning materials/);
+      expect(o.learning.map((r) => r.text).join(' ')).toMatch(/学習枠の前|alternate cover/);
+      expect(o.learning.map((r) => r.text).join(' ')).toMatch(/試した記録|Approach tried/);
     });
   }
   it('blocks unauthorized recipients, rejects stale or cross-case timelines and changed grants', () => {
@@ -131,10 +131,10 @@ describe('FINAL-AT03/05/07–13 · learning sheet boundaries', () => {
     expect(after.scopeKey).not.toBe(prior.scopeKey);
     for (const [state, expected] of [
       ['unobserved', 'Not observed'],
-      ['not_needed', 'Not needed this period'],
-      ['declined', 'Declined'],
-      ['partial', 'Partly provided'],
-      ['not_due', 'Not due yet'],
+      ['not_needed', 'Not needed'],
+      ['declined', 'Declined for now'],
+      ['partial', 'Partially provided'],
+      ['not_due', 'Not yet due'],
     ] as const) {
       const r = g.observations.O.at(-1)!;
       r.actual = null;
@@ -149,14 +149,14 @@ describe('FINAL-AT03/05/07–13 · learning sheet boundaries', () => {
     const guided = projectLearningSheet({ ...input, demonstrationEnded: true })!.sheet;
     expect(guided.closure).toContain('Fictional demo ended');
     expect(projectLearningSheet(input)!.sheet.closure).not.toContain('demo');
-    expect(guided.activity.find((l) => l.label === 'Two reports')?.text).toMatch(/D56.*2.*3/);
+    expect(guided.activity.find((l) => l.label === 'Differences between reports')?.text).toMatch(/D56.*2.*3/);
     const t = input.timeline!,
       peer = t.cycles[3].goals.find((g) => g.key === 'slot')!.observations.W.at(-1)!;
     expect(
       projectLearningSheet({
         ...input,
         timeline: shareObservation(t, 4, 'W', 'slot', peer.id, false),
-      })!.sheet.activity.find((l) => l.label === 'Two reports')?.text,
+      })!.sheet.activity.find((l) => l.label === 'Differences between reports')?.text,
     ).not.toMatch(/D56/);
   });
   it('keeps unshared choice and consultation closures private without minting a completed process', () => {
@@ -179,18 +179,18 @@ describe('FINAL-AT03/05/07–13 · learning sheet boundaries', () => {
     let a = recordLearning(createAssets(d.s!.id), 'O', marker);
     const personal = projectLearningSheet({ ...d, assets: a })!.sheet;
     expect(JSON.stringify(personal.learning)).not.toContain(marker);
-    expect(personal.learning.map((r) => r.text).join(' ')).toMatch(/Candidate/);
+    expect(personal.learning.map((r) => r.text).join(' ')).toContain('Approach to explore');
     a = reviewLearning(a, 'O');
     a = advanceProcedure(a, 'O', 'candidate');
     const out = projectLearningSheet({ ...d, assets: a })!.sheet;
     expect(JSON.stringify(out)).not.toContain(marker);
     expect(out.learning.map((r) => r.text).join(' ')).toMatch(/Reviewed|confirmed/i);
-    expect(out.learning.map((r) => r.text).join(' ')).not.toMatch(/Reuse verified/);
+    expect(out.learning.map((r) => r.text).join(' ')).not.toMatch(/Use in another case recorded/);
     expect(
       projectLearningSheet({ ...d, role: 'W', assets: a })!
         .sheet.learning.map((r) => r.text)
         .join(' '),
-    ).not.toMatch(/Procedure candidate|coordinator entry/i);
+    ).not.toMatch(/Approach to explore|coordinator entry/i);
   });
   it('permits a safe phrase only for a reviewed, current author entry and invalidates a prior preview', () => {
     const input = demo('W');
@@ -257,13 +257,13 @@ describe('FINAL-AT03/05/07–13 · learning sheet boundaries', () => {
       );
     const without = { ...teachingD4Release, ownerAuthorizedVersion: null };
     expect(html(without)).toContain('pb-metric-M-ASSET');
-    expect(html(without)).not.toContain('Reviewed procedure example');
+    expect(html(without)).not.toContain('Reviewed support practices');
     const noMetrics = { ...teachingD4Release, batch: null };
-    expect(html(noMetrics)).toContain('Reviewed procedure example');
+    expect(html(noMetrics)).toContain('Reviewed support practices');
     expect(html(noMetrics)).not.toContain('pb-metric-M-ASSET');
     const empty = html({ ...without, batch: null });
     expect(empty).toContain('pb-hr-empty');
-    expect(empty).not.toMatch(/pb-metric-|Reviewed procedure example/);
+    expect(empty).not.toMatch(/pb-metric-|Reviewed support practices/);
   });
   it('rekeys an existing R3 worker preview after own withdrawal or a change of viewpoint/as-of, without changing the worker’s own record', () => {
     const inW = { role: 'W' as const, lang: 'en' as const, now, r3Review: { period: 4, withdrawn: false } };

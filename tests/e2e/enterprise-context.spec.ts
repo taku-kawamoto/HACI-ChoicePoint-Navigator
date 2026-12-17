@@ -126,9 +126,9 @@ test('B01 · numeric IDs cannot confirm as text, manual editing and rejection re
   await id('edit-current').fill('Fictional correction with 30 minutes');
   await press('confirm');
   await expect(id('my-context')).toContainText('Fictional correction with 30 minutes');
-  await page.getByLabel('Reason for choosing').fill('1');
+  await page.getByLabel('Why you chose this option').fill('1');
   await expect(id('choice-request')).toBeDisabled();
-  await page.getByLabel('Reason for choosing').fill('No need to share');
+  await page.getByLabel('Why you chose this option').fill('No need to share');
   await press('choice-private');
   await actor('O');
   await expect(id('empty')).toBeVisible();
@@ -153,7 +153,7 @@ test('B01 · optional note, cancel, long text, 200% zoom and private route', asy
   await expect(id('pick-next')).toBeDisabled();
   await id('pick-note').fill('PRIVATE_NOTE_824'.repeat(120));
   await press('pick-next');
-  await expect(id('pick-review')).toContainText('未定');
+  await expect(id('pick-review')).toContainText('まだ決めていない');
   expect(
     await id('pick-review')
       .getByText(/PRIVATE_NOTE_824/)

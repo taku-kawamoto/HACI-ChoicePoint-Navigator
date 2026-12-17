@@ -3,16 +3,29 @@ import type { Language } from '../services/questions';
 import { scenario, templates } from './scenarios';
 
 export const journey = [
-  ['予防保健面談', 'Preventive health consultation'],
-  ['本人の現状と希望', 'Worker situation and wishes'],
-  ['選択行動・共有', 'Personal choice and sharing'],
-  ['職場の状況と提供条件', 'Workplace situation and terms'],
-  ['事前折衝・共通目的', 'Negotiation and shared aim'],
-  ['双方の協議と再合意', 'Discussion and renewed agreement'],
-  ['実行計画と双方の行動', 'Plan and actions by each party'],
-  ['双方の評価と再調整', 'Bilateral review and adjustment'],
-  ['経時変化と学習資産', 'Trends and learning assets'],
-  ['学習成果物の引渡し', 'Learning sheets and handover'],
+  ['働き方について相談する', 'Talk about your working conditions'],
+  ['自分の希望を整理する', 'Explore what matters to you'],
+  ['次の行動と共有範囲を選ぶ', 'Choose your next step and what to share'],
+  ['職場で整えられる条件を考える', 'Explore what the workplace can offer'],
+  ['目的と調整のポイントを確認する', 'Find common ground'],
+  ['話し合い、条件をすり合わせる', 'Agree on a way forward'],
+  ['行動と支援の計画をつくる', 'Plan actions and support'],
+  ['取り組みを振り返り、条件を見直す', 'Reflect and review the arrangements'],
+  ['経過から学びを整理する', 'Capture learning over time'],
+  ['学びを持ち帰る', 'Take your learning forward'],
+] as const;
+
+export const journeyGuidance = [
+  ['今できていることと、働くうえで気になっていることを、産業保健の専門職と一緒に整理します。', 'Explore what is working well and what feels difficult with an occupational health professional.'],
+  ['今の状況を振り返り、変えたいことや続けたいことを選びます。まだ決まっていなくても構いません。', 'Reflect on your situation and choose what you would like to keep or change. It is fine to be unsure.'],
+  ['調整を希望するか、誰にどの内容を伝えるかは、ご自身で決められます。', 'You decide whether to request an adjustment, what to share and with whom.'],
+  ['職場の業務や支援資源を確認し、対応できることと確認が必要なことを整理します。', 'Review workload and available support. Identify what the workplace can offer and what needs checking.'],
+  ['本人と職場の目的を見比べ、話し合う条件や確認事項を整理します。', 'Compare the two perspectives and identify the conditions and questions to discuss.'],
+  ['一致した点と、引き続き検討する点を確認します。面談を行わずに進めることもできます。', 'Review what is agreed and what still needs discussion. A meeting is not required for every decision.'],
+  ['ご自身の取り組みと、職場が整える条件を別々に確認します。', 'Set out your actions and the conditions the workplace will provide, as separate commitments.'],
+  ['実施したことと支援の状況を振り返ります。続ける、変える、保留する、終了することを選べます。', 'Review actions and support. Choose whether to continue, adjust, pause or close the plan.'],
+  ['目標や働く条件がどう変わったか、次の調整に活用できることを確認します。', 'Look back at changes in goals and working conditions. Identify learning that may be useful next time.'],
+  ['確認した調整と学びを、各自の記録として1枚にまとめます。', 'Review your adjustments and learning, and keep a one-page record for future use.'],
 ] as const;
 
 const featured = ['UC-007', 'UC-035', 'UC-013'];
@@ -30,7 +43,7 @@ export function caseLabel(id: string, lang: Language) {
 export function matchesCase(id: string, filter: string, lang: Language) {
   const p = scenario(id, lang);
   const q = filter.normalize('NFKC').trim().toLowerCase();
-  return [caseLabel(id, lang), p.title, p.before, id, p.pair ?? ''].some((x) => x.toLowerCase().includes(q));
+  return [caseLabel(id, lang), p.title, p.sourceTitle, p.before, id, p.pair ?? ''].some((x) => x.toLowerCase().includes(q));
 }
 export function moveScene(index: number, delta: number, count: number) {
   return Math.max(0, Math.min(index + delta, count - 1));
@@ -42,7 +55,7 @@ export function introduction(lang: Language): Scene[] {
   const subject = (topic: Topic, title: string, text: string, prompt: string, answer: string): Scene => ({
     subject: topic,
     actor: {
-      overview: t('HACIの使い方', 'How HACI works'),
+      overview: t('Weave Circleの使い方', 'How Weave Circle works'),
       A: t('Aさん · 業務調整', 'A · Workload'),
       B: t('Bさん · ウェルビーイング', 'B · Wellbeing'),
       C: t('Cさん · 研修機会', 'C · Training'),
@@ -68,10 +81,9 @@ export function introduction(lang: Language): Scene[] {
     ),
     subject(
       'A',
-      t('集中する時間がほしい', 'A needs time to focus'),
+      scenario('UC-007', lang).title,
       t(
-        '問い合わせで作業がたびたび止まります。Aさんは、集中したい時間と緊急時の連絡方法を職場に相談します。',
-        'Calls keep interrupting a task. A wants a protected block of time with a route for urgent calls.',
+        'Aさんは、問い合わせへの対応と本来の業務を両立したいと考えています。集中する時間と緊急時の担当を、職場と一緒に検討します。', 'A wants to balance incoming requests with their core work. They explore protected focus time and cover for urgent enquiries with the workplace.',
       ),
       t('どの業務を調整する？', 'Which work needs to change?'),
       t('① 任意相談でAさんが困り事を整理し、共有範囲を決めます。', '01 · A can use the consultation to clarify the difficulty and decide what to share.'),
@@ -99,10 +111,9 @@ export function introduction(lang: Language): Scene[] {
     ),
     subject(
       'B',
-      t('仕事と生活に区切りをつけたい', 'B needs time offline'),
+      scenario('UC-035', lang).title,
       t(
-        '柔軟に働けても、夕方の連絡にいつまで応じるかが曖昧です。Bさんは対応時間を決めたいと考えています。',
-        'Flexible work has blurred the end of the day. B would like clear hours for responding to messages.',
+        'Bさんは、勤務時間と連絡への対応範囲を見直したいと考えています。私的な理由を話さずに、必要な仕事上の条件だけを相談できます。', 'B would like clearer working hours and boundaries for responding to messages. They can discuss the work arrangements they need without disclosing personal reasons.',
       ),
       t('職場に必要な情報は？', 'What does the workplace need?'),
       t(
@@ -125,15 +136,14 @@ export function introduction(lang: Language): Scene[] {
     ),
     subject(
       'C',
-      t('受講できる時間をつくりたい', 'C needs time for training'),
+      scenario('UC-013', lang).title,
       t(
-        '① 任意相談で、問い合わせで途切れる研修について話せます。Cさんが希望すれば勤務内の学習枠を調整します。',
-        '01 · C can discuss how calls interrupt required training. C chooses whether to ask for protected study time.',
+        'Cさんには受講したい研修がありますが、通常業務と重なって時間を確保できません。職場と学習時間、代替担当、業務の再配分を検討します。', 'C needs to complete training but finds it difficult to make time alongside daily work. They explore protected learning time, cover and workload adjustments with the workplace.',
       ),
       t('許可の後に必要なこと', 'What comes after permission?'),
       t(
-        '職場は時間枠、代替担当、通常業務の再配分をそれぞれ確認します。',
-        'The manager checks time, cover and workload separately.',
+        '① Cさんは、相談するか、ご自身で希望を整理するかを選べます。職場は学習時間、代替担当、業務の再配分をそれぞれ確認します。',
+        '01 · C can choose a consultation or reflect privately. The workplace reviews learning time, cover and workload separately.',
       ),
     ),
     subject(
@@ -143,18 +153,17 @@ export function introduction(lang: Language): Scene[] {
         '6週目の振り返りで、Cさんの報告と目標を見比べます。実施数だけで、何が原因だったかは決められません。',
         'At week six, compare the goal with C’s report. Counts alone cannot explain what happened.',
       ),
-      t('D42から次の条件へ', 'From day 42 to the next goal'),
+      t('6週目から次の条件へ', 'From week six to the next goal'),
       t(
-        'D42後は3枠。D56の報告差を保ち、D84で終了を選択。⑩で各自が学びを確認します。',
-        'Three slots after D42. Reports differ on D56. C finishes on D84. In step 10 each side reviews its learning.',
+        '6週目（D42）の後は3枠に変更します。8週目（D56）の報告の違いを残し、12週目（D84）にCさんは終了を選びます。⑩で各自が学びを確認します。',
+        'After week six (D42), the target changes to three slots. Both reports from week eight (D56) are kept. C chooses to finish at week twelve (D84). In step 10 each side reviews its learning.',
       ),
     ),
     subject(
       'manager',
       t('約束した支援は届いたか', 'Did the promised support arrive?'),
       t(
-        '管理職は共有を許された記録と自分の報告を見比べ、食い違いがあれば次の面談で確かめます。',
-        'Managers check their report against shared observations and discuss differences.',
+        '支援を約束するだけでなく、実際に整えられた条件を確認し、次の調整につなげます。', 'Move from agreed support to reviewing what was actually provided, and use that experience to inform the next adjustment.',
       ),
       t('支援の手順を見直す', 'Review the support process'),
       t(
@@ -166,8 +175,7 @@ export function introduction(lang: Language): Scene[] {
       'hr',
       t('支援が滞る場所を探す', 'Where does support stall?'),
       t(
-        '人事は⑩から審査済みの組織手順と集計を読み、資源や制度を見直します。',
-        'HR starts at step 10 with reviewed procedures and aggregates to improve resources and policies.',
+        '許可された組織の学びから、支援の仕組みや資源配分を見直すための手がかりを得ます。', 'Use authorized organizational learning to identify opportunities to improve policies, support practices and resource allocation.',
       ),
       t('個人の記録は表示しない', 'No individual records'),
       t(
@@ -182,7 +190,7 @@ export function introduction(lang: Language): Scene[] {
         'ここからが選択の体験です。手動操作では本人と職場の役割を切り替えられます。詳細デモではCさんの12週間を追えます。',
         'Start a new case and switch roles, or watch C’s twelve weeks unfold in the detailed demo.',
       ),
-      t('ここまでの例は引き継ぎません', 'Start with a clean session'),
+      t('ここまでの例は架空です。手動体験では、新しい記録から始めます。', 'These are fictional examples. The hands-on experience starts with a new record.'),
       t(
         '架空の情報だけで試してください。録音・外部送信はありません。',
         'Use fictional data only. Nothing is recorded or sent externally.',

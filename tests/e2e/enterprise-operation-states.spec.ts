@@ -29,9 +29,9 @@ for (const lang of ['ja', 'en'] as const) {
       const privateMarker = 'PRIVATE-UX09-' + width;
       await page.goto('/?model=enterprise');
       await press('lang-' + lang, 'start-hand', 'open-UC-013', 'consult-skip');
-      await unavailable(page, id('pick-next'), lang === 'ja' ? /未定/ : /Undecided/);
+      await unavailable(page, id('pick-next'), lang === 'ja' ? /まだ決めていない/ : /Not sure yet/);
       await expect(id('picker').locator('span[data-operation-state="editable"]').first()).toBeVisible();
-      await unavailable(page, id('prepare'), lang === 'ja' ? /模擬文字/ : /simulated transcript/);
+      await unavailable(page, id('prepare'), lang === 'ja' ? /架空の相談文/ : /example consultation note/);
       await press('sample');
       await id('edit-current').fill(privateMarker);
       await press('confirm', 'choice-request');
@@ -57,13 +57,13 @@ for (const lang of ['ja', 'en'] as const) {
       await view('agenda');
       await unavailable(page, id('record'), lang === 'ja' ? /経路の理由/ : /reason for the selected meeting route/);
       await press('discuss', 'record');
-      await unavailable(page, id('approve'), lang === 'ja' ? /同じ版の目的/ : /aim for this revision/);
+      await unavailable(page, id('approve'), lang === 'ja' ? /この版の目的/ : /purpose of this version/);
       await press('purpose');
-      await unavailable(page, id('purpose'), lang === 'ja' ? /確認しました/ : /confirmed the aim/, 'confirmed');
+      await unavailable(page, id('purpose'), lang === 'ja' ? /すでに確認/ : /already confirmed this version/, 'confirmed');
       await actor('O');
       await view('diff');
       await press('purpose', 'approve');
-      await unavailable(page, id('approve'), lang === 'ja' ? /承認を記録/ : /approval was recorded/, 'confirmed');
+      await unavailable(page, id('approve'), lang === 'ja' ? /承認を記録/ : /Approval is recorded/, 'confirmed');
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
       await actor('W');
       await view('diff'); await press('approve');
@@ -79,7 +79,7 @@ for (const lang of ['ja', 'en'] as const) {
       await view('rate');
       await unavailable(page, id('rating-confirm'), lang === 'ja' ? /観測状態/ : /observation status/);
       await id('rating-state').selectOption('reported');
-      await unavailable(page, id('rating-confirm'), lang === 'ja' ? /0以上/ : /nonnegative/);
+      await unavailable(page, id('rating-confirm'), lang === 'ja' ? /0以上/ : /whole number of 0 or more/);
       await id('actual').fill('0');
       await press('rating-confirm');
       await unavailable(page, id('rating-confirm'), lang === 'ja' ? /記録済み/ : /already recorded/, 'confirmed');

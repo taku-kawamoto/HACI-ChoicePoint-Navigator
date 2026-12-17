@@ -605,6 +605,10 @@
   container-type: inline-size;
   container-name: enterprise-guide;
 }
+@container enterprise-guide (max-width: 760px) {
+  .pb.ux-detailed .pb-guide { position: static; }
+  .pb.ux-detailed .pb-main * { scroll-margin-top: 8px; }
+}
 @container enterprise-guide (width < 310px) {
   .pb.ux-detailed .pb-guide,
   .pb .ux-tour .ux-pager {

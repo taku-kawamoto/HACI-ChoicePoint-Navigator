@@ -23,8 +23,8 @@ describe.each(['ja', 'en'] as const)('UX-08 scoped agenda in %s', lang => {
     const first = catalog[0].subject[lang], second = catalog[1].subject[lang];
     expect(first).not.toBe(second);
     expect(get('difference').items).toMatchObject([
-      { name: first, status: t('条件付き', 'Conditional'), check: expect.stringContaining('Option A'), owner: t('担当未確認', 'Owner unconfirmed') },
-      { name: second, status: t('対応不可', 'Cannot provide'), check: expect.stringContaining('Option B'), owner: offers[1].owner },
+      { name: first, status: t('条件を確認したうえで対応', 'Conditional offer'), check: expect.stringContaining('Option A'), owner: t('担当未確認', 'Owner unconfirmed') },
+      { name: second, status: t('この条件での対応は難しい', 'Cannot offer these terms'), check: expect.stringContaining('Option B'), owner: offers[1].owner },
     ]);
     expect(get('authority').items).toMatchObject([
       { name: first, status: t('別途決裁待ち', 'Awaiting separate approval') },
@@ -32,7 +32,7 @@ describe.each(['ja', 'en'] as const)('UX-08 scoped agenda in %s', lang => {
     ]);
     expect(get('resource').items.map(i => i.name)).toEqual([first]);
     expect(get('unknown').items).toMatchObject([{ name: first, check: expect.stringContaining(t('期限', 'due date')) }]);
-    expect(get('alignment').wording).toContain(t('共通目的案', 'Proposed shared aim'));
+    expect(get('alignment').wording).toContain(t('共通目的の案', 'Proposed shared purpose'));
     expect(get('next').wording).toContain(t('保留', 'defer'));
     for (const row of rows) {
       const visible = row.wording + row.items.map(({name, status, check, owner}) => [name, status, check, owner].join(' ')).join(' ');
@@ -58,7 +58,7 @@ describe.each(['ja', 'en'] as const)('UX-08 scoped agenda in %s', lang => {
     const rev = current(post)!.revision;
     const first = confirm(post, 'W', 'purpose', rev);
     const row = (s: typeof post, k: string) => agenda(s, 'O').find(x => x.kind === k)!;
-    expect(row(first, 'alignment').wording).toContain(t('確認する共通目的案', 'Proposed shared aim'));
+    expect(row(first, 'alignment').wording).toContain(t('共通目的の案', 'Proposed shared purpose'));
     const both = confirm(first, 'O', 'purpose', rev);
     expect(row(both, 'alignment').wording).toContain(t('双方が確認した', 'confirmed by both'));
     const allowed = grant(both, 'W', { ...scope, recipient: 'A', use: 'resource' });

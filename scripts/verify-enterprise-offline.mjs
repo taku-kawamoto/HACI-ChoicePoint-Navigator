@@ -35,7 +35,7 @@ try {
     await id('pb-lang-' + lang).click();
     await id('pb-journey').locator('summary').click();
     await expect(id('pb-journey').locator('li')).toHaveCount(10);
-    const alternate = page.locator('a').filter({hasText:'Online demo'});
+    const alternate = page.getByRole('link', {name: lang === 'ja' ? '従来のHACI Circleを開く' : 'Open the original HACI Circle'});
     await expect(alternate).toHaveAttribute('href',manifest.fullWeb);
     await id('pb-start-hand').click();
     await id('pb-open-UC-013').click();

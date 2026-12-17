@@ -10,7 +10,7 @@ export type GoalKey = 'trial' | 'slot' | 'cover' | 'task';
 export type Unit = 'count' | 'minutes' | 'ordinal';
 export type Delivery = 'planned' | 'offered' | 'delivered';
 export const deliveries: Record<Delivery, Copy> = {
-  planned: ['提供予定', 'Planned'], offered: ['提供を提示', 'Offered'], delivered: ['提供を記録', 'Delivery recorded'],
+  planned: ["提供を予定", "Planned"], offered: ["提供可能と回答", "Offered"], delivered: ["提供した記録あり", "Recorded as provided"],
 };
 export const owners: Record<Spec['owner'], Copy> = {
   worker: ['本人', 'Worker'], manager: ['所属上司', 'Line manager'], training: ['教育担当', 'Training lead'],
@@ -119,21 +119,26 @@ const sides: Side[] = ['W', 'O'];
 const kinds: GoalKey[] = ['trial', 'slot', 'cover', 'task'];
 const day = 86400000;
 export const plusDays = (date: string, n: number) => new Date(Date.parse(date) + day * n).toISOString().slice(0, 10);
+export function periodLabel(day: number, lang: 'ja' | 'en') {
+  if (day > 0 && day % 7 === 0) return lang === 'ja' ? `${day / 7}週目（D${day}）` : `Week ${day / 7} (D${day})`;
+  return lang === 'ja' ? `${day}日目（D${day}）` : `Day ${day} (D${day})`;
+}
+
 export const dayNumber = (date: string) => (Date.parse(date) - Date.parse(pilot.day_zero)) / day;
 export const reentry = (template: string) => ['UC-025', 'UC-028', 'UC-029'].includes(template);
 
 export const statusLabel: Record<Status, Copy> = {
-  reported: ['実績を記録', 'Report actual'], partial: ['一部提供', 'Partly provided'],
-  not_provided: ['未提供', 'Not provided'], unobserved: ['未観測', 'Not observed'],
-  no_opportunity: ['機会なし', 'No opportunity'], not_applicable: ['該当なし', 'Not applicable'],
-  not_needed: ['今回は不要', 'Not needed this period'], declined: ['辞退', 'Declined'], not_due: ['期間未到来', 'Not due yet'],
+  reported: ["実施数の報告", "Reported activity"], partial: ["一部を提供した記録", "Partially provided"],
+  not_provided: ["提供されなかった記録", "Recorded as not provided"], unobserved: ["実施状況は未確認です", "Not observed"],
+  no_opportunity: ["実施する機会がなかった", "No opportunity to act"], not_applicable: ["今回の対象外", "Not applicable"],
+  not_needed: ["今回は必要なし", "Not needed"], declined: ["今回は見送り", "Declined for now"], not_due: ["振り返り時期の前", "Not yet due"],
 };
 export const levels: Copy[] = [
   ['未着手', 'Not started'], ['試行', 'Tried'], ['一部実施', 'Partly implemented'], ['合意した状態を確認', 'Agreed condition seen'],
 ];
 export const decisions: Record<Decision, Copy> = {
-  maintain: ['維持', 'Maintain'], reduce: ['縮小', 'Reduce'], change: ['条件変更', 'Adjust conditions'],
-  alternative: ['別案', 'Alternative'], hold: ['保留', 'Pause'], close: ['終了', 'Finish'],
+  maintain: ["今の条件で続ける", "Continue with the current arrangements"], reduce: ["目標や負担を見直す", "Reduce the target or workload"], change: ["条件を変更して相談する", "Discuss revised arrangements"],
+  alternative: ["別の方法を相談する", "Explore an alternative arrangement"], hold: ["今回は保留する", "Put the plan on hold"], close: ["この振り返りを終了する", "Close this review"],
 };
 
 const exampleLabels: Record<GoalKey, Copy> = {
@@ -513,7 +518,7 @@ export function timelineReport(t: Timeline, role: Side, lang: Lang): Array<{ cyc
         return value ? [(actor === 'W' ? tr('本人', 'Worker') : tr('職場', 'Workplace')) + ' ' + describe(value, lang)] : [];
       });
       const phase = g.supply.at(-1)?.stage;
-      if (phase) shown.push(phase === 'planned' ? tr('予定', 'Planned') : phase === 'offered' ? tr('提供を提示', 'Offered') : tr('提供の記録', 'Delivery recorded'));
+      if (phase) shown.push(phase === 'planned' ? tr('予定', 'Planned') : phase === 'offered' ? tr("提供可能と回答", "Offered") : tr('提供の記録', 'Delivery recorded'));
       return goalLabel(t.template, g.key, lang) + ' · ' + (shown.join(' / ') || '—');
     });
     if (c.adjustment) values.push(tr(...adjustments[c.adjustment]));

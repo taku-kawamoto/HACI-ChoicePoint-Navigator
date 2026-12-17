@@ -39,12 +39,12 @@ test('PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a sm
     const pairing = field('trend-provision');
     const table = field('trend-table');
     await point.click();
-    await expect(point).toHaveAccessibleName(/Workplace report 3\/4 times · 75%/);
-    if (shared) await expect(point).toHaveAccessibleName(/Worker’s view 2\/4 times · 50%/);
+    await expect(point).toHaveAccessibleName(/Workplace provision report 3\/4 times · 75%/);
+    if (shared) await expect(point).toHaveAccessibleName(/Employee's shared observation of support 2\/4 times · 50%/);
     else {
-      await expect(point).not.toHaveAccessibleName(/Worker’s view/);
-      await expect(field('trend-supply').locator('.pt-legend')).not.toContainText('Worker’s view');
-      await expect(table.locator('thead')).not.toContainText('Worker’s view');
+      await expect(point).not.toHaveAccessibleName(/Employee's shared observation of support/);
+      await expect(field('trend-supply').locator('.pt-legend')).not.toContainText("Employee's shared observation of support");
+      await expect(table.locator('thead')).not.toContainText("Employee's shared observation of support");
     }
     await expect(field('trend-detail')).toHaveAttribute('data-cycle', '1');
     await expect(field('trend-score')).toContainText('3/4 times · 75%');
@@ -78,7 +78,7 @@ test('PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a sm
   await field('supply-offered').click();
   await expect(field('rating-state')).toHaveValue('');
   await field('rating-state').selectOption('reported');
-  await expect(field('range')).toHaveAccessibleName(/Observed value/);
+  await expect(field('range')).toHaveAccessibleName(/Number you observed/);
   await expect(field('actual')).toHaveValue('');
   await expect(field('rating-confirm')).toBeDisabled();
   await field('range').focus();

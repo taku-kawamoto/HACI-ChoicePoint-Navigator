@@ -15,7 +15,7 @@ const now = '2026-12-17T08:00:00Z';
 const sentinel = 'PRIVATE_EXCLUDED_SENTINEL';
 const d0Canary = 'D0_CONSULT_ONLY_CANARY_731';
 const d1Canary = 'D1_WORKER_SOURCE_CANARY_419';
-const evidenceDir = resolve('.private/v23/pdf-evidence');
+const evidenceDir = resolve('.private/v24/pdf-evidence');
 
 // Read the actual subset font's Unicode map and the text painted by this renderer.
 // The independent release inspection also extracts and rasterizes the saved files.
@@ -77,6 +77,24 @@ describe('FINAL-AT05/06/07/08/10/13 · read back selectable, independently compo
     expect(previewSvg).not.toContain('<record>');
     expect((await readSheet(await renderLearningPdf({...sheet,nextUse:word})))).toContain(word);
   });
+  it('TPO-AT14 · the diagram follows the projected purpose, method and actions; an unsigned shared aim stays proposed', async () => {
+    const s = demoCase('en','approved');
+    s.signoffs = [];
+    const draft = projectLearningSheet({role:'W',lang:'en',s,now})!.sheet;
+    const {previewSvg} = await renderLearningArtifact(draft);
+    expect(draft.golden.map(row=>row.circlePart)).toEqual(['employee','workplace','shared-proposed','how','what']);
+    expect(previewSvg).toContain('proposed');
+    expect(previewSvg).not.toMatch(/S · Confirmed|Shared aim: confirmed/);
+    const circles = [...previewSvg.matchAll(/<circle [^>]+ r="(\d+)"/g)].map(m=>Number(m[1]));
+    expect(circles).toEqual([43,29,15]);
+    const privateSheet = projectLearningSheet({role:'W',lang:'en',s:newCase('UC-013','en'),now})!.sheet;
+    const ownPreview = (await renderLearningArtifact(privateSheet)).previewSvg;
+    expect(privateSheet.golden.map(row=>row.circlePart)).not.toContain('workplace');
+    expect(ownPreview).not.toContain('O · Workplace');
+    expect(ownPreview).not.toContain('Shared aim');
+    const hr = projectLearningSheet({role:'R',lang:'en',now})!.sheet;
+    expect((await renderLearningArtifact(hr)).previewSvg).not.toContain('<circle ');
+  });
   for (const lang of ['ja','en'] as const) {
     for (const role of ['W','O','R'] as const) {
       it(lang + ' ' + role + ' · retains role, period, terms, Unicode and visible reports on one sheet', async () => {
@@ -89,6 +107,10 @@ describe('FINAL-AT05/06/07/08/10/13 · read back selectable, independently compo
         const sheet=projectLearningSheet({role,lang,s,assets,timeline,now})!.sheet;
         const text=await verify(sheet);
         expect(text).toContain(sheet.period);
+        expect(text).toContain('Weave Circle');
+        expect(text).toContain('Powered by HACI');
+        expect(text).toContain('v2.4');
+        expect(learningPdfFilename(sheet)).toMatch(/^Weave-Circle-.*-learning-v2\.4-(ja|en)\.pdf$/);
         if (role==='R') {
           expect(text).not.toMatch(/Golden Circle|desk-|UC-013/);
           expect(text).toContain('78/120');

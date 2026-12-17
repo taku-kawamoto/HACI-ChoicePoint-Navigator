@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 const agendaLabels = {
-  alignment: ['一致点', 'Common ground'], difference: ['相違点', 'Differences'],
-  unknown: ['未確認の条件', 'Unknowns'], authority: ['決裁権限', 'Authority'],
-  resource: ['資源不足', 'Missing resources'], next: ['次の判断', 'Next decision'],
+  alignment: ['一致している点', 'Common ground'], difference: ['引き続き話し合う点', 'Points to discuss'],
+  unknown: ['まだ確認が必要なこと', 'Details to clarify'], authority: ['決裁・担当範囲の確認', 'Approval and responsibility'],
+  resource: ['支援条件・資源の確認', 'Support and resources to confirm'], next: ['次に確認すること', 'Next steps'],
 };
 const requests = [
   { id: 'UC-013-R1', subject: { ja: '学習枠・減らす仕事・代替担当', en: 'Learning time, work to remove and cover' } },

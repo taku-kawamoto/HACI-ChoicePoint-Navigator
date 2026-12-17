@@ -3,10 +3,10 @@ import type { Translate } from '../circle/text';
 import './operations.css';
 
 const labels = {
-  editable: ['編集可能', 'Editable'],
-  readonly: ['閲覧専用', 'Read only'],
-  blocked: ['前提条件不足', 'Prerequisite missing'],
-  confirmed: ['確認済み', 'Confirmed'],
+  editable: ['編集できます', 'Available to edit'],
+  readonly: ['確認用の表示', 'View only'],
+  blocked: ['確認が必要です', 'Review needed'],
+  confirmed: ['この版で確認済み', 'Confirmed for this version'],
 } as const;
 type State = keyof typeof labels;
 

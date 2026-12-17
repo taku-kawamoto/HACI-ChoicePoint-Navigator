@@ -1,8 +1,10 @@
+import { periodLabel } from './cycles';
 import { useEffect, useRef, useState } from 'react';
 import { translation } from '../circle/text';
 import type { Language } from '../services/questions';
 import type { Side } from './cycles';
 import { r3Activity, r3Checkpoints, r3Periods, r3ReviewDates } from './r3';
+import { Brand } from './Brand';
 import { SheetDelivery } from './SheetDelivery';
 import { TrendView } from './TrendView';
 
@@ -23,14 +25,14 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
   return (
     <div className={'circle-app pb' + (viewer === 'O' ? ' circle-organization' : '')}>
       <header className="pb-top">
-        <span className="pb-brand">HACI Enterprise</span>
+        <Brand />
         <button data-testid="r3-close" onClick={close}>
           {origin === 'demo' ? t('元のデモに戻る', 'Return to the original demo') : t('入口に戻る', 'Return to start')}
         </button>
       </header>
       <main className="pb-main">
         <h1 ref={title} tabIndex={-1}>
-          {t('R3 · 勤務内研修の12週間', 'R3 · Twelve weeks of on-duty learning')}
+          {t("勤務時間内の研修を振り返る", "Review 12 weeks of learning during working hours")}
         </h1>
         <p>
           {t(
@@ -41,14 +43,14 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
         <details className="pb-meta"><summary>{t('事例の出所', 'Case source')}</summary>UC-013 · R3</details>
         <div className="pb-tools">
           <label>
-            {t('デモの視点', 'Demo viewpoint')}
+            {t("体験する立場", "Demo role")}
             <select
               data-testid="r3-role"
               value={viewer}
               onChange={(e) => setViewer(e.target.value === 'O' ? 'O' : 'W')}
             >
-              <option value="W">{t('本人', 'Worker')}</option>
-              <option value="O">{t('職場調整担当', 'Workplace coordinator')}</option>
+              <option value="W">{t("本人", "Employee")}</option>
+              <option value="O">{t("職場の調整担当", "Workplace coordinator")}</option>
             </select>
           </label>
           <label>
@@ -64,7 +66,7 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
             >
               {r3ReviewDates.map((p) => (
                 <option key={p.number} value={p.number}>
-                  D{p.day} · {p.end}
+                  {periodLabel(p.day, lang)} · {p.end}
                 </option>
               ))}
             </select>
@@ -96,7 +98,7 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
         </section>
         {checkpoints.length > 0 && (
           <section className="pb-panel" data-testid="r3-checkpoint">
-            <h2 id="pb-day30-detail" tabIndex={-1} ref={checkpointHeading}>{t('D30 · 職場の提供確認', 'D30 · Workplace delivery checkpoint')}</h2>
+            <h2 id="pb-day30-detail" tabIndex={-1} ref={checkpointHeading}>{t("30日目の支援実施確認", "Day-30 support review")}</h2>
             <ul>{checkpoints.map((entry) => (
               <li key={entry.recorded}>
                 {entry.status === 'deferred'
@@ -109,8 +111,7 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
         <SheetDelivery input={{role:viewer, lang, r3Review:{period:through, withdrawn}}} />
         <small>
           {t(
-            'R3の新規合成例です。支援の効果は未検証です。',
-            'New R3 synthetic example. Support effectiveness has not been evaluated.',
+            "これはR3の架空事例です。支援による効果は検証していません。", "This fictional example comes from the R3 dataset. The effects of support have not been evaluated.",
           )}
         </small>
       </main>

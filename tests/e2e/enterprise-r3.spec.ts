@@ -29,7 +29,7 @@ for (const lang of ['ja', 'en']) {
     await expect(provision).toContainText('3/3');
     await expect(page.getByTestId('r3-revoke')).toHaveCount(0);
     const table = page.getByTestId('pb-trend-table');
-    const workerColumn = lang === 'ja' ? '本人から見た提供' : 'Worker’s view';
+    const workerColumn = lang === 'ja' ? '本人から見た支援の状況' : "Employee's shared observation of support";
     await page.emulateMedia({ media: 'print' });
     await expect(table).toBeVisible();
     await expect(table).not.toContainText(workerColumn);

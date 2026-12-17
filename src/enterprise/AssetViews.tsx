@@ -4,7 +4,7 @@ import { translation, type Copy } from '../circle/text';
 import type { Language } from '../services/questions';
 import {
   addBarrier, advanceProcedure, organizationRelease, barrierText, issueFile, learningFor, learningPhrases, selectLearningPhrase, portableLabels, previewFile,
-  procedureName, procedureScope, recordLearning, responseText, reviewLearning, stageText,
+  pilotLearningWording, procedureName, procedureScope, recordLearning, responseText, reviewLearning, stageText,
   type AssetsState, type D4Release, type Selection,
 } from './assets';
 import './assets.css';
@@ -25,10 +25,11 @@ function Dashboard({ lang, release }: { lang: Language; release?: D4Release }) {
     {t('この時点で閲覧できる組織学習資料はありません。','No organizational learning material is available at this time.')}
   </p>;
   return <section className="pb-panel pb-insights" data-testid="pb-hr">
-    <p className="pb-tag">{t('人事・組織改善  /  独立した架空集計', 'HR & operations  /  Independent synthetic cohort')}</p>
-    <h2>{t('調整が届いたかを確かめる', 'Did the agreed changes reach the workplace?')}</h2>
+    <p className="pb-tag">{t('人事・組織改善担当', 'HR and organizational learning')}</p>
+    <h2>{t('組織の学びと職場改善', 'Organizational learning and workplace improvement')}</h2>
+    <p>{t('職場の調整から得た、審査済みの支援手順と集計情報を確認します。制度や支援体制を見直す際の参考にできます。', 'Review screened support practices and aggregate insights to inform improvements to policies, resources and workplace support.')}</p>
     {metrics.length > 0 && <>
-    <OperationStatus t={t} state="readonly">{t('独立した架空の集計を閲覧できます。', 'You can inspect the independent fictional aggregate.')}</OperationStatus>
+    <OperationStatus t={t} state="readonly">{t('この画面では、個別事例とは別に用意した審査済みの架空例を表示しています。', 'This view uses reviewed fictional examples and aggregates separate from the individual case.')}</OperationStatus>
     <p>{metrics[0].period} · {t('全社の運用例', 'Company-wide example')}</p>
     <details className="pb-meta"><summary>{t('集計データの出所', 'Aggregate data source')}</summary>{metrics[0].sourceBatch}</details>
     <p className="pb-muted">{t('個別ケースを集計に使いません。数値は手続きの確認用で、健康や就業への効果は未検証です。',
@@ -41,11 +42,13 @@ function Dashboard({ lang, release }: { lang: Language; release?: D4Release }) {
             <p className="pb-metric-value">{result.value}<span>{unit}</span></p>
             <p className="pb-muted">{result.numerator === null
               ? t('記録あり ', 'Recorded ') + (result.denominator - result.missing) : result.numerator}
-              {' / '}{result.denominator} · {t('未確認 ', 'Missing ')}{result.missing}</p>
+              {' / '}{result.denominator}</p>
+            <p className="pb-muted">{t('集計対象数', 'Number of records in scope')} {result.denominator} · {t('未確認の記録', 'Records with missing information')} {result.missing}</p>
           </> : <p className="pb-metric-value">{t('秘匿', 'Withheld')}</p>}
           <p>{definition}</p>
         </article>)}
     </div>
+    <p className="pb-muted">{t('個人の推測につながる少人数の集計などは表示しません。', 'Small or inferable groups are withheld to reduce the risk of identifying individuals.')}</p>
     <details>
       <summary>{t('どの数値を出さないか', 'Which figures are withheld?')}</summary>
       <p>{t('この試作では10件未満のセル・差し引きで推測できる小集団を秘匿し、絞り込みや部署間の照合を許可していません。10件以上でも匿名性は保証されません。',
@@ -53,13 +56,13 @@ function Dashboard({ lang, release }: { lang: Language; release?: D4Release }) {
     </details>
     </>}
     {allowedProcedure && <section className="pb-notice">
-      <h3>{t('審査済みの手順例', 'Reviewed procedure example')}</h3>
+      <h3>{t('審査済みの支援手順', 'Reviewed support practices')}</h3>
       <details className="pb-meta"><summary>{t('手順の版', 'Procedure version')}</summary>v1</details>
       <strong>{t(...procedureName)}</strong>
       <p>{t(...procedureScope)}</p>
-      <p className="pb-muted">{t('組織改善担当が確認した架空のひな形です。個別の相談記録や担当者のメモは含みません。',
-        'Synthetic template reviewed by operations. Case records and personal notes are excluded.')}</p>
+      <p className="pb-muted">{t('本人の相談原文や個人用の学習シートは表示しません。', 'Personal consultation notes and individual learning sheets are not available here.')}</p>
     </section>}
+    <p>{t('制度・資源配分・支援方法を見直す際にご活用ください。', 'Use these insights when reviewing policies, resources and support practices.')}</p>
   </section>;
 }
 
@@ -78,8 +81,8 @@ function Procedure({ value, onChange, role, lang, guided }: AssetsProps) {
   const labels = {
     candidate: t('候補にする', 'Save candidate'),
     confirmed: t('適用条件を確認した', 'Confirm applicability'),
-    tested: t('今回の試行を記録', 'Record a trial here'),
-    reuse_verified: t('別ケースでの再利用を記録', 'Record reuse in another case'),
+    tested: t('試したことを記録する', 'Record a trial of this approach'),
+    reuse_verified: t('別の事例で活用した記録を確認する', 'Record use in another case'),
   };
 
   return <>
@@ -153,14 +156,16 @@ function Learning(props: AssetsProps) {
   return <section className="pb-insights" data-testid="pb-assets">
     <section className="pb-panel pb-insights">
       <p className="pb-tag">{role === 'W' ? t('本人だけの記録', 'Worker only') : t('調整担当者だけの記録', 'Coordinator only')}</p>
-      <h2>{role === 'W'
-        ? t('次も使いたい方法はありますか？', 'What would you try again?')
-        : t('次の調整に何を生かせそうですか？', 'What did you learn about arranging support?')}</h2>
+      <h2>{t('次の調整に活かせる学び', 'Learning to carry forward')}</h2>
+      <p>{t('今回の経験から、次の調整でも役に立ちそうな方法はありますか？', 'Looking back, is there an approach you would like to use in a future adjustment?')}</p>
+      {!current && <p className="pb-muted">{t('まだ確認した学びはありません。必要に応じて記録できます。', 'No learning has been confirmed yet. You can add a note if useful.')}</p>}
       {!guided && <OperationStatus t={t} state="editable">{t('この役割の気づきを候補として記録できます。', 'You can record a learning candidate for this role.')}</OperationStatus>}
       {current && <div className="pb-notice" role="status">
-        <strong>{t(...stageText[current.state])}</strong>
+        <strong>{current.state === 'confirmed'
+          ? role === 'W' ? t('ご自身が確認した学び', 'Learning you confirmed') : t('担当者が確認した学び', 'Learning confirmed by the coordinator')
+          : t(...stageText[current.state])}</strong>
         <details className="pb-meta"><summary>{t('記録の版', 'Record version')}</summary>v{current.version}</details>
-        <p>{t(...current.text)}</p>
+        <p>{t(...(pilotLearningWording(current) ?? current.text))}</p>
         {current.sources[0]?.startsWith('OBS-') && <small>{role === 'W'
           ? t('第6周期の本人報告を使った架空例', 'Example using the worker’s cycle 6 report')
           : t('第5周期の担当者報告を使った架空例', 'Example using the coordinator’s cycle 5 report')}</small>}
@@ -174,7 +179,7 @@ function Learning(props: AssetsProps) {
           </label>
         )}
         {!guided && current.state === 'candidate' && <button type="button" data-testid="pb-learning-review"
-          onClick={() => onChange(reviewLearning(value, role))}>{t('内容を確認した', 'Confirm entry')}</button>}
+          onClick={() => onChange(reviewLearning(value, role))}>{t('自分の学びとして確認する', 'Confirm this learning in my record')}</button>}
       </div>}
       {!guided && <>
         <label>{role === 'W' ? t('自分に合う条件や残したい成果物（架空例のみ）', 'Helpful conditions or a useful artifact. Fictional examples only.')
@@ -183,7 +188,7 @@ function Learning(props: AssetsProps) {
         </label>
         <p className="pb-muted">{t('このメモは人事の集計や個人AI用ファイルに含まれません。', 'This note stays out of HR reports and personal AI files.')}</p>
         <OperationButton t={t} reason={t("自分が記録したい学びを入力してください。", "Enter the learning point you want to record.")} type="button" data-testid="pb-learning-save" disabled={!note.trim()}
-          onClick={() => { onChange(recordLearning(value, role, note)); setNote(''); }}>{t('候補として記録', 'Save as candidate')}</OperationButton>
+          onClick={() => { onChange(recordLearning(value, role, note)); setNote(''); }}>{t('学びの候補として記録する', 'Save as a learning note')}</OperationButton>
       </>}
       {items.length > 1 && <details>
         <summary>{t('以前の版', 'Previous versions')}</summary>

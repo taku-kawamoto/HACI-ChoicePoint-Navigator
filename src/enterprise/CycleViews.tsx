@@ -4,7 +4,7 @@ import { validDate } from '../domain/foothold';
 import { translation, type Copy } from '../circle/text';
 import {
   adjustments, approved, approveCycle, canObserve, compareVisible, dayNumber, decisions, deliveries, describe, editable, owners,
-  goalLabel, isOpen, levels, observationNotes, participating, percentage, projectObservation, proposalNote, propose,
+  periodLabel, goalLabel, isOpen, levels, observationNotes, participating, percentage, projectObservation, proposalNote, propose,
   recordD30, recordWellbeing, reentry, revise, selectTrack, shareObservation, statusLabel,
   summary, supply, supplyPending, track, validInput, observe,
   type Checkpoint, type Cycle, type Decision, type Delivery, type Goal, type GoalKey, type Input,
@@ -29,19 +29,19 @@ interface Props {
 type Editing = Props & { c: Cycle; };
 type Label = ReturnType<typeof translation>;
 
-const names: Record<Side, Copy> = { W: ['本人', 'Worker'], O: ['職場', 'Workplace'] };
+const names: Record<Side, Copy> = { W: ["本人", "Employee"], O: ['職場', 'Workplace'] };
 const measures: Record<Unit, Copy> = {
   count: ['回数', 'Count'], minutes: ['時間（分）', 'Minutes'], ordinal: ['段階', 'Defined stage'],
 };
 const tracks: Record<ReturnType<typeof track>, Copy> = {
-  none: ['参加しない', 'No follow-up'], learning: ['実行のみ', 'Actions only'],
+  none: ["今回は振り返りに参加しない", "No follow-up this time"], learning: ['実行のみ', 'Actions only'],
   wellbeing: ['本人の実感のみ', 'Personal wellbeing only'], both: ['実行と本人の実感', 'Actions and wellbeing'],
 };
 function options<T extends string>(labels: Record<T, Copy>, t: Label) {
   return (Object.keys(labels) as T[]).map(k => <option key={k} value={k}>{t(labels[k][0], labels[k][1])}</option>);
 }
 function measure(g: Spec, t: Label) {
-  return g.unit === 'ordinal' ? t(...levels[3]) : g.target + (g.unit === 'minutes' ? t('分', ' min') : t('回', ' times'));
+  return g.unit === 'ordinal' ? t(...levels[g.target]) : g.target + (g.unit === 'minutes' ? t('分', ' min') : t('回', ' times'));
 }
 function owner(g: Spec, t: Label) { return t(...owners[g.owner]); }
 
@@ -49,7 +49,7 @@ function Track({ value, role, lang, onChange, guided }: Props) {
   const t = translation(lang);
   if (role !== 'W') return null;
   return <section className="pb-panel">
-    <h3>{t('フォローへの参加は本人が決めます', 'The worker chooses whether to follow up')}</h3>
+    <h3>{t("振り返りに参加するか選ぶ", "Choose whether to take part in follow-up")}</h3>
     {!guided && <OperationStatus t={t} state="editable" />}
     <label>{t('記録する内容（任意）', 'Optional records')}
       <select data-testid="pb-track" disabled={guided} value={value.followup.length ? track(value) : ''}
@@ -84,7 +84,7 @@ function GoalEditor({ value, role, lang, onChange, c, g }: { g: Goal; } & Editin
     <label>{t('双方で確認する測定条件。架空の業務情報のみ。', 'Shared measurement rule. Fictional work details only.')}
       <textarea maxLength={160} value={spec.definition} onChange={e => set({ ...spec, definition: e.target.value })} />
     </label>
-    <OperationButton t={t} reason={t("目標値に1以上の整数を入力してください。", "Enter a whole-number target of at least one.")} type="button" disabled={!valid} onClick={() => onChange(revise(value, c.number, role, c.revision, c.end, spec))}>
+    <OperationButton t={t} reason={t("目標値は1以上の整数で入力してください。", "Enter a whole-number target of at least 1.")} type="button" disabled={!valid} onClick={() => onChange(revise(value, c.number, role, c.revision, c.end, spec))}>
       {t('条件を更新して再承認へ', 'Revise and request approval again')}</OperationButton>
   </details>;
 }
@@ -99,10 +99,10 @@ function Plan(p: Editing) {
     {c.adjustment && <p className="pb-notice">{t('この版の条件案', 'Terms for this revision')} · {t(...adjustments[c.adjustment])}</p>}
     <div className="pb-grid">
       {actors.map(side => <section key={side} className="pb-panel">
-        <p className="pb-tag">{t(...names[side])} · {side === 'W' ? 'P-W-1' : 'P-O-1'}</p>
+        <p className="pb-tag">{side === 'O' ? t("職場が整える条件", "Workplace support commitments") : role === 'W' ? t("ご自身が取り組むこと", "Your actions") : t('本人の取り組み', 'Employee actions')}</p>
         {!guided && <OperationStatus t={t} state={side === role && canEdit ? 'editable' : 'readonly'}>
           {side !== role ? t('この側の目標は、その担当者が変更します。', 'These goals can be changed by their owner.')
-            : !canEdit && t('この周期には既に記録があります。変更が必要な場合は再調整で次の計画を扱います。', 'This period already contains records. Use readjustment to review terms for the next plan.')}
+            : !canEdit && t("この期間は確認済みです。変更する場合は、次の条件の見直しから進めます。", "This period has been recorded. Use the next-plan review to make changes.")}
         </OperationStatus>}
         {c.goals.filter(g => g.side === side).map(g => <div key={g.id} className="pb-plan-goal">
           <h3>{goalLabel(value.template, g.key, lang)}</h3>
@@ -117,7 +117,7 @@ function Plan(p: Editing) {
       </section>)}
     </div>
     <section className="pb-panel">
-      <h3>{t('この周期の計画を確認', 'Review this cycle’s plan')}</h3>
+      <h3>{t("取り組みと支援の計画を確認する", "Review the actions and support plan")}</h3>
       {canEdit && <details>
         <summary>{t('見直し日を変更', 'Change the review date')}</summary>
         <label>{t('次回見直し', 'Next review')}
@@ -132,7 +132,7 @@ function Plan(p: Editing) {
       {canEdit && <OperationButton t={t} reason={t("この役割は現行の計画を承認済みです。条件を変更した場合は新しい版を承認します。", "This account has approved the current plan. A revision to the terms requires fresh approval.")} confirmed={true} data-testid="pb-cycle-approve" className="primary" type="button"
         disabled={c.approvals.some(a => a.actor === role && a.revision === c.revision)}
         onClick={() => onChange(approveCycle(value, c.number, role, c.revision))}>
-        {t(...names[role])} · {t('この版を承認', 'Approve this version')}</OperationButton>}
+        {t(...names[role])} · {t("この版の計画を承認する", "Approve this plan version")}</OperationButton>}
       <p className="pb-muted">{t('承認後も実施と資源の提供を別々に確認します。', 'Check actual activity and resource delivery separately after approval.')}</p>
       {value.history.filter(old => old.number === c.number).map(old => <details key={old.revision}>
         <summary>{t('旧版', 'Previous plan')} · {old.end}</summary>
@@ -179,24 +179,24 @@ function RatingForm({ value, c, role, lang, onChange, g, onSaved }: Editing & { 
     <label>{t('今回の状態', 'Observation status')}
       <select data-testid="pb-rating-state" value={state}
         onChange={e => { setState(e.target.value as Status | ''); setAmount(''); }}>
-        <option value="">{t('未入力', 'Not entered')}</option>
+        <option value="">{t("まだ記録していません", "Not entered")}</option>
         {(Object.keys(statusLabel) as Status[]).filter(k => g.side === 'O' || !['partial', 'not_provided'].includes(k))
           .map(k => <option key={k} value={k}>{t(...statusLabel[k])}</option>)}
       </select>
     </label>
     {supportsActual && (g.unit === 'ordinal' ? <label>{t('観測した段階', 'Observed stage')}
       <select data-testid="pb-stage" value={amount} onChange={e => setAmount(e.target.value)}>
-        <option value="">{t('未入力', 'Not entered')}</option>
+        <option value="">{t("まだ記録していません", "Not entered")}</option>
         {levels.map((pair, i) => <option key={i} value={i}>{t(...pair)}</option>)}
       </select></label> : <>
-      <label>{t('観測した実数', 'Observed value')} · {unit}
-        <input type="range" data-testid="pb-range" min={0} max={g.target} step={1} value={Math.min(g.target, Math.max(0, actual ?? 0))}
-          aria-valuetext={actual === null ? t('未入力', 'Not entered') : String(actual) + ' ' + unit}
+      <label>{t("実際に確認した数", "Number you observed")} · {unit}
+        <input type="range" data-testid="pb-range" min={0} max={Math.max(g.target, Number.isSafeInteger(actual) ? actual! : 0)} step={1} value={Number.isSafeInteger(actual) ? Math.max(0, actual!) : 0}
+          aria-valuetext={actual === null ? t("まだ記録していません", "Not entered") : String(actual) + ' ' + unit}
           onChange={e => setAmount(e.target.value)} />
       </label>
-      <div className="pb-scale"><span>0</span><span>{measure(g, t)}</span></div>
+      <div className="pb-scale"><span>0</span><span>{Math.max(g.target, Number.isSafeInteger(actual) ? actual! : 0)} · {t(...measures[g.unit])}</span></div>
       <label>{t('実数を直接入力（目標超過も可）', 'Enter the actual value, including above target')}
-        <input type="number" data-testid="pb-actual" step="1" inputMode="numeric" min="0" placeholder={t('未入力', 'Not entered')}
+        <input type="number" data-testid="pb-actual" step="1" inputMode="numeric" min="0" placeholder={t("まだ記録していません", "Not entered")}
           value={amount} onChange={e => setAmount(e.target.value)} /></label>
       <output aria-live="polite">{rate === null ? t('未入力・0以上の整数を指定', 'Enter a whole number from zero') :
         actual + '/' + measure(g, t) + ' · ' + rate + '%'}</output>
@@ -206,7 +206,7 @@ function RatingForm({ value, c, role, lang, onChange, g, onSaved }: Editing & { 
     <p className="pb-muted">{t('以下は自分用の任意メモ。架空の内容のみ。数値の共有に含みません。',
       'Optional private notes. Fictional entries only. Excluded from shared values.')}</p>
     {(['achieved', 'obstacle', 'evidence'] as const).map(k => <label key={k}>
-      {k === 'achieved' ? t('できたこと', 'What worked') : k === 'obstacle' ? t('できなかったこと', 'What was not possible') : t('観測の根拠', 'Observation basis')}
+      {k === 'achieved' ? t("今回、取り組めたこと", "What was possible this time") : k === 'obstacle' ? t("取り組みに影響した条件・障壁", "Conditions or barriers that affected the activity") : t("どのように確認したか（任意）", "How you observed it (optional)")}
       <textarea data-testid={'pb-' + k} rows={2} maxLength={240} value={notes[k]} onChange={e => setNotes({ ...notes, [k]: e.target.value })} />
     </label>)}
     <OperationButton t={t} reason={unchanged ? t('同じ内容を記録済みです。訂正する場合は観測内容を変更してください。', 'These values are already recorded. Change an observation field to submit a correction.')
@@ -214,9 +214,9 @@ function RatingForm({ value, c, role, lang, onChange, g, onSaved }: Editing & { 
       : !validDate(notes.observedAt) ? t('実際に観測した日付を有効な年月日で入力してください。', 'Enter a valid date for the observation.')
       : state === 'not_provided' ? t('未提供では実績を空欄または0にしてください。', 'For not provided, leave the actual blank or enter zero.')
       : g.unit === 'ordinal' ? t('観測した段階を選んでください。', 'Select the observed stage.')
-      : t('実績に0以上の整数を入力してください。', 'Enter a nonnegative whole-number actual.')} confirmed={Boolean(unchanged)} type="button" data-testid="pb-rating-confirm" className="primary" disabled={!valid || unchanged}
+      : t("0以上の整数で実施数を記録してください。確認できない場合は「未観測」を選べます。", "Enter a whole number of 0 or more. If you could not observe the activity, choose “Not observed”.")} confirmed={Boolean(unchanged)} type="button" data-testid="pb-rating-confirm" className="primary" disabled={!valid || unchanged}
       onClick={() => { onSaved(); onChange(observe(value, c.number, role, g.key, c.revision, candidate)); }}>
-      {current ? t('訂正を記録して共有を解除', 'Save correction without sharing') : t('自分の観測を確定', 'Confirm my observation')}</OperationButton>
+      {current ? t("記録を訂正する（以前の共有は解除）", "Correct my record and withdraw its previous sharing") : t("ご自身の観測を記録する", "Save my observation")}</OperationButton>
   </div>;
 }
 
@@ -248,21 +248,20 @@ function Rating(p: Editing) {
       {active && (canObserve(value, c) || own) ? t('自分が確認できた観測を入力・訂正できます。', 'Enter or correct your own observation.')
         : t('この周期では既存の観測を閲覧できます。', 'You can review existing observations in this period.')}
     </OperationStatus>}
-    <p>{t('担当', 'Owner')} · {owner(g, t)}　{t('目標', 'Target')} · {measure(g, t)}　{c.start} – {c.end}</p>
+    <p>{t('担当', 'Owner')} · {owner(g, t)}　{t("この期間の合意目標", "Agreed target for this period")} · {measure(g, t)}　{c.start} – {c.end}</p>
     {g.definition && <p>{g.definition}</p>}
     <DeliveryControl {...p} g={g} />
-    <h3>{t(...names[role])} · {role === g.side ? t('自分の実施', 'Own activity') : t('相手の実施について観測できた範囲', 'Observed activity of the other party')}</h3>
+    <h3>{role === g.side ? (role === 'W' ? t("ご自身の実施報告", "Your activity report") : t("職場の提供報告", "Workplace provision report")) : role === 'W' ? t('本人から見た支援の状況', 'Your observation of workplace support') : t('職場から見た実施状況', 'Your observation of employee activity')}</h3>
     {own && <p ref={saved} tabIndex={-1} role="status">{t('記録済み', 'Saved')}　<strong>{describe(shown, lang)}</strong> · {own.observedAt}</p>}
     {counterpart && <div className="pb-notice" data-testid="pb-counterpart">
       <strong>{t(...names[recipient])} · {t('共有された観測', 'Shared observation')} · {describe(counterpart, lang)}</strong>
-      {comparison.kind === 'comparable' && comparison.difference !== 0 && <p>{t('報告に差があります。平均せず、条件を再確認します。',
-        'Accounts differ. Review the conditions without averaging the reports.')}</p>}
+      {comparison.kind === 'comparable' && comparison.difference !== 0 && <p>{t("双方の報告に違いがあります。次の調整で、どのような状況だったか確認できます。", "The two reports differ. Use the next discussion to review the circumstances.")}</p>}
     </div>}
     {guided && shown && shown.actual !== null && g.unit !== 'ordinal' && <div className="pb-rate-form">
-      <label>{t('観測した実数', 'Observed value')} · {t(...measures[g.unit])}
-        <input type="range" data-testid="pb-range" disabled min={0} max={g.target} step={1} value={Math.min(g.target, shown.actual)} aria-valuetext={describe(shown, lang)} />
+      <label>{t("実際に確認した数", "Number you observed")} · {t(...measures[g.unit])}
+        <input type="range" data-testid="pb-range" disabled min={0} max={Math.max(g.target, shown.actual)} step={1} value={shown.actual} aria-valuetext={describe(shown, lang)} />
       </label>
-      <div className="pb-scale"><span>0</span><span>{measure(g, t)}</span></div>
+      <div className="pb-scale"><span>0</span><span>{Math.max(g.target, Number.isSafeInteger(shown.actual) ? shown.actual! : 0)} · {t(...measures[g.unit])}</span></div>
     </div>}
     {own && !value.privateOnly && <div className="pb-notice">
       <p>{t('共有先', 'Recipient')} · {t(...names[recipient])}　{t('条件の振り返り用に、この観測の状態・実数・単位・期間のみ。', 'Status, value, unit and period of this entry for condition review only.')}</p>
@@ -272,13 +271,13 @@ function Rating(p: Editing) {
           {shared ? t('共有を撤回', 'Withdraw sharing') : t('この観測のみ共有', 'Share this observation')}</button>}
     </div>}
     {!guided && active && (canObserve(value, c) || own) && <RatingForm key={g.id + '-' + own?.id} {...p} g={g} onSaved={() => { notify.current = true; }} />}
-    {!own && (guided || !canObserve(value, c)) && <p>{t('未入力', 'Not entered')}</p>}
+    {!own && (guided || !canObserve(value, c)) && <p>{t("まだ記録していません", "Not entered")}</p>}
     {g.observations[role].length > 0 && <details>
       <summary>{t('自分の観測と訂正履歴', 'My observations and corrections')}</summary>
       {g.observations[role].map((entry, i) => <div key={entry.id}>
         <strong>{i + 1} · {entry.observedAt} · {entry.actual === null ? t(...statusLabel[entry.state]) :
           g.unit === 'ordinal' ? t(...levels[entry.actual]) : entry.actual + ' / ' + measure(g, t)}</strong>
-        <p>{t('記録日時', 'Recorded')} · {entry.recordedAt}</p>
+        <p>{t("記録した日時", "Recorded at")} · {entry.recordedAt}</p>
         {observationNotes(c, entry, lang).map((text, j) => <p key={j}>{text}</p>)}
       </div>)}
     </details>}
@@ -335,7 +334,7 @@ function Reframe(p: Editing) {
         ? t('実施回数は増やさず、代替担当と延期できる仕事を再確認する。', 'Keep the target and recheck cover and work that can be deferred.')
         : t('目標を維持し、次に必要な支援を確認する。', 'Keep the target and check the support needed next.');
   return <section className="pb-panel">
-    <h3>{t('今回の結果と次の選択', 'Results and next choice')}</h3>
+    <h3>{t("次の条件を考える", "Consider the next arrangement")}</h3>
     {role === 'W' && last && <div className="pb-notice" role="status">
       <strong>{t(...decisions[last.decision])}</strong> · {proposalNote(c, lang)}
       {last.changes && <p>{last.changes}</p>}
@@ -352,8 +351,8 @@ function Reframe(p: Editing) {
       onClick={() => onCycle(next.number)}>{t('次の周期を確認', 'Review next cycle')} →</button>}
     {canChoose && <>
       {records.map(r => (r.achieved || r.obstacle) && <div key={r.id}>
-        <p>{t('できたこと', 'What worked')} · {r.achieved || '—'}</p>
-        <p>{t('できなかったこと', 'What was not possible')} · {r.obstacle || '—'}</p>
+        <p>{t("今回、取り組めたこと", "What was possible this time")} · {r.achieved || '—'}</p>
+        <p>{t("取り組みに影響した条件・障壁", "Conditions or barriers that affected the activity")} · {r.obstacle || '—'}</p>
       </div>)}
       <div className="pb-notice">
         <strong>{t('模擬アシストの下書き', 'Simulated suggestion')}</strong>
@@ -384,7 +383,7 @@ function Reframe(p: Editing) {
       <p className="pb-muted">{t('次の計画の条件は計画画面で編集し、関係者が新しい版を承認します。終了しても健康支援は続きます。',
         'Edit the next plan and confirm the new version with the participants. Health support continues even if you finish here.')}</p>
       <OperationButton t={t} reason={!decision ? t('本人の次の選択を一つ選んでください。', 'Select what you want to do next.')
-        : !reason.trim() ? t('今回の選択の理由を記入してください。', 'Enter a reason for this choice.')
+        : !reason.trim() ? t("理由を記録すると、今回の選択を確定できます。", "Add a reason to confirm this choice.")
         : t('変更または別案に対応する新しい条件を選んでください。', 'Choose new terms for the change or alternative.')} type="button" className="primary" data-testid="pb-reframe-confirm" disabled={!reason.trim() || !decision || (!value.privateOnly && ['change', 'alternative'].includes(decision) && terms === 'same')}
         onClick={() => { if (decision) { onChange(propose(value, c.number, role, decision, reason, changes, terms)); pick(''); setReason(''); setChanges(''); } }}>
         {decision === 'close' || decision === 'hold' ? t('この選択を記録', 'Record decision') : t('次の計画案を作る', 'Draft next plan')}</OperationButton>
@@ -423,8 +422,9 @@ function Day30({ value, role, lang, guided, onChange }: Props) {
   }
   const missing = missingDeliveryInput();
   return <section className="pb-panel" data-testid="pb-d30" id="pb-day30-detail" tabIndex={-1}>
-    <h3>D30 · {t('独立した履行確認', 'Separate delivery check')}</h3>
+    <h3>D30 · {t("30日目の支援実施確認", "Day-30 support review")}</h3>
     {!guided && <OperationStatus t={t} state={role === 'O' ? 'editable' : 'readonly'} />}
+    <p>{t("予定日と実際の確認日を分けて記録します。", "The scheduled date and the actual review date are recorded separately.")}</p>
     <p>{t('通常の6周期とは別に確認します。報告だけでは履行を確定しません。',
       'Separate from the six cycles. A report alone cannot verify delivery.')}</p>
     {role === 'O' && !value.privateOnly ? <div>
@@ -454,13 +454,13 @@ function Day30({ value, role, lang, guided, onChange }: Props) {
             <input value={form.transferred} onChange={e => set({ ...form, transferred: e.target.value })} /></label>
         </div>
         <OperationButton t={t} reason={missing} type="button" data-testid="pb-d30-save" disabled={Boolean(missing)}
-          onClick={() => onChange(recordD30(value, role, form))}>{t('履行確認を記録', 'Save delivery check')}</OperationButton>
+          onClick={() => onChange(recordD30(value, role, form))}>{t("支援の確認結果を記録する", "Save the support review")}</OperationButton>
       </details>}
       {last && <details><summary>{t('履歴', 'History')}</summary>
         {value.checkpoints.map((x, i) => <p key={i}>{x.scheduled} → {x.performed || '—'} · {x.by ? t(...owners[x.by]) : '—'} · {t(...results[x.result])}
           {' · '}{x.minutes ?? '—'} min · {x.delay || '—'} · {x.unresolved || '—'} · {x.transferred || '—'}</p>)}
       </details>}
-    </div> : <p>{t('標準予定日', 'Standard review date')} · 2027-02-03</p>}
+    </div> : <p>{t("確認の予定日", "Scheduled review date")} · 2027-02-03</p>}
   </section>;
 }
 
@@ -475,7 +475,7 @@ function Outcomes({ value, role, lang, guided, onChange }: Props) {
     <h3>{t('本人の実感（任意・非共有）', 'Private wellbeing check (optional)')}</h3>
     <div className="pb-grid">{([42, 84] as const).map(day => {
       const state = value.wellbeing.filter(w => w.day === day).at(-1)?.state;
-      return <label key={day}>D{day} · {t('本人が感じた変化', 'How did you feel?')}
+      return <label key={day}>{periodLabel(day, lang)} · {t('本人が感じた変化', 'How did you feel?')}
         <select data-testid={'pb-wb-' + day} disabled={guided} value={state ?? ''}
           onChange={e => onChange(recordWellbeing(value, role, day, e.target.value as Wellbeing))}>
           <option value="" disabled>{t('未回答', 'Not answered')}</option>{options(labels, t)}
@@ -500,7 +500,7 @@ function TimelineView(p: Editing) {
           onCheckpoint={value.privateOnly ? undefined : () => document.getElementById('pb-day30-detail')?.focus()}
           onNavigate={guided || !participating(value) ? undefined : p.onNavigate} />
         <details className="pt-all">
-          <summary>D{current.day} · {t('すべての目標と共有要約', 'All goals and shared summary')}</summary>
+          <summary>{periodLabel(current.day, lang)} · {t('すべての目標と共有要約', 'All goals and shared summary')}</summary>
           <Results {...p} c={value.cycles[current.number - 1]} />
         </details>
       </> : <OperationStatus t={t} state="blocked">
@@ -546,11 +546,11 @@ export function Cycles(p: Props) {
       {(chosen || reviewOnly) && <div className="pb-periods" role="group" aria-label={t('確認する周期', 'Review period')}>
         {value.cycles.map(x => <button type="button" key={x.number} aria-pressed={x.number === c.number}
           data-testid={'pb-cycle-' + x.number} disabled={p.guided || (reviewOnly && (!isOpen(value, x) || !approved(value, x)))} aria-describedby={!p.guided && reviewOnly && (!isOpen(value, x) || !approved(value, x)) ? 'pb-period-restriction' : undefined} onClick={() => onCycle(x.number)}>
-          <strong>D{dayNumber(x.end)}</strong><small>{x.end.slice(5).replace('-', '/')}</small>
+          <strong>{periodLabel(dayNumber(x.end), lang)}</strong><small>{x.end.slice(5).replace('-', '/')}</small>
         </button>)}
       </div>}
       {!chosen && !paused && <OperationStatus t={t} state="blocked">{t('実行の記録は開始していません。本人が計画画面で実行記録への参加を選ぶと、周期を開けます。', 'Action tracking has not started. Periods open if the worker opts into action tracking on the plan screen.')}</OperationStatus>}
-      {chosen && !allowed && <p className="pb-notice">{t('前の周期を確認し、次回案ができるまで保留です。',
+      {chosen && !allowed && <p className="pb-notice">{t("この振り返りの期間と計画の承認状況をご確認ください。", "Check the review period and the approval status of its plan.")} {t('前の周期を確認し、次回案ができるまで保留です。',
         'Pending review and a next plan from the preceding period.')}</p>}
       {(chosen || (reviewOnly && agreed)) && allowed && <div key={id} className="pb-cycle-body">
         <p className="pb-muted">{c.start} → {c.end}</p>

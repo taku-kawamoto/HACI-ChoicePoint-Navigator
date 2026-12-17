@@ -1,5 +1,5 @@
 import { circleCases } from '../circle/catalog';
-import { translation } from '../circle/text';
+import { translation, type Copy } from '../circle/text';
 import type { Language } from '../services/questions';
 import development from '../../docs/circle-model/enterprise-v2/development/scenarios.json';
 import original from '../../docs/circle-model/enterprise-v2/fixtures/UC-013-phase-b-12weeks.synthetic.json';
@@ -19,6 +19,12 @@ export const templates = [
 ];
 export const restricted = (template: string) => ['UC-025', 'UC-028', 'UC-029'].includes(template);
 export const independent = (template: string) => ['UC-003', 'UC-006'].includes(template);
+
+const featuredTitles: Record<string, Copy> = {
+  'UC-007': ['集中できる時間をつくりたい', 'Making time to focus'],
+  'UC-035': ['仕事と生活の時間を大切にしたい', 'Making space for work and life'],
+  'UC-013': ['必要な研修に取り組む機会をつくりたい', 'Making room for essential learning'],
+};
 
 export function scenario(template: string, lang: Language) {
   const item = circleCases.find((c) => c.id === template);
@@ -40,9 +46,12 @@ export function scenario(template: string, lang: Language) {
           '通常業務を維持するため、担当者の確認が必要です。',
           'Maintaining regular work requires a check with the lead.',
         );
+  const sourceTitle = at(pair?.title) ?? item.method[lang];
+  const title = featuredTitles[template];
   return {
     item,
-    title: at(pair?.title) ?? item.method[lang],
+    sourceTitle,
+    title: title ? t(...title) : sourceTitle,
     pair: pair?.pair,
     worker,
     org,

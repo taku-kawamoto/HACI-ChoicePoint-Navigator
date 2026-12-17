@@ -6,6 +6,7 @@ import { demoTimeline, projectObservation } from './cycles';
 import { trendPeriods } from './trend';
 import { introduction, moveScene } from './intro';
 import { scenario } from './scenarios';
+import { Brand } from './Brand';
 import './tutorial.css';
 
 type Run = 'demo' | 'hand';
@@ -73,7 +74,7 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
   if (index === 0 || index === 10) return (
     <div className="ux-example">
       <b>{t('本人と職場の調整', 'How adjustment works')}</b>
-      {row(t('事前整理', 'Prepare'), t('本人の希望・職場の条件', 'Worker priorities / workplace conditions'))}
+      {row(t('事前整理', 'Prepare'), t('本人の希望・職場の条件', 'Employee priorities and workplace arrangements'))}
       {row(t('面談・合意', 'Meet and agree'), t('案と提供条件を確認', 'Check the plan and support terms'))}
       {row(t('提供・観測', 'Deliver and observe'), t('双方の学びを次の調整へ', 'Use each side’s learning to adjust again'), true)}
     </div>
@@ -83,7 +84,7 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
     const rows = availableMetrics(lang).filter((r) => keys.includes(r.id));
     return (
       <div data-testid="pb-tour-aggregate" className="ux-example">
-        <b>{t('独立した架空集計', 'Separate synthetic cohort')} · 2027 Q1</b>
+        <b>{t('別に用意した架空の集計例', 'Separate fictional aggregate example')} · 2027 Q1</b>
         {rows.map((r) =>
           row(
             r.name,
@@ -114,7 +115,7 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
       const shared = projectObservation(sample, 4, 'slot', 'W', 'O');
       return (
         <div className="ux-example">
-          <b>{t('D56 · 勤務内の研修枠', 'D56 · Training slots')}</b>
+          <b>{t('8週目（D56）· 勤務内の研修枠', 'Week 8 (D56) · Training slots')}</b>
           {row(
             t('職場の報告', 'Workplace report'),
             workplace?.actual == null ? '—' : workplace.actual + ' / ' + workplace.target,
@@ -135,12 +136,12 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
     const next = periods.find((p) => p.number === 4)?.goals.trial;
     return (
       <div className="ux-example" data-testid="pb-tour-review">
-        <b>{t('D42 · 教材に取り組んだ回数', 'D42 · Training sessions')}</b>
+        <b>{t('6週目（D42）· 教材に取り組んだ回数', 'Week 6 (D42) · Training sessions')}</b>
         {row(
           t('本人の報告 / 目標', 'Reported / planned'),
           w?.actual == null ? '—' : w.actual + ' / ' + w.target + '　' + Math.round((w.actual / w.target) * 100) + '%',
         )}
-        <div className="ux-mini-chart" role="list" aria-label={t('本人報告・目標（回）', 'Worker reports and targets (sessions)')}>
+        <div className="ux-mini-chart" role="list" aria-label={t('本人報告・目標（回）', 'Employee reports and targets (sessions)')}>
           {periods.map(p => {
             const goal = p.goals.trial!;
             const actual = goal.W?.actual;
@@ -162,14 +163,14 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
       <b>{s.title}</b>
       {index === 1 && (
         <>
-          {row(t('本人の希望', 'Personal aim'), s.worker, true)}
-          {row(t('職場の条件', 'Workplace need'), s.org)}
+          {row(t('本人が大切にしたい目的', 'What matters to the employee'), s.worker, true)}
+          {row(t('職場が大切にしたい目的', 'What matters to the workplace'), s.org)}
         </>
       )}
       {index === 2 && (
         <>
           {row(t('職場が用意するもの', 'Provide'), s.resource, true)}
-          {row(t('共有WHY', 'Shared WHY'), s.shared)}
+          {row(t('共通目的の案（WHY）', 'Proposed shared purpose (WHY)'), s.shared)}
           {row(t('後に回す仕事', 'Defer'), s.remove)}
         </>
       )}
@@ -182,19 +183,19 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
       )}
       {index === 4 && (
         <>
-          {row(t('本人の希望', 'Personal aim'), s.worker, true)}
-          {row(t('職場の条件', 'Workplace need'), s.org)}
+          {row(t('本人が大切にしたい目的', 'What matters to the employee'), s.worker, true)}
+          {row(t('職場が大切にしたい目的', 'What matters to the workplace'), s.org)}
         </>
       )}
       {index === 5 && (
         <>
-          {row(t('職場調整担当に共有', 'Share with coordinator'), s.shared, true)}
-          {row(t('本人のみ', 'Private'), t('私的な事情・面談原文', 'Private reasons and transcript'))}
+          {row(t('職場の調整担当に共有', 'Shared with the workplace coordinator'), s.shared, true)}
+          {row(t('本人だけの記録', 'Employee’s private record'), t('私的な事情・面談原文', 'Private reasons and transcript'))}
         </>
       )}
       {index === 6 && (
         <>
-          {row(t('本人の取り組み', 'Worker activity'), t('勤務内に教材を試す', 'Try materials during work'))}
+          {row(t('本人の取り組み', 'Employee activity'), t('勤務内に教材を試す', 'Try materials during work'))}
           {row(t('職場の支援目標', 'Workplace goals'), t('研修枠・代替当番・通常業務の延期／再配分', 'Training slots, backup cover and deferred or redistributed work'), true)}
         </>
       )}
@@ -272,10 +273,7 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
       }}
     >
       <header className="pb-top">
-        <span className="pb-brand">
-          <span className="pb-mark" aria-hidden="true" />
-          HACI <span>{t('使い方', 'Tour')}</span>
-        </span>
+        <Brand />
         <button data-testid="pb-tour-exit" className="quiet" onClick={exit}>
           {t('説明を閉じる', 'Exit tour')} ×
         </button>
@@ -327,10 +325,10 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
           {last && (
             <div className="ux-finish pb-actions">
               <button className="primary" data-testid="pb-tour-hand" onClick={() => start('hand')}>
-                {t('手動で操作する', 'Try hands-on')} →
+                {t('自分で操作してみる', 'Explore a case yourself')} →
               </button>
               <button data-testid="pb-tour-demo" onClick={() => start('demo')}>
-                {t('12週間の詳細デモ', '12-week demo')}
+                {t('12週間の調整を見る', 'Follow a 12-week example')}
               </button>
             </div>
           )}

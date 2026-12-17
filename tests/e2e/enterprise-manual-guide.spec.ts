@@ -27,7 +27,7 @@ for (const lang of ['en', 'ja'] as const) {
       const { id, marker, press, screen, view, role } = session(page);
       await press('lang-' + lang, 'start-hand');
       await screen('board');
-      await expect(id('manual-guide').locator('dt').first()).toHaveText(lang === 'ja' ? '目的' : 'Purpose');
+      await expect(id('manual-guide').locator('dt').first()).toHaveText(lang === 'ja' ? 'この画面で確認すること' : 'What this screen is for');
       await press('guide-toggle');
       await expect(marker).toHaveCount(0);
       await press('open-UC-013', 'consult-skip');
@@ -45,7 +45,7 @@ for (const lang of ['en', 'ja'] as const) {
       await screen('share', 'recipient');
       await press('grant');
       await screen('share', 'account');
-      await expect(id('manual-next-text')).toContainText(lang === 'ja' ? '職場調整担当' : 'Coordinator');
+      await expect(id('manual-next-text')).toContainText(lang === 'ja' ? '職場の調整担当' : 'workplace coordinator');
       await press('withdraw');
       await screen('share', 'recipient');
       await role('O');
@@ -149,7 +149,7 @@ for (const lang of ['ja', 'en'] as const) {
     await id('recipient').selectOption('H');
     await press('field-request', 'field-aim', 'grant');
     await screen('share', 'account');
-    await expect(id('manual-next-text')).toContainText(lang === 'ja' ? '担当保健師' : 'Assigned nurse');
+    await expect(id('manual-next-text')).toContainText(lang === 'ja' ? '担当保健師' : 'Assigned occupational health nurse');
     await role('H');
     await screen('report', 'search');
     await expect(page.locator('body')).not.toContainText('9397');
@@ -158,7 +158,7 @@ for (const lang of ['ja', 'en'] as const) {
     await press('grant');
     await role('O');
     await press('sample', 'confirm', 'offer-sample');
-    await page.getByRole('combobox', { name: /決裁権限|Authority/ }).first().selectOption('external');
+    await page.getByRole('combobox', { name: /条件を決められる範囲|Decision-making authority/ }).first().selectOption('external');
     await press('freeze');
     await role('W');
     await view('agenda');
@@ -167,7 +167,7 @@ for (const lang of ['ja', 'en'] as const) {
     await view('diff');
     await press('purpose');
     await screen('diff', 'account');
-    await expect(id('manual-next-text')).toContainText(lang === 'ja' ? '本人' : 'Worker');
+    await expect(id('manual-next-text')).toContainText(lang === 'ja' ? '本人' : 'Employee');
     await role('A');
     await screen('board', 'account');
     await expect(page.locator('body')).not.toContainText('9397');
@@ -181,7 +181,7 @@ for (const lang of ['ja', 'en'] as const) {
     await press('grant');
     await view('diff');
     await screen('diff', 'account');
-    await expect(id('manual-next-text')).toContainText(lang === 'ja' ? '資源の決裁者' : 'Resource approver');
+    await expect(id('manual-next-text')).toContainText(lang === 'ja' ? '資源・条件の決裁担当' : 'Resource approver');
     await role('A');
     await screen('decision');
     await expect(marker).toHaveAttribute('data-guide-authorize', 'true');

@@ -10,7 +10,7 @@ for (const lang of ['ja', 'en'] as const) {
       await id('start-hand').click();
       await id('finish').click();
       await expect(id('completion')).toBeVisible();
-      await expect(id('completion').locator('li')).toHaveCount(0);
+      await expect(id('completion').locator('.pb-finish-lists li')).toHaveCount(0);
       await id('end-records').click();
       await id('open-UC-013').click();
       await expect(id('history')).toBeVisible();
@@ -20,7 +20,7 @@ for (const lang of ['ja', 'en'] as const) {
       await id('choice-hold').click();
       await id('outcome-finish').click();
       await expect(id('end-reason')).toContainText(reason);
-      await expect(id('completion').locator('li')).toHaveCount(1);
+      await expect(id('completion').locator('.pb-finish-lists li')).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
       await id('end-records').click();
       await expect(id('history')).toContainText(reason);
@@ -68,7 +68,7 @@ for (const lang of ['ja', 'en'] as const) {
       await page.clock.fastForward(7100);
       await expect(id('completion')).toBeVisible();
       await expect(id('demo')).toHaveAttribute('data-status','completed');
-      await expect(id('completion')).toContainText(lang === 'ja' ? '架空ケースの実演を終了' : 'fictional case demonstration has ended');
+      await expect(id('completion')).toContainText(lang === 'ja' ? '調整と振り返りの体験を終えました' : 'Your guided experience is complete');
       await id('end-records').click();
       await expect(id('history')).toBeVisible();
       await id('jump').selectOption('20');

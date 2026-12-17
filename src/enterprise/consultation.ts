@@ -69,7 +69,7 @@ export function consultationScript(s: Case): string[] {
     ['仕事と生活の時間を守れるよう、優先順位と確認先を整理したいです。', 'I would like clear priorities and a contact so I can keep work within working hours.'],
   ];
   return [
-    t('今の仕事でできていることと、負担を感じる場面を教えてください。', 'What is going well at work, and when do things become difficult?'),
+    t('今、仕事でできていることと、気になっていることを教えてください。', 'What is working well for you, and what would you like to discuss?'),
     t(...story[0]),
     t('仕事と生活の両立に向けて、働く条件を一つ変えるなら何を希望しますか。', 'What change in working conditions would help you balance work and everyday life?'),
     t(...story[1]),

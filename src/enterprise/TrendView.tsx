@@ -7,6 +7,7 @@ import {
   deliveries,
   describe,
   goalLabel,
+  periodLabel,
   levels,
   owners,
   type GoalKey,
@@ -36,10 +37,12 @@ const value = (g: TrendGoal, side: Side, lang: Props['lang']) => {
   const m = g[side];
   return describe(m && { ...m, unit: g.unit, target: g.target }, lang);
 };
-function label(key: GoalKey, side: Side, t: Translate) {
+function label(key: GoalKey, side: Side, t: Translate, viewer: Side) {
+  if (key === 'trial' && side === 'O' && viewer === 'O') return t('職場から見た実施状況', 'Your observation of employee activity');
+  if (key !== 'trial' && side === 'W' && viewer === 'W') return t('本人から見た支援の状況', 'Your observation of workplace support');
   if (key === 'trial')
-    return side === 'W' ? t('本人の実績', 'Worker report') : t('職場の観測', 'Workplace observation');
-  return side === 'W' ? t('本人から見た提供', 'Worker’s view') : t('職場の提供報告', 'Workplace report');
+    return side === 'W' ? t("本人の実施報告", "Employee activity report") : t("職場から見た実施状況", "Workplace's shared observation of activity");
+  return side === 'W' ? t("本人から見た支援の状況", "Employee's shared observation of support") : t("職場の提供報告", "Workplace provision report");
 }
 
 function showsSeries(props: Props, goal: GoalKey, side: Side) {
@@ -106,7 +109,7 @@ function Plot({
         {sides.map((side) => (
           <span key={side}>
             <i data-mark={side} />
-            {label(goal, side, t)}
+            {label(goal, side, t, props.role)}
           </span>
         ))}
       </div>
@@ -119,11 +122,11 @@ function Plot({
         {periods.map((p, index) => {
           const g = goals[index];
           const description = [
-            'D' + p.day,
+            periodLabel(p.day, lang),
             p.end,
             name,
             t('目標', 'Target') + ' ' + target(g, t),
-            ...sides.map((side) => label(goal, side, t) + ' ' + value(g, side, lang)),
+            ...sides.map((side) => label(goal, side, t, props.role) + ' ' + value(g, side, lang)),
           ].join(' · ');
           return (
             <button
@@ -167,7 +170,7 @@ function Plot({
                   </span>
                 ))}
               </span>
-              <span className="pt-day">D{p.day}</span>
+              <span className="pt-day">{periodLabel(p.day, props.lang)}</span>
             </button>
           );
         })}
@@ -198,7 +201,7 @@ function Detail({ props, resource }: { props: Props; resource?: GoalKey }) {
     <section className="pt-detail" data-testid="pb-trend-detail" data-cycle={p.number}>
       <div className="pt-heading">
         <h3>
-          {t('行動履歴', 'Action history')} · D{p.day}
+          {t("取り組みの記録", "Activity history")} · {periodLabel(p.day, props.lang)}
         </h3>
         <div className="pt-move">
           <button
@@ -307,14 +310,14 @@ function PeriodTable({ props, resource }: { props: Props; resource?: GoalKey }) 
   const t = translation(lang);
   const columns = [
     t('確認日', 'Review date'),
-    t('本人の目標', 'Worker target'),
-    ...(showsSeries(props, 'trial', 'W') ? [t('本人の実績', 'Worker report')] : []),
+    t("本人の取り組みの目標", "Employee activity target"),
+    ...(showsSeries(props, 'trial', 'W') ? [label('trial', 'W', t, props.role)] : []),
     ...(resource
       ? [
-          ...(showsSeries(props, 'trial', 'O') ? [t('職場の観測', 'Workplace observation')] : []),
+          ...(showsSeries(props, 'trial', 'O') ? [label('trial', 'O', t, props.role)] : []),
           t('提供目標', 'Provision target'),
-          ...(showsSeries(props, resource, 'O') ? [t('提供報告', 'Workplace report')] : []),
-          ...(showsSeries(props, resource, 'W') ? [t('本人から見た提供', 'Worker’s view')] : []),
+          ...(showsSeries(props, resource, 'O') ? [label(resource, 'O', t, props.role)] : []),
+          ...(showsSeries(props, resource, 'W') ? [label(resource, 'W', t, props.role)] : []),
           t('提供記録', 'Delivery log'),
         ]
       : []),
@@ -360,7 +363,7 @@ function PeriodTable({ props, resource }: { props: Props; resource?: GoalKey }) 
                   data-testid={'pb-period-' + p.number}
                   onClick={() => select(p.number)}
                 >
-                  D{p.day}
+                  {periodLabel(p.day, props.lang)}
                 </button>
                 <small>{p.end}</small>
               </th>
@@ -390,15 +393,14 @@ export function TrendView(props: Props) {
   return (
     <div className="pt-view" data-testid="pb-trend" data-cycle={current.number}>
       <div className="pt-heading">
-        <h2>{t('目標と実績の推移', 'Targets and reports over time')}</h2>
+        <h2>{t("取り組みと支援の経過", "Progress and workplace support over time")}</h2>
         <span>
           {periods[0].start} – {periods[periods.length - 1].end}
         </span>
       </div>
       <p className="pb-muted">
         {t(
-          'グラフか表で日付を選ぶと、その時の行動と調整を確認できます。',
-          'Select a date in the chart or table to review actions and adjustments.',
+          "日付を選ぶと、その時点の目標、実施報告、確認した条件、次の調整を振り返れます。", "Select a date to review the goals, reported activity, support conditions and next steps at that point.",
         )}
       </p>
       <p className="pb-muted">{effectEvidence(lang)}</p>
@@ -406,11 +408,11 @@ export function TrendView(props: Props) {
         {periods.map(period => (
           <button key={period.number} type="button" aria-pressed={period.number === current.number}
             data-testid={'pb-trend-tab-' + period.number} onClick={() => props.select(period.number)}>
-            D{period.day}
+            {periodLabel(period.day, props.lang)}
           </button>
         ))}
         {props.onCheckpoint && <button type="button" data-testid="pb-trend-d30" aria-controls="pb-day30-detail"
-          onClick={props.onCheckpoint}>{t('D30 確認会', 'D30 checkpoint')}</button>}
+          onClick={props.onCheckpoint}>{t("30日目の支援実施確認", "Day-30 support review")}</button>}
       </div>
       <div className="pt-content">
         <div className="pt-charts" id={id}>
@@ -422,7 +424,7 @@ export function TrendView(props: Props) {
                 aria-pressed={mobileSide === 'W'}
                 onClick={() => switchSide('W')}
               >
-                {t('本人の実績', 'Activity')}
+                {t("本人の実施報告", "Employee activity report")}
               </button>
               <button
                 type="button"
@@ -439,13 +441,13 @@ export function TrendView(props: Props) {
           {g && (
             <div className="pt-pair" data-testid="pb-trend-provision" aria-live="polite">
               <strong>
-                D{current.day} · {goalLabel(props.template, key, lang)} · {t('目標', 'Target')} {target(g, t)}
+                {periodLabel(current.day, props.lang)} · {goalLabel(props.template, key, lang)} · {t('目標', 'Target')} {target(g, t)}
               </strong>
               {(['W', 'O'] as const).filter(side => showsSeries(props, key, side)).map((side) => (
                 <div key={side}>
                   <span>
                     <i data-mark={side} />
-                    {label(key, side, t)}
+                    {label(key, side, t, props.role)}
                   </span>
                   <b>{value(g, side, lang)}</b>
                 </div>
@@ -470,6 +472,7 @@ export function TrendView(props: Props) {
             </small>
           )}
         </div>
+        {Object.values(current.goals).some(goal => goal.changed) && <p>{t("この時点で目標または条件を変更しています。", "The target or arrangements changed at this point.")}</p>}
         <Detail props={props} resource={key} />
       </div>
       <div className="pt-records">

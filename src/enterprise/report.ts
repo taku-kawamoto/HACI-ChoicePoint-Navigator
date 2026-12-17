@@ -16,7 +16,7 @@ import {
   type Account,
 } from './case';
 
-const meetings: Record<Meeting['state'], Copy> = {
+export const meetings: Record<Meeting['state'], Copy> = {
   held: ['面談実施（模擬）', 'Meeting held (simulated)'],
   deferred: ['面談保留', 'Meeting deferred'],
   other: ['別の相談先を希望', 'Another contact requested'],
@@ -69,7 +69,7 @@ export function report(s: Case, role: Account, timelines: Timeline[], assets: As
       add(
         2,
         [
-          g.active ? t('共有', 'Grant') : t('撤回', 'Withdrawal'),
+          g.active ? t('共有に同意', 'Permission granted') : t('共有を取り消しました', 'Permission withdrawn'),
           label(recipients, g.recipient),
           label(uses, g.use),
           g.fields.map((field) => label(labels, field)).join(', '),
@@ -120,7 +120,7 @@ export function report(s: Case, role: Account, timelines: Timeline[], assets: As
           o.owner,
           o.due,
           o.duration,
-          t('決裁権限', 'Authority') + ' — ' + label(authority, o.authority),
+          t('条件を決められる範囲', 'Decision-making authority') + ' — ' + label(authority, o.authority),
         ]
           .filter(Boolean)
           .join(' · '),

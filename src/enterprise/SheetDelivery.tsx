@@ -21,8 +21,7 @@ export function SheetDelivery({ input, onEvent, history }: Props) {
   const projection = projectLearningSheet(facts);
   const t = translation(input.lang);
   if (!projection) return <p className="pb-notice" data-testid="sheet-unavailable">
-    {t('この表示範囲で作成できる成果物はありません。自分が閲覧できる記録を選んでください。',
-      'There is no sheet available in this view. Choose a record available to your role.')}
+    {t('この表示範囲で作成できるシートはありません。', 'No learning sheet is available in this view.')}
   </p>;
   return <AuthorizedSheet key={projection.scopeKey} input={facts} projection={projection} onEvent={onEvent} history={history} />;
 }
@@ -91,19 +90,18 @@ function AuthorizedSheet({ input, projection, onEvent, history }: Props & { proj
     draft: t('未生成。まず掲載内容を確認してください。', 'No PDF generated. Review the sheet contents first.'),
     previewed: t('プレビュー中。この役割で掲載内容を確認してください。', 'Preview ready. Confirm the contents in this role.'),
     confirmed: t('掲載内容を確認しました。PDFを作成できます。', 'Contents confirmed. You can generate the PDF.'),
-    generating: t('PDFを作成中です。', 'Generating the PDF.'),
-    generated: t('PDFを作成しました。表示またはダウンロードできます。','PDF generated. You can view or download it.'),
-    download_requested: t('ダウンロードを開始しました。保存先はお使いのブラウザで確認してください。','Download requested. Check your browser for the saved file.'),
-    failed: t('PDFを作成できませんでした。もう一度作成してください。','PDF generation failed. Try generating it again.'),
+    generating: t('シートを作成しています。', 'Creating your learning sheet.'),
+    generated: t('シートができました。仕上がりを確認し、必要に応じて保存できます。', 'Your learning sheet is ready. Review the layout and download a copy if you wish.'),
+    download_requested: t('ダウンロードを開始しました。保存されたファイルは、お使いのブラウザでご確認ください。', 'The download has started. Check your browser to confirm where the file was saved.'),
+    failed: t('シートを作成できませんでした。内容と確認状態を見直し、もう一度お試しください。', 'The sheet could not be created. Review the contents and confirmation status, then try again.'),
   };
   return <section className="pb-panel sheet-delivery" data-testid="sheet-delivery" data-state={stage} data-role={input.role}>
-    <p className="pb-tag">{t('工程10　学習成果物', 'Step 10 · Learning outcome')}</p>
+    <p className="pb-tag">{t('学びを持ち帰るためのシート', 'Your learning sheet')}</p>
     <h2>{sheet.title}</h2>
-    <p>{t('この役割に許可された内容を、横1ページのPDFで保存できます。',
-      'Save a one-page landscape PDF containing the information available to this role.')}</p>
+    <p>{t('この立場で確認できる調整と学びを、横1枚のPDFにまとめられます。', 'Create a one-page landscape PDF of the adjustments and learning available to this role.')}</p>
     <div className="pb-actions">
       <button data-testid="sheet-preview" aria-expanded={reviewing} disabled={reviewing} onClick={() => record('previewed')}>
-        {reviewing ? t('掲載内容を表示中','Contents displayed') : t('掲載内容をプレビュー','Preview contents')}
+        {reviewing ? t('掲載内容を表示中','Contents displayed') : t('シートの内容を確認する', 'Preview the learning sheet')}
       </button>
     </div>
     {reviewing && <>
@@ -117,10 +115,10 @@ function AuthorizedSheet({ input, projection, onEvent, history }: Props & { proj
         <OperationButton t={t} data-testid="sheet-confirm" disabled={stage !== 'previewed'} confirmed={stage !== 'previewed'}
           reason={t('この役割と表示範囲について確認済みです。','Confirmed for this role and scope.')}
           onClick={() => { if (valid()) record('confirmed'); }}>
-          {t('この役割として内容を確認','Confirm contents in this role')}
+          {t('この立場で掲載内容を確認する', 'Confirm the contents for this role')}
         </OperationButton>
         <OperationButton t={t} data-testid="sheet-generate" disabled={!['confirmed','failed'].includes(stage)}
-          confirmed={readyFile} reason={status[stage]} onClick={generate}>{t('PDFを作成','Generate PDF')}</OperationButton>
+          confirmed={readyFile} reason={status[stage]} onClick={generate}>{t('学習シート（PDF）を作成する', 'Create the learning sheet (PDF)')}</OperationButton>
       </div>
     </>}
     <p role="status" data-testid="sheet-status">{status[stage]}</p>
@@ -128,20 +126,20 @@ function AuthorizedSheet({ input, projection, onEvent, history }: Props & { proj
       <summary>{t('この成果物の操作記録','Activity for this sheet')}</summary>
       {history.filter(e => e.role === input.role && e.scopeVersion === scopeKey).map((entry, i) =>
         <p key={i}>{new Date(entry.createdAt).toLocaleTimeString(input.lang)} · {entry.type === 'invalidated'
-          ? t('以前のプレビューは失効しました。','Previous preview invalidated.') : status[entry.type]}</p>)}
+          ? t('条件が変わったため、現在の内容を確認し直してください。', 'The details have changed. Review the current contents before creating a sheet.') : status[entry.type]}</p>)}
     </details>}
     {readyFile && file && <>
       <div className="pb-actions">
         <button onClick={() => setShowPdf(v => !v)} aria-expanded={showPdf} data-testid="sheet-view-pdf">
-          {showPdf ? t('PDF表示を閉じる','Close PDF view') : t('PDFの仕上がりを表示','View the PDF layout')}
+          {showPdf ? t('PDF表示を閉じる','Close PDF view') : t('PDFの仕上がりを見る', 'View the PDF layout')}
         </button>
-        <button className="primary" data-testid="sheet-download" onClick={download}>{t('PDFをダウンロード','Download PDF')}</button>
+        <button className="primary" data-testid="sheet-download" onClick={download}>{t('PDFを保存する', 'Download the PDF')}</button>
       </div>
       {showPdf && <img className="sheet-frame" alt={sheet.title} src={file.previewUrl} data-pdf-url={file.url} />}
-      <details className="pb-meta"><summary>{t('ファイルの確認情報','File verification')}</summary>
+      <details className="pb-meta"><summary>{t('ファイルの詳細・確認情報', 'File details and verification')}</summary>
         <p>{file.name}</p><p>SHA-256 · {file.hash}</p>
       </details>
-      <p className="pb-muted">{t('保存したコピーは、同意の撤回後も端末に残ります。','A downloaded copy remains on the device after consent is withdrawn.')}</p>
+      <p className="pb-muted">{t('保存したコピーは、共有への同意を取り消した後も端末に残る場合があります。', 'A copy you have saved may remain on your device after sharing permission is withdrawn.')}</p>
     </>}
   </section>;
 }

@@ -65,10 +65,11 @@ test('PB-AT08 · role-private learning, barrier response, transfer proof and ind
   await expect(field('assets')).toContainText(worker);
   await expect(page.locator('body')).not.toContainText(coordinator);
   await actor('R');
-  await expect(field('hr')).toContainText('Independent synthetic cohort');
+  await expect(field('hr')).toContainText('separate from the individual case');
   await expect(field('hr')).toContainText('2027-01-01 – 2027-03-31');
   await expect(field('metric-M-30')).toContainText('65%');
-  await expect(field('metric-M-30')).toContainText('78 / 120 · Missing 12');
+  await expect(field('metric-M-30')).toContainText('78 / 120');
+  await expect(field('metric-M-30')).toContainText('Number of records in scope 120 · Records with missing information 12');
   await expect(field('metric-M-TRANSFER')).toContainText('Withheld');
   await expect(field('metric-M-TRANSFER')).not.toContainText(/\d/);
   await expect(page.locator('body')).not.toContainText(/PRIVATE worker|PRIVATE coordinator/);

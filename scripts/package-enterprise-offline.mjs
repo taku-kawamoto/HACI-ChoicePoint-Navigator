@@ -22,7 +22,7 @@ catch (error) { if (error.code !== 'ENOENT') throw error; }
 if (process.env.HACI_EXPECTED_COMMIT) {
   assert.equal(source?.commit, process.env.HACI_EXPECTED_COMMIT, 'input must be the requested CI artifact');
   assert.equal(source.repository, 'taku-kawamoto/HACI-ChoicePoint-Navigator');
-  assert.equal(source.enterprise_version, '2.3');
+  assert.equal(source.enterprise_version, '2.4');
   assert.ok(source.workflow_run, 'missing CI workflow run');
 }
 
@@ -56,7 +56,6 @@ for (const name of js) {
     const alternate = /href:(['"\x60])\?model=circle\1/g;
     assert.ok(alternate.test(code), 'expected the additional web demo link');
     code = code.replace(alternate, 'href:' + JSON.stringify(fullWeb));
-    code = code.replace(/(?:HACI )?Circle v1\.1 ↗/g, 'Webデモ / Online demo ↗');
   }
   imports['haci-offline/' + name] = 'data:text/javascript;base64,' + Buffer.from(code).toString('base64');
 }
@@ -80,7 +79,7 @@ assert.ok(Object.keys(licenses).some(name => name.includes('OFL')), 'font licens
 const json = data => JSON.stringify(data).replace(/</g, '\\u003c');
 const html = original.replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/g, '')
   .replace(/<link\b[^>]*rel="stylesheet"[^>]*>/g, '')
-  .replace(/<title>.*?<\/title>/, '<title>HACI Enterprise v2.3</title>')
+  .replace(/<title>.*?<\/title>/, '<title>Weave Circle · Powered by HACI</title>')
   .replace('</head>', () => [
     ...styles,
     '<script type="application/json" id="offline-source">' + json(source) + '</script>',
@@ -94,7 +93,7 @@ await fs.mkdir(path.dirname(output), {recursive:true});
 await fs.writeFile(output, html);
 const file = { name:path.basename(output), bytes:Buffer.byteLength(html), sha256:hash(html) };
 await fs.writeFile(output + '.manifest.json', JSON.stringify({
-  version:'2.3', origin:source ? 'dist/source.json' : 'local rehearsal', source, inputs, file, fullWeb,
+  version:'2.4', origin:source ? 'dist/source.json' : 'local rehearsal', source, inputs, file, fullWeb,
   packaging:'Embedded compiled modules, styles and license notices; local entry opens Enterprise, optional web demo is a link.'
 }, null, 2) + '\n');
 console.log(JSON.stringify({file, source, original_inputs:Object.keys(inputs).length}));

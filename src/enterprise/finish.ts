@@ -76,7 +76,7 @@ export function finishSummary(lang: Language, role: Account, s?: Case, timeline?
     }
   }
   if (role === 'W' && s.events.some(e => e.actor === 'W' && e.type === 'local.export')) {
-    summary.done.push(t('自分用の記録を出力しました。', 'Exported a personal copy.'));
+    summary.done.push(t('自分用の記録の保存を開始しました。', 'Requested a download of your personal record.'));
   }
   // A private plan and a joint plan can coexist in history. Review only the active one.
   const plan = choice?.kind === 'private' ? -choice.rev : snap?.revision;

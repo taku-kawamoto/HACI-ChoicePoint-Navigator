@@ -102,23 +102,23 @@ export function ManualGuide({ page, role, lang, visible, toggle }: Props) {
   const next = guide.cues[index];
   const instructions = (compact: boolean) => (
     <dl>
-      <div><dt>{t('目的', 'Purpose')}</dt><dd>{t(...guide.purpose)}</dd></div>
+      <div><dt>{t('この画面で確認すること', 'What this screen is for')}</dt><dd>{t(...guide.purpose)}</dd></div>
       <div className="manual-guide-action">
-        <dt>{t('次の操作', 'Next action')}</dt>
+        <dt>{t('次に操作できること', 'Your next available action')}</dt>
         <dd data-testid={compact ? undefined : 'pb-manual-next-text'} aria-live={compact || !peek ? 'polite' : 'off'}>
           {next ? t(...next.instruction) : t('この画面に表示された内容を確認してください。', 'Review the content visible on this screen.')}
         </dd>
       </div>
-      <div><dt>{t('完了条件', 'Complete when')}</dt><dd>{t(...guide.complete)}</dd></div>
+      <div><dt>{t('この画面の確認が終わる条件', 'When this step is complete')}</dt><dd>{t(...guide.complete)}</dd></div>
     </dl>
   );
   return <>
     <aside className="manual-guide" ref={host} data-testid="pb-manual-guide"
-      aria-label={t('操作ガイド', 'Hands-on guide')} data-expanded={visible}>
+      aria-label={t('この画面のご案内', 'Guide for this screen')} data-expanded={visible}>
       <div className="manual-guide-heading">
-        <strong>{t('操作ガイド', 'Hands-on guide')}</strong>
+        <strong>{t('この画面のご案内', 'Guide for this screen')}</strong>
         <button type="button" className="quiet" aria-expanded={visible} aria-controls="pb-manual-instructions"
-          data-testid="pb-guide-toggle" onClick={toggle}>{visible ? t('隠す', 'Hide guide') : t('ガイドを表示', 'Show guide')}</button>
+          data-testid="pb-guide-toggle" onClick={toggle}>{visible ? t('案内を閉じる', 'Hide guidance') : t('案内を表示する', 'Show guidance')}</button>
       </div>
       <div id="pb-manual-instructions" hidden={!visible}>
         {visible && instructions(false)}
@@ -129,7 +129,7 @@ export function ManualGuide({ page, role, lang, visible, toggle }: Props) {
         aria-controls="pb-guide-peek" aria-expanded={peek}
         onClick={() => setPeek(open => !open)}>{t('ガイド', 'Guide')}</button>
       <aside id="pb-guide-peek" hidden={!peek} className="manual-guide-peek"
-        aria-label={t('この画面の操作ガイド', 'Guide for this screen')} data-testid="pb-guide-peek">
+        aria-label={t('この画面のご案内', 'Guide for this screen')} data-testid="pb-guide-peek">
         {peek && instructions(true)}
       </aside>
     </div>}
