@@ -31,9 +31,9 @@ function AuthorizedSheet({ input, projection, onEvent, history }: Props & { proj
   const { sheet, scopeKey } = projection;
   const t = translation(input.lang);
   const [stage, setStage] = useState<Stage>('draft');
-  const [file, setFile] = useState<{url: string; name: string; hash: string}>();
+  const [file, setFile] = useState<{url: string; previewUrl: string; name: string; hash: string}>();
   const [showPdf, setShowPdf] = useState(false);
-  const urlRef = useRef(''), active = useRef(false), changed = useRef(false);
+  const fileUrls = useRef<string[]>([]), active = useRef(false), changed = useRef(false);
   const callback = useRef(onEvent);
   callback.current = onEvent;
   function event(type: SheetEvent['type'], pdfHash?: string) {
@@ -43,7 +43,7 @@ function AuthorizedSheet({ input, projection, onEvent, history }: Props & { proj
     active.current = true;
     return () => {
       active.current = false;
-      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+      fileUrls.current.forEach(url => URL.revokeObjectURL(url));
       if (changed.current) event('invalidated');
     };
   }, [scopeKey]);
@@ -59,14 +59,17 @@ function AuthorizedSheet({ input, projection, onEvent, history }: Props & { proj
     if (!valid() || !['confirmed','failed'].includes(stage)) return;
     record('generating');
     try {
-      const { renderLearningPdf, learningPdfFilename } = await import('./learningPdf');
-      const bytes = await renderLearningPdf(sheet);
+      const { renderLearningArtifact, learningPdfFilename } = await import('./learningPdf');
+      const {bytes, previewSvg} = await renderLearningArtifact(sheet);
       if (!valid()) return;
       const hash = bytesToHex(sha256(bytes));
+      fileUrls.current.forEach(url => URL.revokeObjectURL(url));
+      fileUrls.current = [];
       const url = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
-      if (urlRef.current) URL.revokeObjectURL(urlRef.current);
-      urlRef.current = url;
-      setFile({url, hash, name: learningPdfFilename(sheet)});
+      fileUrls.current.push(url);
+      const previewUrl = URL.createObjectURL(new Blob([previewSvg], {type:'image/svg+xml;charset=utf-8'}));
+      fileUrls.current.push(previewUrl);
+      setFile({url, previewUrl, hash, name: learningPdfFilename(sheet)});
       record('generated', hash);
     } catch {
       if (valid()) record('failed');
@@ -130,11 +133,11 @@ function AuthorizedSheet({ input, projection, onEvent, history }: Props & { proj
     {readyFile && file && <>
       <div className="pb-actions">
         <button onClick={() => setShowPdf(v => !v)} aria-expanded={showPdf} data-testid="sheet-view-pdf">
-          {showPdf ? t('PDF表示を閉じる','Close PDF view') : t('実際のPDFを表示','View the PDF')}
+          {showPdf ? t('PDF表示を閉じる','Close PDF view') : t('PDFの仕上がりを表示','View the PDF layout')}
         </button>
         <button className="primary" data-testid="sheet-download" onClick={download}>{t('PDFをダウンロード','Download PDF')}</button>
       </div>
-      {showPdf && <iframe className="sheet-frame" title={sheet.title} src={file.url + '#toolbar=0'} />}
+      {showPdf && <img className="sheet-frame" alt={sheet.title} src={file.previewUrl} data-pdf-url={file.url} />}
       <details className="pb-meta"><summary>{t('ファイルの確認情報','File verification')}</summary>
         <p>{file.name}</p><p>SHA-256 · {file.hash}</p>
       </details>

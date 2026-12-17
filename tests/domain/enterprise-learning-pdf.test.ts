@@ -8,7 +8,7 @@ import { choose, current, demoCase, newCase } from '../../src/enterprise/case';
 import { professionalNote } from '../../src/enterprise/consultation';
 import { demoTimeline } from '../../src/enterprise/cycles';
 import { projectLearningSheet, type LearningSheetDTO } from '../../src/enterprise/learningSheet';
-import { learningPdfFilename, renderLearningPdf } from '../../src/enterprise/learningPdf';
+import { learningPdfFilename, renderLearningArtifact, renderLearningPdf } from '../../src/enterprise/learningPdf';
 import clinical from '../../docs/circle-model/enterprise-v2/fixtures/UC-013-enterprise.synthetic.json';
 
 const now = '2026-12-17T08:00:00Z';
@@ -36,11 +36,17 @@ async function readSheet(bytes: Uint8Array) {
 }
 
 async function verify(sheet: LearningSheetDTO, branch = '') {
-  const bytes = await renderLearningPdf(sheet);
+  const {bytes,previewSvg} = await renderLearningArtifact(sheet);
   const extracted = await readSheet(bytes);
+  const previewText = Array.from(previewSvg.matchAll(/<text\b[^>]*>([^<]*)<\/text>/g), ([,value]) =>
+    value.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&apos;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&')).join('\n');
+  expect(previewText).toBe(extracted);
+  expect(previewSvg).toContain('@font-face');
+  expect(previewSvg).not.toContain('<script');
   expect(extracted).toContain(sheet.title);
   expect(extracted).not.toMatch(/�|PRIVATE_EXCLUDED_SENTINEL/);
   for (const secret of [sentinel,d0Canary,d1Canary]) {
+    expect(previewSvg).not.toContain(secret);
     expect(extracted.replace(/\s/g,'')).not.toContain(secret);
     const utf16 = Buffer.from(secret,'utf16le');
     for (const needle of [Buffer.from(secret),utf16,Buffer.from(utf16).swap16()]) {
@@ -62,6 +68,15 @@ async function verify(sheet: LearningSheetDTO, branch = '') {
 }
 
 describe('FINAL-AT05/06/07/08/10/13 · read back selectable, independently composed PDF files', () => {
+  it('escapes printed XML characters in the preview and preserves the byte-only API', async () => {
+    const s=demoCase('en','approved');
+    const {sheet}=projectLearningSheet({s,role:'W',lang:'en',now})!;
+    const word='Read <record> & confirm';
+    const {previewSvg}=await renderLearningArtifact({...sheet,nextUse:word});
+    expect(previewSvg).toContain('Read &lt;record&gt; &amp; confirm');
+    expect(previewSvg).not.toContain('<record>');
+    expect((await readSheet(await renderLearningPdf({...sheet,nextUse:word})))).toContain(word);
+  });
   for (const lang of ['ja','en'] as const) {
     for (const role of ['W','O','R'] as const) {
       it(lang + ' ' + role + ' · retains role, period, terms, Unicode and visible reports on one sheet', async () => {

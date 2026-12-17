@@ -23,6 +23,8 @@ try {
       viewport:{width:lang === 'ja' ? 1280 : 390, height:844}});
     const page = await context.newPage();
     const errors = [], externalRequests = [], externalFiles = [], transfers = [];
+    const downloadNames = [];
+    page.on('download', download => downloadNames.push(download.suggestedFilename()));
     page.on('pageerror', error => errors.push(error.message.slice(0, 1000)));
     page.on('request', request => {
       if (/^https?:/.test(request.url())) externalRequests.push(request.url());
@@ -64,7 +66,18 @@ try {
       await id('sheet-generate').click();
       await id('sheet-download').waitFor({timeout:30000});
       await id('sheet-view-pdf').click();
-      await expect(page.locator('.sheet-frame')).toHaveAttribute('src',/^blob:/);
+      const preview = page.locator('img.sheet-frame');
+      await expect(preview).toHaveAttribute('src',/^blob:/);
+      const previewedPdfSha = await preview.evaluate(async image => {
+        await image.decode();
+        if (image.naturalWidth <= 0) throw new Error('preview image could not be decoded');
+        const visual = await fetch(image.src);
+        if (!visual.headers.get('content-type')?.startsWith('image/svg+xml')) throw new Error('expected an SVG preview');
+        if (!image.dataset.pdfUrl?.startsWith('blob:')) throw new Error('missing local PDF');
+        const original = await fetch(image.dataset.pdfUrl);
+        const digest = await crypto.subtle.digest('SHA-256', await original.arrayBuffer());
+        return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2,'0')).join('');
+      });
       const pending = page.waitForEvent('download');
       await id('sheet-download').click();
       const download = await pending;
@@ -73,6 +86,7 @@ try {
       await download.saveAs(dest);
       const bytes = await fs.readFile(dest);
       assert.equal(bytes.subarray(0, 5).toString(), '%PDF-');
+      assert.equal(sha(bytes), previewedPdfSha, 'preview PDF reference must match the named download');
       const pdf = await PDFDocument.load(bytes);
       assert.equal(pdf.getPageCount(),1);
       assert.deepEqual(pdf.getPage(0).getSize(),{width:960,height:540});
@@ -88,12 +102,13 @@ try {
       return { module, ttf:asset.startsWith('data:font/ttf;base64,AAEAAA'), encodedLength:asset.length };
     });
     assert.ok(font.ttf && font.encodedLength > 0);
+    assert.deepEqual(downloadNames, transfers.map(transfer => transfer.file), 'downloads must come from explicit requests');
     assert.deepEqual(errors, []);
     assert.deepEqual(externalFiles, []);
     assert.deepEqual(externalRequests, []);
     sessions.push({lang, viewport:page.viewportSize(), offline:true, entryProtocol:'file:', journeySteps:10,
       consultation:{ path:'manual → UC-013 → try → review → context', dialogueTurns:6 },
-      legacyLink:manifest.fullWeb, transfers, font, errors, externalFiles, externalRequests});
+      legacyLink:manifest.fullWeb, transfers, downloadNames, font, errors, externalFiles, externalRequests});
     await context.close();
   }
   const receipt = {verifiedAt:new Date().toISOString(), browser:browser.version(), file:manifest.file, source:manifest.source, sessions};

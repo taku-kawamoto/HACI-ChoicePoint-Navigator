@@ -1,4 +1,4 @@
-import { PDFDocument, rgb } from 'pdf-lib';
+import { PDFDocument, rgb, type RGB } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import compactFont from './fonts/HACILearningSans-Regular.ttf?inline';
 import alphabet from './fonts/learning-alphabet.txt?raw';
@@ -18,7 +18,10 @@ export function learningPdfFilename(sheet: LearningSheetDTO) {
 }
 
 // The renderer sees publishable fields only. It never looks up a case, consent, or private note.
-export async function renderLearningPdf(sheet: LearningSheetDTO): Promise<Uint8Array<ArrayBuffer>> {
+export async function renderLearningArtifact(sheet: LearningSheetDTO): Promise<{
+  bytes: Uint8Array<ArrayBuffer>;
+  previewSvg: string;
+}> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const coverage = new Set(alphabet);
@@ -33,6 +36,19 @@ export async function renderLearningPdf(sheet: LearningSheetDTO): Promise<Uint8A
   const roleName = { W: t('本人', 'Worker'), O: t('職場', 'Workplace'), R: t('人事', 'HR') }[sheet.role];
   const accent = sheet.role === 'W' ? rgb(.29, .17, .53) : sheet.role === 'O' ? rgb(.00, .34, .30) : rgb(.09, .30, .49);
   const seeRecord = t('詳細は権限内の記録を確認', 'See the authorized record for details');
+  // The PDF and its static browser preview consume the very same layout operations.
+  // Only application-owned inline font data is admitted to the SVG stylesheet.
+  if (!/^data:[\w.+/-]+;base64,[A-Za-z0-9+/=]+$/.test(fontData)) throw new Error('Expected local font data.');
+  const svg = [`<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img">`,
+    `<title>${escapeXml(sheet.title)}</title><style>@font-face{font-family:HACISheet;src:url(${fontData}) format("truetype")}text{font-family:HACISheet,sans-serif;font-kerning:none;font-variant-ligatures:none}</style>`,
+    '<rect width="960" height="540" fill="white"/>'];
+  function escapeXml(value: string) {
+    return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  }
+  function svgColor(value: RGB) {
+    return 'rgb(' + [value.red, value.green, value.blue].map(v => Math.round(v * 255)).join(',') + ')';
+  }
   const measureCache = new Map<string, number>();
   const measure = (value: string, size: number) => {
     let em = measureCache.get(value);
@@ -42,12 +58,22 @@ export async function renderLearningPdf(sheet: LearningSheetDTO): Promise<Uint8A
     }
     return em * size;
   };
-  const text = (value: string, x: number, y: number, size = 10.5, color = ink) =>
+  const text = (value: string, x: number, y: number, size = 10.5, color = ink) => {
     page.drawText(value, { x, y: paper.height - y - size, size, font, color });
-  const line = (x: number, y: number, width: number, color = rule, thickness = .65) =>
+    if (value) svg.push(`<text x="${x}" y="${y + size}" font-size="${size}" fill="${svgColor(color)}" xml:space="preserve" textLength="${measure(value, size)}" lengthAdjust="spacingAndGlyphs">${escapeXml(value)}</text>`);
+  };
+  const line = (x: number, y: number, width: number, color = rule, thickness = .65) => {
     page.drawLine({ start: { x, y: paper.height - y }, end: { x: x + width, y: paper.height - y }, color, thickness });
-  const rect = (x: number, y: number, width: number, height: number, color = pale) =>
+    svg.push(`<line x1="${x}" y1="${y}" x2="${x+width}" y2="${y}" stroke="${svgColor(color)}" stroke-width="${thickness}"/>`);
+  };
+  const rect = (x: number, y: number, width: number, height: number, color = pale) => {
     page.drawRectangle({ x, y: paper.height - y - height, width, height, color });
+    svg.push(`<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${svgColor(color)}"/>`);
+  };
+  const circle = (x: number, y: number, radius: number, color: RGB) => {
+    page.drawCircle({x, y:paper.height-y, size:radius, color});
+    svg.push(`<circle cx="${x}" cy="${y}" r="${radius}" fill="${svgColor(color)}"/>`);
+  };
 
   function wrap(value: string, width: number, size: number, limit: number): string[] {
     const reference = measure(seeRecord, size) <= width ? seeRecord : t('詳細参照', 'Details');
@@ -129,7 +155,7 @@ export async function renderLearningPdf(sheet: LearningSheetDTO): Promise<Uint8A
     const legendX = x1 + width - 137;
     line(legendX, 299, 12, muted, 2.3);
     text(t('目標', 'Target'), legendX + 16, 293, 9, muted);
-    page.drawCircle({ x: legendX + 58, y: paper.height - 299, size: 2.4, color: accent });
+    circle(legendX + 58, 299, 2.4, accent);
     text(t('自分の報告', 'Own report'), legendX + 65, 293, 9, accent);
     const hasPeer = points.some(point => point.peer !== null);
     const hasDelivery = points.some(point => point.delivery !== null);
@@ -171,7 +197,7 @@ export async function renderLearningPdf(sheet: LearningSheetDTO): Promise<Uint8A
       const scale = 43 / (unitMax.get(point.unit) ?? 1);
       line(miniX, top + 5, point.target * scale, muted, 1.6);
       if (point.own?.value != null) {
-        page.drawCircle({x: miniX + point.own.value * scale, y: paper.height - top - 5, size: 2.4, color: accent});
+        circle(miniX + point.own.value * scale, top + 5, 2.4, accent);
       }
     });
     belowChart = 330 + points.length * 16;
@@ -185,5 +211,10 @@ export async function renderLearningPdf(sheet: LearningSheetDTO): Promise<Uint8A
   text(hr
     ? t('参照　人事の組織学習画面で、指標の定義と集計の範囲を確認できます。', 'References   Read the definitions and reporting scope in the HR organizational learning view.')
     : t('参照　この役割の調整記録から、条件と観測の詳細を確認できます。', 'References   Consult the case records available to this role for condition and observation details.'), x1, 522, 9, muted);
-  return new Uint8Array(await doc.save());
+  svg.push('</svg>');
+  return {bytes:new Uint8Array(await doc.save()), previewSvg:svg.join('')};
+}
+
+export async function renderLearningPdf(sheet: LearningSheetDTO): Promise<Uint8Array<ArrayBuffer>> {
+  return (await renderLearningArtifact(sheet)).bytes;
 }

@@ -13,7 +13,15 @@ async function saveSheet(page: Page, info: TestInfo, name: string) {
   await id('generate').click();
   await expect(id('download')).toBeVisible();
   await id('view-pdf').click();
-  await expect(page.locator('.sheet-frame')).toHaveAttribute('src',/^blob:/);
+  const preview = page.locator('img.sheet-frame');
+  await expect(preview).toHaveAttribute('src',/^blob:/);
+  await expect.poll(() => preview.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBe(960);
+  const generatedHash = await preview.evaluate(async node => {
+    const url = node.getAttribute('data-pdf-url')!;
+    const data = await (await fetch(url)).arrayBuffer();
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+    return [...digest].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  });
   const pending = page.waitForEvent('download');
   await id('download').click();
   const download = await pending;
@@ -27,6 +35,7 @@ async function saveSheet(page: Page, info: TestInfo, name: string) {
   expect(pdf.getPageCount()).toBe(1);
   expect(pdf.getPage(0).getSize()).toEqual({width:960,height:540});
   const sha = createHash('sha256').update(bytes).digest('hex');
+  expect(generatedHash).toBe(sha);
   await expect(page.locator('.sheet-delivery details').filter({hasText:'SHA-256'})).toContainText(sha);
   await expect(id('delivery')).toHaveAttribute('data-state','download_requested');
   await writeFile(path+'.receipt.json',JSON.stringify({file:download.suggestedFilename(),sha256:sha,bytes:bytes.length,
@@ -115,7 +124,8 @@ test('FINAL-AT07/10/12 · an unapproved workplace proposal is reviewable only du
   await press('sample','confirm','offer-sample','freeze','finish');
   await saveSheet(page,info,'pre-agreement');
   await expect(page.getByTestId('sheet-contents')).not.toContainText('W_PRIVATE_EXAMPLE_DO_NOT_EXPORT');
-  const objectUrl=await page.locator('.sheet-frame').getAttribute('src');
+  const frame=page.locator('img.sheet-frame');
+  const publicUrls=await frame.evaluate(el=>[el.getAttribute('src')!,el.getAttribute('data-pdf-url')!]);
   await id('account').selectOption('W');
   await id('view').selectOption('share');
   await press('withdraw');
@@ -123,10 +133,10 @@ test('FINAL-AT07/10/12 · an unapproved workplace proposal is reviewable only du
   await expect(id('empty')).toBeVisible();
   await press('finish');
   await expect(page.getByTestId('sheet-delivery')).toHaveCount(0);
-  const revoked=await page.evaluate(async(url)=>{
-    try { const res=await fetch(url); return !res.ok; } catch { return true; }
-  },objectUrl!.split('#')[0]);
-  expect(revoked).toBe(true);
+  const revoked=await page.evaluate(urls=>Promise.all(urls.map(async url=>{
+    try { return !(await fetch(url)).ok; } catch { return true; }
+  })), publicUrls);
+  expect(revoked).toEqual([true,true]);
 });
 
 for (const choice of ['hold','private','stop','decline']) {
