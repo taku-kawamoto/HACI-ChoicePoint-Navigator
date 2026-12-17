@@ -198,3 +198,13 @@ describe('PB-AT02/03/04/07/09/10/14 enterprise case boundaries', () => {
     expect(visibleCases([choose(blank, 'W', 'decline', 'no')], 'O')).toEqual([]);
   });
 });
+
+it('R1-AT05 withholds plan approval when an offer has no duration', () => {
+  const s = demoCase('en', 'approved');
+  expect(approval(s)?.status).toBe('approved');
+  const snap = current(s)!;
+  for (const offer of snap.offers) expect(offer.duration).toBeTruthy();
+  const missing = structuredClone(s);
+  delete current(missing)!.offers[0].duration;
+  expect(approval(missing)?.status).not.toBe('approved');
+});

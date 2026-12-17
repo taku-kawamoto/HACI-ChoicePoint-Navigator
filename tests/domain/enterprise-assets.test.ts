@@ -86,6 +86,13 @@ describe('PB-AT10 · separate, revocable local permission, D5', () => {
   ('rejects unsafe or empty selections %o', patch => {
     expect(previewFile({ ...selection, ...patch } as Selection)).toBeNull();
   });
+  it.each(['ja', 'en'] as const)('INT-AT07 labels the evidence boundary in %s exports and reads earlier v1 files', lang => {
+    const data = previewFile({ ...selection, lang })!.data;
+    expect(data.effect_evidence).toContain(lang === 'ja' ? '未検証' : 'untested');
+    const { effect_evidence, ...earlier } = data;
+    expect(validFile(earlier)).toBe(true);
+    expect(validFile({ ...data, effect_evidence: 'proven' })).toBe(false);
+  });
   it('rejects unknown keys, free text in allowed fields, and malformed envelopes', () => {
     const data = previewFile({ ...selection, destination: 'personal_ai', action: true, lang: 'en' })!.data;
     expect(validFile(data)).toBe(true);

@@ -19,6 +19,12 @@
     "provenance": {
       "const": "Worker-selected prompts and optional self-reported trial counts, in recording order. Omitted values are unknown."
     },
+    "effect_evidence": {
+      "enum": [
+        "欠勤、復職、健康、能力への効果は未検証です。",
+        "Effects on absence, return to work, health and ability are untested."
+      ]
+    },
     "guidance": {
       "enum": [
         "選んだ内容だけを振り返る。健康、承認、条件の提供や効果を推測しない。提案は本人が決める。",

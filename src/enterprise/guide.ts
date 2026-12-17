@@ -23,3 +23,24 @@ export const frames:Frame[]=[
   ['export','W','本人が選んだ安全な項目だけをプレビュー。この実演ではファイルを出力しません。','Preview selected safe fields only. The demonstration downloads nothing.'],
   ['future','W','ここからは将来構想。選択頻度は効果や推奨順位を示しません。','Future concept only. Choice frequency does not establish effectiveness or rank options.'],
 ];
+
+// The same stage key selects the script, visible target and recovery state.
+// These targets live in the same role-scoped screens used during hands-on operation.
+const guideTargets: Record<string, string> = {
+  board: 'pb-open-UC-013', worker: 'pb-guided-selection', org: 'pb-original',
+  agenda: 'pb-agenda', diff: 'pb-diff', plan: 'pb-track',
+  rate: 'pb-goal-trial', reframe: 'pb-results-1', cycle2: 'pb-counterpart',
+  cycle3: 'pb-results-3', cycle4: 'pb-counterpart', cycle5: 'pb-results-5',
+  cycle6: 'pb-goal-trial', assets: 'pb-procedure', hr: 'pb-hr',
+  report: 'pb-history', export: 'pb-export-json', future: 'pb-future',
+};
+export function guideSelector(stage: string): string {
+  if (stage === 'circle') return '.circle-pair[data-number="03"] .circle-cell';
+  if (stage === 'agreement') return '.circle-pair[data-number="05"] .circle-cell';
+  if (stage === 'timeline') return '.pt-plot button[aria-pressed="true"]';
+  return '[data-testid="' + guideTargets[stage] + '"]';
+}
+
+export function visibleGuideTarget(root: HTMLElement | null, selector: string) {
+  return [...(root?.querySelectorAll<HTMLElement>(selector) ?? [])].find(node => node.offsetWidth > 0);
+}

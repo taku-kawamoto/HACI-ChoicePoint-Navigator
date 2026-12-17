@@ -45,7 +45,7 @@ for (const lang of ['ja', 'en']) {
     await page.clock.install({ time: new Date('2027-01-01T00:00:00Z') });
     await page.goto('/?model=enterprise');
     await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
-    await press('lang-' + lang, 'start-demo', 'pause');
+    await press('lang-' + lang, 'start-demo');
     await page.clock.runFor(16000);
     await expect(id('demo')).toHaveAttribute('data-stage', 'board');
     await press('next', 'back', 'pause');
@@ -71,7 +71,10 @@ for (const lang of ['ja', 'en']) {
       if (stage === 'cycle4') await expect(id('counterpart')).toBeVisible();
       if (stage === 'cycle6') await expect(id('cycles')).toContainText(/未観測|Not observed|Unobserved/i);
       if (stage === 'hr') await expect(id('hr')).toBeVisible();
-      if (stage === 'report') await expect(id('history')).toBeVisible();
+      if (stage === 'timeline' || stage === 'report' || stage === 'export') {
+        const panel = id(stage === 'timeline' ? 'trend' : stage === 'report' ? 'history' : 'export-json');
+        await expect(panel).toContainText(lang === 'ja' ? '効果は未検証' : 'are untested');
+      }
       if (stage === 'export') await expect(id('export-json')).toBeVisible();
     }
     await expect(id('future')).toBeVisible();
@@ -92,7 +95,7 @@ for (const lang of ['ja', 'en']) {
         const { press } = controls(page);
         const circle = (name: string) => page.getByTestId('circle-' + name);
         await page.goto('/?model=enterprise');
-        await press('lang-' + lang, 'start-demo', 'pause', 'next', 'next', 'next');
+        await press('lang-' + lang, 'start-demo', 'next', 'next', 'next');
         await fits(page);
         if (width < 768) {
           await circle('half-organization').tap();
@@ -190,6 +193,9 @@ test('PB-AT09/13 · six pairs and four exceptions allow private paths and stoppi
     await expect(id('original')).toHaveValue('');
     await press('sample', 'confirm');
     await expect(id('comparison')).toContainText(i < 6 ? 'PAIR-00' + (i + 1) : 'UC-' + code);
+    const remaining = ['副担当がいない日は縮小', '繁忙日の確保', '引受け容量が足りない日は保留',
+      '許可端末の不足', '決裁者の確認まで', '中立窓口で条件だけ'];
+    if (i < remaining.length) await expect(id('comparison')).toContainText(remaining[i]);
     if (i >= 8) await expect(id('choice-request')).toHaveCount(0);
     await press('choice-' + decisions[i]);
     await expect(id('outcome')).toContainText('健康支援');

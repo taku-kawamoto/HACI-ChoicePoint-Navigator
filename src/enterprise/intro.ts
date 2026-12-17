@@ -67,14 +67,22 @@ export function introduction(lang: Language): Scene[] {
       'A',
       t('急ぎの連絡は誰が受ける？', 'Who takes urgent calls?'),
       t(
-        '集中する時間を決めても、代わりに対応する人が必要です。職場は当番と、後に回せる仕事を確認します。',
-        'A calendar block alone leaves calls unanswered. The manager checks cover and which tasks can wait.',
+        '集中する時間を決めても、代わりに対応する人が必要です。職場は当番と、後に回せる仕事を面談議題にします。',
+        'A calendar block alone leaves calls unanswered. They put cover and work that can wait on the meeting agenda.',
       ),
       t('担当と例外を確認', 'Check cover and exceptions'),
       t(
         '引き受ける余裕がない日は保留し、別の日を相談できます。',
         'If there is no cover, they can defer and agree on another day.',
       ),
+    ),
+    subject(
+      'A',
+      t('集中枠の次に、当番の実施を確認', 'Did cover actually happen?'),
+      t('合意した当番と、その日の提供報告・本人の観測を別々に確認します。代替担当の余力が不明なら、その日の枠は保留できます。',
+        'Compare the agreed rota, delivery report and worker observation separately. Defer the block when backup capacity is unknown.'),
+      t('次回の枠をどう決める？', 'How should the next block be arranged?'),
+      t('次回は窓口の担当者と余力を事前に確認します。', 'Check the contact person and capacity before the next block.'),
     ),
     subject(
       'B',
@@ -93,8 +101,8 @@ export function introduction(lang: Language): Scene[] {
       'B',
       t('共有する前に、宛先と内容を確認', 'Check what others will see'),
       t(
-        'Bさんは共有先、目的、期間、項目を確認します。勤務の調整に必要な内容だけを職場に伝えます。',
-        'B checks the recipient, purpose, dates and wording. The workplace gets only the agreed work request.',
+        'Bさんは共有先、目的、期間、項目を確認します。勤務時間だけを共有し、承認端末・当番が用意できなければ別担当または保留を相談します。',
+        'B checks the recipient, purpose, dates and wording. Share work hours only. If an approved device or cover is unavailable, try a different contact or defer.',
       ),
       t('共有は本人が決める', 'B controls sharing'),
       t(
@@ -124,8 +132,8 @@ export function introduction(lang: Language): Scene[] {
       ),
       t('D42から次の条件へ', 'From day 42 to the next goal'),
       t(
-        '本人が縮小を選び、次の目標は双方の再確認を経て変わります。',
-        'C chooses a smaller goal. Both review it before it takes effect.',
+        'D42後の合意目標は3枠。D56は両者の報告に差があり、D84には終了を選びます。',
+        'The revised target is three slots after D42. Reports differ on D56. C chooses to finish on D84.',
       ),
     ),
     subject(
@@ -137,8 +145,8 @@ export function introduction(lang: Language): Scene[] {
       ),
       t('支援の手順を見直す', 'Review the support process'),
       t(
-        '当番と余力を事前に確認し、使えた手順を残します。個人の採点は行いません。',
-        'Check cover and capacity. Record useful steps.',
+        '担当・期日・決裁権を確認し、未提供なら障壁を記録。手順候補は試行を経て再利用を確認します。',
+        'Check owner, deadline and authority. Record obstacles and test a proposed procedure before confirming reuse.',
       ),
     ),
     subject(
@@ -150,21 +158,8 @@ export function introduction(lang: Language): Scene[] {
       ),
       t('個人の記録は表示しない', 'No individual records'),
       t(
-        '3人の例とは独立した架空集計です。少人数の内訳は表示しません。',
-        'This separate fictional cohort excludes the three stories. Small cells are withheld.',
-      ),
-    ),
-    subject(
-      'hr',
-      t('支援の手順を他の職場にも生かす', 'Can another team use the process?'),
-      t(
-        '人事は調整の成立と、その手順が別のケースで使われたかを分けて確認します。手順を試すことと効果を示すことは別です。',
-        'HR checks revised agreements and use in other cases separately. Trying a process does not establish effectiveness.',
-      ),
-      t('人事が次に検討すること', 'What can HR decide?'),
-      t(
-        '業務の引継ぎ方法や、勤務内研修を支える制度を見直します。',
-        'Review handovers and policies that make training possible during work hours.',
+        '3人の例とは独立した架空集計です。少人数は秘匿し、審査済みの支援手順を制度改善に生かします。',
+        'This separate fictional cohort excludes the three stories. Small cells are withheld. HR can review approved support procedures.',
       ),
     ),
     subject(

@@ -16,6 +16,9 @@ export type Context = {
   source: Voice;
   picks?: Picks;
   note?: string;
+  catalogVersion?: string;
+  selectedAt?: string;
+  confirmedBy?: Side;
   original: string;
   current: string;
   issue: string;
@@ -37,6 +40,7 @@ export type Offer = {
   resource: string;
   alternative: string;
   authority: 'pending' | 'delegated' | 'external';
+  duration?: string;
 };
 export type Grant = {
   caseId: string;
@@ -149,7 +153,9 @@ export function saveContext(s: Case, role: Account, c: Context): Case {
   )
     return s;
   if (c.status === 'confirmed' && !canConfirmContext(s, c)) return s;
-  return audit({ ...s, contexts: [...s.contexts, structuredClone(c)] }, role, 'context.' + c.status);
+  const stored = structuredClone(c);
+  if (stored.status === 'confirmed' && stored.source === 'selection') stored.confirmedBy = c.side;
+  return audit({ ...s, contexts: [...s.contexts, stored] }, role, 'context.' + c.status);
 }
 export const options: Decision[] = ['request', 'alternative', 'private', 'hold', 'decline', 'consult', 'stop'];
 export function choose(s: Case, role: Account, kind: Decision, reason: string): Case {
@@ -276,6 +282,7 @@ export function sampleOffers(s: Case, final = false): Offer[] {
     reduce: p.remove,
     resource: final ? p.resource : '',
     due: '2027-01-18',
+    duration: t('次の見直しまでの2週間', 'Two weeks until the next review'),
     alternative: t('確保できない日は保留し再相談', 'Defer and review if unavailable'),
   }));
 }
@@ -419,7 +426,7 @@ export function externalTerms(s: Case) {
   if (p?.stage !== 'post') return [];
   return p.offers
     .filter((o) => o.authority === 'external')
-    .map((o) => [o.id, o.action, o.resource, o.reduce, o.due].join(' · '));
+    .map((o) => [o.id, o.action, o.resource, o.reduce, o.due, o.duration || '—'].join(' · '));
 }
 export function authorize(s: Case, role: Account, revision: number): Case {
   const snap = current(s);
@@ -454,6 +461,7 @@ export function approval(s: Case) {
       (o) =>
         o.intent === 'yes' &&
         o.owner.trim() &&
+        o.duration?.trim() &&
         o.action.trim() &&
         o.resource.trim() &&
         o.reduce.trim() &&

@@ -125,6 +125,7 @@ export function report(s: Case, role: Account, timelines: Timeline[], assets: As
           o.resource,
           o.owner,
           o.due,
+          o.duration,
           t('決裁権限', 'Authority') + ' — ' + label(authority, o.authority),
         ]
           .filter(Boolean)

@@ -67,6 +67,7 @@ export function CircleView({ s, role, go, guided }: Props) {
       t(...authority[o.authority]),
       o.owner,
       o.due,
+      o.duration,
       o.alternative,
     ]
       .filter(Boolean)
@@ -414,7 +415,7 @@ function SnapshotText({ p, s }: { p: Snapshot; s: Case }) {
             · {t(...intent[o.intent])}
           </strong>
           <p>
-            {o.action} · {o.owner} · {o.due}
+            {o.action} · {o.owner} · {o.due} · {o.duration || '—'}
           </p>
           <p>
             {t('資源', 'Resources')} · {o.resource || t('未確認', 'Unconfirmed')}

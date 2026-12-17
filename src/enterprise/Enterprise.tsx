@@ -20,13 +20,14 @@ import {
 } from './case';
 import { templates, scenario } from './scenarios';
 import { createTimeline, demoTimeline, portableCounts, type Timeline } from './cycles';
-import { createAssets, demoAssets, type AssetsState } from './assets';
+import { createAssets, demoAssets, effectEvidence, type AssetsState } from './assets';
 import { Assets, Future, Portable } from './AssetViews';
 import { Cycles } from './CycleViews';
+import { R3Timeline } from './R3Timeline';
 import { choices, ChoiceView, ContextView, Offers, Sharing } from './Negotiation';
 import { AgendaView, CircleView, DiffView } from './Meeting';
 import { report, type Row } from './report';
-import { frames } from './guide';
+import { frames, guideSelector, visibleGuideTarget } from './guide';
 import '../circle/circle.css';
 import './enterprise.css';
 import { caseLabel, matchesCase, workerOrder } from './intro';
@@ -85,6 +86,7 @@ function History({ rows, lang, guided }: { rows: Row[]; lang: Language; guided: 
   );
   return (
     <section data-testid="pb-history">
+      <p className="pb-muted">{effectEvidence(lang)}</p>
       <div className="pb-panel pb-tools">
         <label>
           {t('閲覧できる記録を検索', 'Search visible records')}
@@ -190,13 +192,15 @@ function Brand() {
     </span>
   );
 }
+type EnterpriseMode = 'demo' | 'hand' | 'tour' | 'r3';
+
 function Start({
   lang,
   start,
   language,
 }: {
   lang?: Language;
-  start: (mode: 'demo' | 'hand' | 'tour') => void;
+  start: (mode: EnterpriseMode) => void;
   language: (l?: Language) => void;
 }) {
   const t = translation(lang ?? 'ja');
@@ -260,9 +264,16 @@ function Start({
               <button data-testid="pb-start-demo" onClick={() => start('demo')}>
                 <span>
                   {t('12週間の詳細デモ', '12-week demo')}
-                  <small>{t('Cさんの研修事例を自動再生', 'Autoplay C’s training case')}</small>
+                  <small>{t('Cさんの研修事例を順番に見る', 'Step through C’s training case')}</small>
                 </span>{' '}
                 ▷
+              </button>
+              <button data-testid="pb-start-r3" onClick={() => start('r3')}>
+                <span>
+                  {t('R3の観測記録を見る', 'Explore the R3 records')}
+                  <small>{t('12週間の目標・実績と共有範囲を比べる', 'Compare targets, reports and sharing over twelve weeks')}</small>
+                </span>{' '}
+                →
               </button>
             </section>
           )}
@@ -305,11 +316,13 @@ function Start({
 }
 export default function Enterprise() {
   const [lang, language] = useState<Language>(),
-    [mode, start] = useState<'demo' | 'hand' | 'tour'>();
+    [mode, start] = useState<EnterpriseMode>();
   useLayoutEffect(() => {
     document.documentElement.lang = lang ?? 'ja';
     window.scrollTo(0, 0);
   }, [lang, mode]);
+  if (lang && mode === 'r3')
+    return <R3Timeline lang={lang} origin="home" close={() => start(undefined)} />;
   if (lang && mode === 'tour')
     return (
       <div className="circle-app pb">
@@ -340,17 +353,20 @@ function Session({
   home: () => void;
 }) {
   const t = translation(lang);
+  const [reviewR3, setReviewR3] = useState(false);
   const [records, setRecords] = useState<Record<string, Bundle>>(() =>
     Object.fromEntries(templates.map((id) => [id, blank(lang, id)])),
   );
   const [who, account] = useState<Account>('W'),
     [active, open] = useState('UC-013'),
     [manual, go] = useState('board');
-  const [paused, pause] = useState(false),
+  const [paused, pause] = useState(true),
     [index, step] = useState(0),
     [period, turn] = useState(1),
     [color, theme] = useState('');
   const [delay, setDelay] = useState(7000);
+  const [missing, setMissing] = useState<number>();
+  const dirty = useRef(false);
   const [filter, setFilter] = useState('');
   const [stage, actor, ja, en, route, cycle] = frames[index];
   const stopped = index === frames.length - 1;
@@ -383,7 +399,15 @@ function Session({
   const screenKey = [role, active, page, index].join('/');
   useEffect(() => {
     if (!guided || paused || stopped) return;
-    const task = setTimeout(() => step((i) => Math.min(frames.length - 1, i + 1)), delay);
+    const targetReady = () => Boolean(visibleGuideTarget(header.current?.closest('main') ?? null, guideSelector(stage)));
+    function stopIfMissing() {
+      if (targetReady()) return false;
+      setMissing(index);
+      pause(true);
+      return true;
+    }
+    if (stopIfMissing()) return;
+    const task = setTimeout(() => { if (!stopIfMissing()) step(index + 1); }, delay);
     const hold = () => pause(true);
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') hold();
@@ -391,13 +415,17 @@ function Session({
     document.addEventListener('visibilitychange', hold);
     document.addEventListener('keydown', escape);
     window.addEventListener('wheel', hold, { passive: true });
+    window.addEventListener('touchstart', hold, { passive: true });
+    window.addEventListener('scroll', hold, { passive: true });
     return () => {
       clearTimeout(task);
       document.removeEventListener('visibilitychange', hold);
       document.removeEventListener('keydown', escape);
       window.removeEventListener('wheel', hold);
+      window.removeEventListener('touchstart', hold);
+      window.removeEventListener('scroll', hold);
     };
-  }, [guided, index, paused, stopped, delay]);
+  }, [guided, index, paused, stopped, delay, stage]);
   useLayoutEffect(() => {
     if (guided) return;
     header.current?.focus({ preventScroll: true });
@@ -408,24 +436,32 @@ function Session({
     pause(true);
     const guide = button.closest('aside');
     const root = header.current?.closest('main');
-    if (!root || !guide) return;
-    const selector =
-      stage === 'circle' || stage === 'agreement'
-        ? '.circle-pair[data-number="' + (stage === 'circle' ? '03' : '05') + '"] .circle-cell'
-        : stage === 'timeline'
-          ? '.pt-plot button[aria-pressed="true"]'
-          : 'h1';
-    const target = [...root.querySelectorAll<HTMLElement>(selector)].find((node) => node.offsetWidth) ?? header.current;
-    if (!target) return;
+    if (!root || !guide) {
+      setMissing(index);
+      return;
+    }
+    const selector = guideSelector(stage);
+    const target = visibleGuideTarget(root, selector);
+    if (!target) {
+      setMissing(index);
+      return;
+    }
+    setMissing(undefined);
     const inset = getComputedStyle(guide).position === 'sticky' ? guide.offsetHeight : 0;
     const rect = target.getBoundingClientRect();
     const space = innerHeight - inset - rect.height;
-    const top = inset + Math.max(12, selector === 'h1' ? 16 : space / 2);
+    const top = inset + Math.max(12, space / 2);
+    if (!target.matches('button, input, select, textarea, a[href], [tabindex]')) target.tabIndex = -1;
     target.focus({ preventScroll: true });
-    window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+    if (rect.top < inset || rect.bottom > innerHeight) window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+  }
+  function leave(action: () => void) {
+    if (guided || !dirty.current || window.confirm(t('入口や別モードへ移ると、この手動体験の入力が消えます。移動しますか？', 'Leave this session and discard its inputs?'))) action();
   }
   function put(patch: Partial<Bundle>) {
-    if (!guided && authorized) setRecords((prev) => ({ ...prev, [active]: { ...prev[active], ...patch } }));
+    if (guided || !authorized) return;
+    dirty.current = true;
+    setRecords((prev) => ({ ...prev, [active]: { ...prev[active], ...patch } }));
   }
   const update = (s: Case) => put({ s });
   // A view event contains the authorized role and section, never the body or search text.
@@ -649,7 +685,12 @@ function Session({
       case 'rate':
       case 'reframe':
       case 'timeline':
-        return (
+        return (<>
+          {guided && page === 'timeline' && s.template === 'UC-013' && (
+            <button data-testid="pb-open-r3" onClick={() => {pause(true);setReviewR3(true);}}>
+              {t('R3の12週間と比較する', 'Explore the R3 twelve-week example')} →
+            </button>
+          )}
           <Cycles
             value={timeline}
             onChange={(v) => {
@@ -683,7 +724,7 @@ function Session({
             }
             privateOnly={plan < 0}
           />
-        );
+        </>);
       case 'assets':
         return <Assets role={side} lang={lang} value={assets} onChange={(assets) => put({ assets })} guided={guided} />;
       case 'export':
@@ -707,6 +748,7 @@ function Session({
         return <Future lang={lang} />;
     }
   }
+  if (guided && reviewR3) return <R3Timeline lang={lang} origin="demo" close={() => setReviewR3(false)} />;
   return (
     <div
       className={'circle-app pb' + (guided ? ' ux-detailed' : '') + (role === 'O' ? ' circle-organization' : '')}
@@ -716,10 +758,10 @@ function Session({
         <Brand />
         <span className="pb-demo-label">{t('架空の実演', 'Fictional pilot')}</span>
         <div className="pb-controls">
-          <button onClick={switchMode} data-testid="pb-switch">
+          <button onClick={() => leave(switchMode)} data-testid="pb-switch">
             {guided ? t('手動で試す', 'Try hands-on') : t('自動デモ', 'Guided demo')}
           </button>
-          <button onClick={home}>{t('入口へ', 'Home')}</button>
+          <button onClick={() => leave(home)}>{t('入口へ', 'Home')}</button>
         </div>
       </header>
       {guided ? (
@@ -736,10 +778,11 @@ function Session({
                 {t(...actors[role])}
               </span>
               <button className="quiet" data-testid="pb-locate" onClick={(e) => locate(e.currentTarget)}>
-                {t('対象へ', 'Locate')} ↓
+                {missing === index ? t('対象を再確認', 'Retry target') : t('対象へ', 'Locate')} ↓
               </button>
             </div>
             <p aria-live="polite">{t(ja, en)}</p>
+            {missing === index && <p role="alert" data-testid="pb-missing-target">{t('対象を表示できないため停止しました。再確認するか、別の場面を選んでください。', 'Target unavailable. Retry or select another scene.')}</p>}
           </div>
           <div className="pb-actions">
             <button
@@ -756,6 +799,7 @@ function Session({
               data-testid="pb-pause"
               onClick={() => {
                 if (stopped) step(0);
+                setMissing(undefined);
                 pause(stopped ? false : !paused);
               }}
             >
@@ -854,14 +898,16 @@ function Session({
         data-page={page}
         data-guide={guided ? stage : undefined}
         key={screenKey}
+        onInputCapture={() => { if (!guided) dirty.current = true; }}
         onFocusCapture={() => {
           if (guided) pause(true);
         }}
         onTouchStartCapture={() => {
           if (guided) pause(true);
         }}
-        onClickCapture={() => {
+        onClickCapture={(e) => {
           if (guided) pause(true);
+          else if ((e.target as Element).closest('[data-testid^="pb-pick-"][aria-pressed]')) dirty.current = true;
         }}
       >
         {!guided && page !== 'board' && (

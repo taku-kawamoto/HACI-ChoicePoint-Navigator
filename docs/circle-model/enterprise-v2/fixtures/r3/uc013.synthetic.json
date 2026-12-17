@@ -1,0 +1,463 @@
+{
+  "datasetId": "HACI-PB-REBUILD-R3-20261217",
+  "synthetic": true,
+  "template": "UC-013",
+  "periods": [
+    {
+      "number": 1,
+      "day": 14,
+      "start": "2027-01-04",
+      "end": "2027-01-18",
+      "revision": 1,
+      "workerDecision": "continue",
+      "goals": {
+        "trial": {
+          "target": 4,
+          "W": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-01-18"
+          },
+          "O": {
+            "state": "reported",
+            "value": 2,
+            "recorded": "2027-01-18"
+          },
+          "shareWindow": null,
+          "delivery": null
+        },
+        "slot": {
+          "target": 4,
+          "W": {
+            "state": "reported",
+            "value": 2,
+            "recorded": "2027-01-18"
+          },
+          "O": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-01-18"
+          },
+          "shareWindow": [
+            "2027-01-18",
+            "2027-02-01"
+          ],
+          "delivery": "delivered"
+        },
+        "cover": {
+          "target": 4,
+          "W": {
+            "state": "partial",
+            "value": 2,
+            "recorded": "2027-01-18"
+          },
+          "O": {
+            "state": "partial",
+            "value": 3,
+            "recorded": "2027-01-18"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        },
+        "task": {
+          "target": 4,
+          "W": null,
+          "O": {
+            "state": "not_provided",
+            "value": null,
+            "recorded": "2027-01-18"
+          },
+          "shareWindow": null,
+          "delivery": "planned"
+        }
+      },
+      "contextRevision": 1
+    },
+    {
+      "number": 2,
+      "day": 28,
+      "start": "2027-01-18",
+      "end": "2027-02-01",
+      "revision": 2,
+      "workerDecision": "continue",
+      "goals": {
+        "trial": {
+          "target": 4,
+          "W": {
+            "state": "reported",
+            "value": 4,
+            "recorded": "2027-02-01"
+          },
+          "O": {
+            "state": "reported",
+            "value": 4,
+            "recorded": "2027-02-01"
+          },
+          "shareWindow": null,
+          "delivery": null
+        },
+        "slot": {
+          "target": 4,
+          "W": {
+            "state": "reported",
+            "value": 4,
+            "recorded": "2027-02-01"
+          },
+          "O": {
+            "state": "reported",
+            "value": 4,
+            "recorded": "2027-02-01"
+          },
+          "shareWindow": [
+            "2027-02-01",
+            "2027-02-15"
+          ],
+          "delivery": "delivered"
+        },
+        "cover": {
+          "target": 4,
+          "W": {
+            "state": "unobserved",
+            "value": null,
+            "recorded": "2027-02-01"
+          },
+          "O": {
+            "state": "reported",
+            "value": 4,
+            "recorded": "2027-02-01"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        },
+        "task": {
+          "target": 4,
+          "W": {
+            "state": "unobserved",
+            "value": null,
+            "recorded": "2027-02-01"
+          },
+          "O": {
+            "state": "partial",
+            "value": 1,
+            "recorded": "2027-02-01"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        }
+      },
+      "contextRevision": 1
+    },
+    {
+      "number": 3,
+      "day": 42,
+      "start": "2027-02-01",
+      "end": "2027-02-15",
+      "revision": 3,
+      "workerDecision": "request_reduction",
+      "goals": {
+        "trial": {
+          "target": 4,
+          "W": {
+            "state": "reported",
+            "value": 2,
+            "recorded": "2027-02-15"
+          },
+          "O": {
+            "state": "unobserved",
+            "value": null,
+            "recorded": "2027-02-15"
+          },
+          "shareWindow": null,
+          "delivery": null
+        },
+        "slot": {
+          "target": 4,
+          "W": {
+            "state": "reported",
+            "value": 2,
+            "recorded": "2027-02-15"
+          },
+          "O": {
+            "state": "reported",
+            "value": 2,
+            "recorded": "2027-02-15"
+          },
+          "shareWindow": [
+            "2027-02-15",
+            "2027-03-01"
+          ],
+          "delivery": "delivered"
+        },
+        "cover": {
+          "target": 4,
+          "W": {
+            "state": "reported",
+            "value": 0,
+            "recorded": "2027-02-15"
+          },
+          "O": {
+            "state": "reported",
+            "value": 0,
+            "recorded": "2027-02-15"
+          },
+          "shareWindow": null,
+          "delivery": "offered"
+        },
+        "task": {
+          "target": 4,
+          "W": {
+            "state": "no_opportunity",
+            "value": null,
+            "recorded": "2027-02-15"
+          },
+          "O": {
+            "state": "not_needed",
+            "value": null,
+            "recorded": "2027-02-15"
+          },
+          "shareWindow": null,
+          "delivery": "planned"
+        }
+      },
+      "contextRevision": 1
+    },
+    {
+      "number": 4,
+      "day": 56,
+      "start": "2027-02-15",
+      "end": "2027-03-01",
+      "revision": 4,
+      "workerDecision": "continue",
+      "goals": {
+        "trial": {
+          "target": 3,
+          "W": {
+            "state": "reported",
+            "value": 2,
+            "recorded": "2027-03-01"
+          },
+          "O": {
+            "state": "reported",
+            "value": 2,
+            "recorded": "2027-03-01"
+          },
+          "shareWindow": null,
+          "delivery": null
+        },
+        "slot": {
+          "target": 3,
+          "W": {
+            "state": "reported",
+            "value": 2,
+            "recorded": "2027-03-01"
+          },
+          "O": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-01"
+          },
+          "shareWindow": [
+            "2027-03-01",
+            "2027-03-15"
+          ],
+          "delivery": "delivered"
+        },
+        "cover": {
+          "target": 3,
+          "W": {
+            "state": "partial",
+            "value": 2,
+            "recorded": "2027-03-01"
+          },
+          "O": {
+            "state": "partial",
+            "value": 2,
+            "recorded": "2027-03-01"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        },
+        "task": {
+          "target": 3,
+          "W": {
+            "state": "partial",
+            "value": 1,
+            "recorded": "2027-03-01"
+          },
+          "O": {
+            "state": "partial",
+            "value": 2,
+            "recorded": "2027-03-01"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        }
+      },
+      "contextRevision": 1
+    },
+    {
+      "number": 5,
+      "day": 70,
+      "start": "2027-03-01",
+      "end": "2027-03-15",
+      "revision": 5,
+      "workerDecision": "hold_increase",
+      "goals": {
+        "trial": {
+          "target": 3,
+          "W": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-15"
+          },
+          "O": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-15"
+          },
+          "shareWindow": null,
+          "delivery": null
+        },
+        "slot": {
+          "target": 3,
+          "W": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-15"
+          },
+          "O": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-15"
+          },
+          "shareWindow": [
+            "2027-03-15",
+            "2027-03-29"
+          ],
+          "delivery": "delivered"
+        },
+        "cover": {
+          "target": 3,
+          "W": {
+            "state": "declined",
+            "value": null,
+            "recorded": "2027-03-15"
+          },
+          "O": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-15"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        },
+        "task": {
+          "target": 3,
+          "W": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-15"
+          },
+          "O": {
+            "state": "reported",
+            "value": 4,
+            "recorded": "2027-03-15"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        }
+      },
+      "contextRevision": 1
+    },
+    {
+      "number": 6,
+      "day": 84,
+      "start": "2027-03-15",
+      "end": "2027-03-29",
+      "revision": 6,
+      "workerDecision": "finish",
+      "goals": {
+        "trial": {
+          "target": 3,
+          "W": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-29"
+          },
+          "O": {
+            "state": "unobserved",
+            "value": null,
+            "recorded": "2027-03-29"
+          },
+          "shareWindow": null,
+          "delivery": null
+        },
+        "slot": {
+          "target": 3,
+          "W": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-29"
+          },
+          "O": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-29"
+          },
+          "shareWindow": [
+            "2027-03-29",
+            "2027-04-12"
+          ],
+          "delivery": "delivered"
+        },
+        "cover": {
+          "target": 3,
+          "W": {
+            "state": "not_applicable",
+            "value": null,
+            "recorded": "2027-03-29"
+          },
+          "O": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-29"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        },
+        "task": {
+          "target": 3,
+          "W": {
+            "state": "declined",
+            "value": null,
+            "recorded": "2027-03-29"
+          },
+          "O": {
+            "state": "reported",
+            "value": 3,
+            "recorded": "2027-03-29"
+          },
+          "shareWindow": null,
+          "delivery": "delivered"
+        }
+      },
+      "contextRevision": 1
+    }
+  ],
+  "checkpoints": [
+    {
+      "status": "deferred",
+      "planned": "2027-02-03",
+      "held": null,
+      "minutes": null,
+      "recorded": "2027-02-03"
+    },
+    {
+      "status": "held",
+      "planned": "2027-02-03",
+      "held": "2027-02-05",
+      "minutes": 18,
+      "recorded": "2027-02-05"
+    }
+  ]
+}

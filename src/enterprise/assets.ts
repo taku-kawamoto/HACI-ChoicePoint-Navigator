@@ -188,6 +188,9 @@ export type Selection = {
 type FileFields = { goal?: string; action?: string; trials?: number[] };
 const rules = schema.properties;
 const portableField = rules.fields.properties;
+export function effectEvidence(lang: Language) {
+  return rules.effect_evidence.enum[lang === 'ja' ? 0 : 1];
+}
 const expiryMs = 24 * 60 * 60 * 1000;
 export const portableLabels = (lang: Language) => {
   const idx = lang === 'ja' ? 0 : 1;
@@ -217,10 +220,11 @@ function createFile(s: Selection, now: number, alias: string) {
     schema_version: rules.schema_version.const, synthetic: true, export_mode: rules.export_mode.const,
     purpose: rules.purpose.const, export_alias: alias, generated_at: new Date(now).toISOString(),
     expires_at: new Date(now + expiryMs).toISOString(), recipient_class: s.destination,
-    provenance: rules.provenance.const, guidance: text.guidance, limitations: text.limitations, fields,
+    provenance: rules.provenance.const, effect_evidence: effectEvidence(s.lang), guidance: text.guidance, limitations: text.limitations, fields,
   };
 }
-type PersonalFile = NonNullable<ReturnType<typeof createFile>>;
+type GeneratedFile = NonNullable<ReturnType<typeof createFile>>;
+type PersonalFile = Omit<GeneratedFile, 'effect_evidence'> & { effect_evidence?: string };
 const plain = (obj: unknown): obj is Record<string, unknown> =>
   !!obj && typeof obj === 'object' && Object.getPrototypeOf(obj) === Object.prototype;
 function isoTime(value: unknown): value is string {
@@ -228,7 +232,7 @@ function isoTime(value: unknown): value is string {
 }
 
 export function validFile(value: unknown): value is PersonalFile {
-  if (!plain(value) || Object.keys(value).length !== schema.required.length ||
+  if (!plain(value) || !Object.keys(value).every(key => Object.hasOwn(rules, key)) ||
     !schema.required.every(key => Object.hasOwn(value, key)) ||
     value.schema_version !== rules.schema_version.const || value.synthetic !== true ||
     value.export_mode !== rules.export_mode.const || value.purpose !== rules.purpose.const ||
@@ -240,7 +244,10 @@ export function validFile(value: unknown): value is PersonalFile {
   const fields = value.fields;
   if (!plain(fields) || Object.keys(fields).length === 0 ||
     !Object.keys(fields).every(key => Object.hasOwn(portableField, key))) return false;
-  const text = portableLabels(value.guidance === rules.guidance.enum[0] ? 'ja' : 'en');
+  const lang = value.guidance === rules.guidance.enum[0] ? 'ja' : 'en';
+  const text = portableLabels(lang);
+  // Older v1 files omit the research notice. New files always include it.
+  if ('effect_evidence' in value && value.effect_evidence !== effectEvidence(lang)) return false;
   if (value.guidance !== text.guidance || value.limitations !== text.limitations ||
     ('goal' in fields && fields.goal !== text.goal) || ('action' in fields && fields.action !== text.action)) return false;
   return !('trials' in fields) || (Array.isArray(fields.trials) && fields.trials.length >= 1 &&

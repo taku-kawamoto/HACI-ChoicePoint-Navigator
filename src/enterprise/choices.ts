@@ -119,12 +119,21 @@ const featured: Partial<Record<string, Record<Side, Partial<Menu>>>> = {
     },
   },
 };
-const undecided: Copy = ['未定', 'Undecided'];
+const additional: Record<string, Copy> = {
+  other: ['その他', 'Other'], undecided: ['未定', 'Undecided'], unresolved: ['まだ整理できていない', 'Not yet clear'],
+  none: ['該当なし', 'Not applicable'], declined: ['答えない', 'Prefer not to answer'],
+};
+const exclusive = new Set(['undecided', 'unresolved', 'none', 'declined', 'hold']);
+export function choiceLabel(copy: Copy | undefined, lang: Language) {
+  const available = !!copy && copy.length === 2 && copy.every(text => typeof text === 'string' && text.trim().length > 0);
+  const t = translation(lang);
+  return { available, label: available ? t(...copy!) : t('翻訳未確認・選択できません', 'Translation unavailable · selection disabled') };
+}
 export function fieldOptions(s: Case, role: Side, field: ContextField) {
   const standard = (role === 'W' ? worker : workplace)[field];
   const specific = featured[s.template]?.[role]?.[field];
-  const t = translation(s.lang);
-  return Object.entries({ ...specific, ...standard, undecided }).map(([id, label]) => ({ id, label: t(...label) }));
+  const defer: Record<string, Copy> = field === 'desired' || field === 'point' ? { hold: ['今回は保留', 'Defer this decision'], consult: ['別の担当者へ相談する', 'Consult another contact'] } : {};
+  return Object.entries({ ...specific, ...standard, ...additional, ...defer }).map(([id, label]) => ({ id, ...choiceLabel(label, s.lang) }));
 }
 export function displayPick(s: Case, role: Side, field: ContextField, id: string) {
   return (
@@ -136,9 +145,9 @@ export function togglePick(picks: Picks, field: ContextField, id: string): Picks
   const before = picks[field] ?? [];
   const next = before.includes(id)
     ? before.filter((x) => x !== id)
-    : id === 'undecided'
+    : exclusive.has(id)
       ? [id]
-      : [...before.filter((x) => x !== 'undecided'), id];
+      : [...before.filter((x) => !exclusive.has(x)), id];
   return { ...picks, [field]: next };
 }
 export function validPicks(s: Case, role: Side, picks: Picks, field: ContextField) {
@@ -148,8 +157,8 @@ export function validPicks(s: Case, role: Side, picks: Picks, field: ContextFiel
     Array.isArray(ids) &&
     ids.length > 0 &&
     new Set(ids).size === ids.length &&
-    (!ids.includes('undecided') || ids.length === 1) &&
-    ids.every((id) => options.some((o) => o.id === id))
+    (!ids.some(id => exclusive.has(id)) || ids.length === 1) &&
+    ids.every((id) => options.some((o) => o.id === id && o.available))
   );
 }
 export function contextRows(c: Context, lang: Language) {
@@ -160,7 +169,7 @@ export function contextRows(c: Context, lang: Language) {
   if (c.source === 'selection' && c.note) rows.push(t('補足', 'Note') + ' · ' + c.note);
   return rows;
 }
-export function contextDraft(s: Case, role: Side, picks: Picks, note = ''): Context {
+export function contextDraft(s: Case, role: Side, picks: Picks, note = '', selectedAt?: string): Context {
   const chosen = Object.fromEntries(
     contextFields.map((key) => {
       const ids = picks[key] ?? [];
@@ -176,6 +185,8 @@ export function contextDraft(s: Case, role: Side, picks: Picks, note = ''): Cont
     side: role,
     source: 'selection',
     picks: structuredClone(picks),
+    catalogVersion: 'context-v2.1',
+    selectedAt,
     note: note.trim(),
     status: 'draft',
     revision: (previous?.revision ?? 0) + 1,

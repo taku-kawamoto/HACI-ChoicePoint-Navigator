@@ -81,6 +81,7 @@ export function ContextPicker({
   const t = translation(s.lang);
   const previous = own?.status === 'confirmed' && own.source === 'selection' ? own : undefined;
   const [answers, setAnswers] = useState<Picks>(previous?.picks ?? {});
+  const [selectedAt, setSelectedAt] = useState(previous?.selectedAt);
   const [note, setNote] = useState(previous?.note ?? '');
   const [step, setStep] = useState(0);
   const [noteOpen, showNote] = useState(false);
@@ -88,7 +89,7 @@ export function ContextPicker({
   const title = useRef<HTMLHeadingElement>(null);
   const review = step === steps.length;
   const question = steps[step];
-  const draft = contextDraft(s, role, answers, note);
+  const draft = contextDraft(s, role, answers, note, selectedAt);
   const noteInvalid = Boolean(note.trim() && !hasWords(note));
   const valid = review
     ? canConfirmContext(s, draft)
@@ -104,6 +105,7 @@ export function ContextPicker({
   }
   function reset() {
     setAnswers(previous?.picks ?? {});
+    setSelectedAt(previous?.selectedAt);
     setNote(previous?.note ?? '');
     showNote(false);
     setCancelled(true);
@@ -150,16 +152,18 @@ export function ContextPicker({
               <fieldset key={field} className="pb-pick-group">
                 <legend>{t(...contextLabels[field])}</legend>
                 <div>
-                  {fieldOptions(s, role, field).map(({ id, label }) => {
+                  {fieldOptions(s, role, field).map(({ id, label, available }) => {
                     const pressed = answers[field]?.includes(id) ?? false;
                     return (
                       <button
                         key={id}
                         type="button"
+                        disabled={!available}
                         aria-pressed={pressed}
                         data-testid={'pb-pick-' + field + '-' + id}
                         onClick={() => {
                           setCancelled(false);
+                          setSelectedAt(new Date().toISOString());
                           setAnswers((before) => togglePick(before, field, id));
                         }}
                       >

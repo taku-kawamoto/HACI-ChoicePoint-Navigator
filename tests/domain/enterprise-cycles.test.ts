@@ -250,3 +250,36 @@ describe('B04–06 · reciprocal milestones', () => {
     expect(canObserve(declined, declined.cycles[0])).toBe(false);
   });
 });
+
+it('INT-AT08 preserves the original D30 window and the reason for a deferred or unheld review', async () => {
+  const {onTimeD30} = await import('../../src/enterprise/cycles');
+  let history = createTimeline('UC-013', 'r3-check', 2);
+  for (const result of ['pending','deferred','not_held'] as const) {
+    history = recordD30(history,'O',{...checkpoint,result,delay: result==='pending'?'':'Cover unavailable'});
+  }
+  expect(history.checkpoints.map(x=>x.result)).toEqual(['pending','deferred','not_held']);
+  const late: Checkpoint = {...checkpoint,scheduled:'2027-02-07', performed:'2027-02-06',by:'manager',result:'confirmed',minutes:null};
+  expect(onTimeD30(late)).toBe(false);
+  expect(onTimeD30({...late,performed:'2027-02-03'})).toBe(true);
+  expect(onTimeD30({...late,performed:'',result:'deferred'})).toBe(false);
+  expect(recordD30(history,'O',{...late,result:'not_held'})).toBe(history);
+  expect(recordD30(history,'O',late).checkpoints.at(-1)?.minutes).toBeNull();
+});
+
+it('R1-AT06 retains conflicting 3/4 and 4/4 provision accounts with each reporter scope', () => {
+  const planned = supply(active(), 1, 'O', 'slot', 'planned');
+  const goal = planned.cycles[0].goals.find(g => g.key === 'slot')!;
+  expect(goal.target).toBe(4);
+  expect(goal.supply.map(e => e.stage)).toEqual(['planned']);
+  expect(goal.observations).toEqual({ W: [], O: [] });
+  const provided = observe(planned, 1, 'O', 'slot', 3, record(3));
+  const reported = observe(provided, 1, 'W', 'slot', 3, record(4));
+  const reportId = reported.cycles[0].goals.find(g => g.key === 'slot')!.observations.W[0].id;
+  const shared = shareObservation(reported, 1, 'W', 'slot', reportId, true);
+  const org = projectObservation(shared, 1, 'slot', 'O', 'O');
+  const worker = projectObservation(shared, 1, 'slot', 'W', 'O');
+  expect(org).toMatchObject({ actual: 3, target: 4, actor: 'O' });
+  expect(worker).toMatchObject({ actual: 4, target: 4, actor: 'W' });
+  expect(compareVisible(org, worker, 'pair')).toEqual({ kind: 'comparable', difference: 1 });
+  expect(shared.cycles[0].goals.find(g => g.key === 'slot')!.supply.map(e => e.stage)).toEqual(['planned']);
+});

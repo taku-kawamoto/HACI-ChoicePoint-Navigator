@@ -31,12 +31,12 @@ for (const lang of ['ja', 'en']) {
           'overview',
           'A',
           'A',
+          'A',
           'B',
           'B',
           'C',
           'C',
           'manager',
-          'hr',
           'hr',
           'start',
         ].entries()) {
@@ -46,7 +46,7 @@ for (const lang of ['ja', 'en']) {
           await expect(id('tour')).not.toContainText(/PAIR-|UC-\d|undefined|null/);
           await expect(id('account')).toHaveCount(0);
           await expect(id('tour-back')).toBeInViewport({ ratio: 0.95 });
-          if (i === 6) await expect(id('tour-review')).toContainText(/2 \/ 4\s+50%/);
+          if (i === 7) await expect(id('tour-review')).toContainText(/2 \/ 4\s+50%/);
           if (subject === 'hr') {
             await expect(id('tour-aggregate')).toContainText('2027 Q1');
             await expect(id('tour-aggregate')).not.toContainText(/D42|D56|[ABC]さん|Person [ABC]/);
@@ -79,7 +79,7 @@ for (const lang of ['ja', 'en']) {
         const { id, click } = await enter(page, lang, width, 844);
         await click('tour-start');
         await id('tour-menu').selectOption('10');
-        await click('tour-demo', 'pause');
+        await click('tour-demo');
         await id('jump').selectOption('3');
         await expect(id('demo')).toHaveAttribute('data-status', 'paused');
         const before = await page.evaluate(() => scrollY);
@@ -141,7 +141,7 @@ for (const lang of ['ja', 'en']) {
       await expect(id('tour')).toHaveAttribute('data-scene', String(scene));
     }
     await expect(id('tour')).toHaveAttribute('data-status', 'completed');
-    await click('tour-back', 'tour-next', 'tour-replay', 'tour-exit', 'start-demo');
+    await click('tour-back', 'tour-next', 'tour-replay', 'tour-exit', 'start-demo', 'pause');
     await page.mouse.wheel(0, 200);
     await expect(id('demo')).toHaveAttribute('data-status', 'paused');
     await page.clock.runFor(8000);
@@ -158,7 +158,7 @@ for (const lang of ['ja', 'en']) {
     await click('tour-start', 'tour-next');
     await fits(page);
     await id('tour-menu').selectOption('10');
-    await click('tour-demo', 'pause');
+    await click('tour-demo');
     await id('jump').selectOption('15');
     await click('trend-period-3');
     await expect(id('trend-detail')).toHaveAttribute('data-cycle', '3');

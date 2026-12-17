@@ -18,7 +18,7 @@ export const owners: Record<Spec['owner'], Copy> = {
 };
 export type Decision = 'maintain' | 'reduce' | 'change' | 'alternative' | 'hold' | 'close';
 export type Status = 'reported' | 'partial' | 'not_provided' | 'unobserved' | 'no_opportunity'
-  | 'not_applicable' | 'declined' | 'not_due';
+  | 'not_applicable' | 'not_needed' | 'declined' | 'not_due';
 type Track = 'none' | 'learning' | 'wellbeing' | 'both';
 export type Wellbeing = 'unobserved' | 'declined' | 'unchanged' | 'better' | 'worse';
 interface EventStamp { actor: Side; recordedAt: string; }
@@ -94,7 +94,7 @@ export interface Checkpoint {
   scheduled: string;
   performed: string;
   by: '' | 'manager' | 'coordinator' | 'training';
-  result: 'pending' | 'reported' | 'partial' | 'confirmed' | 'unavailable';
+  result: 'pending' | 'reported' | 'partial' | 'confirmed' | 'unavailable' | 'deferred' | 'not_held';
   delay: string;
   unresolved: string;
   minutes: number | null;
@@ -126,7 +126,7 @@ export const statusLabel: Record<Status, Copy> = {
   reported: ['実績を記録', 'Report actual'], partial: ['一部提供', 'Partly provided'],
   not_provided: ['未提供', 'Not provided'], unobserved: ['未観測', 'Not observed'],
   no_opportunity: ['機会なし', 'No opportunity'], not_applicable: ['該当なし', 'Not applicable'],
-  declined: ['辞退', 'Declined'], not_due: ['期間未到来', 'Not due yet'],
+  not_needed: ['今回は不要', 'Not needed this period'], declined: ['辞退', 'Declined'], not_due: ['期間未到来', 'Not due yet'],
 };
 export const levels: Copy[] = [
   ['未着手', 'Not started'], ['試行', 'Tried'], ['一部実施', 'Partly implemented'], ['合意した状態を確認', 'Agreed condition seen'],
@@ -247,7 +247,9 @@ export function percentage(actual: number | null, target: number, unit: Unit) {
 export function validInput(g: Goal, input: Input) {
   if (!validTarget(g.target, g.unit) || !validDate(input.observedAt) || !Object.hasOwn(statusLabel, input.state) ||
     (g.side === 'W' && ['not_provided', 'partial'].includes(input.state))) return false;
-  if (input.state !== 'reported') return input.actual === null;
+  if (input.state === 'not_provided') return input.actual === null || input.actual === 0;
+  if (input.state === 'partial' && input.actual === null) return true;
+  if (input.state !== 'reported' && input.state !== 'partial') return input.actual === null;
   const a = input.actual;
   return a !== null && Number.isSafeInteger(a) && a >= 0 && (g.unit !== 'ordinal' || a < levels.length);
 }
@@ -352,13 +354,21 @@ export function propose(t: Timeline, n: number, role: Side, decision: Decision, 
   return saveCycle(updated, { ...next, goals, adjustment: terms, contextRevision: c.contextRevision + (decision === 'maintain' && adjustment === 'same' ? 0 : 1), approvals: [] });
 }
 
+export function onTimeD30(entry: Checkpoint): boolean {
+  return Boolean(entry.performed && validDate(entry.performed) && entry.by &&
+    dayNumber(entry.performed) >= 0 && dayNumber(entry.performed) <= 30 &&
+    ['confirmed', 'partial'].includes(entry.result));
+}
+
 export function recordD30(t: Timeline, role: Side, entry: Checkpoint): Timeline {
   if (role !== 'O' || t.privateOnly || !validDate(entry.scheduled) ||
-    !['pending', 'reported', 'partial', 'confirmed', 'unavailable'].includes(entry.result) ||
+    !['pending', 'reported', 'partial', 'confirmed', 'unavailable', 'deferred', 'not_held'].includes(entry.result) ||
     !['', 'manager', 'coordinator', 'training'].includes(entry.by) ||
     (entry.minutes !== null && (!Number.isSafeInteger(entry.minutes) || entry.minutes < 0)) ||
     (entry.performed && !validDate(entry.performed)) ||
-    (!entry.performed && entry.result !== 'pending') || (entry.performed && !entry.by)) return t;
+    (!entry.performed && !['pending','deferred','not_held'].includes(entry.result)) ||
+    (['deferred','not_held'].includes(entry.result) && (!entry.delay.trim() || !!entry.performed)) ||
+    (entry.performed && (!entry.by || entry.result === 'pending'))) return t;
   return { ...t, checkpoints: [...t.checkpoints, { ...entry, ...stamp(role) }] };
 }
 
@@ -486,10 +496,11 @@ export function describe(v: Pick<Visible, 'actual' | 'state' | 'unit' | 'target'
   const t = translation(lang);
   if (!v) return '—';
   if (v.actual === null) return t(...statusLabel[v.state]);
-  if (v.unit === 'ordinal') return t(...levels[v.actual]);
+  const condition = v.state === 'reported' ? '' : t(...statusLabel[v.state]) + ' · ';
+  if (v.unit === 'ordinal') return condition + t(...levels[v.actual]);
   const unit = v.unit === 'minutes' ? t('分', ' min') : t('回', ' times');
   const rate = percentage(v.actual, v.target, v.unit);
-  return `${v.actual}/${v.target}${unit}${rate === null ? '' : ' · ' + rate + '%'}`;
+  return condition + `${v.actual}/${v.target}${unit}${rate === null ? '' : ' · ' + rate + '%'}`;
 }
 
 export function timelineReport(t: Timeline, role: Side, lang: Lang): Array<{ cycle: number; revision: number; text: string; }> {

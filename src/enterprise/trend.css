@@ -400,3 +400,7 @@
     print-color-adjust: exact;
   }
 }
+
+.pt-period-nav { display: flex; flex-wrap: wrap; gap: .35rem; margin: .75rem 0; }
+.pt-period-nav button { min-height: 44px; }
+.pt-period-nav button[aria-pressed=true] { font-weight: 700; text-decoration: underline; }

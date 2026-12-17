@@ -70,9 +70,16 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
       </div>
     );
   }
-  if (index === 0 || index === 10) return <IntroductionMap lang={lang} />;
-  if (index === 8 || index === 9) {
-    const keys = index === 8 ? ['M-30', 'M-BURDEN'] : ['M-REPLAN', 'M-ASSET'];
+  if (index === 0 || index === 10) return (
+    <div className="ux-example">
+      <b>{t('本人と職場の調整', 'How adjustment works')}</b>
+      {row(t('事前整理', 'Prepare'), t('本人の希望・職場の条件', 'Worker priorities / workplace conditions'))}
+      {row(t('面談・合意', 'Meet and agree'), t('案と提供条件を確認', 'Check the plan and support terms'))}
+      {row(t('提供・観測', 'Deliver and observe'), t('双方の学びを次の調整へ', 'Use each side’s learning to adjust again'), true)}
+    </div>
+  );
+  if (index === 9) {
+    const keys = ['M-30', 'M-ASSET'];
     const rows = availableMetrics(lang).filter((r) => keys.includes(r.id));
     return (
       <div data-testid="pb-tour-aggregate" className="ux-example">
@@ -99,10 +106,10 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
       </div>
     );
   }
-  if (index === 6 || index === 7) {
+  if (index === 7 || index === 8) {
     // This read-only rehearsal has its own fictional grants. It never reads a hands-on case.
     const sample = demoTimeline('UC-013', 'orientation', 2, 6);
-    if (index === 7) {
+    if (index === 8) {
       const workplace = projectObservation(sample, 4, 'slot', 'O', 'O');
       const shared = projectObservation(sample, 4, 'slot', 'W', 'O');
       return (
@@ -123,8 +130,9 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
         </div>
       );
     }
+    const periods = trendPeriods(sample, 'W');
     const w = projectObservation(sample, 3, 'trial', 'W', 'W');
-    const next = trendPeriods(sample, 'W').find((p) => p.number === 4)?.goals.trial;
+    const next = periods.find((p) => p.number === 4)?.goals.trial;
     return (
       <div className="ux-example" data-testid="pb-tour-review">
         <b>{t('D42 · 教材に取り組んだ回数', 'D42 · Training sessions')}</b>
@@ -132,11 +140,22 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
           t('本人の報告 / 目標', 'Reported / planned'),
           w?.actual == null ? '—' : w.actual + ' / ' + w.target + '　' + Math.round((w.actual / w.target) * 100) + '%',
         )}
+        <div className="ux-mini-chart" role="list" aria-label={t('本人報告・目標（回）', 'Worker reports and targets (sessions)')}>
+          {periods.map(p => {
+            const goal = p.goals.trial!;
+            const actual = goal.W?.actual;
+            return <span role="listitem" key={p.day}>
+              <small>D{p.day}</small>
+              <span aria-hidden="true"><i style={{height: goal.target * 5}} />{actual != null && <b style={{height: actual * 5}} />}</span>
+              <small>{actual ?? '—'}/{goal.target}</small>
+            </span>;
+          })}
+        </div>
         {row(t('次の目標', 'Next goal'), next?.target == null ? '—' : next.target + t('回', ' sessions'), true)}
       </div>
     );
   }
-  const person = index <= 2 ? 'UC-007' : index <= 4 ? 'UC-035' : 'UC-013';
+  const person = index <= 3 ? 'UC-007' : index <= 5 ? 'UC-035' : 'UC-013';
   const s = scenario(person, lang);
   return (
     <div className="ux-example">
@@ -150,25 +169,33 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
       {index === 2 && (
         <>
           {row(t('職場が用意するもの', 'Provide'), s.resource, true)}
+          {row(t('共有WHY', 'Shared WHY'), s.shared)}
           {row(t('後に回す仕事', 'Defer'), s.remove)}
         </>
       )}
       {index === 3 && (
         <>
+          {row(t('合意', 'Agreement'), t('集中枠の代替当番', 'Backup for a focus block'))}
+          {row(t('提供報告／本人の観測', 'Delivery report / observation'), t('未確認／未観測', 'Unconfirmed / not observed'), true)}
+          {row(t('見直し例', 'Possible revision'), t('余力未確認日は保留', 'Defer when capacity is unknown'))}
+        </>
+      )}
+      {index === 4 && (
+        <>
           {row(t('本人の希望', 'Personal aim'), s.worker, true)}
           {row(t('職場の条件', 'Workplace need'), s.org)}
         </>
       )}
-      {index === 4 && (
+      {index === 5 && (
         <>
           {row(t('職場調整担当に共有', 'Share with coordinator'), s.shared, true)}
           {row(t('本人のみ', 'Private'), t('私的な事情・面談原文', 'Private reasons and transcript'))}
         </>
       )}
-      {index === 5 && (
+      {index === 6 && (
         <>
-          {row(t('職場が用意するもの', 'Provide'), s.resource, true)}
-          {row(t('減らす仕事', 'Reduce'), s.remove)}
+          {row(t('本人の取り組み', 'Worker activity'), t('勤務内に教材を試す', 'Try materials during work'))}
+          {row(t('職場の支援目標', 'Workplace goals'), t('研修枠・代替当番・通常業務の延期／再配分', 'Training slots, backup cover and deferred or redistributed work'), true)}
         </>
       )}
     </div>
@@ -201,18 +228,23 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
     const stop = () => setAuto(false);
     document.addEventListener('visibilitychange', stop);
     window.addEventListener('wheel', stop, { passive: true });
-    window.addEventListener('touchmove', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('focusin', stop);
+    window.addEventListener('scroll', stop, { passive: true });
     return () => {
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', stop);
       window.removeEventListener('wheel', stop);
-      window.removeEventListener('touchmove', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('focusin', stop);
+      window.removeEventListener('scroll', stop);
     };
   }, [auto, index, intervalMs, last, scenes.length]);
   return (
     <div
       className="ux-tour"
       data-testid="pb-tour"
+      data-source="synthetic_development_only"
       data-scene={index + 1}
       data-subject={scene.subject}
       data-status={last ? 'completed' : auto ? 'playing' : 'paused'}

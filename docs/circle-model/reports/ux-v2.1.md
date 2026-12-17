@@ -1,5 +1,7 @@
 # HACI Enterprise v2.1　Phase Bの操作と検証
 
+正式要件の受領後に実施した再検証とUC-013の追加デモは [Phase B R3](phase-b-r3.md) に記録しています。
+
 2026-12-17 JST　[監査基準 d901c09](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/d901c0965f4c453d4367a25ab3433ebb1c89a3e2) → [機能と回帰試験 c42ae1f](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/c42ae1f11adc3f4a9f432f695bb46e9b9a315135) → [拡大時の修正を含む撮影版 a9af905](https://github.com/taku-kawamoto/HACI-ChoicePoint-Navigator/commit/a9af905cc2e1d4acff841d15abc0b88b5877f46d)。対象は `alter/circle-model` の `?model=enterprise`。公開サイトとmainへの反映は対象外。
 
 [画面比較42組](ux-v21-evidence/README.md) · [操作証跡と画像のSHA-256](ux-v21-evidence/comparison-manifest.json) · [実時間の再生記録](ux-v21-playback.csv) · [番号表示の調査](ux-v21-audit.md) · [背景処理の採否](ux-v21-background-provenance.csv)

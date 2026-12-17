@@ -42,7 +42,7 @@ function metric(value: Visible | null): Metric | null {
   return {
     state: value.state,
     actual: value.actual,
-    percent: value.state === 'reported' ? percentage(value.actual, value.target, value.unit) : null,
+    percent: percentage(value.actual, value.target, value.unit),
   };
 }
 

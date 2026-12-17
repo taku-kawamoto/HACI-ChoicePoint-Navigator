@@ -108,6 +108,18 @@ describe('Projected follow-up trends', () => {
     expect(trendPeriods(t, 'W')).toHaveLength(1);
   });
 
+  it('UX-AT11 keeps explicitly measured partial and undelivered resources distinct from unknown', () => {
+    const open = approveCycle(approveCycle(draft(), 1, 'W', 1), 1, 'O', 1);
+    for (const [state, actual, percent] of [
+      ['partial', 2, 50], ['partial', null, null], ['not_provided', 0, 0],
+      ['not_provided', null, null], ['not_needed', null, null],
+    ] as const) {
+      const changed = observe(open, 1, 'O', 'slot', 1, entry(actual, state));
+      expect(trendPeriods(changed, 'O')[0].goals.slot?.O).toEqual({state, actual, percent});
+    }
+    expect(observe(open, 1, 'O', 'slot', 1, entry(2, 'not_provided'))).toBe(open);
+  });
+
   it('renders accessible dates, D42 evidence and manual navigation without adding future guided controls', () => {
     const render = (guided: boolean, lang: 'ja' | 'en') =>
       renderToStaticMarkup(

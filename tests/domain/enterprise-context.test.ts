@@ -16,6 +16,8 @@ import {
   type Side,
 } from '../../src/enterprise/case';
 import {
+  choiceLabel,
+  validPicks,
   contextDraft,
   contextFields,
   contextRows,
@@ -196,4 +198,26 @@ it('keeps the three stories distinct across personal and workplace prompts', () 
     expect(ids(a, 'W')).not.toContain('boundary');
     expect(ids(b, 'O')).not.toContain('material');
   }
+});
+
+describe('UX-AT06/09 · selection meaning and provenance', () => {
+  for (const lang of ['ja', 'en'] as const) it(lang + ' preserves opt-out and requires complete translations', () => {
+    const s = newCase('UC-013', lang);
+    expect(choiceLabel(undefined, lang).available).toBe(false);
+    expect(choiceLabel(['未定', ''], lang).available).toBe(false);
+    expect(choiceLabel(['未定', 'Undecided'], lang).available).toBe(true);
+    expect(validPicks(s, 'W', {}, 'point')).toBe(false);
+    let answers = togglePick(picked, 'point', 'other');
+    expect(answers.point).toEqual(['slot', 'other']);
+    answers = togglePick(answers, 'point', 'hold');
+    expect(answers.point).toEqual(['hold']);
+    expect(togglePick(answers, 'point', 'hold').point).toEqual([]);
+    for (const id of ['none', 'unresolved', 'declined', 'undecided']) {
+      expect(validPicks(s, 'W', { point: [id] }, 'point')).toBe(true);
+      expect(validPicks(s, 'W', { point: [id, 'slot'] }, 'point')).toBe(false);
+    }
+    const when = '2027-01-04T00:00:00Z';
+    const saved = confirm(s, contextDraft(s, 'W', answers, '', when));
+    expect(context(saved, 'W')).toMatchObject({ catalogVersion: 'context-v2.1', confirmedBy: 'W', selectedAt: when });
+  });
 });

@@ -6,7 +6,7 @@ import {
   recordD30, recordWellbeing, reentry, revise, selectTrack, shareObservation, statusLabel,
   summary, supply, supplyPending, track, validInput, observe,
   type Checkpoint, type Cycle, type Decision, type Delivery, type Goal, type GoalKey, type Input,
-  type Side, type Spec, type Status, type Timeline, type Unit, type Wellbeing,
+  onTimeD30, type Side, type Spec, type Status, type Timeline, type Unit, type Wellbeing,
 } from './cycles';
 import { trendActivity, trendPeriods } from './trend';
 import { TrendView } from './TrendView';
@@ -159,7 +159,8 @@ function RatingForm({ value, c, role, lang, onChange, g, onSaved }: Editing & { 
     observedAt: current?.observedAt ?? c.end, evidence: current?.evidence ?? '',
     achieved: current?.achieved ?? '', obstacle: current?.obstacle ?? '',
   });
-  const actual = state === 'reported' && amount !== '' ? Number(amount) : null;
+  const supportsActual = ['reported', 'partial', 'not_provided'].includes(state);
+  const actual = supportsActual && amount !== '' ? Number(amount) : null;
   const candidate: Input = { ...notes, state: state || 'unobserved', actual };
   const valid = Boolean(state) && validInput(g, candidate);
   const rate = percentage(actual, g.target, g.unit);
@@ -175,7 +176,7 @@ function RatingForm({ value, c, role, lang, onChange, g, onSaved }: Editing & { 
           .map(k => <option key={k} value={k}>{t(...statusLabel[k])}</option>)}
       </select>
     </label>
-    {state === 'reported' && (g.unit === 'ordinal' ? <label>{t('観測した段階', 'Observed stage')}
+    {supportsActual && (g.unit === 'ordinal' ? <label>{t('観測した段階', 'Observed stage')}
       <select data-testid="pb-stage" value={amount} onChange={e => setAmount(e.target.value)}>
         <option value="">{t('未入力', 'Not entered')}</option>
         {levels.map((pair, i) => <option key={i} value={i}>{t(...pair)}</option>)}
@@ -372,7 +373,7 @@ function Reframe(p: Editing) {
 }
 
 const results: Record<Checkpoint['result'], Copy> = {
-  pending: ['未確認', 'Pending'], reported: ['提供報告のみ', 'Report only'], partial: ['一部確認', 'Partly confirmed'],
+  deferred: ['延期', 'Deferred'], not_held: ['未開催', 'Not held'], pending: ['未確認', 'Pending'], reported: ['提供報告のみ', 'Report only'], partial: ['一部確認', 'Partly confirmed'],
   confirmed: ['担当者が履行確認', 'Checked by the assigned reviewer'], unavailable: ['確認できず', 'Could not verify'],
 };
 function Day30({ value, role, lang, guided, onChange }: Props) {
@@ -382,15 +383,15 @@ function Day30({ value, role, lang, guided, onChange }: Props) {
     scheduled: '2027-02-03', performed: '', by: '', result: 'pending', delay: '', unresolved: '', minutes: null, transferred: '',
   });
   const delayed = Boolean(form.performed && form.performed > form.scheduled);
-  const valid = Boolean(form.scheduled && (!form.performed ? form.result === 'pending' : form.by) &&
+  const valid = Boolean(form.scheduled && (!form.performed ? form.result === 'pending' || (['deferred','not_held'].includes(form.result) && form.delay.trim()) : form.by && !['pending','not_held','deferred'].includes(form.result)) &&
     (form.minutes === null || Number.isSafeInteger(form.minutes) && form.minutes >= 0));
-  return <section className="pb-panel" data-testid="pb-d30">
+  return <section className="pb-panel" data-testid="pb-d30" id="pb-day30-detail" tabIndex={-1}>
     <h3>D30 · {t('独立した履行確認', 'Separate delivery check')}</h3>
     <p>{t('通常の6周期とは別に確認します。報告だけでは履行を確定しません。',
       'Separate from the six cycles. A report alone cannot verify delivery.')}</p>
     {role === 'O' && !value.privateOnly ? <div>
       <p role="status"><strong>{t(...results[last?.result ?? 'pending'])}</strong>
-        {' · '}{t('予定', 'Due')} {last?.scheduled ?? '2027-02-03'} · {t('実施', 'Performed')} {last?.performed || '—'}</p>
+        {' · '}{t('予定', 'Due')} {last?.scheduled ?? '2027-02-03'} · {t('実施', 'Performed')} {last?.performed || '—'}{last?.performed && ['partial','confirmed'].includes(last.result) && <small> · {onTimeD30(last) ? t('30日以内', 'Within 30 days') : t('30日以内の確認には含めない', 'Outside the 30-day window')}</small>}</p>
       {!guided && <details>
         <summary>{t('予定・確認結果・負担を記録', 'Record schedule, findings and workload')}</summary>
         <div className="pb-grid">
@@ -405,7 +406,7 @@ function Day30({ value, role, lang, guided, onChange }: Props) {
           <label>{t('確認結果', 'Result')}
             <select data-testid="pb-d30-result" value={form.result} onChange={e => set({ ...form, result: e.target.value as Checkpoint['result'] })}>
               {options(results, t)}</select></label>
-          <label>{t('遅延理由', 'Reason for delay')}{delayed ? ' · ' + t('予定超過', 'Late') : ''}
+          <label>{t('延期・未開催の理由', 'Reason for delay or non-attendance')}{delayed ? ' · ' + t('予定超過', 'Late') : ''}
             <input value={form.delay} onChange={e => set({ ...form, delay: e.target.value })} /></label>
           <label>{t('未解決事項', 'Open issues')}<input value={form.unresolved} onChange={e => set({ ...form, unresolved: e.target.value })} /></label>
           <label>{t('調整工数（分）', 'Coordination minutes')}
@@ -458,6 +459,7 @@ function TimelineView(p: Editing) {
       {current && activity ? <>
         <TrendView template={value.template} lang={lang} role={role} periods={periods}
           current={current} activity={activity} select={select}
+          onCheckpoint={value.privateOnly ? undefined : () => document.getElementById('pb-day30-detail')?.focus()}
           onNavigate={guided || !participating(value) ? undefined : p.onNavigate} />
         <details className="pt-all">
           <summary>D{current.day} · {t('すべての目標と共有要約', 'All goals and shared summary')}</summary>

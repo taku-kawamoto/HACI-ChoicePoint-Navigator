@@ -462,6 +462,7 @@ const replyFields = {
   reduce: ['減らす・延期する業務', 'Work removed or deferred'],
   owner: ['担当', 'Owner'],
   due: ['期限', 'Due'],
+  duration: ['適用期間', 'Duration'],
   alternative: ['別案・見送り条件', 'Alternative or stopping condition'],
 } satisfies Record<string, Copy>;
 export function OfferFields({
@@ -517,7 +518,7 @@ export function OfferFields({
                   {t(...replyFields[f])}
                   <input
                     type={f === 'due' ? 'date' : 'text'}
-                    value={o[f]}
+                    value={o[f] ?? ''}
                     onChange={(e) => edit({ [f]: e.target.value })}
                   />
                 </label>

@@ -12,6 +12,7 @@ import {
   type Side,
 } from './cycles';
 import type { Activity, Period, TrendGoal } from './trend';
+import { effectEvidence } from './assets';
 import './trend.css';
 
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
   current: Period;
   activity: Activity;
   select: (period: number) => void;
+  onCheckpoint?: () => void;
   onNavigate?: (view: 'plan' | 'rate' | 'reframe', n: number) => void;
 }
 
@@ -37,6 +39,10 @@ function label(key: GoalKey, side: Side, t: Translate) {
   if (key === 'trial')
     return side === 'W' ? t('本人の実績', 'Worker report') : t('職場の観測', 'Workplace observation');
   return side === 'W' ? t('本人から見た提供', 'Worker’s view') : t('職場の提供報告', 'Workplace report');
+}
+
+function showsSeries(props: Props, goal: GoalKey, side: Side) {
+  return side === props.role || props.periods.some(p => p.goals[goal]?.[side] != null);
 }
 
 // Each date is a single button. Chart ink, plain table and keyboard labels use
@@ -56,7 +62,7 @@ function Plot({
   const t = translation(lang);
   const trial = goal === 'trial';
   const dependencies = current.goals.trial!.dependencies;
-  const sides: Side[] = dependencies.length ? ['W', 'O'] : ['W'];
+  const sides = (['W', 'O'] as const).filter(side => showsSeries(props, goal, side));
   const goals = periods.map((p) => p.goals[goal]!);
   const numeric = goals.every((g) => g.unit !== 'ordinal' && g.unit === goals[0].unit);
   const max = Math.max(...goals.map((g) => Math.max(g.target, g.W?.actual ?? 0, g.O?.actual ?? 0)));
@@ -230,14 +236,16 @@ function Detail({ props, resource }: { props: Props; resource?: GoalKey }) {
           )}
         </div>
       </div>
-      {notes?.notes.length ? <p className="pt-notes">{notes.notes.join(' ')}</p> : null}
+      <p className="pt-notes">
+        {t('実施記録', 'Recorded actions')} · {notes?.notes.length ? notes.notes.join(' ') : t('表示可能な記録なし', 'No visible action record')}
+      </p>
       {activity.choices.map((choice, i) => (
         <div className="pt-choice" key={i}>
           <strong>
             {t('本人の選択', 'Worker choice')} · {t(...decisions[choice.decision])}
           </strong>
-          <p>{choice.reason}</p>
-          {choice.changes && <p>{choice.changes}</p>}
+          <p>{t('選択理由', 'Reason for choice')} · {choice.reason}</p>
+          {choice.changes && <p>{t('提案した条件', 'Proposed conditions')} · {choice.changes}</p>}
         </div>
       ))}
       {next?.adjustment && (
@@ -288,13 +296,13 @@ function PeriodTable({ props, resource }: { props: Props; resource?: GoalKey }) 
   const columns = [
     t('期間・計画版', 'Period and plan'),
     t('本人の目標', 'Worker target'),
-    t('本人の実績', 'Worker report'),
+    ...(showsSeries(props, 'trial', 'W') ? [t('本人の実績', 'Worker report')] : []),
     ...(resource
       ? [
-          t('職場の観測', 'Workplace observation'),
+          ...(showsSeries(props, 'trial', 'O') ? [t('職場の観測', 'Workplace observation')] : []),
           t('提供目標', 'Provision target'),
-          t('提供報告', 'Workplace report'),
-          t('本人から見た提供', 'Worker’s view'),
+          ...(showsSeries(props, resource, 'O') ? [t('提供報告', 'Workplace report')] : []),
+          ...(showsSeries(props, resource, 'W') ? [t('本人から見た提供', 'Worker’s view')] : []),
           t('提供記録', 'Delivery log'),
         ]
       : []),
@@ -320,9 +328,15 @@ function PeriodTable({ props, resource }: { props: Props; resource?: GoalKey }) 
           const g = resource && p.goals[resource];
           const cells = [
             target(trial, t),
-            value(trial, 'W', lang),
+            ...(showsSeries(props, 'trial', 'W') ? [value(trial, 'W', lang)] : []),
             ...(g
-              ? [value(trial, 'O', lang), target(g, t), value(g, 'O', lang), value(g, 'W', lang), delivery(g, t)]
+              ? [
+                ...(showsSeries(props, 'trial', 'O') ? [value(trial, 'O', lang)] : []),
+                target(g, t),
+                ...(showsSeries(props, resource!, 'O') ? [value(g, 'O', lang)] : []),
+                ...(showsSeries(props, resource!, 'W') ? [value(g, 'W', lang)] : []),
+                delivery(g, t),
+              ]
               : []),
           ];
           return (
@@ -375,6 +389,17 @@ export function TrendView(props: Props) {
           'Select a date in the chart or table to review actions and adjustments.',
         )}
       </p>
+      <p className="pb-muted">{effectEvidence(lang)}</p>
+      <div className="pt-period-nav" role="group" aria-label={t('周期と確認会', 'Periods and checkpoint')}>
+        {periods.map(period => (
+          <button key={period.number} type="button" aria-pressed={period.number === current.number}
+            data-testid={'pb-trend-tab-' + period.number} onClick={() => props.select(period.number)}>
+            D{period.day}
+          </button>
+        ))}
+        {props.onCheckpoint && <button type="button" data-testid="pb-trend-d30" aria-controls="pb-day30-detail"
+          onClick={props.onCheckpoint}>{t('D30 確認会', 'D30 checkpoint')}</button>}
+      </div>
       <div className="pt-content">
         <div className="pt-charts" id={id}>
           {g && (
@@ -404,7 +429,7 @@ export function TrendView(props: Props) {
               <strong>
                 D{current.day} · {goalLabel(props.template, key, lang)} · {t('目標', 'Target')} {target(g, t)}
               </strong>
-              {(['W', 'O'] as const).map((side) => (
+              {(['W', 'O'] as const).filter(side => showsSeries(props, key, side)).map((side) => (
                 <div key={side}>
                   <span>
                     <i data-mark={side} />

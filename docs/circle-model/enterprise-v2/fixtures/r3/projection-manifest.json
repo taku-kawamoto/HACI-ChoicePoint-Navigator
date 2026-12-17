@@ -1,0 +1,38 @@
+{
+  "dataset_id": "HACI-PB-REBUILD-R3-20261217",
+  "source_sha256": "31ac0608bbd0b977a8e195bd538222542f4c1b736eccc0589fd51ea2c5cd2b5a",
+  "normalized_sha256": "804334455e28db8ed3478bf9da8709dbfaa7c7c4c40d3e337ddfe1fdfc03397b",
+  "output": "uc013.synthetic.json",
+  "periods": 6,
+  "goals": 24,
+  "report_slots": 48,
+  "mapping": {
+    "observation_states": {
+      "declined": "declined",
+      "no_opportunity": "no_opportunity",
+      "not_applicable": "not_applicable",
+      "not_due": "not_due",
+      "not_needed": "not_needed",
+      "not_provided": "not_provided",
+      "partial": "partial",
+      "reported": "reported",
+      "unobserved": "unobserved"
+    },
+    "goal_units": {
+      "trial": "sessions",
+      "slot": "uninterrupted_slots",
+      "cover": "cover_blocks",
+      "task": "tallies_rescheduled"
+    },
+    "checkpoints": "Workplace-only deferred and held records, independent of goal observations; minutes are synthetic coordination time.",
+    "W": "worker report",
+    "O": "workplace report",
+    "partial": "partial with authored count",
+    "unentered": "no observation record",
+    "unit": "count, limited to the definition of each goal",
+    "delivery": "latest independent D3 event through period end, workplace only",
+    "shareWindow": "W slot to O for condition review on [from,until), bound to this plan, observation and fields",
+    "contextRevision": "local version 1 for the single source post-meeting snapshot",
+    "workerDecision": "selected action in the worker review, visible to the worker only"
+  }
+}
