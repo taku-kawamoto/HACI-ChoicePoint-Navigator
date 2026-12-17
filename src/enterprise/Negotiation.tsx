@@ -7,7 +7,7 @@ import {
   canConfirmContext,
   choices,
   contextFields,
-  contextLabels,
+  contextHeadings,
   hasWords,
   intent,
   labels,
@@ -166,7 +166,7 @@ export function ContextView({ s, role, guided, update, go, initialPicks }: Props
               const invalid = Boolean(draft[k].trim() && !hasWords(draft[k]));
               return (
                 <label key={k}>
-                  {t(...contextLabels[k])}
+                  {t(...contextHeadings(role)[k])}
                   {['current', 'issue', 'desired'].includes(k) && ' *'}
                   <textarea
                     rows={2}
@@ -189,7 +189,7 @@ export function ContextView({ s, role, guided, update, go, initialPicks }: Props
               <button data-testid="pb-text-cancel" className="quiet" onClick={() => setDraft(undefined)}>
                 {t('選択式に戻る', 'Back to choices')}
               </button>
-              <OperationButton t={t} reason={t("現状・課題・希望を記入し、数字だけの項目には説明や単位を加えてください。", "Complete the situation, obstacle and desired outcome. Add a description or unit to numeric-only entries.")}
+              <OperationButton t={t} reason={t("今の状況、調整したいこと、希望する条件を記入してください。数字には説明や単位を添えられます。", "Describe the current situation, what you would like to address and what you would like to change. Include a description or unit with numbers.")}
                 className="primary"
                 data-testid="pb-confirm"
                 disabled={!canConfirmContext(s, draft)}

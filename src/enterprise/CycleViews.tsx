@@ -214,7 +214,7 @@ function RatingForm({ value, c, role, lang, onChange, g, onSaved }: Editing & { 
       : !validDate(notes.observedAt) ? t('実際に観測した日付を有効な年月日で入力してください。', 'Enter a valid date for the observation.')
       : state === 'not_provided' ? t('未提供では実績を空欄または0にしてください。', 'For not provided, leave the actual blank or enter zero.')
       : g.unit === 'ordinal' ? t('観測した段階を選んでください。', 'Select the observed stage.')
-      : t("0以上の整数で実施数を記録してください。確認できない場合は「未観測」を選べます。", "Enter a whole number of 0 or more. If you could not observe the activity, choose “Not observed”.")} confirmed={Boolean(unchanged)} type="button" data-testid="pb-rating-confirm" className="primary" disabled={!valid || unchanged}
+      : t("0以上の整数で実施数を記録してください。確認できない場合は「実施状況は未確認です」を選べます。", "Enter a whole number of 0 or more. If you could not observe the activity, choose “Not observed”.")} confirmed={Boolean(unchanged)} type="button" data-testid="pb-rating-confirm" className="primary" disabled={!valid || unchanged}
       onClick={() => { onSaved(); onChange(observe(value, c.number, role, g.key, c.revision, candidate)); }}>
       {current ? t("記録を訂正する（以前の共有は解除）", "Correct my record and withdraw its previous sharing") : t("ご自身の観測を記録する", "Save my observation")}</OperationButton>
   </div>;
@@ -538,9 +538,9 @@ export function Cycles(p: Props) {
       'Illustrative schedule from D0, every 14 days for 12 weeks. Dates can change. Seek support or pause at any time.')}</p>
     {view === 'timeline' ? <TimelineView key={id} {...next} /> : <>
       {paused && <p className="pb-notice">{privateOnly
-        ? t('実行の記録は停止中です。「実際にできたこと」で履歴を確認できます。', 'Tracking has stopped. View your history under “Record observations”.')
-        : t('記録を停止しても、過去の共有は継続します。「実際にできたこと」で周期と目標を選ぶと、履歴の確認と共有の撤回ができます。',
-          'Stopping tracking keeps previous shares in place. Under “Record observations”, choose a period and goal to review your history or withdraw sharing.')}</p>}
+        ? t('実行の記録は停止中です。「今回の取り組みを振り返る」で履歴を確認できます。', 'Tracking has stopped. View your history under “Review this period”.')
+        : t('記録を停止しても、過去の共有は継続します。「今回の取り組みを振り返る」で周期と目標を選ぶと、履歴の確認と共有の撤回ができます。',
+          'Stopping tracking keeps previous shares in place. Under “Review this period”, choose a period and goal to review your history or withdraw sharing.')}</p>}
       {reviewOnly && !p.guided && value.cycles.some(x => !isOpen(value, x) || !approved(value, x)) &&
         <OperationStatus t={t} id="pb-period-restriction" state="blocked">{t('記録停止中は、開始・承認済みの周期だけ閲覧できます。記録を再開し、前の周期の再調整と対象周期の承認を終えると追加できます。', 'While tracking is paused, only open, approved periods can be reviewed. Resume tracking, complete the preceding readjustment and approve the target period to add records.')}</OperationStatus>}
       {(chosen || reviewOnly) && <div className="pb-periods" role="group" aria-label={t('確認する周期', 'Review period')}>

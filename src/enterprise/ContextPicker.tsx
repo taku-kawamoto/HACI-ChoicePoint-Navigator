@@ -6,7 +6,7 @@ import {
   canConfirmContext,
   contextDraft,
   contextFields,
-  contextLabels,
+  contextHeadings,
   fieldOptions,
   hasWords,
   togglePick,
@@ -49,7 +49,7 @@ export function ContextDetails({ s, value, edit }: { s: Case; value: Context; ed
     <dl className="pb-pick-summary">
       {contextFields.map((field) => (
         <div key={field} data-testid={'pb-picked-' + field}>
-          <dt>{t(...contextLabels[field])}</dt>
+          <dt>{t(...contextHeadings(value.side)[field])}</dt>
           <dd className="pb-pick-long" tabIndex={value[field].length > 80 ? 0 : undefined}>
             {value[field] || t('未入力', 'Not entered')}
           </dd>
@@ -59,7 +59,7 @@ export function ContextDetails({ s, value, edit }: { s: Case; value: Context; ed
                 type="button"
                 className="quiet"
                 data-testid={'pb-correct-' + field}
-                aria-label={t(...contextLabels[field]) + ' · ' + t('修正', 'Edit')}
+                aria-label={t(...contextHeadings(value.side)[field]) + ' · ' + t('修正', 'Edit')}
                 onClick={() => edit(steps.findIndex((step) => step.fields.includes(field)))}
               >
                 {t('修正', 'Edit')}
@@ -123,7 +123,7 @@ export function ContextPicker({
 
   const missing = !review && question.fields.filter(field => !validPicks(s, role, answers, field));
   const nextReason = missing && missing.length
-    ? t('未確認の項目を選んでください。「まだ決めていない」も選べます。', 'Review the remaining questions. You can choose “Not sure yet”.') + ' ' + missing.map(field => t(...contextLabels[field])).join(' / ')
+    ? t('未確認の項目を選んでください。「まだ決めていない」も選べます。', 'Review the remaining questions. You can choose “Not sure yet”.') + ' ' + missing.map(field => t(...contextHeadings(role)[field])).join(' / ')
     : noteInvalid ? t('補足に説明や単位を加えるか、空欄に戻してください。', 'Add a description or unit to your note, or leave it blank.')
       : t('前の質問に戻り、未入力・無効の項目を選び直してください。', 'Return to the questions and complete any missing or invalid selections.');
 

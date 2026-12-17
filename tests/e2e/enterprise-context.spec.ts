@@ -54,6 +54,8 @@ for (const lang of ['ja', 'en'] as const)
         await fits(page);
         await press('pick-available-material', 'pick-point-slot', 'pick-next');
         await expect(id('picked-current')).toContainText(one + ' / ' + two);
+        await expect(id('correct-current')).toHaveAccessibleName(lang === 'ja' ? '今の働き方 · 修正' : 'Current working conditions · Edit');
+        await expect(id('correct-issue')).toHaveAccessibleName(lang === 'ja' ? '気になっていること・調整したいこと · 修正' : 'What you would like to address · Edit');
         await expect(id('picked-point')).toContainText(goal);
         await expect(id('pick-review')).not.toContainText(/routine|interrupted|undecided|material\b/);
         await press('correct-current', 'pick-current-routine', 'pick-next', 'pick-next', 'pick-next');
@@ -86,6 +88,7 @@ for (const lang of ['ja', 'en'] as const)
           'pick-next',
         );
         await expect(id('picked-current')).toContainText(assigned);
+        await expect(id('correct-current')).toHaveAccessibleName(lang === 'ja' ? '職場の状況 · 修正' : 'Workplace context · Edit');
         await fits(page);
         await press('confirm');
         await expect(id('my-context')).toContainText(assigned);

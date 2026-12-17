@@ -27,8 +27,8 @@ function switchRole(when: string | undefined, role: Account | undefined, ja: str
 }
 const periodGuide = cue('.pb-periods', '確認したい周期を選びます。保留の周期は前の周期の計画と見直しを確認してください。',
   'Select the period to review. For a pending period, check the preceding plan and review.');
-const reviewPlan = cue(view, '「表示する画面」から「実行と振り返りを設定」を開き、参加の選択と対象周期の計画を確認します。',
-  'Use View to open Set up follow-up and check participation and the plan for the period.');
+const reviewPlan = cue(view, '「表示する画面」から「取り組みと支援の計画を確認する」を開き、参加の選択と対象周期の計画を確認します。',
+  'Use View to open Review the actions and support plan and check participation and the plan for the period.');
 
 const sheetCues = [
   cue('[data-testid="sheet-preview"]', '必要なら、自分の役割で掲載できる項目を開きます。', 'Open the contents available to your role if you want a sheet.'),
@@ -64,7 +64,7 @@ export const manualGuidance: Record<string, PageGuide> = {
     cues: [
       cue(id('confirm'), '整理した内容を読み、必要なら修正します。自分の内容でよければ確認して次へ進みます。',
         'Read the draft and make any corrections. Confirm when it reflects your own situation.'),
-      cue(id('edit-current'), '現状・課題・希望を自分の言葉で補ってください。', 'Check the current situation, issue and desired change in your own words.'),
+      cue(id('edit-current'), '今の状況、調整したいこと、希望する条件を自分の言葉で補えます。', 'Describe your situation, what you would like to address and what you would like to change.'),
       cue(id('pick-next'), 'この質問の回答を確かめて「次へ」または「選んだ内容を確認する」を選びます。',
         'Review this answer, then choose Next or Review my selections.'),
       cue('.pb-pick-group:not(:has([aria-pressed="true"]))', '当てはまる項目を選んでください。決めていない場合も、そのまま選べます。',
@@ -169,8 +169,8 @@ export const manualGuidance: Record<string, PageGuide> = {
       switchRole('[data-guide-cycle-peer="pending"]', 'O',
         '同じ版を本人が確認する番です。「体験する立場」で本人に切り替え、フォロー設定を開きます。',
         'This revision also needs the other party’s review. In Demo role, select Employee and open the follow-up setup.'),
-      cue(view, '計画を確認できました。「実際にできたこと」で自分の観測を記録できます。',
-        'The plan is confirmed. Open Record observations to enter your own observations.', '[data-guide-cycle-approved="yes"]'),
+      cue(view, '計画を確認できました。「今回の取り組みを振り返る」で自分の観測を記録できます。',
+        'The plan is confirmed. Open Review this period to enter your own observations.', '[data-guide-cycle-approved="yes"]'),
       { ...periodGuide, when: '[data-guide-period-locked="yes"]' },
       cue(id('track'), '記録は停止中です。過去の記録を読むか、参加方法を変更するかを本人が選べます。',
         'Tracking is paused. You can review existing records or decide to change participation.', '[data-guide-track-paused="yes"]', 'W'),
@@ -187,7 +187,7 @@ export const manualGuidance: Record<string, PageGuide> = {
     cues: [
       cue(id('rating-confirm'), '状態・実数・日時を確認してから、自分の観測を保存します。', 'Review the status, value and date before saving your own observation.'),
       cue(id('stage'), '観測できた段階を選び、根拠を確かめます。', 'Select the stage you observed and check the supporting details.'),
-      cue(id('actual'), '観測できた回数や時間を入力します。未観測は「今回の状態」で選べます。', 'Enter the observed count or duration. You can choose Unobserved under Observation status.'),
+      cue(id('actual'), '観測できた回数や時間を入力します。確認できなかった場合は状態から「実施状況は未確認です」を選べます。', 'Enter the count or hours you observed. If you could not observe the activity, choose “Not observed”.'),
       cue(id('rating-state'), '目標を選び、自分が観測できた状態を入力します。', 'Choose a goal and enter what you were able to observe.'),
       cue(id('counterpart'), '相手が共有した範囲を確認します。', 'Review the information the other party shared.'),
       cue('[data-testid^="pb-goal-"]', '確認する目標を選んでください。', 'Select the goal you want to review.'),

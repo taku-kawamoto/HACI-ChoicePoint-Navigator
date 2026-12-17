@@ -81,6 +81,11 @@ describe('PB B01 · private choice labels and explicit review', () => {
         const saved = context(confirm(s, c), role)!;
         expect(saved.status).toBe('confirmed');
         expect(contextRows(saved, lang)).toHaveLength(6);
+        const visibleHeading = role === 'W'
+          ? (lang === 'ja' ? '今の働き方' : 'Current working conditions')
+          : (lang === 'ja' ? '職場の状況' : 'Workplace context');
+        expect(contextRows(saved, lang)[0]).toBe(visibleHeading + ' · ' + saved.current);
+        expect(saved.original.split('\n')[0]).toBe((lang === 'ja' ? '現状' : 'Current situation') + ' · ' + saved.current);
         for (const key of contextFields) expect(saved[key]).toBe(fieldOptions(s, role, key)[0].label);
         expect(saved.original).toContain(saved.point);
         expect(saved.original).not.toContain('undefined');

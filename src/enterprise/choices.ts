@@ -2,7 +2,8 @@ import { translation, type Copy } from '../circle/text';
 import type { Language } from '../services/questions';
 import type { AgendaKind, Case, Context, Decision, Field, Offer, Recipient, Side, Use } from './case';
 
-export const contextLabels = {
+// The original selection text is signed against the catalog wording recorded in v2.1.
+const storedContextLabels = {
   current: ['現状', 'Current situation'],
   issue: ['課題', 'Obstacle'],
   desired: ['望む変化', 'Desired change'],
@@ -10,8 +11,25 @@ export const contextLabels = {
   available: ['利用できる資源', 'Resources available'],
   point: ['次に決めたいこと', 'Choice to make'],
 } satisfies Record<string, Copy>;
-export type ContextField = keyof typeof contextLabels;
-export const contextFields = Object.keys(contextLabels) as ContextField[];
+export type ContextField = keyof typeof storedContextLabels;
+export const contextFields = Object.keys(storedContextLabels) as ContextField[];
+export const contextLabels: Record<ContextField, Copy> = {
+  current: ['今の働き方', 'Current working conditions'],
+  issue: ['気になっていること・調整したいこと', 'What you would like to address'],
+  desired: ['希望する働き方', 'What you would like to change'],
+  constraints: ['大切にしたい条件・制約', 'Conditions and constraints'],
+  available: ['利用できる支援・条件', 'Available support and resources'],
+  point: ['次に考えたいこと', 'Your next decision'],
+};
+const workplaceContextLabels: Record<ContextField, Copy> = {
+  ...contextLabels,
+  current: ['職場の状況', 'Workplace context'],
+  issue: ['職場で調整したいこと', 'What the workplace would like to address'],
+  desired: ['職場で整えたい条件', 'What the workplace would like to change'],
+  constraints: ['職場の条件・制約', 'Workplace conditions and constraints'],
+  point: ['職場で次に考えたいこと', 'The next workplace decision'],
+};
+export const contextHeadings = (role: Side) => role === 'W' ? contextLabels : workplaceContextLabels;
 export type Picks = Partial<Record<ContextField, string[]>>;
 
 // Synthetic prompts, not observations. An ID is only valid for its role, case and field.
@@ -161,11 +179,11 @@ export function validPicks(s: Case, role: Side, picks: Picks, field: ContextFiel
     ids.every((id) => options.some((o) => o.id === id && o.available))
   );
 }
-export function contextRows(c: Context, lang: Language) {
+export function contextRows(c: Context, lang: Language, headings = contextHeadings(c.side)) {
   const t = translation(lang);
   const rows = contextFields
     .filter((field) => c[field].trim())
-    .map((field) => t(...contextLabels[field]) + ' · ' + c[field]);
+    .map((field) => t(...headings[field]) + ' · ' + c[field]);
   if (c.source === 'selection' && c.note) rows.push(t('補足', 'Note') + ' · ' + c.note);
   return rows;
 }
@@ -192,7 +210,7 @@ export function contextDraft(s: Case, role: Side, picks: Picks, note = '', selec
     revision: (previous?.revision ?? 0) + 1,
     original: '',
   };
-  return { ...draft, original: contextRows(draft, s.lang).join('\n') };
+  return { ...draft, original: contextRows(draft, s.lang, storedContextLabels).join('\n') };
 }
 
 // Accept numbers with units or a description, never infer a choice from an index.
@@ -236,7 +254,7 @@ export const intent: Record<Offer['intent'], Copy> = {
   yes: ['提案された条件で対応可能', 'Can offer the proposed support'],
   conditional: ['条件を確認したうえで対応', 'Conditional offer'],
   no: ['この条件での対応は難しい', 'Cannot offer these terms'],
-  unknown: ['未確認', 'Unconfirmed'],
+  unknown: ['未確認', 'Response not yet confirmed'],
 };
 export const labels: Record<Field, Copy> = {
   request: ['調整依頼', 'Adjustment request'],

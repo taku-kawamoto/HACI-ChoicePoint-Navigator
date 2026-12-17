@@ -97,16 +97,16 @@ export function CircleView({ s, role, go, guided }: Props) {
   const data: [string, string, string, string, string, string, string][] = [
     [
       'WHAT',
-      t('現状', 'Situation'),
+      t('今の働き方', 'Current working conditions'),
       worker ? personal : t('調整依頼', 'Request'),
       worker ? own!.current : p.fields.request!,
       t('職場の状況', 'Work context'),
-      worker ? t('回答あり', 'Reply available') : t('職場の現状', 'Own context'),
+      worker ? t('回答あり', 'Reply available') : t('職場の状況', 'Workplace context'),
       worker ? p.organization : own!.current,
     ],
     [
       'HOW',
-      t('課題', 'Obstacle'),
+      t('調整したいこと', 'Conditions to address'),
       worker ? obstacle : t('依頼の範囲', 'Request scope'),
       worker ? own!.issue : p.fields.request!,
       t('資源', 'Resources'),
