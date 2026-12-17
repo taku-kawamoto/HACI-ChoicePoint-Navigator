@@ -29,6 +29,8 @@ import { report, type Row } from './report';
 import { frames } from './guide';
 import '../circle/circle.css';
 import './enterprise.css';
+import { caseLabel, matchesCase, workerOrder } from './intro';
+import { IntroductionMap, Tutorial } from './Tutorial';
 
 const actors: Record<Account, Copy> = {
   W: ['本人', 'Worker'],
@@ -194,7 +196,7 @@ function Start({
   language,
 }: {
   lang?: Language;
-  start: (mode: 'demo' | 'hand') => void;
+  start: (mode: 'demo' | 'hand' | 'tour') => void;
   language: (l?: Language) => void;
 }) {
   const t = translation(lang ?? 'ja');
@@ -202,19 +204,19 @@ function Start({
     <div className="circle-app pb">
       <header className="pb-top">
         <Brand />
-        <span>02 / {t('架空ケース', 'Fictional pilot')}</span>
+        <span>v2.1　·　{t('架空ケース', 'Fictional pilot')}</span>
       </header>
-      <main className="pb-intro">
+      <main className={'pb-intro' + (lang ? ' ux-entry' : '')}>
         <div className="pb-lead">
-          <p className="pb-tag">{lang ? t('職場の調整と振り返り', 'Workplace adjustments') : '日本語　/　English'}</p>
+          <p className="pb-tag">{lang ? t('はじめてのHACI', 'Meet HACI') : '日本語　/　English'}</p>
           <h1>
-            {t('約束した条件は、', 'Did the agreed')}
+            {t('働く条件を、', 'Making work fit,')}
             <br />
-            {t('現場に届いたか。', 'support arrive?')}
+            {t('一緒に整える。', 'together.')}
           </h1>
           <p>
             {t(
-              '本人の希望と職場が用意できる条件をすり合わせ、実際に何が提供されたかを12週間で振り返ります。',
+              '本人が希望を伝え、職場が支援の条件を返します。その後、約束した支援が実際に届いたかを両者で確かめます。',
               'Bring worker priorities and workplace resources together. Follow what each person observed over twelve weeks.',
             )}
           </p>
@@ -226,12 +228,10 @@ function Start({
           <div className="pb-actions">
             {lang ? (
               <>
-                <button className="primary" data-testid="pb-start-demo" onClick={() => start('demo')}>
-                  {t('12週間の自動デモ', 'Watch the 12-week demo')} →
+                <button className="primary" data-testid="pb-tour-start" onClick={() => start('tour')}>
+                  {t('使い方を見る', 'Start the tour')}　→
                 </button>
-                <button data-testid="pb-start-hand" onClick={() => start('hand')}>
-                  {t('役割を切り替えて操作', 'Try different roles')}
-                </button>
+                <span className="pb-muted">{t('全11場面 · 自分のペースで', '11 scenes · At your pace')}</span>
               </>
             ) : (
               (['ja', 'en'] as const).map((l) => (
@@ -248,33 +248,48 @@ function Start({
             )}
           </div>
           {lang && (
-            <p className="pb-muted">
-              {t(
-                'デモは勤務時間内の学習を実演します。手動では別のケースや、共有せずに進む方法も試せます。',
-                'The demo follows study during work hours. Try other cases or a private path in hands-on mode.',
-              )}
-            </p>
+            <section className="ux-shortcuts">
+              <p>{t('説明をスキップして始める', 'Skip the tour')}</p>
+              <button data-testid="pb-start-hand" onClick={() => start('hand')}>
+                <span>
+                  {t('手動で操作する', 'Try hands-on')}
+                  <small>{t('本人と職場の役割を切り替える', 'Switch between the worker and workplace')}</small>
+                </span>{' '}
+                →
+              </button>
+              <button data-testid="pb-start-demo" onClick={() => start('demo')}>
+                <span>
+                  {t('12週間の詳細デモ', '12-week demo')}
+                  <small>{t('Cさんの研修事例を自動再生', 'Autoplay C’s training case')}</small>
+                </span>{' '}
+                ▷
+              </button>
+            </section>
           )}
         </div>
-        <div className="pb-graphic" aria-hidden="true">
-          <div className="pb-track">
-            <span>01　{t('希望', 'Intent')}</span>
-            <span>02　{t('条件', 'Terms')}</span>
-          </div>
-          <div className="pb-disc">
-            <div>
-              <strong>WHY</strong>
-              <span>{t('共通の目的', 'Shared aim')}</span>
+        {lang ? (
+          <IntroductionMap lang={lang} />
+        ) : (
+          <div className="pb-graphic" aria-hidden="true">
+            <div className="pb-track">
+              <span>01　{t('希望', 'Intent')}</span>
+              <span>02　{t('条件', 'Terms')}</span>
+            </div>
+            <div className="pb-disc">
+              <div>
+                <strong>WHY</strong>
+                <span>{t('共通の目的', 'Shared aim')}</span>
+              </div>
+            </div>
+            <div className="pb-track">
+              <span>D0</span>
+              <i />
+              <span>D30</span>
+              <i />
+              <span>D84</span>
             </div>
           </div>
-          <div className="pb-track">
-            <span>D0</span>
-            <i />
-            <span>D30</span>
-            <i />
-            <span>D84</span>
-          </div>
-        </div>
+        )}
       </main>
       <footer className="pb-foot">
         {lang && (
@@ -290,11 +305,17 @@ function Start({
 }
 export default function Enterprise() {
   const [lang, language] = useState<Language>(),
-    [mode, start] = useState<'demo' | 'hand'>();
+    [mode, start] = useState<'demo' | 'hand' | 'tour'>();
   useLayoutEffect(() => {
     document.documentElement.lang = lang ?? 'ja';
     window.scrollTo(0, 0);
   }, [lang, mode]);
+  if (lang && mode === 'tour')
+    return (
+      <div className="circle-app pb">
+        <Tutorial lang={lang} start={start} exit={() => start(undefined)} />
+      </div>
+    );
   if (!lang || !mode) return <Start lang={lang} language={language} start={start} />;
   return (
     <Session
@@ -329,6 +350,7 @@ function Session({
     [index, step] = useState(0),
     [period, turn] = useState(1),
     [color, theme] = useState('');
+  const [delay, setDelay] = useState(7000);
   const [filter, setFilter] = useState('');
   const [stage, actor, ja, en, route, cycle] = frames[index];
   const stopped = index === frames.length - 1;
@@ -361,47 +383,47 @@ function Session({
   const screenKey = [role, active, page, index].join('/');
   useEffect(() => {
     if (!guided || paused || stopped) return;
-    const focusStage = setTimeout(() => {
-      const targets: Record<string, string> = {
-        board: '.pb-list',
-        worker: '[data-testid=pb-original]',
-        org: '[data-testid=pb-original]',
-        circle: '.circle-pair[data-number="02"]',
-        agenda: '[data-testid=pb-agenda]',
-        diff: '[data-testid=pb-diff]',
-        agreement: '.circle-pair[data-number="05"]',
-        plan: '[data-testid=pb-cycles]',
-        rate: '.pb-scale',
-        cycle2: '.pb-scale',
-        cycle4: '[data-testid=pb-counterpart]',
-        cycle6: '.pb-scale',
-        timeline: '[data-testid=pb-timeline]',
-        assets: '[data-testid=pb-procedure]',
-        hr: '[data-testid=pb-hr]',
-        report: '[data-testid=pb-history] article',
-        export: '[data-testid=pb-export-json]',
-      };
-      const target =
-        document.querySelector('.pb-main ' + (targets[stage] ?? '.pb-results')) ??
-        document.querySelector('.pb-main .pb-panel');
-      const guide = document.querySelector('.pb-guide');
-      if (!guide || !target) return;
-      const offset = getComputedStyle(guide).position === 'sticky' ? guide.getBoundingClientRect().height : 0;
-      window.scrollTo({
-        top: target.getBoundingClientRect().top + window.scrollY - offset - 16,
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      });
-    }, 900);
-    const task = setTimeout(() => step((i) => Math.min(frames.length - 1, i + 1)), 7000);
+    const task = setTimeout(() => step((i) => Math.min(frames.length - 1, i + 1)), delay);
+    const hold = () => pause(true);
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') hold();
+    };
+    document.addEventListener('visibilitychange', hold);
+    document.addEventListener('keydown', escape);
+    window.addEventListener('wheel', hold, { passive: true });
     return () => {
       clearTimeout(task);
-      clearTimeout(focusStage);
+      document.removeEventListener('visibilitychange', hold);
+      document.removeEventListener('keydown', escape);
+      window.removeEventListener('wheel', hold);
     };
-  }, [guided, index, paused, stopped, stage]);
+  }, [guided, index, paused, stopped, delay]);
   useLayoutEffect(() => {
-    if (!guided) header.current?.focus({ preventScroll: true });
+    if (guided) return;
+    header.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [screenKey, guided]);
+  // Locate is deliberately user initiated. A running demo never moves the viewport.
+  function locate(button: HTMLButtonElement) {
+    pause(true);
+    const guide = button.closest('aside');
+    const root = header.current?.closest('main');
+    if (!root || !guide) return;
+    const selector =
+      stage === 'circle' || stage === 'agreement'
+        ? '.circle-pair[data-number="' + (stage === 'circle' ? '03' : '05') + '"] .circle-cell'
+        : stage === 'timeline'
+          ? '.pt-plot button[aria-pressed="true"]'
+          : 'h1';
+    const target = [...root.querySelectorAll<HTMLElement>(selector)].find((node) => node.offsetWidth) ?? header.current;
+    if (!target) return;
+    const inset = getComputedStyle(guide).position === 'sticky' ? guide.offsetHeight : 0;
+    const rect = target.getBoundingClientRect();
+    const space = innerHeight - inset - rect.height;
+    const top = inset + Math.max(12, selector === 'h1' ? 16 : space / 2);
+    target.focus({ preventScroll: true });
+    window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+  }
   function put(patch: Partial<Bundle>) {
     if (!guided && authorized) setRecords((prev) => ({ ...prev, [active]: { ...prev[active], ...patch } }));
   }
@@ -432,10 +454,11 @@ function Session({
         x.id.split('-').at(-1);
   const phase = chapters.findIndex((v) => v.includes(page));
   const consent = lastChoice(s);
-  const choices = templates.filter(
+  const choices = (worker ? workerOrder : templates).filter(
     (k) =>
       list.some((x) => x.template === k) &&
-      (!filter || display(records[k].s).toLowerCase().includes(filter.toLowerCase())),
+      (!filter ||
+        (worker ? matchesCase(k, filter, lang) : display(records[k].s).toLowerCase().includes(filter.toLowerCase()))),
   );
   function board() {
     return (
@@ -478,7 +501,7 @@ function Session({
                   go(pages(x, role)[0]);
                 }}
               >
-                <span className="pb-no">{worker ? (p.pair ?? k) : t('担当', 'Assigned')}</span>
+                <span className="pb-no">{worker ? caseLabel(k, lang) : t('担当', 'Assigned')}</span>
                 <span>
                   <strong>{display(x)}</strong>
                   <small>
@@ -648,6 +671,16 @@ function Session({
             onCycle={(n) => {
               if (!guided) turn(n);
             }}
+            onNavigate={
+              guided
+                ? undefined
+                : (view, n) => {
+                    if (available.includes(view)) {
+                      turn(n);
+                      go(view);
+                    }
+                  }
+            }
             privateOnly={plan < 0}
           />
         );
@@ -676,7 +709,7 @@ function Session({
   }
   return (
     <div
-      className={'circle-app pb' + (role === 'O' ? ' circle-organization' : '')}
+      className={'circle-app pb' + (guided ? ' ux-detailed' : '') + (role === 'O' ? ' circle-organization' : '')}
       style={skin ? ({ '--accent': skin.accent, '--tint': skin.tint } as CSSProperties) : undefined}
     >
       <header className="pb-top">
@@ -697,9 +730,14 @@ function Session({
           data-stage={stage}
         >
           <div>
-            <div className="pb-tag">
-              {stopped ? t('デモ完了', 'Complete') : t('自動デモ', 'Guided demo')}　{index + 1} / {frames.length}　·　
-              {t(...actors[role])}
+            <div className="pb-tag ux-guide-heading">
+              <span>
+                {stopped ? t('デモ完了', 'Complete') : t('自動デモ', 'Guided demo')}　{index + 1} / {frames.length}　·　
+                {t(...actors[role])}
+              </span>
+              <button className="quiet" data-testid="pb-locate" onClick={(e) => locate(e.currentTarget)}>
+                {t('対象へ', 'Locate')} ↓
+              </button>
             </div>
             <p aria-live="polite">{t(ja, en)}</p>
           </div>
@@ -733,6 +771,39 @@ function Session({
             >
               {t('次へ', 'Next')} →
             </button>
+          </div>
+          <div className="ux-guide-tools">
+            <label>
+              <span className="circle-sr">{t('デモの場面を選ぶ', 'Jump to a demo scene')}</span>
+              <select
+                data-testid="pb-jump"
+                value={index}
+                onFocus={() => pause(true)}
+                onChange={(e) => {
+                  pause(true);
+                  step(Number(e.target.value));
+                }}
+              >
+                {frames.map(([key, actor, , , route, cycle], i) => (
+                  <option value={i} key={key}>
+                    {i + 1} · {cycle ? 'D' + cycle * 14 + ' · ' : ''}
+                    {t(...names[route ?? key])} · {t(...actors[actor])}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <select
+              aria-label={t('1場面の表示時間', 'Time per scene')}
+              value={delay}
+              onChange={(e) => setDelay(Number(e.target.value))}
+            >
+              {[7000, 12000, 20000].map((ms) => (
+                <option key={ms} value={ms}>
+                  {ms / 1000}
+                  {t('秒', 's')}
+                </option>
+              ))}
+            </select>
           </div>
         </aside>
       ) : (
@@ -781,6 +852,7 @@ function Session({
         className="pb-main"
         data-testid="pb-screen"
         data-page={page}
+        data-guide={guided ? stage : undefined}
         key={screenKey}
         onFocusCapture={() => {
           if (guided) pause(true);
@@ -792,12 +864,12 @@ function Session({
           if (guided) pause(true);
         }}
       >
-        {page !== 'board' && (
+        {!guided && page !== 'board' && (
           <ol className="pb-steps">
             {[t('希望', 'Aim'), t('折衝', 'Terms'), t('実行', 'Action'), t('経過', 'Review'), t('記録', 'Report')].map(
               (label, i) => (
                 <li key={label} aria-current={phase === i ? 'step' : undefined}>
-                  <span>0{i + 1}</span> {label}
+                  {label}
                 </li>
               ),
             )}
@@ -807,7 +879,9 @@ function Session({
           <div>
             <p className="pb-tag">
               {t(...actors[role])}
-              {page !== 'board' && !company ? '　/　' + display(s) : ''}
+              {page !== 'board' && !company
+                ? '　/　' + (worker ? caseLabel(s.template, lang) + ' · ' : '') + display(s)
+                : ''}
             </p>
             <h1 tabIndex={-1} ref={header}>
               {t(...names[page])}

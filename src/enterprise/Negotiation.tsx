@@ -1,4 +1,17 @@
 import { useState } from 'react';
+import { ContextDetails, ContextPicker } from './ContextPicker';
+import {
+  authority,
+  canConfirmContext,
+  choices,
+  contextFields,
+  contextLabels,
+  hasWords,
+  intent,
+  labels,
+  recipients,
+  uses,
+} from './choices';
 import { translation, type Copy } from '../circle/text';
 import { scenario, independent, restricted } from './scenarios';
 import {
@@ -27,89 +40,95 @@ import {
 } from './case';
 
 export type Props = { s: Case; role: Side; guided: boolean; update: (s: Case) => void; go: (page: string) => void };
-const inputs = {
-  current: ['現状', 'Current situation'],
-  issue: ['課題', 'Obstacle'],
-  desired: ['望む変化・自分の目的', 'Desired change and own purpose'],
-  constraints: ['制約', 'Constraints'],
-  available: ['利用できる資源', 'Resources available'],
-  point: ['選択したいこと', 'Choice to make'],
-} satisfies Record<string, Copy>;
-export const choices: Record<Decision, Copy> = {
-  request: ['職場と条件を調整する', 'Request adjustments'],
-  alternative: ['範囲を絞って別案を相談', 'Seek a narrower alternative'],
-  private: ['自分だけで続ける', 'Continue privately'],
-  hold: ['今は保留', 'Hold'],
-  decline: ['今回は参加しない', 'Decline participation'],
-  consult: ['別の担当・専門職に相談', 'Consult another contact or professional'],
-  stop: ['途中で終了', 'Stop now'],
-};
+export { choices, intent } from './choices';
 export function ContextView({ s, role, guided, update, go }: Props) {
   const t = translation(s.lang),
     p = scenario(s.template, s.lang),
     own = context(s, role);
-  const [text, setText] = useState(own?.original ?? '');
+  const [text, setText] = useState(own?.source === 'selection' ? '' : (own?.original ?? ''));
   const [draft, setDraft] = useState<Context | undefined>(guided ? own : undefined);
   function input(original: string, source: Context['source']) {
     setText(original);
     setDraft(suggest(s, role, source, original));
   }
-  function commit(status: 'rejected' | 'confirmed') {
-    if (!draft || guided) return;
-    const next = saveContext(s, role, { ...draft, status });
+  function commit(value: Context, status: 'rejected' | 'confirmed') {
+    if (guided) return;
+    const next = saveContext(s, role, { ...value, status });
     if (next === s) return;
     update(next);
     setDraft(undefined);
     if (status === 'confirmed') go(role === 'W' ? 'choice' : 'offers');
   }
-  return (
-    <>
-      <section className="pb-panel">
+  const invalidText = Boolean(text.trim() && !hasWords(text));
+  const hint = t('数字には説明や単位を添えてください。', 'Add a description or a unit to numbers.');
+  const inputPanel = (
+    <section className="pb-panel pb-pick-input">
+      {guided || draft ? (
         <span className="pb-tag">
           {role === 'W'
             ? t('本人だけの下書き', 'Worker’s private draft')
             : t('調整担当だけの下書き', 'Coordinator’s private draft')}
         </span>
-        <h2>{t('何が起きていて、どうしたいですか？', 'What is happening and what would you like to change?')}</h2>
-        <p>
-          {t(
-            '架空の内容だけを使用してください。録音や外部送信はありません。',
-            'Use fictional information only. No recording or external transfer.',
-          )}
-        </p>
-        <label>
-          {t('語る・入力する', 'Tell your story')}
-          <textarea
-            data-testid="pb-original"
-            value={text}
-            rows={3}
-            readOnly={guided}
-            onChange={(e) => {
-              setText(e.target.value);
-              setDraft(undefined);
-            }}
-          />
-        </label>
-        {!guided && (
-          <div className="pb-actions">
-            <button
-              data-testid="pb-sample"
-              onClick={() => input(role === 'W' ? p.workerSample : p.orgSample, 'simulated_transcript')}
-            >
-              {t('模擬音声の文字起こしを使う', 'Use simulated transcript')}
-            </button>
-            <button disabled={!text.trim()} onClick={() => input(text, 'text')}>
-              {t('入力から整理案を作る', 'Prepare draft from text')}
-            </button>
-          </div>
+      ) : (
+        <h2>{t('別の方法で整理する', 'Other ways to get started')}</h2>
+      )}
+      <p className="pb-muted">
+        {t(
+          '架空の内容だけを使用してください。録音や外部送信はありません。',
+          'Use fictional information only. No recording or external transfer.',
         )}
-        {!draft && own && (
-          <p role="status">
+      </p>
+      <label>
+        {t('語る・入力する', 'Tell your story')}
+        <textarea
+          data-testid="pb-original"
+          value={text}
+          rows={2}
+          readOnly={guided}
+          aria-invalid={invalidText}
+          onChange={(e) => setText(e.target.value)}
+        />
+      </label>
+      {invalidText && <p role="alert">{hint}</p>}
+      {!guided && (
+        <div className="pb-actions">
+          <button data-testid="pb-prepare" disabled={!hasWords(text)} onClick={() => input(text, 'text')}>
+            {t('入力から整理案を作る', 'Prepare draft from text')}
+          </button>
+          <button
+            data-testid="pb-sample"
+            onClick={() => input(role === 'W' ? p.workerSample : p.orgSample, 'simulated_transcript')}
+          >
+            {t('模擬音声の文字起こしを使う', 'Use simulated transcript')}
+          </button>
+        </div>
+      )}
+    </section>
+  );
+
+  if (!guided && !draft)
+    return (
+      <>
+        {own && (
+          <div className="pb-notice" role="status">
             {own.status === 'confirmed' ? t('確認済み', 'Confirmed') : t('整理案を却下しました', 'Draft rejected')} · v
             {own.revision}
-          </p>
+            {own.status === 'confirmed' && (
+              <details>
+                <summary>{t('前回の確認内容', 'Last confirmed answers')}</summary>
+                <ContextDetails s={s} value={own} />
+              </details>
+            )}
+          </div>
         )}
-      </section>
+        <ContextPicker s={s} role={role} own={own} onCommit={commit}>
+          {inputPanel}
+        </ContextPicker>
+      </>
+    );
+  return (
+    <>
+      {inputPanel}
       {guided && role === 'W' && (
         <section className="pb-notice" data-testid="pb-guided-selection">
           <strong>{t('職場に示す定型文の選択例', 'Example selection for the coordinator')}</strong>
@@ -118,42 +137,63 @@ export function ContextView({ s, role, guided, update, go }: Props) {
           ))}
         </section>
       )}
-      {draft && (
-        <section className="pb-panel">
+      {draft && text !== draft.original && (
+        <div className="pb-notice">
+          <p role="status">
+            {t(
+              '原文が変わりました。入力から整理案を作り直してください。',
+              'The original has changed. Prepare a new draft before confirming.',
+            )}
+          </p>
+          <button className="quiet" onClick={() => setDraft(undefined)}>
+            {t('選択式に戻る', 'Back to choices')}
+          </button>
+        </div>
+      )}
+      {draft && text === draft.original && (
+        <section className="pb-panel pb-pick-input">
           <h2>{t('模擬AIの整理案を確かめる', 'Check the simulated AI draft')}</h2>
           <p>
             {draft.source === 'text' ? t('テキスト', 'Text') : t('模擬文字起こし', 'Simulated transcript')} · v
             {draft.revision} ·{' '}
             {t(
-              '原文と整理案は相手に渡りません。空欄には自分で補足できます。',
-              'The other party cannot see this text. Complete any missing details yourself.',
+              '原文と整理案は相手に渡りません。* の項目を確認・補足してください。',
+              'The other party cannot see this text. Check and complete the fields marked *.',
             )}
           </p>
           <div className="pb-grid">
-            {(Object.keys(inputs) as (keyof typeof inputs)[]).map((k) => (
-              <label key={k}>
-                {t(...inputs[k])}
-                {['current', 'issue', 'desired'].includes(k) && ' *'}
-                <textarea
-                  rows={2}
-                  data-testid={'pb-edit-' + k}
-                  readOnly={guided}
-                  value={draft[k]}
-                  onChange={(e) => setDraft({ ...draft, [k]: e.target.value })}
-                />
-              </label>
-            ))}
+            {contextFields.map((k) => {
+              const invalid = Boolean(draft[k].trim() && !hasWords(draft[k]));
+              return (
+                <label key={k}>
+                  {t(...contextLabels[k])}
+                  {['current', 'issue', 'desired'].includes(k) && ' *'}
+                  <textarea
+                    rows={2}
+                    data-testid={'pb-edit-' + k}
+                    readOnly={guided}
+                    value={draft[k]}
+                    aria-invalid={invalid}
+                    onChange={(e) => setDraft({ ...draft, [k]: e.target.value })}
+                  />
+                  {invalid && <span role="alert">{hint}</span>}
+                </label>
+              );
+            })}
           </div>
           {!guided && (
             <div className="pb-actions">
-              <button data-testid="pb-reject" onClick={() => commit('rejected')}>
+              <button data-testid="pb-reject" onClick={() => commit(draft, 'rejected')}>
                 {t('却下する', 'Reject')}
+              </button>
+              <button data-testid="pb-text-cancel" className="quiet" onClick={() => setDraft(undefined)}>
+                {t('選択式に戻る', 'Back to choices')}
               </button>
               <button
                 className="primary"
                 data-testid="pb-confirm"
-                disabled={![draft.current, draft.issue, draft.desired].every((v) => v.trim())}
-                onClick={() => commit('confirmed')}
+                disabled={!canConfirmContext(s, draft)}
+                onClick={() => commit(draft, 'confirmed')}
               >
                 {t('確認して次へ', 'Confirm and continue')} →
               </button>
@@ -168,12 +208,18 @@ export function ContextHeading({ s, role }: { s: Case; role: Side }) {
   const own = context(s, role),
     t = translation(s.lang);
   return own?.status === 'confirmed' ? (
-    <div className="pb-notice">
+    <div className="pb-notice" data-testid="pb-my-context">
       <strong>
         {t('自分の現状と課題', 'My situation and obstacle')} · v{own.revision}
       </strong>
-      <p>{own.current}</p>
-      <p>{own.issue}</p>
+      <div className="pb-pick-long" tabIndex={0}>
+        <p>{own.current}</p>
+        <p>{own.issue}</p>
+      </div>
+      <details className="pb-pick-extra">
+        <summary>{t('確認した内容をすべて見る', 'Review all my answers')}</summary>
+        <ContextDetails s={s} value={own} />
+      </details>
     </div>
   ) : null;
 }
@@ -237,8 +283,11 @@ export function ChoiceView({ s, update, go, role }: Props) {
         )}
         <label>
           {t('選択の理由（本人用）', 'Reason for choosing · private')}
-          <input value={reason} onChange={(e) => setReason(e.target.value)} />
+          <textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} />
         </label>
+        {reason.trim() && !hasWords(reason) && (
+          <p role="alert">{t('理由を言葉で入力してください。', 'Describe your reason in words.')}</p>
+        )}
         <div className="pb-grid">
           {options
             .filter((k) => !independent(s.template) || !['request', 'alternative'].includes(k))
@@ -249,7 +298,8 @@ export function ChoiceView({ s, update, go, role }: Props) {
                 data-testid={'pb-choice-' + k}
                 aria-pressed={d?.kind === k}
                 disabled={
-                  !reason.trim() || (['request', 'alternative'].includes(k) && context(s, 'W')?.status !== 'confirmed')
+                  !hasWords(reason) ||
+                  (['request', 'alternative'].includes(k) && context(s, 'W')?.status !== 'confirmed')
                 }
                 onClick={() => {
                   update(choose(s, role, k, reason));
@@ -270,11 +320,6 @@ export function ChoiceView({ s, update, go, role }: Props) {
     </>
   );
 }
-const labels: Record<Field, Copy> = {
-  request: ['調整依頼', 'Adjustment request'],
-  aim: ['調整上の目的', 'Functional aim'],
-  method: ['検討する方法', 'Proposed method'],
-};
 export function Sharing({ s, update, role }: Props) {
   const t = translation(s.lang),
     src = safeFields(s);
@@ -307,9 +352,11 @@ export function Sharing({ s, update, role }: Props) {
               set({ ...scope, recipient, use: permittedUse[recipient], fields: ['request'] });
             }}
           >
-            <option value="O">{t('職場調整担当', 'Coordinator')}</option>
-            <option value="H">{t('担当保健師', 'Assigned nurse')}</option>
-            <option value="A">{t('資源の決裁者', 'Resource approver')}</option>
+            {Object.entries(recipients).map(([key, value]) => (
+              <option key={key} value={key}>
+                {t(...value)}
+              </option>
+            ))}
           </select>
         </label>
         <label>
@@ -319,9 +366,11 @@ export function Sharing({ s, update, role }: Props) {
             value={scope.use}
             onChange={(e) => set({ ...scope, use: e.target.value as Scope['use'] })}
           >
-            <option value="meeting">{t('調整・面談', 'Negotiation and meeting')}</option>
-            <option value="consult">{t('個別相談', 'Consultation')}</option>
-            <option value="resource">{t('資源決裁', 'Resource authorization')}</option>
+            {Object.entries(uses).map(([key, value]) => (
+              <option key={key} value={key}>
+                {t(...value)}
+              </option>
+            ))}
           </select>
         </label>
         {(['from', 'until'] as const).map((k) => (
@@ -407,12 +456,6 @@ export function Sharing({ s, update, role }: Props) {
     </section>
   );
 }
-export const intent = {
-  yes: ['対応可', 'Can provide'],
-  conditional: ['条件付き', 'Conditional'],
-  no: ['対応不可', 'Cannot provide'],
-  unknown: ['未確認', 'Unconfirmed'],
-} satisfies Record<Offer['intent'], Copy>;
 const replyFields = {
   action: ['引き受ける行動', 'Action offered'],
   resource: ['提供する資源・代替', 'Resource or cover'],
@@ -462,9 +505,11 @@ export function OfferFields({
                   value={o.authority}
                   onChange={(e) => edit({ authority: e.target.value as Offer['authority'] })}
                 >
-                  <option value="pending">{t('未確認', 'Unconfirmed')}</option>
-                  <option value="delegated">{t('担当の権限内', 'Within delegated scope')}</option>
-                  <option value="external">{t('決裁者へ依頼', 'Separate approval required')}</option>
+                  {Object.entries(authority).map(([key, value]) => (
+                    <option key={key} value={key}>
+                      {t(...value)}
+                    </option>
+                  ))}
                 </select>
               </label>
               {(Object.keys(replyFields) as (keyof typeof replyFields)[]).map((f) => (

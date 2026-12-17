@@ -2,6 +2,7 @@ import { approveVersion, validDate, type ApprovalEvent } from '../domain/foothol
 import { hashText } from '../services/evidence';
 import type { Language } from '../services/questions';
 import { translation } from '../circle/text';
+import { canConfirmContext, hasWords, type Picks } from './choices';
 import { caseKey, independent, scenario, templates } from './scenarios';
 
 export type Side = 'W' | 'O';
@@ -9,10 +10,12 @@ export type Account = Side | 'A' | 'H' | 'R' | 'X' | 'outside';
 export type Recipient = 'O' | 'H' | 'A';
 export type Use = 'meeting' | 'consult' | 'resource';
 export type Field = 'request' | 'aim' | 'method';
-export type Voice = 'text' | 'simulated_transcript';
+export type Voice = 'text' | 'simulated_transcript' | 'selection';
 export type Context = {
   side: Side;
   source: Voice;
+  picks?: Picks;
+  note?: string;
   original: string;
   current: string;
   issue: string;
@@ -145,15 +148,15 @@ export function saveContext(s: Case, role: Account, c: Context): Case {
     c.revision !== (context(s, c.side)?.revision ?? 0) + 1
   )
     return s;
-  if (c.status === 'confirmed' && (!c.current.trim() || !c.issue.trim() || !c.desired.trim())) return s;
-  return audit({ ...s, contexts: [...s.contexts, { ...c }] }, role, 'context.' + c.status);
+  if (c.status === 'confirmed' && !canConfirmContext(s, c)) return s;
+  return audit({ ...s, contexts: [...s.contexts, structuredClone(c)] }, role, 'context.' + c.status);
 }
 export const options: Decision[] = ['request', 'alternative', 'private', 'hold', 'decline', 'consult', 'stop'];
 export function choose(s: Case, role: Account, kind: Decision, reason: string): Case {
   if (
     role !== 'W' ||
     !options.includes(kind) ||
-    !reason.trim() ||
+    !hasWords(reason) ||
     (joint(kind) && (independent(s.template) || context(s, 'W')?.status !== 'confirmed'))
   )
     return s;

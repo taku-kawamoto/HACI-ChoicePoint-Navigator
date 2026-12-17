@@ -1,13 +1,15 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { translation, type Copy } from '../circle/text';
 import {
-  adjustments, approved, approveCycle, canObserve, compareVisible, dayNumber, decisions, describe, editable,
+  adjustments, approved, approveCycle, canObserve, compareVisible, dayNumber, decisions, deliveries, describe, editable, owners,
   goalLabel, isOpen, levels, observationNotes, participating, percentage, projectObservation, proposalNote, propose,
   recordD30, recordWellbeing, reentry, revise, selectTrack, shareObservation, statusLabel,
   summary, supply, supplyPending, track, validInput, observe,
   type Checkpoint, type Cycle, type Decision, type Delivery, type Goal, type GoalKey, type Input,
   type Side, type Spec, type Status, type Timeline, type Unit, type Wellbeing,
 } from './cycles';
+import { trendActivity, trendPeriods } from './trend';
+import { TrendView } from './TrendView';
 import './cycles.css';
 
 interface Props {
@@ -19,21 +21,15 @@ interface Props {
   guided: boolean;
   cycle: number;
   onCycle: (n: number) => void;
+  onNavigate?: (view: 'rate' | 'reframe' | 'timeline' | 'plan', n: number) => void;
   privateOnly: boolean;
 }
 type Editing = Props & { c: Cycle; };
 type Label = ReturnType<typeof translation>;
 
 const names: Record<Side, Copy> = { W: ['本人', 'Worker'], O: ['職場', 'Workplace'] };
-const owners: Record<Spec['owner'], Copy> = {
-  worker: names.W, manager: ['所属上司', 'Line manager'], training: ['教育担当', 'Training lead'],
-  coordinator: ['調整担当', 'Coordinator'],
-};
 const measures: Record<Unit, Copy> = {
   count: ['回数', 'Count'], minutes: ['時間（分）', 'Minutes'], ordinal: ['段階', 'Defined stage'],
-};
-const deliveries: Record<Delivery, Copy> = {
-  planned: ['提供予定', 'Planned'], offered: ['提供を提示', 'Offered'], delivered: ['提供を記録', 'Delivery recorded'],
 };
 const tracks: Record<ReturnType<typeof track>, Copy> = {
   none: ['参加しない', 'No follow-up'], learning: ['実行のみ', 'Actions only'],
@@ -327,6 +323,10 @@ function Reframe(p: Editing) {
       {last.changes && <p>{last.changes}</p>}
     </div>}
     <Results {...p} />
+    {!guided && p.onNavigate && approved(value, c) &&
+      <button type="button" data-testid="pb-reframe-trend" onClick={() => p.onNavigate?.('timeline', c.number)}>
+        {t('この周期をグラフと行動履歴で確認', 'View this period in the chart and history')} →
+      </button>}
     {role === 'O' && <p className="pb-muted">{t('次の選択は本人が行います。新しい条件は計画画面で再確認します。',
       'The worker chooses what comes next. Review new terms on the plan screen.')}</p>}
     {next && isOpen(value, next) && !guided && <button type="button" data-testid="pb-next-cycle"
@@ -447,35 +447,23 @@ function Outcomes({ value, role, lang, guided, onChange }: Props) {
 }
 
 function TimelineView(p: Editing) {
-  const { value, role, lang } = p;
+  const { value, role, lang, guided, cycle } = p;
   const t = translation(lang);
-  const rows = value.cycles.filter(c => isOpen(value, c) && approved(value, c));
+  const periods = trendPeriods(value, role);
+  const [selected, select] = useState(guided ? periods.at(-1)?.number : cycle);
+  const current = periods.find(point => point.number === selected) ?? periods.at(-1);
+  const activity = current && trendActivity(value, role, current.number, lang);
   return <>
     <section className="pb-panel" data-testid="pb-timeline">
-      <h3>{t('6周期の記録', 'Six review periods')}</h3>
-      <p className="pb-muted">{t('同じ日付に報告を並べます。各行で条件と担当を確認できます。', 'Read each account for the same period. Expand a row for terms and owners.')}</p>
-      {rows.map(c => {
-        const own = projectObservation(value, c.number, 'trial', 'W', role);
-        const provided = projectObservation(value, c.number, 'slot', 'O', role);
-        const received = projectObservation(value, c.number, 'slot', 'W', role);
-        const difference = compareVisible(provided, received, 'pair');
-        return <details key={c.number} data-testid={'pb-period-' + c.number} className="pb-period">
-          <summary>
-            <span><strong>D{dayNumber(c.end)} · v{c.revision}</strong> {c.end}</span>
-            <span>{t('本人の実施報告', 'Worker activity')}<strong>{describe(own, lang)}</strong></span>
-            {!value.privateOnly && <>
-              <span>{t('職場の提供報告', 'Workplace report')}<strong>{describe(provided, lang)}</strong></span>
-              <span>{t('本人から見た提供', 'Worker’s view of provision')}<strong>{describe(received, lang)}</strong></span>
-            </>}
-          </summary>
-          {difference.kind === 'comparable' && difference.difference !== 0 && <p>{t('報告差あり', 'Reports differ')}</p>}
-          <Results {...p} c={c} />
-          {role === 'W' && <p>{proposalNote(c, lang)}</p>}
-        </details>;
-      })}
-      {!rows.length && <p>{t('表示できる承認済みの周期はありません。', 'No approved period to show.')}</p>}
-      <small>{t('— は表示できる記録なし。目標値や計画版が変わった周期は別々に読みます。',
-        'A dash means no visible entry. Interpret changed targets and plan versions separately.')}</small>
+      {current && activity ? <>
+        <TrendView template={value.template} lang={lang} role={role} periods={periods}
+          current={current} activity={activity} select={select}
+          onNavigate={guided || !participating(value) ? undefined : p.onNavigate} />
+        <details className="pt-all">
+          <summary>D{current.day} · {t('すべての目標と共有要約', 'All goals and shared summary')}</summary>
+          <Results {...p} c={value.cycles[current.number - 1]} />
+        </details>
+      </> : <p>{t('表示できる承認済みの周期はありません。', 'No approved period to show.')}</p>}
     </section>
     {!value.privateOnly && <Day30 {...p} />}
     <Outcomes {...p} />

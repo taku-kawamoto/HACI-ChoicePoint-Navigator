@@ -1,3 +1,4 @@
+import { authority } from './choices';
 import { useState } from 'react';
 import { keywords } from '../circle/keywords';
 import { scenario } from './scenarios';
@@ -53,8 +54,21 @@ export function CircleView({ s, role, go, guided }: Props) {
   const sharedPurpose = purposeSigned(s, 'W', p.revision) && purposeSigned(s, 'O', p.revision);
   const approved = approval(s)?.status === 'approved';
   const missing = t('未確認', 'Unconfirmed');
+  const requestTitle = (id: string) =>
+    scenario(s.template, s.lang).item.requests.find((r) => r.id === id)?.subject[s.lang] ??
+    t('業務の調整', 'Work adjustment');
   const offerText = p.offers.map((o) =>
-    [o.id, t(...intent[o.intent]), o.action, o.resource, o.reduce, o.authority, o.owner, o.due, o.alternative]
+    [
+      requestTitle(o.id),
+      t(...intent[o.intent]),
+      o.action,
+      o.resource,
+      o.reduce,
+      t(...authority[o.authority]),
+      o.owner,
+      o.due,
+      o.alternative,
+    ]
       .filter(Boolean)
       .join(' · '),
   );
@@ -147,7 +161,7 @@ export function CircleView({ s, role, go, guided }: Props) {
           planStatus: badge,
           initial: [],
           outstanding: conditions.map(
-            (o) => o.id + ' · ' + t('条件または資源の確認待ち', 'Terms or resources pending'),
+            (o) => requestTitle(o.id) + ' · ' + t('条件または資源の確認待ち', 'Terms or resources pending'),
           ),
           nextAction: approved
             ? t('本人が参加を選択', 'Worker chooses participation')
@@ -161,7 +175,7 @@ export function CircleView({ s, role, go, guided }: Props) {
         <div className="pb-notice">
           {p.offers.map((o) => (
             <p key={o.id}>
-              {o.id} · {o.owner} · {t('期限', 'Due')} {o.due}
+              {requestTitle(o.id)} · {o.owner} · {t('期限', 'Due')} {o.due}
             </p>
           ))}
         </div>
@@ -395,7 +409,9 @@ function SnapshotText({ p, s }: { p: Snapshot; s: Case }) {
       {p.offers.map((o) => (
         <div key={o.id} className="pb-line">
           <strong>
-            {o.id} · {t(...intent[o.intent])}
+            {scenario(s.template, s.lang).item.requests.find((r) => r.id === o.id)?.subject[s.lang] ??
+              t('業務の調整', 'Work adjustment')}{' '}
+            · {t(...intent[o.intent])}
           </strong>
           <p>
             {o.action} · {o.owner} · {o.due}

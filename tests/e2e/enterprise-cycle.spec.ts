@@ -29,6 +29,36 @@ test('PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a sm
   const view = (key: string) => field('view').selectOption(key);
   const actor = (role: 'W' | 'O') => field('account').selectOption(role);
   const secret = 'PRIVATE correction 4715';
+  const reason = 'Fewer opportunities this week';
+
+  async function checkWorkplaceTrend(shared: boolean) {
+    await expect(field('account')).toHaveValue('O');
+    await expect(field('view')).toHaveValue('timeline');
+    await field('trend-workplace').click();
+    const point = field('trend-resource-period-1');
+    const pairing = field('trend-provision');
+    const table = field('trend-table');
+    await point.click();
+    await expect(point).toHaveAccessibleName(/Workplace report 3\/4 times · 75%/);
+    await expect(point).toHaveAccessibleName(shared ? /Worker’s view 2\/4 times · 50%/ : /Worker’s view —/);
+    await expect(field('trend-detail')).toHaveAttribute('data-cycle', '1');
+    await expect(field('trend-score')).toContainText('3/4 times · 75%');
+    await expect(field('trend-detail')).toContainText('Offered');
+    await expect(field('period-1')).toHaveAttribute('aria-pressed', 'true');
+    await expect(table).toContainText('3/4 times · 75%');
+    await expect(table).toContainText('Offered');
+    if (shared) {
+      await expect(pairing).toContainText('2/4 times · 50%');
+      await expect(pairing).toContainText('Accounts differ');
+      await expect(table).toContainText('2/4 times · 50%');
+    } else {
+      await expect(field('timeline')).not.toContainText(/2\/4 times|Accounts differ/);
+      await expect(point).not.toHaveAttribute('title', /2\/4 times/);
+    }
+    const markup = await field('timeline').evaluate((el) => el.outerHTML);
+    expect(markup).not.toContain(secret);
+    expect(markup).not.toContain(reason);
+  }
 
   await view('plan');
   await field('track').selectOption('both');
@@ -61,6 +91,12 @@ test('PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a sm
   await field('obstacle').fill(secret);
   await field('rating-confirm').click();
   await expect(field('share-rating')).toHaveAttribute('aria-pressed', 'false');
+  await actor('O');
+  await view('timeline');
+  await checkWorkplaceTrend(false);
+  await actor('W');
+  await view('rate');
+  await field('goal-slot').click();
   await field('share-rating').click();
   await expect(field('share-rating')).toHaveAttribute('aria-pressed', 'true');
 
@@ -70,7 +106,8 @@ test('PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a sm
   await expect(field('results-1')).toContainText('2/4 times');
   await expect(field('results-1')).toContainText('Accounts differ');
   await expect(page.locator('body')).not.toContainText(secret);
-  await view('timeline');
+  await field('reframe-trend').click();
+  await checkWorkplaceTrend(true);
   await field('d30').locator('summary').first().click();
   await field('d30-date').fill('2027-02-04');
   await field('d30-by').selectOption('coordinator');
@@ -99,11 +136,13 @@ test('PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a sm
   await expect(field('results-1')).not.toContainText('2/4 times');
   await expect(field('results-1')).not.toContainText('Accounts differ');
   await expect(field('results-1')).toContainText('3/4 times');
+  await field('reframe-trend').click();
+  await checkWorkplaceTrend(false);
 
   await actor('W');
   await view('reframe');
   await field('decision').selectOption('reduce');
-  await field('reason').fill('Fewer opportunities this week');
+  await field('reason').fill(reason);
   await field('reframe-confirm').click();
   await field('next-cycle').click();
   await view('plan');
@@ -113,5 +152,35 @@ test('PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a sm
   await view('rate');
   await field('cycle-2').click();
   await expect(field('rating-state')).toHaveCount(0);
+
+  // The smaller target stays a draft even after the worker signs it.
+  await view('plan');
+  await field('cycle-approve').click();
+  await actor('O');
+  await view('timeline');
+  await checkWorkplaceTrend(false);
+  await expect(field('trend-period-2')).toHaveCount(0);
+  await expect(field('period-2')).toHaveCount(0);
+  await expect(field('trend-score')).not.toContainText('Next target');
+  await expect(field('trend-next')).toBeDisabled();
+
+  await view('plan');
+  await field('cycle-2').click();
+  await field('cycle-approve').click();
+  await view('timeline');
+  await checkWorkplaceTrend(false);
+  await expect(field('trend-score')).toContainText('Next target 3 times');
+  await field('period-2').click();
+  await expect(field('trend-resource-period-2')).toHaveAttribute('aria-pressed', 'true');
+  await expect(field('trend-detail')).toHaveAttribute('data-cycle', '2');
+  await field('trend-reframe').click();
+  await expect(field('view')).toHaveValue('reframe');
+  await expect(field('cycles')).toHaveAttribute('data-cycle', '2');
+  await expect(field('results-2')).toContainText('3 times');
+  await field('reframe-trend').click();
+  await expect(field('trend-detail')).toHaveAttribute('data-cycle', '2');
+  await expect(field('period-2')).toHaveAttribute('aria-pressed', 'true');
+  await expect(field('timeline')).not.toContainText(reason);
+  await expect(field('timeline')).not.toContainText(secret);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

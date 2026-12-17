@@ -9,6 +9,13 @@ type Lang = 'ja' | 'en';
 export type GoalKey = 'trial' | 'slot' | 'cover' | 'task';
 export type Unit = 'count' | 'minutes' | 'ordinal';
 export type Delivery = 'planned' | 'offered' | 'delivered';
+export const deliveries: Record<Delivery, Copy> = {
+  planned: ['提供予定', 'Planned'], offered: ['提供を提示', 'Offered'], delivered: ['提供を記録', 'Delivery recorded'],
+};
+export const owners: Record<Spec['owner'], Copy> = {
+  worker: ['本人', 'Worker'], manager: ['所属上司', 'Line manager'], training: ['教育担当', 'Training lead'],
+  coordinator: ['調整担当', 'Coordinator'],
+};
 export type Decision = 'maintain' | 'reduce' | 'change' | 'alternative' | 'hold' | 'close';
 export type Status = 'reported' | 'partial' | 'not_provided' | 'unobserved' | 'no_opportunity'
   | 'not_applicable' | 'declined' | 'not_due';
@@ -475,7 +482,7 @@ export function observationNotes(c: Cycle, entry: Observation, lang: Lang): stri
   ];
 }
 
-export function describe(v: Visible | null, lang: Lang): string {
+export function describe(v: Pick<Visible, 'actual' | 'state' | 'unit' | 'target'> | null, lang: Lang): string {
   const t = translation(lang);
   if (!v) return '—';
   if (v.actual === null) return t(...statusLabel[v.state]);
