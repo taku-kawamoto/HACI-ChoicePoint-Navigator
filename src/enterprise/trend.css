@@ -439,6 +439,16 @@
 .r3-review .pb-main {
   container: review / inline-size;
 }
+/* At high zoom nested page and panel gutters otherwise consume up to 40%
+   of the available width. Keep the page gutter and reclaim the panel edges. */
+@container review (max-width: 15rem) {
+  .r3-review .pb-panel:has(> .pt-view) {
+    padding-inline: .25rem;
+  }
+  .r3-review .pt-records-heading {
+    padding-block: .15rem;
+  }
+}
 @container review (min-width: 21rem) and (max-width: 30rem) {
   .r3-review .pt-record-filters label {
     display: grid;
