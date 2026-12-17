@@ -346,9 +346,11 @@ export function AgendaView(props: Props) {
       <section className="pb-panel" data-testid="pb-agenda" data-guide-agenda={p.stage}>
         {agenda(s, role).map(({ kind, wording, items }, i) => (
           <div className="pb-agenda-row" data-testid={'pb-agenda-' + kind} key={kind}>
-            <span className="pb-no">0{i + 1}</span>
-            <div>
+            <div className="pb-agenda-heading">
+              <span className="pb-no">0{i + 1}</span>
               <strong>{t(...agendaLabels[kind])}</strong>
+            </div>
+            <div className="pb-agenda-body">
               <p>{wording}</p>
               {p.meeting?.results[kind] && <p>{t('面談で記録した結果', 'Recorded meeting outcome')} · {t(...results[p.meeting.results[kind]])}</p>}
               {items.length > 0 && (
