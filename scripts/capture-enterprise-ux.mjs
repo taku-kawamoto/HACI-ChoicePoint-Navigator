@@ -103,6 +103,10 @@ async function journey(browser, folder, origin, build, lang, [width, height], fl
           .map(el => el.innerText.trim()).filter(Boolean).slice(0, 8) };
     }, fullPage);
     assert.equal(geometry.scrollWidth, width, file + ' horizontal overflow');
+    if (flow === 'tour') {
+      assert.equal(geometry.scrollY, 0, file + ' viewport moved');
+      assert.equal(geometry.documentHeight, height, file + ' scene requires vertical scrolling');
+    }
     const bytes = await page.screenshot({ path: join(folder, file), fullPage, animations: 'disabled' });
     const pngSize = [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
     assert.deepEqual(pngSize, [width, fullPage ? geometry.documentHeight : height], file + ' size');
@@ -222,7 +226,7 @@ async function verify(folder) {
     'PC とタッチ対応のモバイル相当で、言語、画面幅、テーマ、操作をそろえた。詳細デモは一時停止後に各場面を送った。',
     'チュートリアルは表示領域、ほかはページ全体を撮影した。役割切り替え、理解度、実機、時間経過による再生の検証は別に扱う。',
     'UC-013 は架空の勤務内学習事例。人事画面は独立した架空の集計。', '',
-    '撮影時に、画面の到達、横はみ出し、ページ例外、意図しないダウンロード、寸法、保存後の SHA-256 を検査した。',
+    '全11場面で縦スクロール不要と表示位置を検査した。撮影時に、画面の到達、横はみ出し、ページ例外、意図しないダウンロード、寸法、保存後の SHA-256 を検査した。',
     '操作数は各経路の最初から画像の時点までのクリック、入力、選択の累計。旧版の数字だけの入力は不具合再現用の別操作。', '',
   ];
   const verifyFile = async (build, stage, lang, viewport) => {

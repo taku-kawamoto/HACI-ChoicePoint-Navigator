@@ -489,7 +489,7 @@
     font-size: 13px;
   }
 }
-@media (max-height: 720px) and (max-width: 800px) {
+@media (max-height: 720px) and (max-width: 800px), (max-height: 820px) and (max-width: 380px) {
   .pb .ux-tour .pb-top {
     padding-block: 2px;
   }
@@ -574,5 +574,54 @@
   }
   .ux-progress label {
     margin-right: 105px;
+  }
+}
+
+/* CSS zoom and large text can leave too little room below a sticky guide.
+   Measure the available inline size of the app, including page zoom. */
+.pb.ux-detailed,
+.pb .ux-tour {
+  container-type: inline-size;
+  container-name: enterprise-guide;
+}
+@container enterprise-guide (width < 310px) {
+  .pb.ux-detailed .pb-guide,
+  .pb .ux-tour .ux-pager {
+    position: static;
+  }
+  .pb.ux-detailed .pb-brand,
+  .pb .ux-tour .pb-brand {
+    flex-wrap: wrap;
+    font-size: 16px;
+  }
+  .pb.ux-detailed .pb-guide .pb-actions {
+    flex-wrap: wrap;
+  }
+  .pb.ux-detailed .pb-guide .pb-actions button {
+    flex: 1 0 65px;
+  }
+  .pb.ux-detailed .ux-guide-tools,
+  .pb .ux-tour .ux-progress {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pb.ux-detailed .ux-guide-heading {
+    flex-wrap: wrap;
+  }
+  .pb.ux-detailed .pb-main * {
+    scroll-margin-top: 8px;
+  }
+  .pb .ux-tour .pb-top {
+    position: static;
+    width: calc(100% - var(--gutter) * 2);
+  }
+  .pb .ux-tour .ux-progress label {
+    margin-right: 0;
+  }
+  .pb .ux-tour .ux-map-row {
+    grid-template-columns: auto 1fr;
+  }
+  .pb .ux-tour .ux-map-row span {
+    grid-column: 1 / -1;
+    justify-self: start;
   }
 }

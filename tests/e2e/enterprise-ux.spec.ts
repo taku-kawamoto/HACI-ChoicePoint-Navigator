@@ -148,3 +148,22 @@ for (const lang of ['ja', 'en']) {
     await expect(id('demo')).toHaveAttribute('data-stage', 'board');
   });
 }
+
+for (const lang of ['ja', 'en']) {
+  test('Enterprise UX · ' + lang + ' · 200% CSS zoom leaves chart controls operable at 390px', async ({ page }) => {
+    const { id, click } = await enter(page, lang, 390, 844);
+    await page.evaluate(() => {
+      document.documentElement.style.zoom = '2';
+    });
+    await click('tour-start', 'tour-next');
+    await fits(page);
+    await id('tour-menu').selectOption('10');
+    await click('tour-demo', 'pause');
+    await id('jump').selectOption('15');
+    await click('trend-period-3');
+    await expect(id('trend-detail')).toHaveAttribute('data-cycle', '3');
+    await click('trend-workplace', 'trend-resource-period-2');
+    await expect(id('trend-detail')).toHaveAttribute('data-cycle', '2');
+    await fits(page);
+  });
+}
