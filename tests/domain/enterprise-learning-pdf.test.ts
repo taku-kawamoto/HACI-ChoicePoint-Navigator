@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { demoAssets, learningFor, learningPhrases, recordLearning, reviewLearning, selectLearningPhrase } from '../../src/enterprise/assets';
 import { choose, current, demoCase, newCase } from '../../src/enterprise/case';
 import { professionalNote } from '../../src/enterprise/consultation';
-import { demoTimeline } from '../../src/enterprise/cycles';
+import { demoTimeline, observe, shareObservation } from '../../src/enterprise/cycles';
 import { projectLearningSheet, type LearningSheetDTO } from '../../src/enterprise/learningSheet';
 import { learningPdfFilename, renderLearningArtifact, renderLearningPdf } from '../../src/enterprise/learningPdf';
 import clinical from '../../docs/circle-model/enterprise-v2/fixtures/UC-013-enterprise.synthetic.json';
@@ -95,6 +95,29 @@ describe('FINAL-AT05/06/07/08/10/13 · read back selectable, independently compo
     const hr = projectLearningSheet({role:'R',lang:'en',now})!.sheet;
     expect((await renderLearningArtifact(hr)).previewSvg).not.toContain('<circle ');
   });
+  for (const lang of ['ja','en'] as const) {
+    it('TPO-AT14 · '+lang+' · explicit missing, non-provision and zero reports remain legible in both columns', async () => {
+      const s = demoCase(lang, 'approved');
+      let timeline = demoTimeline('UC-013', s.id, current(s)!.revision, 6);
+      const states = ['not_provided','no_opportunity','unobserved','partial','reported','not_due'] as const;
+      for (const [i, cycle] of timeline.cycles.entries()) {
+        const state = states[i];
+        const actual = state === 'partial' || state === 'reported' ? 0 : null;
+        const input = {state, actual, observedAt:cycle.end, achieved:'', obstacle:'', evidence:''};
+        timeline = observe(timeline, i+1, 'O', 'slot', cycle.revision, input);
+        const next = observe(timeline, i+1, 'W', 'slot', cycle.revision, input);
+        expect(next).not.toBe(timeline);
+        const amended = next.cycles[i].goals.find(g => g.key === 'slot')!.observations.W.at(-1)!;
+        timeline = shareObservation(next, i+1, 'W', 'slot', amended.id, true);
+      }
+      const {sheet} = projectLearningSheet({role:'O',lang,s,timeline,now})!;
+      expect(sheet.points.every(row => row.peer !== null)).toBe(true);
+      const text = await verify(sheet, 'manual-state');
+      const expected = lang === 'ja' ? ['未提供','機会なし','未確認','0 一部提供','0 報告','振り返り時期の前']
+        : ['Not provided','No opportunity','Not observed','0 partial','0 reported','Not yet due'];
+      for (const state of expected) expect(text.split(state).length - 1).toBeGreaterThanOrEqual(2);
+    });
+  }
   for (const lang of ['ja','en'] as const) {
     for (const role of ['W','O','R'] as const) {
       it(lang + ' ' + role + ' · retains role, period, terms, Unicode and visible reports on one sheet', async () => {

@@ -209,11 +209,19 @@ export async function renderLearningArtifact(sheet: LearningSheetDTO): Promise<{
       const max = Math.max(1, point.target, point.own?.value ?? 0, point.peer?.value ?? 0, unitMax.get(point.unit) ?? 1);
       unitMax.set(point.unit, max);
     }
+    // The wider text preview retains the full status. Keep every distinct meaning in the paper table.
+    const tableStatus = new Map([
+      [t('実施数の報告', 'Reported activity'), t('報告', 'reported')],
+      [t('一部を提供した記録', 'Partially provided'), t('一部提供', 'partial')],
+      [t('提供されなかった記録', 'Recorded as not provided'), t('未提供', 'Not provided')],
+      [t('実施状況は未確認です', 'Not observed'), t('未確認', 'Not observed')],
+      [t('実施する機会がなかった', 'No opportunity to act'), t('機会なし', 'No opportunity')],
+      [t('提供した記録あり', 'Recorded as provided'), t('提供の記録', 'Provided')],
+    ]);
     function observation(ob: typeof points[number]['own']) {
       if (!ob) return '';
-      if (ob.value === null) return ob.state;
-      const status = ob.state === 'Reported activity' ? 'reported' : ob.state === '実施数の報告' ? '報告' : ob.state;
-      return String(ob.value) + ' ' + status;
+      const status = tableStatus.get(ob.state) ?? ob.state;
+      return ob.value === null ? status : String(ob.value) + ' ' + status;
     }
     points.forEach((point, i) => {
       const top = 327 + i * 16;
@@ -231,7 +239,7 @@ export async function renderLearningArtifact(sheet: LearningSheetDTO): Promise<{
       }
       fitCell(own, cols[2], hasPeer ? 80 : 155);
       if (hasPeer) fitCell(peerValue, cols[3], 84);
-      if (hasDelivery && point.delivery) fitCell(point.delivery, cols[4], 82);
+      if (hasDelivery && point.delivery) fitCell(tableStatus.get(point.delivery) ?? point.delivery, cols[4], 82);
       const scale = 40 / (unitMax.get(point.unit) ?? 1);
       line(miniX, top + 5, point.target * scale, muted, 1.6);
       if (point.own?.value != null) {

@@ -13,7 +13,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 const ja=s=>/[ぁ-ヺ一-龯々]/u.test(s);
 const filesFor=rev=>{
  const paths=rev==='WORKTREE' ? readdirSync('src/enterprise').map(x=>'src/enterprise/'+x) : git('ls-tree','-r','--name-only',rev,'src/enterprise').trim().split('\n');
- return paths.filter(s=>/\/[^/]+\.tsx?$/.test(s)).concat(['scripts/package-enterprise-offline.mjs']);
+ return paths.filter(s=>/\/[^/]+\.(?:tsx?|css)$/.test(s)).concat(['scripts/package-enterprise-offline.mjs']);
 };
 const contexts={
  'ConsultationView':'01 · Voluntary consultation · W/H','consultation':'01 · Consultation example and transfer · W/H',
@@ -46,6 +46,14 @@ function read(rev,file) {
  return rev==='WORKTREE' ? readFileSync(file,'utf8') : git('show',rev+':'+file);
 }
 function extract(file,source) {
+ if(file.endsWith('.css')) {
+  // Generated glyphs can carry meaning (for example, an expanded cycle). Empty
+  // pseudo-elements are purely decorative but remain accounted for in the file hash.
+  return source.split('\n').flatMap((line,i)=>{
+   const generated=[...line.matchAll(/(?:^|[;{])\s*content\s*:\s*(['"])(.*?)\1/g)].map(match=>match[2]).filter(Boolean);
+   return generated.map(value=>({symbol:line.slice(0,line.indexOf('{')).trim(),condition:'CSS selector matches',line:i+1,kind:'generated CSS content',ja:value,en:value}));
+  });
+ }
  const sf=ts.createSourceFile(file,source,ts.ScriptTarget.Latest,true,file.endsWith('tsx')?ts.ScriptKind.TSX:ts.ScriptKind.TS);
  const found=[], seen=new Set();
  const literal=n=>n&&(ts.isStringLiteralLike(n)||ts.isJsxText(n));
@@ -81,6 +89,14 @@ function extract(file,source) {
  function arr(n) {return ts.isCallExpression(n)?n.arguments:ts.isArrayLiteralExpression(n)?n.elements:null;}
  function scan(n) {
   if(seen.has(n))return;
+  // Keep complete scope-driven expressions for filenames, metadata and accessible
+  // attributes as well as the separate word pairs that may occur inside them.
+  let definition;
+  if(ts.isJsxAttribute(n)&&['alt','aria-label','aria-description','title','placeholder'].includes(n.name.getText(sf))&&n.initializer&&ts.isJsxExpression(n.initializer))definition=n.initializer.expression;
+  else if(ts.isBinaryExpression(n)&&n.operatorToken.kind===ts.SyntaxKind.EqualsToken&&['document.title','a.download'].includes(n.left.getText(sf)))definition=n.right;
+  else if(ts.isCallExpression(n)&&/^doc\.set(?:Title|Author|Subject)$/.test(n.expression.getText(sf)))definition=n.arguments[0];
+  else if(ts.isReturnStatement(n)&&ts.isBlock(n.parent)&&ts.isFunctionDeclaration(n.parent.parent)&&n.parent.parent.name?.text==='learningPdfFilename')definition=n.expression;
+  if(definition){const value=template(definition);add(n,value,value,'rendered property definition');}
   if(ts.isConditionalExpression(n) && /^\w+(?:\.\w+)*\s*===?\s*['"](?:ja|en)['"]$/.test(n.condition.getText(sf))){
    const isJa=n.condition.getText(sf).includes('ja');
    add(n,template(isJa?n.whenTrue:n.whenFalse),template(isJa?n.whenFalse:n.whenTrue),'language branch',[n.whenTrue,n.whenFalse]);
@@ -156,7 +172,9 @@ const imported=Object.entries(displayResources).flatMap(([file, section])=>{
   file:path.normalize(path.join(path.dirname(file),match[1])),consumer:file,classification:'Source data, reviewed via permitted projections; retained in original form'
  }));
 });
-const resources=['src/enterprise/fonts/learning-alphabet.txt','scripts/prepare-learning-sheet-font.py','src/enterprise/fonts/README.md','docs/circle-model/reports/enterprise-v2.3.md','docs/circle-model/reports/weave-v2.4.md'].filter(existsSync).map(file=>({file,sha256:hash(readFileSync(file)),classification:file.includes('/fonts/')||file.endsWith('.py')?'Glyph coverage / rendering reference':file.includes('v2.3')?'Historical reference; retained':'Current demonstration reference'}));
+const resourcePaths=['src/enterprise/fonts/learning-alphabet.txt','scripts/prepare-learning-sheet-font.py','src/enterprise/fonts/README.md','docs/circle-model/reports/enterprise-v2.3.md','docs/circle-model/reports/weave-v2.4.md'];
+const includedResources=current==='WORKTREE'?resourcePaths.filter(existsSync):git('ls-tree','-r','--name-only',current,'--',...resourcePaths).trim().split('\n').filter(Boolean);
+const resources=includedResources.map(file=>({file,sha256:hash(read(current,file)),classification:file.includes('/fonts/')||file.endsWith('.py')?'Glyph coverage / rendering reference':file.includes('v2.3')?'Historical reference; retained':'Current demonstration reference'}));
 const result={schema:'weave-circle/copy-inventory/1',baseline,current,scope:'Enterprise source and offline entry only. Source literals and dynamic projection formulas, not participant records. Null locale fields denote literal fragments or independent locale source sites. Unmatched old and new sites remain distinct.',sections,resources,importedSources:imported.map(i=>({...i,sha256:hash(read(current,i.file))}))};
 mkdirSync(path.dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(result,null,2)+'\n');
 console.log(sections.length+' modules; '+sections.reduce((sum,s)=>sum+s.rows.length,0)+' source entries');
