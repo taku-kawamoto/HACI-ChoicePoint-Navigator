@@ -24,6 +24,7 @@ for (const lang of ['ja', 'en'] as const) {
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(main.locator('dd').last()).toContainText(lang === 'ja' ? '時系列グラフから見る' : 'straight to the timeline');
       await expect(id('start-play')).toContainText(/140/);
+      await expect(main.locator('.ux-shortcuts button').first()).toHaveAttribute('data-testid', 'pb-start-r3');
       await expect(id('start-demo')).toBeVisible();
       await expect(id('start-hand')).toBeVisible();
       await expect(id('tour-start')).toBeVisible();
