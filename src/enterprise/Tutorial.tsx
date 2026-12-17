@@ -301,7 +301,7 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
             </select>
           </label>
         </div>
-        <div className="ux-scene">
+        <div key={index} className="ux-scene">
           <section className="ux-caption" aria-live="polite" aria-atomic="true">
             <div className="ux-subject">
               <Mark kind={scene.subject} />

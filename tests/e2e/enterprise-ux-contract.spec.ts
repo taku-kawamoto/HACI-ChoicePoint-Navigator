@@ -71,3 +71,26 @@ for (const lang of ['ja', 'en'] as const) {
     });
   }
 }
+
+test('UX-AT17 · desktop exit keeps the pager separate when wider fonts wrap', async ({page}) => {
+  await page.setViewportSize({width: 1280, height: 844});
+  await page.goto('/?model=enterprise');
+  const id = (name: string) => page.getByTestId('pb-' + name);
+  await id('lang-en').click();
+  await id('tour-start').click();
+  // Linux and macOS ship different default fonts. Force taller lines so the check
+  // also exercises the overflow path on hosts where the normal exit scene fits.
+  await page.addStyleTag({content: '.ux-example-row strong {font: 22px/1.8 monospace} .ux-hint {font-size:19px}'});
+  await id('tour-menu').selectOption('10');
+  await expect(id('tour-back')).toBeInViewport({ratio: 0.95});
+  const scene = page.locator('.ux-scene');
+  const pager = page.locator('.ux-pager');
+  const [panel, controls] = await Promise.all([scene.boundingBox(), pager.boundingBox()]);
+  expect(panel!.y + panel!.height).toBeLessThanOrEqual(controls!.y + 1);
+  await id('tour-demo').focus();
+  await expect(id('tour-demo')).toBeInViewport({ratio: 0.95});
+  await expect(id('tour-back')).toBeInViewport({ratio: 0.95});
+  await id('tour-replay').click();
+  expect(await scene.evaluate(el => el.scrollTop)).toBe(0);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
