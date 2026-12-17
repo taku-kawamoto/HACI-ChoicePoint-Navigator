@@ -1,0 +1,86 @@
+.pb .manual-guide {
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 4px;
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+.pb .manual-guide-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pb .manual-guide-heading button { min-height: 38px; }
+.pb .manual-guide dl {
+  margin: 8px 0 2px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 10px 20px;
+}
+.pb .manual-guide dt { font-size: .82rem; color: var(--muted); font-weight: 650; }
+.pb .manual-guide dd { margin: 3px 0 0; line-height: 1.55; }
+.pb .manual-guide-action dt { color: var(--accent); }
+.pb [data-manual-next] { outline: 2px dashed var(--accent); outline-offset: 3px; }
+.pb [data-manual-next]:focus-visible { outline-style: solid; }
+@media (max-width: 760px) {
+  .pb .manual-guide dl { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pb .manual-guide { padding: 8px 12px; }
+}
+@media print {
+  .pb .manual-guide { display: none; }
+  .pb [data-manual-next] { outline: 0; }
+}
+
+/* Keep route changes and the compact guide from moving the reading position. */
+.pb:has(.manual-guide) { overflow-anchor: none; }
+/* The compact guide sits in its own edge gutter, outside the controls. */
+.pb:has(.manual-guide) .pb-main {
+  width: min(1136px, calc(100% - var(--gutter) - max(36px, var(--gutter))));
+  margin-inline-start: max(var(--gutter), calc((100% - 1136px) / 2));
+}
+.pb .manual-guide-float {
+  position: fixed;
+  z-index: 4;
+  inset-block-start: 50%;
+  inset-inline-end: 2px;
+  transform: translateY(-50%);
+}
+.pb button.manual-guide-chip {
+  min-height: 56px;
+  width: 30px;
+  padding: 6px 3px;
+  writing-mode: vertical-rl;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: white;
+  color: var(--accent);
+  font-weight: 650;
+}
+.pb .manual-guide-peek {
+  position: absolute;
+  inset-inline-end: calc(100% + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(22rem, calc(100vw - 46px));
+  max-height: 70vh;
+  max-height: 70dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 4px 16px #10251c20;
+  overflow-wrap: anywhere;
+}
+.pb .manual-guide-peek dl { display: block; margin: 0; }
+.pb .manual-guide-peek dl > div + div { margin-top: 8px; }
+.pb .manual-guide-peek dt { color: var(--muted); font-size: .82rem; font-weight: 650; }
+.pb .manual-guide-peek dd { margin: 2px 0 0; line-height: 1.45; }
+@media print {
+  .pb .manual-guide-float { display: none; }
+  .pb:has(.manual-guide) .pb-main { width: 100%; margin: 0; }
+}

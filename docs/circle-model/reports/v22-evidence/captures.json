@@ -1,0 +1,43 @@
+{
+  "model": "enterprise",
+  "browser": "159.0.8154.60",
+  "media": "PNG; actual built application; screenshot viewport or indicated panel",
+  "images": [
+    {
+      "file": "ja-1280-blocked-choice.png",
+      "lang": "ja",
+      "viewport": [
+        1280,
+        844
+      ],
+      "actions": "Hands-on / case C / Choose a next step before confirming context; inspect unavailable workplace request"
+    },
+    {
+      "file": "ja-1280-authority.png",
+      "lang": "ja",
+      "viewport": [
+        1280,
+        844
+      ],
+      "actions": "12-week demonstration / Meeting agenda / Authority; capture the request group with source details closed"
+    },
+    {
+      "file": "en-390-manual-guide.png",
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": "Hands-on / case C / Choose a next step before confirming context; scroll to the guide"
+    },
+    {
+      "file": "en-390-held-exit.png",
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "actions": "Select hold with the fictional reason shown / Finish and review; capture the completion panel"
+    }
+  ]
+}

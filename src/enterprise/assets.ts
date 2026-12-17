@@ -160,22 +160,29 @@ export function availableMetrics(lang: Language) {
   }));
 }
 
-export function assetReport(state: AssetsState, role: Viewer, lang: Language): string[] {
+export function assetReportRows(state: AssetsState, role: Viewer, lang: Language): { text: string; version?: number }[] {
   const t = translation(lang);
-  if (role === 'R') return availableMetrics(lang).map(({ period, name, unit, result }) =>
-    [t('独立した架空集計', 'Separate synthetic batch'), period, name, !result ? t('秘匿', 'Withheld')
+  if (role === 'R') return availableMetrics(lang).map(({ period, name, unit, result }) => ({
+    text: [t('独立した架空集計', 'Separate synthetic batch'), period, name, !result ? t('秘匿', 'Withheld')
       : [result.value + unit, result.numerator !== null ? result.numerator + '/' + result.denominator : 'N=' + result.denominator,
-        t('未確認', 'Missing') + ' ' + result.missing].join(' · ')].join(' · '));
+        t('未確認', 'Missing') + ' ' + result.missing].join(' · ')].join(' · '),
+  }));
   if (role !== 'W' && role !== 'O') return [];
-  const own = learningFor(state, role).map(entry => [
-    t('個人の学び', 'Private learning'), 'v' + entry.version, t(...stageText[entry.state]),
-  ].join(' · '));
+  const own = learningFor(state, role).map(entry => ({
+    text: [t('個人の学び', 'Private learning'), t(...stageText[entry.state])].join(' · '),
+    version: entry.version,
+  }));
   if (role === 'W') return own;
   return [
     ...own,
-    ...state.procedure.map(record => [t(...procedureName), 'v' + record.version, t(...stageText[record.state])].join(' · ')),
-    ...state.barriers.map(row => row.reasons.map(reason => t(...barrierText[reason])).join(' / ') + ' → ' + t(...responseText[row.response])),
+    ...state.procedure.map(record => ({
+      text: [t(...procedureName), t(...stageText[record.state])].join(' · '), version: record.version,
+    })),
+    ...state.barriers.map(row => ({ text: row.reasons.map(reason => t(...barrierText[reason])).join(' / ') + ' → ' + t(...responseText[row.response]) })),
   ];
+}
+export function assetReport(state: AssetsState, role: Viewer, lang: Language): string[] {
+  return assetReportRows(state, role, lang).map(row => row.text);
 }
 
 // D5 is deliberately narrower than D2. Reconstruct from fixed non-sensitive

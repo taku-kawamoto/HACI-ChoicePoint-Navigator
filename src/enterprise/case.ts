@@ -1,9 +1,9 @@
 import { approveVersion, validDate, type ApprovalEvent } from '../domain/foothold';
 import { hashText } from '../services/evidence';
 import type { Language } from '../services/questions';
-import { translation } from '../circle/text';
-import { canConfirmContext, hasWords, type Picks } from './choices';
-import { caseKey, independent, scenario, templates } from './scenarios';
+import { translation, type Copy } from '../circle/text';
+import { canConfirmContext, hasWords, intent, type Picks } from './choices';
+import { caseKey, independent, requestName, scenario, templates } from './scenarios';
 
 export type Side = 'W' | 'O';
 export type Account = Side | 'A' | 'H' | 'R' | 'X' | 'outside';
@@ -342,29 +342,76 @@ export function agenda(s: Case, role: Account, snap = current(s)) {
   )
     return [];
   const t = translation(s.lang);
-  const data: Record<AgendaKind, string> = {
-    alignment: snap.fields.request === snap.shared ? snap.shared : t('共通目的の文面を確認', 'Check shared wording'),
-    difference: snap.offers
-      .filter((r) => r.intent !== 'yes')
-      .map((r) => r.id + ' · ' + r.alternative)
-      .join(' / '),
-    unknown: snap.offers
-      .filter((r) => !r.owner || !validDate(r.due) || r.intent === 'unknown')
-      .map((r) => r.id)
-      .join(', '),
-    authority: snap.offers
-      .filter((r) => r.authority !== 'delegated')
-      .map((r) => r.id)
-      .join(', '),
-    resource: snap.offers
-      .filter((r) => !r.resource.trim() || !r.reduce.trim())
-      .map((r) => r.id)
-      .join(', '),
-    next: snap.shared,
+  type RequestItem = { id: string; name: string; status: string; check: string; owner: string };
+  const items: Record<AgendaKind, RequestItem[]> = {
+    alignment: [], difference: [], unknown: [], authority: [], resource: [], next: [],
   };
-  return (Object.keys(data) as AgendaKind[]).map((kind) => ({
+  for (const offer of snap.offers) {
+    const base = {
+      id: offer.id,
+      name: requestName(s.template, offer.id, s.lang),
+      status: t(...intent[offer.intent]),
+      owner: offer.owner.trim() || t('担当未確認', 'Owner unconfirmed'),
+    };
+    if (offer.intent === 'conditional' || offer.intent === 'no') {
+      items.difference.push({
+        ...base,
+        check: offer.alternative.trim()
+          ? t('別案を検討', 'Discuss the alternative') + ' · ' + offer.alternative
+          : t('別案を提示できるか確認する', 'Check whether an alternative is available'),
+      });
+    }
+    const unknowns: string[] = [];
+    if (!offer.owner.trim()) unknowns.push(t('担当者', 'owner'));
+    if (!validDate(offer.due)) unknowns.push(t('期限', 'due date'));
+    if (!offer.duration?.trim()) unknowns.push(t('適用期間', 'duration'));
+    if (!offer.action.trim()) unknowns.push(t('引き受ける行動', 'proposed action'));
+    if (offer.intent === 'unknown') unknowns.push(t('対応の可否', 'workplace response'));
+    if (unknowns.length) items.unknown.push({ ...base, check: unknowns.join(' / ') });
+
+    if (offer.authority !== 'delegated') {
+      const external = offer.authority === 'external';
+      const authorized = external && s.authority.includes(snap.revision);
+      items.authority.push({
+        ...base,
+        status: authorized ? t('決裁確認済み', 'Authorized')
+          : external ? t('別途決裁待ち', 'Awaiting separate approval') : t('権限未確認', 'Authority unconfirmed'),
+        check: authorized ? t('決裁はこの版の条件に適用', 'Authorization applies to the terms of this version')
+          : external ? t('決裁者が提供条件を確認する', 'The resource approver reviews the proposed terms')
+          : t('誰に決裁権限があるか確認する', 'Identify who can authorize these terms'),
+      });
+    }
+    const needs: string[] = [];
+    if (!offer.resource.trim()) needs.push(t('必要な資源', 'required resources'));
+    if (!offer.reduce.trim()) needs.push(t('延期・再配分する業務', 'work to defer or reassign'));
+    if (needs.length) items.resource.push({ ...base, check: needs.join(' / ') });
+  }
+  const signed = (side: Side) => s.signoffs.some((entry) => entry.revision === snap.revision && entry.role === side);
+  const aimStatus = signed('W') && signed('O')
+    ? t('双方が確認した共通目的', 'Shared aim confirmed by both parties')
+    : t('双方で確認する共通目的案', 'Proposed shared aim for joint review');
+  const next: Copy = snap.meeting?.state === 'deferred'
+    ? ['本人が保留を選択', 'The worker deferred the discussion']
+    : snap.meeting?.state === 'other'
+      ? ['本人が別の相談先を希望', 'The worker requested another contact']
+      : ['変更した目的と条件を双方で確認', 'Both parties review the revised aim and terms'];
+  const wording: Record<AgendaKind, string> = {
+    alignment: (snap.fields.request && snap.fields.request !== snap.shared
+      ? t('共有された依頼', 'Shared request') + ' · ' + snap.fields.request + ' / ' : '') + aimStatus + ' · ' + snap.shared,
+    difference: t('条件付き・対応不可の回答は、本人の希望とすり合わせます。', 'Review conditional or declined offers against the worker’s request.'),
+    unknown: t('未確認の項目を、担当者と一つずつ確かめます。', 'Clarify the outstanding details with the responsible party.'),
+    authority: t('誰が提供条件を決められるか確認します。', 'Identify who can authorize the proposed terms.'),
+    resource: t('提供に必要な条件が記入されているか確認します。', 'Check which support details still need to be recorded.'),
+    next: snap.stage === 'pre'
+      ? t('本人が面談するか、保留にするか、別の相談経路を使うかを選びます。', 'The worker chooses whether to meet, defer, or seek another contact.')
+      : t(...next) + ' / ' + t('次の担当', 'Next owner') + ' · ' + (snap.meeting?.next.trim() || t('担当未確認', 'Owner unconfirmed')),
+  };
+  return (Object.keys(items) as AgendaKind[]).map((kind) => ({
     kind,
-    wording: data[kind] || t('該当する項目なし', 'No matching items'),
+    wording: items[kind].length || kind === 'alignment' || kind === 'next'
+      ? wording[kind]
+      : t('この版で該当する記録はありません。', 'No matching entry in this version.'),
+    items: items[kind],
     source: snap.id + ' · ' + snap.grantId + ' · v' + snap.revision,
   }));
 }
@@ -426,7 +473,7 @@ export function externalTerms(s: Case) {
   if (p?.stage !== 'post') return [];
   return p.offers
     .filter((o) => o.authority === 'external')
-    .map((o) => [o.id, o.action, o.resource, o.reduce, o.due, o.duration || '—'].join(' · '));
+    .map((o) => [requestName(s.template, o.id, s.lang), o.action, o.resource, o.reduce, o.due, o.duration || '—'].join(' · '));
 }
 export function authorize(s: Case, role: Account, revision: number): Case {
   const snap = current(s);

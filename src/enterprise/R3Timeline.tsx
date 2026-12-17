@@ -33,10 +33,11 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
         </h1>
         <p>
           {t(
-            '架空のUC-013です。確認日時点の目標、本人・職場それぞれの報告と提供記録を見比べます。',
-            'Explore fictional UC-013. Compare the agreed targets, each party’s reports and the delivery log as of the selected date.',
+            '架空のCさんの勤務内研修です。確認日時点の目標、本人・職場それぞれの報告と提供記録を見比べます。',
+            'Explore on-duty learning with Person C, a fictional worker. Compare the agreed targets, each party’s reports and the delivery log as of the selected date.',
           )}
         </p>
+        <details className="pb-meta"><summary>{t('事例の出所', 'Case source')}</summary>UC-013 · R3</details>
         <div className="pb-tools">
           <label>
             {t('デモの視点', 'Demo viewpoint')}

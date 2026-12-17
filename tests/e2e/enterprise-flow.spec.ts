@@ -144,6 +144,7 @@ test('PB-AT02/03/10 · corrections, recipient, title, search and print respect a
   await press('sample', 'confirm', 'offer-sample', 'freeze');
   await id('view').selectOption('agenda');
   await expect(id('agenda')).not.toContainText(secret);
+  await expect(id('agenda-authority')).toContainText('Materials and a contact for questions');
   await id('view').selectOption('report');
   await expect(id('history')).not.toContainText(secret);
   await id('search').fill(secret);
@@ -165,6 +166,8 @@ test('PB-AT02/03/10 · corrections, recipient, title, search and print respect a
   for (const name of ['O', 'outside', 'A']) {
     await role(name);
     await expect(id('empty')).toBeVisible();
+    await expect(id('agenda')).toHaveCount(0);
+    await expect(page.locator('body')).not.toContainText('Materials and a contact for questions');
     await expect(id('assigned')).toHaveCount(0);
     await expect(page.locator('body')).not.toContainText(secret);
   }
@@ -192,7 +195,11 @@ test('PB-AT09/13 · six pairs and four exceptions allow private paths and stoppi
     await press('open-UC-' + code);
     await expect(id('original')).toHaveValue('');
     await press('sample', 'confirm');
-    await expect(id('comparison')).toContainText(i < 6 ? 'PAIR-00' + (i + 1) : 'UC-' + code);
+    const source = id('comparison').locator('details').first();
+    const reference = i < 6 ? 'PAIR-00' + (i + 1) : 'UC-' + code;
+    expect(await id('comparison').innerText()).not.toContain(reference);
+    await source.locator('summary').click();
+    await expect(source).toContainText(reference);
     const remaining = ['副担当がいない日は縮小', '繁忙日の確保', '引受け容量が足りない日は保留',
       '許可端末の不足', '決裁者の確認まで', '中立窓口で条件だけ'];
     if (i < remaining.length) await expect(id('comparison')).toContainText(remaining[i]);

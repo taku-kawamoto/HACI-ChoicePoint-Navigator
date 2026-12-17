@@ -1,6 +1,6 @@
 import { translation, type Copy } from '../circle/text';
 import type { Language } from '../services/questions';
-import type { Case, Context, Decision, Field, Offer, Recipient, Side, Use } from './case';
+import type { AgendaKind, Case, Context, Decision, Field, Offer, Recipient, Side, Use } from './case';
 
 export const contextLabels = {
   current: ['現状', 'Current situation'],
@@ -223,6 +223,15 @@ export const choices: Record<Decision, Copy> = {
   consult: ['別の担当・専門職に相談', 'Consult another contact or professional'],
   stop: ['途中で終了', 'Stop now'],
 };
+export const agendaLabels: Record<AgendaKind, Copy> = {
+  alignment: ['一致点', 'Common ground'],
+  difference: ['相違点', 'Differences'],
+  unknown: ['未確認の条件', 'Unknowns'],
+  authority: ['決裁権限', 'Authority'],
+  resource: ['資源不足', 'Missing resources'],
+  next: ['次の判断', 'Next decision'],
+};
+
 export const intent: Record<Offer['intent'], Copy> = {
   yes: ['対応可', 'Can provide'],
   conditional: ['条件付き', 'Conditional'],

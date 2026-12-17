@@ -63,5 +63,10 @@ export function scenario(template: string, lang: Language) {
     remove: at(pair?.remove) ?? t('追加の担当を見送る', 'Defer additional duties'),
   };
 }
+export function requestName(template: string, id: string, lang: Language): string {
+  const request = scenario(template, lang).item.requests.find((item) => item.id === id);
+  return request?.subject[lang]?.trim() || translation(lang)('依頼名未確認', 'Request name unconfirmed');
+}
+
 export type Scenario = ReturnType<typeof scenario>;
 export const caseKey = (template: string) => 'demo-co/desk-' + (templates.indexOf(template) + 41);

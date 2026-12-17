@@ -1,7 +1,8 @@
 import { translation, type Copy } from '../circle/text';
 import clinical from '../../docs/circle-model/enterprise-v2/fixtures/UC-013-enterprise.synthetic.json';
-import { assetReport, type AssetsState } from './assets';
+import { assetReportRows, type AssetsState } from './assets';
 import { authority, choices, contextRows, intent, labels, recipients, uses } from './choices';
+import { requestName } from './scenarios';
 import { timelineReport, type Timeline, type Wellbeing } from './cycles';
 import {
   externalTerms,
@@ -58,7 +59,7 @@ export function report(s: Case, role: Account, timelines: Timeline[], assets: As
   const add = (section: number, text: string, version?: number, cycle?: number) => {
     if (text) rows.push({ section, text, version, cycle });
   };
-  if (role === 'R') return assetReport(assets, 'R', s.lang).map((text) => ({ section: 6, text }));
+  if (role === 'R') return assetReportRows(assets, 'R', s.lang).map(row => ({ section: 6, ...row }));
   if (role === 'X') return s.events.map((e) => ({ section: 1, text: e.at + ' · ' + e.actor + ' · ' + e.type }));
   if (!visibleCases([s], role).length) return [];
   if (role === 'A' || role === 'H') {
@@ -120,6 +121,7 @@ export function report(s: Case, role: Account, timelines: Timeline[], assets: As
       add(
         4,
         [
+          requestName(s.template, o.id, s.lang),
           label(intent, o.intent),
           o.action,
           o.resource,
@@ -146,7 +148,7 @@ export function report(s: Case, role: Account, timelines: Timeline[], assets: As
     if (role === 'O')
       timeline.checkpoints.forEach((o) => add(5, 'D30 · ' + (o.minutes ?? '—') + ' min · ' + o.unresolved));
   }
-  if (assets.caseId === s.id) assetReport(assets, role, s.lang).forEach((text) => add(6, text));
+  if (assets.caseId === s.id) assetReportRows(assets, role, s.lang).forEach(row => add(6, row.text, row.version));
   if (role === 'W' && lastChoice(s))
     add(6, t('最新の選択', 'Latest choice') + ' · ' + label(choices, lastChoice(s)!.kind));
   return rows;

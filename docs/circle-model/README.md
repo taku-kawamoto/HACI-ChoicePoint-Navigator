@@ -1,3 +1,7 @@
+# HACI Enterprise v2.2　Phase Bの検品版
+
+`alter/circle-model` の `/?model=enterprise` から開けます。手動版で保留理由を記録し、「終了して振り返る」から本人に見える結果を確かめられます。詳細デモの場面5では、依頼ごとに決裁の状態と次の確認事項を比較できます。 [検品手順と画面例](reports/enterprise-v2.2.md) · [手動操作一覧](reports/v2.2-manual-operations.md) · [R3の受領・検証](reports/phase-b-r3.md)
+
 # HACI Enterprise v2.1　Phase Bの操作ガイド
 
 `alter/circle-model` で `npm ci` と `npm run dev` を実行し、表示URLに `?model=enterprise` を付けます。言語を選んで「使い方を見る」へ進むと、本人3名、管理職、人事の例を自分のペースで確認できます。手動操作または12週間の詳細デモへ進み、場面16でD42の取り組みと次の目標を比較できます。従来の36ケースは `?model=circle` から開けます。

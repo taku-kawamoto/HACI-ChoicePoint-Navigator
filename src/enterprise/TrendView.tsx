@@ -1,3 +1,4 @@
+import { OperationStatus } from './OperationState';
 import { useId, useState, type KeyboardEvent } from 'react';
 import { translation, type Translate } from '../circle/text';
 import {
@@ -120,7 +121,6 @@ function Plot({
           const description = [
             'D' + p.day,
             p.end,
-            'v' + p.revision,
             name,
             t('目標', 'Target') + ' ' + target(g, t),
             ...sides.map((side) => label(goal, side, t) + ' ' + value(g, side, lang)),
@@ -189,6 +189,7 @@ function Detail({ props, resource }: { props: Props; resource?: GoalKey }) {
   const t = translation(lang);
   const index = periods.indexOf(p);
   const next = periods[index + 1];
+  const limit = useId();
   const key = role === 'O' && resource ? resource : 'trial';
   const action = p.goals[key]!;
   const upcoming = next?.goals[key];
@@ -205,6 +206,7 @@ function Detail({ props, resource }: { props: Props; resource?: GoalKey }) {
             data-testid="pb-trend-prev"
             aria-label={t('前の周期', 'Previous period')}
             disabled={!index}
+            aria-describedby={!index ? limit : undefined}
             onClick={() => select(periods[index - 1].number)}
           >
             ←
@@ -214,16 +216,26 @@ function Detail({ props, resource }: { props: Props; resource?: GoalKey }) {
             data-testid="pb-trend-next"
             aria-label={t('次の周期', 'Next period')}
             disabled={!next}
+            aria-describedby={!next ? limit : undefined}
             onClick={() => select(next.number)}
           >
             →
           </button>
         </div>
       </div>
+      {(!index || !next) && <OperationStatus t={t} state="readonly" id={limit}>
+        {periods.length === 1 ? t('現在閲覧できる周期はこの一つです。', 'This is the only period currently available to review.')
+          : !index ? t('閲覧できる最初の周期です。後の周期に進めます。', 'This is the first available period. You can move to a later period.')
+            : t('閲覧できる最後の周期です。前の周期に戻れます。', 'This is the last available period. You can move to an earlier period.')}
+      </OperationStatus>}
       <div aria-live="polite" aria-atomic="true">
         <small>
-          {p.start} – {p.end} · {t('計画', 'Plan')} v{p.revision} · {t('条件', 'Terms')} v{p.contextRevision}
+          {p.start} – {p.end}
         </small>
+        <details className="pb-meta">
+          <summary>{t('計画と条件の版', 'Plan and terms versions')}</summary>
+          {t('計画', 'Plan')} v{p.revision} · {t('条件', 'Terms')} v{p.contextRevision}
+        </details>
         <p>
           {goalLabel(template, key, lang)} · {t(...owners[action.owner])}
         </p>
@@ -294,7 +306,7 @@ function PeriodTable({ props, resource }: { props: Props; resource?: GoalKey }) 
   const { periods, current, lang, template, select } = props;
   const t = translation(lang);
   const columns = [
-    t('期間・計画版', 'Period and plan'),
+    t('確認日', 'Review date'),
     t('本人の目標', 'Worker target'),
     ...(showsSeries(props, 'trial', 'W') ? [t('本人の実績', 'Worker report')] : []),
     ...(resource
@@ -348,7 +360,7 @@ function PeriodTable({ props, resource }: { props: Props; resource?: GoalKey }) 
                   data-testid={'pb-period-' + p.number}
                   onClick={() => select(p.number)}
                 >
-                  D{p.day} · v{p.revision}
+                  D{p.day}
                 </button>
                 <small>{p.end}</small>
               </th>

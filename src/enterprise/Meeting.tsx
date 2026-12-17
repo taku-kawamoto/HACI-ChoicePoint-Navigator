@@ -1,11 +1,14 @@
-import { authority } from './choices';
+import { OperationButton, OperationStatus } from './OperationState';
+import { agendaLabels, authority } from './choices';
+import { validDate } from '../domain/foothold';
 import { useState } from 'react';
 import { keywords } from '../circle/keywords';
-import { scenario } from './scenarios';
+import { requestName, scenario } from './scenarios';
 import { NumberedCircle } from '../circle/CircleDiagram';
 import type { Pair } from '../circle/circleReading';
 import { translation, type Copy } from '../circle/text';
 import {
+  access,
   agenda,
   approval,
   confirm,
@@ -22,14 +25,6 @@ import {
 } from './case';
 import { intent, OfferFields, type Props } from './Negotiation';
 
-const categories: Record<AgendaKind, Copy> = {
-  alignment: ['一致点', 'Common ground'],
-  difference: ['相違点', 'Differences'],
-  unknown: ['未確認の条件', 'Unknowns'],
-  authority: ['決裁権限', 'Authority'],
-  resource: ['資源不足', 'Missing resources'],
-  next: ['次の判断', 'Next decision'],
-};
 const results: Record<Outcome, Copy> = {
   resolved: ['解決', 'Resolved'],
   different: ['相違が続く', 'Still different'],
@@ -41,9 +36,25 @@ const states: Record<Meeting['state'], Copy> = {
   other: ['別の担当・経路を希望', 'Seek a different contact'],
   not_held: ['今回は開催せず文面で確認', 'Review in writing without a meeting'],
 };
-const kinds = Object.keys(categories) as AgendaKind[];
+const kinds = Object.keys(agendaLabels) as AgendaKind[];
 function purposeSigned(s: Case, role: Side, v: number) {
   return s.signoffs.some((x) => x.role === role && x.revision === v);
+}
+
+function SnapshotSource({ s, p }: { s: Case; p: Snapshot }) {
+  const t = translation(s.lang);
+  return (
+    <details className="pb-meta pb-record-source">
+      <summary>{t('記録の出所・版を確認', 'Inspect source and version')}</summary>
+      <p>{t('記録', 'Record')} · {p.id} · v{p.revision}</p>
+      <p>{t('共有記録', 'Sharing record')} · {p.grantId}</p>
+      <p>{t('目的の参照', 'Aim references')} · {p.purposeRefs.join(' / ')}</p>
+      {p.offers.map((offer) => (
+        <p key={offer.id}>{requestName(s.template, offer.id, s.lang)} · {offer.id}</p>
+      ))}
+      <p>SHA-256 · {p.hash}</p>
+    </details>
+  );
 }
 
 export function CircleView({ s, role, go, guided }: Props) {
@@ -54,9 +65,7 @@ export function CircleView({ s, role, go, guided }: Props) {
   const sharedPurpose = purposeSigned(s, 'W', p.revision) && purposeSigned(s, 'O', p.revision);
   const approved = approval(s)?.status === 'approved';
   const missing = t('未確認', 'Unconfirmed');
-  const requestTitle = (id: string) =>
-    scenario(s.template, s.lang).item.requests.find((r) => r.id === id)?.subject[s.lang] ??
-    t('業務の調整', 'Work adjustment');
+  const requestTitle = (id: string) => requestName(s.template, id, s.lang);
   const offerText = p.offers.map((o) =>
     [
       requestTitle(o.id),
@@ -149,6 +158,7 @@ export function CircleView({ s, role, go, guided }: Props) {
       : t('再確認が必要', 'Review required');
   return (
     <>
+      {!guided && <OperationStatus t={t} state="readonly">{t('番号を選ぶと、この版の根拠と条件を閲覧できます。', 'Select a number to inspect the evidence and terms recorded for this revision.')}</OperationStatus>}
       <NumberedCircle
         lang={s.lang}
         version={'v' + p.revision}
@@ -181,11 +191,9 @@ export function CircleView({ s, role, go, guided }: Props) {
           ))}
         </div>
       )}
-      <p className="pb-meta">
-        {p.id} · v{p.revision} · {p.purposeRefs.join(' / ')} · SHA-256 {p.hash.slice(0, 12)}
-      </p>
+      <SnapshotSource s={s} p={p} />
       {!guided && (
-        <button className="primary" onClick={() => go(pre ? 'agenda' : 'diff')}>
+        <button data-testid="pb-circle-continue" className="primary" onClick={() => go(pre ? 'agenda' : 'diff')}>
           {pre ? t('議題を見る', 'See agenda') : t('変更と承認を見る', 'Review changes')} →
         </button>
       )}
@@ -266,6 +274,16 @@ export function AgendaView(props: Props) {
     );
   };
   const after = meeting(s, role, form, offers, shared);
+  function recordReason() {
+    if (!form.reason.trim()) return t('選んだ相談経路の理由を記入してください。', 'Enter a reason for the selected meeting route.');
+    if (!shared.trim()) return t('今回確認する共通目的を記入してください。', 'Enter the proposed shared aim.');
+    if (held && (!validDate(form.date) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(form.time ?? ''))) return t('面談の実施日と時刻を入力してください。', 'Enter the meeting date and time.');
+    if (held && !access(s, 'O', 'meeting', form.date))
+      return t('この実施日に有効な職場調整担当への同意が必要です。共有範囲と日付を確認してください。', 'Review the dates and coordinator sharing scope. Consent must cover the actual meeting date.');
+    if (held && !(['W', 'O'] as const).every(side => form.attendees.includes(side)))
+      return t('開催を記録する場合、本人と職場調整担当の参加を確認してください。', 'To record a held meeting, confirm attendance by the worker and coordinator.');
+    return t('各議題の結果と、現行の依頼に対応する回答を確認してください。', 'Check the outcome of each agenda item and its corresponding reply.');
+  }
   return (
     <>
       <div className="pb-notice">
@@ -274,6 +292,10 @@ export function AgendaView(props: Props) {
           'Agenda based on authorized adjustments. People confirm whether a meeting occurs and what is decided.',
         )}
       </div>
+      {!guided && <OperationStatus t={t} state={edit ? 'editable' : 'readonly'}>
+        {edit ? t('相談経路と確認できた結果を本人が記録します。', 'The worker records the chosen route and reviewed outcomes.')
+          : t('この議題と記録は、閲覧できる範囲で確認できます。', 'Review the agenda and records available to this account.')}
+      </OperationStatus>}
       <Feedback {...props} />
       {edit && (
         <section className="pb-panel">
@@ -316,18 +338,32 @@ export function AgendaView(props: Props) {
           )}
         </section>
       )}
-      <section className="pb-panel" data-testid="pb-agenda">
-        {agenda(s, role).map(({ kind, wording, source }, i) => (
-          <div className="pb-agenda-row" key={kind}>
+      <section className="pb-panel" data-testid="pb-agenda" data-guide-agenda={p.stage}>
+        {agenda(s, role).map(({ kind, wording, items }, i) => (
+          <div className="pb-agenda-row" data-testid={'pb-agenda-' + kind} key={kind}>
             <span className="pb-no">0{i + 1}</span>
             <div>
-              <strong>{t(...categories[kind])}</strong>
+              <strong>{t(...agendaLabels[kind])}</strong>
               <p>{wording}</p>
-              <small>{source}</small>
+              {p.meeting?.results[kind] && <p>{t('面談で記録した結果', 'Recorded meeting outcome')} · {t(...results[p.meeting.results[kind]])}</p>}
+              {items.length > 0 && (
+                <ul className="pb-agenda-items">
+                  {items.map((item) => (
+                    <li key={item.id}>
+                      <strong>{item.name}</strong>
+                      <dl>
+                        <dt>{t('現在の状態', 'Current status')}</dt><dd>{item.status}</dd>
+                        <dt>{t('確認事項', 'Check')}</dt><dd>{item.check}</dd>
+                        <dt>{t('依頼の担当', 'Request owner')}</dt><dd>{item.owner}</dd>
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
             {edit && held && (
               <select
-                aria-label={t(...categories[kind])}
+                aria-label={t(...agendaLabels[kind])}
                 value={form.results[kind]}
                 onChange={(e) => set({ ...form, results: { ...form.results, [kind]: e.target.value } })}
               >
@@ -340,6 +376,7 @@ export function AgendaView(props: Props) {
             )}
           </div>
         ))}
+        <SnapshotSource s={s} p={p} />
       </section>
       {edit ? (
         <section className="pb-panel">
@@ -374,7 +411,7 @@ export function AgendaView(props: Props) {
               <OfferFields meeting s={s} offers={offers} change={setOffers} />
             </>
           )}
-          <button
+          <OperationButton t={t} reason={recordReason()}
             className="primary"
             data-testid="pb-record"
             disabled={after === s}
@@ -384,7 +421,7 @@ export function AgendaView(props: Props) {
             }}
           >
             {t('選んだ経路と結果を記録', 'Record route and outcome')} →
-          </button>
+          </OperationButton>
         </section>
       ) : (
         !guided && (
@@ -404,14 +441,13 @@ function SnapshotText({ p, s }: { p: Snapshot; s: Case }) {
   return (
     <div className="pb-panel">
       <span className="pb-tag">
-        {p.stage === 'pre' ? t('面談前', 'Before') : t('経路選択後', 'After')} · v{p.revision}
+        {p.stage === 'pre' ? t('面談前', 'Before') : t('経路選択後', 'After')}
       </span>
       <h3>{p.shared}</h3>
       {p.offers.map((o) => (
         <div key={o.id} className="pb-line">
           <strong>
-            {scenario(s.template, s.lang).item.requests.find((r) => r.id === o.id)?.subject[s.lang] ??
-              t('業務の調整', 'Work adjustment')}{' '}
+            {requestName(s.template, o.id, s.lang)}{' '}
             · {t(...intent[o.intent])}
           </strong>
           <p>
@@ -434,9 +470,7 @@ function SnapshotText({ p, s }: { p: Snapshot; s: Case }) {
           <p>{o.alternative}</p>
         </div>
       ))}
-      <small>
-        {p.id} · SHA-256 {p.hash.slice(0, 12)}
-      </small>
+      <SnapshotSource s={s} p={p} />
     </div>
   );
 }
@@ -449,8 +483,18 @@ export function DiffView(props: Props) {
   const t = translation(s.lang),
     approved = gate?.status === 'approved';
   if (!before || !m) return null;
+  const sideLabel = (side: Side) => side === 'W' ? t('本人', 'Worker') : t('職場調整担当', 'Coordinator');
   const signed = purposeSigned(s, role, p.revision);
   const voted = role === 'W' ? gate?.workerApproved : gate?.organizationApproved;
+  function approvalReason() {
+    if (voted) return t('この版の承認を記録しました。改版時は再承認します。', 'Your approval was recorded for this revision. Review a new revision separately.');
+    if (!gate) return t('今回は相談を保留、または別の相談経路を選んでいます。計画を進める場合は新しい案で経路を確認してください。', 'The meeting was deferred or another contact was chosen. To proceed later, review the route in a new proposal.');
+    if (!purposeSigned(s, 'W', p.revision) || !purposeSigned(s, 'O', p.revision))
+      return t('本人と職場調整担当が同じ版の目的をそれぞれ確認すると、計画条件を照合できます。', 'Both the worker and coordinator must confirm the aim for this revision.');
+    if (p.offers.some(o => o.authority === 'external') && !s.authority.includes(p.revision))
+      return t('別途決裁の条件があります。決裁者がこの版の資源を確認してください。', 'The designated approver must confirm external resource terms for this revision.');
+    return t('未解決の議題と各回答を見直してください。全依頼に引受け、担当、提供資源、再配分、期間、期限、権限の確定が必要です。', 'Review unresolved agenda items and replies. Confirm acceptance, owner, resources, deferred work, duration, valid due dates and authority for every request.');
+  }
   return (
     <>
       <section className="pb-notice" data-testid="pb-change">
@@ -462,14 +506,14 @@ export function DiffView(props: Props) {
           {m.change}　{t('理由', 'Reason')} · {m.reason}
         </p>
         <p>
-          {t('記録者', 'Recorded by')} · {m.by}　{t('参加', 'Participants')} · {m.attendees.join(' + ') || '—'}　
+          {t('記録者', 'Recorded by')} · {sideLabel(m.by)}　{t('参加', 'Participants')} · {m.attendees.map(sideLabel).join(' + ') || '—'}　
           {t('次の担当', 'Next owner')} · {m.next || '—'}
         </p>
         {kinds
           .filter((k) => m.results[k] && m.results[k] !== 'resolved')
           .map((k) => (
             <p key={k}>
-              {t(...categories[k])} · {t(...results[m.results[k]])}
+              {t(...agendaLabels[k])} · {t(...results[m.results[k]])}
             </p>
           ))}
       </section>
@@ -477,12 +521,17 @@ export function DiffView(props: Props) {
         <SnapshotText p={before} s={s} />
         <SnapshotText p={p} s={s} />
       </div>
-      <section className="pb-panel" data-testid="pb-approval" data-state={gate?.status ?? 'hold'}>
+      <section className="pb-panel" data-testid="pb-approval"
+        data-guide-external={gate && p.offers.some(o => o.authority === 'external') && !s.authority.includes(p.revision)
+          ? role === 'W' && access(s, 'A', 'resource') ? 'granted' : 'pending'
+          : undefined}
+        data-guide-peer={gate && (!purposeSigned(s, role === 'W' ? 'O' : 'W', p.revision) ||
+          (voted && gate.status === 'ready_for_approval')) ? 'pending' : undefined}
+        data-state={gate?.status ?? 'hold'}>
         <h2>
           {approved
             ? t('同一版を双方承認', 'Both approved the same revision')
-            : t('新しい版を人が確認', 'Human review of the new version')}{' '}
-          · v{p.revision}
+            : t('新しい版を人が確認', 'Human review of the new version')}
         </h2>
         <p>{t('承認しても提供の完了にはなりません。', 'Approval does not establish delivery.')}</p>
         {(['W', 'O'] as const).map((r) => (
@@ -496,20 +545,20 @@ export function DiffView(props: Props) {
         ))}
         {!guided && (
           <div className="pb-actions">
-            <button
+            <OperationButton t={t} reason={t("この版の目的を確認しました。改版時は再確認します。", "You confirmed the aim for this revision. A new revision needs a new confirmation.")} confirmed={signed}
               data-testid="pb-purpose"
               disabled={signed}
               onClick={() => update(confirm(s, role, 'purpose', p.revision))}
             >
               {t('この目的を確認', 'Confirm this aim')}
-            </button>
-            <button
+            </OperationButton>
+            <OperationButton t={t} reason={approvalReason()} confirmed={Boolean(voted)}
               data-testid="pb-approve"
               disabled={voted || gate?.status !== 'ready_for_approval'}
               onClick={() => update(confirm(s, role, 'plan', p.revision))}
             >
               {t('この版を承認', 'Approve this revision')}
-            </button>
+            </OperationButton>
             <button onClick={() => go('circle')}>{t('更新したサークル', 'Updated circle')}</button>
             {approved && (
               <button className="primary" onClick={() => go('plan')}>

@@ -132,3 +132,18 @@
   .pb .pb-main {width:100%;padding:0;}
   .pb article {break-inside:avoid;}
 }
+
+.pb-agenda-items { list-style:none; padding:0; margin:8px 0 0; }
+.pb-agenda-items li { margin-block-start:12px; padding-inline-start:12px; border-inline-start:2px solid var(--line); }
+.pb-agenda-items dl { display:grid; grid-template-columns:auto minmax(0,1fr); gap:3px 12px; margin:6px 0 0; }
+.pb-agenda-items dt { color:var(--muted); }
+.pb-agenda-items dd { margin:0; overflow-wrap:anywhere; }
+.pb .pb-record-source { overflow-wrap:anywhere; }
+.pb .pb-record-source summary { cursor:pointer; }
+.pb-finish { display: grid; gap: 1rem; }
+.pb-finish .pb-panel { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.pb-finish .pb-actions { margin-top: 1rem; }
+.pb-finish-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; align-items: start; }
+.pb-finish-lists ul { margin: .6rem 0 0; padding-inline-start: 1.2rem; }
+.pb-finish-lists li + li { margin-top: .45rem; }
+@media print { .pb-finish .pb-actions { display: none; } }

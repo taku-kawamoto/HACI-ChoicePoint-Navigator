@@ -1,3 +1,4 @@
+import { OperationButton, OperationStatus } from './OperationState';
 import { useState } from 'react';
 import { translation, type Copy } from '../circle/text';
 import type { Language } from '../services/questions';
@@ -22,7 +23,9 @@ function Dashboard({ lang }: { lang: Language }) {
   return <section className="pb-panel pb-insights" data-testid="pb-hr">
     <p className="pb-tag">{t('人事・組織改善  /  独立した架空集計', 'HR & operations  /  Independent synthetic cohort')}</p>
     <h2>{t('調整が届いたかを確かめる', 'Did the agreed changes reach the workplace?')}</h2>
-    <p>{metrics[0].period} · {t('全社の運用例', 'Company-wide example')} · {metrics[0].sourceBatch}</p>
+    <OperationStatus t={t} state="readonly">{t('独立した架空の集計を閲覧できます。', 'You can inspect the independent fictional aggregate.')}</OperationStatus>
+    <p>{metrics[0].period} · {t('全社の運用例', 'Company-wide example')}</p>
+    <details className="pb-meta"><summary>{t('集計データの出所', 'Aggregate data source')}</summary>{metrics[0].sourceBatch}</details>
     <p className="pb-muted">{t('個別ケースを集計に使いません。数値は手続きの確認用で、健康や就業への効果は未検証です。',
       'These fictional process measures use a separate dataset. Health and employment effects remain untested.')}</p>
     <div className="pb-measures">
@@ -44,7 +47,8 @@ function Dashboard({ lang }: { lang: Language }) {
         'This pilot suppresses cells below ten and small groups inferable by subtraction. It offers no subgroup filters or cross-tabs. Larger cells do not guarantee anonymity.')}</p>
     </details>
     <section className="pb-notice">
-      <h3>{t('審査済みの手順例', 'Reviewed procedure example')} · v1</h3>
+      <h3>{t('審査済みの手順例', 'Reviewed procedure example')}</h3>
+      <details className="pb-meta"><summary>{t('手順の版', 'Procedure version')}</summary>v1</details>
       <strong>{t(...procedureName)}</strong>
       <p>{t(...procedureScope)}</p>
       <p className="pb-muted">{t('組織改善担当が確認した架空のひな形です。個別の相談記録や担当者のメモは含みません。',
@@ -91,12 +95,14 @@ function Procedure({ value, onChange, role, lang, guided }: AssetsProps) {
           {options(responseText).map(k => <option key={k} value={k}>{t(...responseText[k])}</option>)}
         </select>
       </label>
-      <button type="button" data-testid="pb-save-barrier" disabled={guided || !reasons.length || !response}
+      <OperationButton t={t} reason={guided ? t('自動デモの入力例です。手動版で記録できます。', 'Example in the guided demo. Use hands-on mode to record your entry.')
+        : !reasons.length ? t('業務上の障壁を一つ以上選んでください。', 'Select at least one workplace barrier.')
+        : t('再折衝での対応を選んでください。', 'Choose a response in renegotiation.')} type="button" data-testid="pb-save-barrier" disabled={guided || !reasons.length || !response}
         onClick={() => {
           if (!response) return;
           onChange(addBarrier(value, role, reasons, response));
           setReasons([]); setResponse('');
-        }}>{t('障壁と対応を記録', 'Record barriers and response')}</button>
+        }}>{t('障壁と対応を記録', 'Record barriers and response')}</OperationButton>
     </section>
     <section className="pb-panel pb-insights" data-testid="pb-procedure">
       <p className="pb-tag">{t('部署に残す手順', 'Department procedure')}</p>
@@ -107,7 +113,7 @@ function Procedure({ value, onChange, role, lang, guided }: AssetsProps) {
           <li key={stage} data-recorded={!!value.procedure[i]}>
             <span>0{i + 1}</span>
             <strong>{t(...stageText[stage])}</strong>
-            <small>{value.procedure[i] ? 'v' + value.procedure[i].version : t('未記録', 'Not recorded')}</small>
+            <small>{value.procedure[i] ? t('記録済み', 'Recorded') : t('未記録', 'Not recorded')}</small>
           </li>)}
       </ol>
       <p role="status">{current?.reuse
@@ -125,9 +131,9 @@ function Procedure({ value, onChange, role, lang, guided }: AssetsProps) {
         {t('別ケースの実演記録を確認した（架空の引継ぎ例Bで、交代前に代替要員の余力を確認）',
           'I checked the separate trial record. In fictional handover B, cover capacity was checked before the switch.')}
       </label>}
-      {!guided && next && <button type="button" data-testid="pb-procedure-next" disabled={next === 'reuse_verified' && !used}
+      {!guided && next && <OperationButton t={t} reason={t("別の架空ケースでの適用記録を読み、確認欄にチェックしてください。", "Review the separate fictional trial record and tick its confirmation box.")} type="button" data-testid="pb-procedure-next" disabled={next === 'reuse_verified' && !used}
         onClick={() => onChange(advanceProcedure(value, role, next,
-          used ? { caseId: 'DEMO-HANDOVER-B', applied: true } : undefined))}>{labels[next]}</button>}
+          used ? { caseId: 'DEMO-HANDOVER-B', applied: true } : undefined))}>{labels[next]}</OperationButton>}
     </section>
   </>;
 }
@@ -144,8 +150,10 @@ function Learning(props: AssetsProps) {
       <h2>{role === 'W'
         ? t('次も使いたい方法はありますか？', 'What would you try again?')
         : t('次の調整に何を生かせそうですか？', 'What did you learn about arranging support?')}</h2>
+      {!guided && <OperationStatus t={t} state="editable">{t('この役割の気づきを候補として記録できます。', 'You can record a learning candidate for this role.')}</OperationStatus>}
       {current && <div className="pb-notice" role="status">
-        <strong>v{current.version} · {t(...stageText[current.state])}</strong>
+        <strong>{t(...stageText[current.state])}</strong>
+        <details className="pb-meta"><summary>{t('記録の版', 'Record version')}</summary>v{current.version}</details>
         <p>{t(...current.text)}</p>
         {current.sources[0]?.startsWith('OBS-') && <small>{role === 'W'
           ? t('第6周期の本人報告を使った架空例', 'Example using the worker’s cycle 6 report')
@@ -159,8 +167,8 @@ function Learning(props: AssetsProps) {
           <textarea data-testid="pb-learning" value={note} maxLength={240} onChange={e => setNote(e.target.value)} />
         </label>
         <p className="pb-muted">{t('このメモは人事の集計や個人AI用ファイルに含まれません。', 'This note stays out of HR reports and personal AI files.')}</p>
-        <button type="button" data-testid="pb-learning-save" disabled={!note.trim()}
-          onClick={() => { onChange(recordLearning(value, role, note)); setNote(''); }}>{t('候補として記録', 'Save as candidate')}</button>
+        <OperationButton t={t} reason={t("自分が記録したい学びを入力してください。", "Enter the learning point you want to record.")} type="button" data-testid="pb-learning-save" disabled={!note.trim()}
+          onClick={() => { onChange(recordLearning(value, role, note)); setNote(''); }}>{t('候補として記録', 'Save as candidate')}</OperationButton>
       </>}
       {items.length > 1 && <details>
         <summary>{t('以前の版', 'Previous versions')}</summary>
@@ -232,6 +240,7 @@ function PortableSelection({ lang, template, counts, guided, onReceipt }: Portab
   }
   return <section data-testid="pb-portable" className="pb-panel pb-insights">
     <p className="pb-tag">{t('本人のみ  /  任意', 'Worker only  /  Optional')}</p>
+    {!guided && <OperationStatus t={t} state="editable" />}
     <h2>{t('自分の学びを手元に残す', 'Keep a personal learning record')}</h2>
     <p>{t('自分の振り返り用です。審査済みの短い表現と選んだ本人報告だけをファイルにします。自由記述や組織の情報は含めません。',
       'For your personal review. Only approved prompts and your selected self-reports can leave as a file. Free text and workplace information stay out.')}</p>
@@ -244,7 +253,8 @@ function PortableSelection({ lang, template, counts, guided, onReceipt }: Portab
           <option value="personal_ai">{t('個人AIへの引継ぎ用に保存', 'Save for optional personal AI use')}</option>
         </select>
       </label>
-      <fieldset className="pb-export-options" disabled={!destination}>
+      {!destination && <OperationStatus t={t} id="pb-destination-needed" state="blocked">{t('宛先を選ぶと、ファイルに入れる項目を選択できます。', 'Choose a destination to select items for the file.')}</OperationStatus>}
+      <fieldset className="pb-export-options" disabled={!destination} aria-describedby={!destination ? 'pb-destination-needed' : undefined}>
         <legend>{t('ファイルに入れるもの', 'Select items to include')}</legend>
         <label className="circle-checkbox"><input data-testid="pb-export-goal" type="checkbox" checked={goal}
           onChange={e => update({ goal: e.target.checked })}/>{text.goal}</label>
@@ -258,11 +268,12 @@ function PortableSelection({ lang, template, counts, guided, onReceipt }: Portab
         </label>)}
       </fieldset>
       <div className="pb-actions">
-        <button type="button" data-testid="pb-preview" disabled={!destination || !summary.length} onClick={() => {
+        <OperationButton t={t} reason={!destination ? t('ファイルの宛先を選んでください。', 'Choose a destination for the file.')
+          : t('ファイルに含める項目を一つ以上選んでください。', 'Select at least one item to include in the file.')} type="button" data-testid="pb-preview" disabled={!destination || !summary.length} onClick={() => {
           const draft = previewFile(selection);
           setPreview(draft); setConsent(null);
           setMessage(draft ? '' : t('安全に出力できる項目を選び直してください。', 'Select items cleared for export.'));
-        }}>{t('保存内容を確認', 'Preview file')}</button>
+        }}>{t('保存内容を確認', 'Preview file')}</OperationButton>
         <button type="button" className="quiet" data-testid="pb-export-reset" onClick={() => {
           update({ destination: '', goal: false, action: false, selected: [] });
           setMessage(t('選択と保存同意を解除しました。', 'Selection and export consent cleared.'));
@@ -285,8 +296,8 @@ function PortableSelection({ lang, template, counts, guided, onReceipt }: Portab
             onChange={e => setConsent(e.target.checked ? preview.hash : null)}/>
           {t('内容と宛先を確認し、このファイルの保存に同意します。', 'I confirm the content and destination and consent to this download.')}
         </label>
-        <button type="button" className="primary" data-testid="pb-download" disabled={consent !== preview.hash}
-          onClick={download}>{t('JSONを端末に保存', 'Download JSON to this device')}</button>
+        <OperationButton t={t} reason={t("表示された内容と宛先を確認し、同意する場合にチェックしてください。", "Review this preview and destination. Tick the consent box if you agree to download.")} type="button" className="primary" data-testid="pb-download" disabled={consent !== preview.hash}
+          onClick={download}>{t('JSONを端末に保存', 'Download JSON to this device')}</OperationButton>
       </>}
     </>}
     <p role="status">{message}</p>

@@ -1,3 +1,4 @@
+import { OperationButton, OperationStatus } from './OperationState';
 import { useRef, useState, type ReactNode } from 'react';
 import { translation, type Copy } from '../circle/text';
 import type { Case, Context, Side } from './case';
@@ -95,12 +96,17 @@ export function ContextPicker({
     ? canConfirmContext(s, draft)
     : question.fields.every((field) => validPicks(s, role, answers, field)) && !(step === 2 && noteInvalid);
 
+  const missing = !review && question.fields.filter(field => !validPicks(s, role, answers, field));
+  const nextReason = missing && missing.length
+    ? t('次の項目で回答か「未定」を選んでください。', 'Choose an answer or Undecided for each remaining group.') + ' ' + missing.map(field => t(...contextLabels[field])).join(' / ')
+    : noteInvalid ? t('補足に説明や単位を加えるか、空欄に戻してください。', 'Add a description or unit to your note, or leave it blank.')
+      : t('前の質問に戻り、未入力・無効の項目を選び直してください。', 'Return to the questions and complete any missing or invalid selections.');
+
   function to(next: number) {
     setStep(next);
     if (next === 2 && note) showNote(true);
     requestAnimationFrame(() => {
       title.current?.focus({ preventScroll: true });
-      title.current?.parentElement?.scrollIntoView({ block: 'start', behavior: 'instant' });
     });
   }
   function reset() {
@@ -122,13 +128,14 @@ export function ContextPicker({
           </span>
           <span className="pb-muted">
             {review
-              ? t('内容確認', 'Review') + ' · v' + draft.revision
+              ? t('内容確認', 'Review')
               : t('質問', 'Step') + ' ' + (step + 1) + ' / ' + steps.length}
           </span>
         </div>
         <h2 ref={title} tabIndex={-1}>
           {review ? t('この内容で合っていますか？', 'Does this reflect your situation?') : t(...question.title)}
         </h2>
+        <OperationStatus t={t} state="editable" />
         {cancelled && <p role="status">{t('今回の変更を取り消しました。', 'Unsaved changes discarded.')}</p>}
         {review ? (
           <div data-testid="pb-pick-review">
@@ -139,6 +146,7 @@ export function ContextPicker({
               )}
             </p>
             <ContextDetails s={s} value={draft} edit={to} />
+            <details className="pb-meta"><summary>{t('下書きの版を確認', 'Inspect draft version')}</summary>v{draft.revision}</details>
           </div>
         ) : (
           <>
@@ -159,6 +167,7 @@ export function ContextPicker({
                         key={id}
                         type="button"
                         disabled={!available}
+                        aria-describedby={!available ? 'pb-unavailable-' + field : undefined}
                         aria-pressed={pressed}
                         data-testid={'pb-pick-' + field + '-' + id}
                         onClick={() => {
@@ -173,6 +182,9 @@ export function ContextPicker({
                     );
                   })}
                 </div>
+                {fieldOptions(s, role, field).some(option => !option.available) && <OperationStatus id={'pb-unavailable-' + field} state="blocked" t={t}>
+                  {t('この言語で確認できる文面がありません。別の候補か「未定」を選んでください。', 'No verified wording is available in this language. Choose another option or Undecided.')}
+                </OperationStatus>}
                 {!!answers[field]?.length && !validPicks(s, role, answers, field) && (
                   <button className="quiet" onClick={() => setAnswers({ ...answers, [field]: [] })}>
                     {t('無効な回答を消して選び直す', 'Clear invalid answers and choose again')}
@@ -212,7 +224,7 @@ export function ContextPicker({
             {t('変更を取り消す', 'Cancel changes')}
           </button>
           {review ? (
-            <button
+            <OperationButton t={t} reason={nextReason}
               type="button"
               data-testid="pb-confirm"
               className="primary"
@@ -220,9 +232,9 @@ export function ContextPicker({
               onClick={() => onCommit(draft, 'confirmed')}
             >
               {t('確認して次へ', 'Confirm and continue')} →
-            </button>
+            </OperationButton>
           ) : (
-            <button
+            <OperationButton t={t} reason={nextReason}
               type="button"
               data-testid="pb-pick-next"
               className="primary"
@@ -230,7 +242,7 @@ export function ContextPicker({
               onClick={() => to(step + 1)}
             >
               {step === 2 ? t('選択を確認', 'Review selections') : t('次へ', 'Next')} →
-            </button>
+            </OperationButton>
           )}
         </div>
       </section>

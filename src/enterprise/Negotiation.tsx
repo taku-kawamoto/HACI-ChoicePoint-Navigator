@@ -1,4 +1,6 @@
+import { OperationButton, OperationStatus } from './OperationState';
 import { useState } from 'react';
+import { validDate } from '../domain/foothold';
 import { ContextDetails, ContextPicker } from './ContextPicker';
 import {
   authority,
@@ -13,7 +15,7 @@ import {
   uses,
 } from './choices';
 import { translation, type Copy } from '../circle/text';
-import { scenario, independent, restricted } from './scenarios';
+import { scenario, requestName, independent, restricted } from './scenarios';
 import {
   current,
   externalTerms,
@@ -92,9 +94,9 @@ export function ContextView({ s, role, guided, update, go }: Props) {
       {invalidText && <p role="alert">{hint}</p>}
       {!guided && (
         <div className="pb-actions">
-          <button data-testid="pb-prepare" disabled={!hasWords(text)} onClick={() => input(text, 'text')}>
+          <OperationButton t={t} reason={t("説明や単位を含む言葉を入力するか、模擬文字起こしを選んでください。", "Enter a description in words, or choose the simulated transcript.")} data-testid="pb-prepare" disabled={!hasWords(text)} onClick={() => input(text, 'text')}>
             {t('入力から整理案を作る', 'Prepare draft from text')}
-          </button>
+          </OperationButton>
           <button
             data-testid="pb-sample"
             onClick={() => input(role === 'W' ? p.workerSample : p.orgSample, 'simulated_transcript')}
@@ -111,14 +113,12 @@ export function ContextView({ s, role, guided, update, go }: Props) {
       <>
         {own && (
           <div className="pb-notice" role="status">
-            {own.status === 'confirmed' ? t('確認済み', 'Confirmed') : t('整理案を却下しました', 'Draft rejected')} · v
-            {own.revision}
-            {own.status === 'confirmed' && (
-              <details>
-                <summary>{t('前回の確認内容', 'Last confirmed answers')}</summary>
-                <ContextDetails s={s} value={own} />
-              </details>
-            )}
+            {own.status === 'confirmed' ? t('確認済み', 'Confirmed') : t('整理案を却下しました', 'Draft rejected')}
+            <details>
+              <summary>{own.status === 'confirmed' ? t('前回の確認内容', 'Last confirmed answers') : t('記録の詳細', 'Record details')}</summary>
+              <p>{t('版', 'Version')} · v{own.revision}</p>
+              {own.status === 'confirmed' && <ContextDetails s={s} value={own} />}
+            </details>
           </div>
         )}
         <ContextPicker s={s} role={role} own={own} onCommit={commit}>
@@ -154,13 +154,13 @@ export function ContextView({ s, role, guided, update, go }: Props) {
         <section className="pb-panel pb-pick-input">
           <h2>{t('模擬AIの整理案を確かめる', 'Check the simulated AI draft')}</h2>
           <p>
-            {draft.source === 'text' ? t('テキスト', 'Text') : t('模擬文字起こし', 'Simulated transcript')} · v
-            {draft.revision} ·{' '}
+            {draft.source === 'text' ? t('テキスト', 'Text') : t('模擬文字起こし', 'Simulated transcript')} ·{' '}
             {t(
               '原文と整理案は相手に渡りません。* の項目を確認・補足してください。',
               'The other party cannot see this text. Check and complete the fields marked *.',
             )}
           </p>
+          <details className="pb-meta"><summary>{t('下書きの版を確認', 'Inspect draft version')}</summary>v{draft.revision}</details>
           <div className="pb-grid">
             {contextFields.map((k) => {
               const invalid = Boolean(draft[k].trim() && !hasWords(draft[k]));
@@ -189,14 +189,14 @@ export function ContextView({ s, role, guided, update, go }: Props) {
               <button data-testid="pb-text-cancel" className="quiet" onClick={() => setDraft(undefined)}>
                 {t('選択式に戻る', 'Back to choices')}
               </button>
-              <button
+              <OperationButton t={t} reason={t("現状・課題・希望を記入し、数字だけの項目には説明や単位を加えてください。", "Complete the situation, obstacle and desired outcome. Add a description or unit to numeric-only entries.")}
                 className="primary"
                 data-testid="pb-confirm"
                 disabled={!canConfirmContext(s, draft)}
                 onClick={() => commit(draft, 'confirmed')}
               >
                 {t('確認して次へ', 'Confirm and continue')} →
-              </button>
+              </OperationButton>
             </div>
           )}
         </section>
@@ -210,7 +210,7 @@ export function ContextHeading({ s, role }: { s: Case; role: Side }) {
   return own?.status === 'confirmed' ? (
     <div className="pb-notice" data-testid="pb-my-context">
       <strong>
-        {t('自分の現状と課題', 'My situation and obstacle')} · v{own.revision}
+        {t('自分の現状と課題', 'My situation and obstacle')}
       </strong>
       <div className="pb-pick-long" tabIndex={0}>
         <p>{own.current}</p>
@@ -218,21 +218,29 @@ export function ContextHeading({ s, role }: { s: Case; role: Side }) {
       </div>
       <details className="pb-pick-extra">
         <summary>{t('確認した内容をすべて見る', 'Review all my answers')}</summary>
+        <p>{t('版', 'Version')} · v{own.revision}</p>
         <ContextDetails s={s} value={own} />
       </details>
     </div>
   ) : null;
 }
 
+const speakers: Record<string, Copy> = {
+  worker: ['本人', 'Worker'],
+  manager: ['上司', 'Manager'],
+  coordinator: ['職場調整担当', 'Coordinator'],
+  occupational_health: ['産業保健担当', 'Occupational health staff'],
+};
 export function Comparison({ s }: { s: Case }) {
   const p = scenario(s.template, s.lang),
     t = translation(s.lang);
   return (
     <section className="pb-panel" data-testid="pb-comparison">
       <span className="pb-tag">
-        {p.pair ?? s.template} · {t('架空の対比例', 'Synthetic comparison')}
+        {t('架空の対比例', 'Synthetic comparison')}
       </span>
       <h2>{p.title}</h2>
+      <details className="pb-meta"><summary>{t('事例の出所', 'Case source')}</summary>{p.pair ?? s.template}</details>
       <div className="pb-grid">
         {(['before', 'after'] as const).map((k) => (
           <article key={k}>
@@ -245,7 +253,7 @@ export function Comparison({ s }: { s: Case }) {
                   .filter((turn) => turn.before_after === k)
                   .map((turn) => (
                     <p key={turn.turn_id}>
-                      <b>{turn.speaker_role}</b> · {turn.utterance[s.lang]}
+                      <b>{t(...(speakers[turn.speaker_role] ?? ['話者未確認', 'Speaker unconfirmed']))}</b> · {turn.utterance[s.lang]}
                     </p>
                   ))}
               </details>
@@ -273,6 +281,7 @@ export function ChoiceView({ s, update, go, role }: Props) {
       <Comparison s={s} />
       <section className="pb-panel">
         <h2>{t('今回はどうしますか？', 'What would you like to do?')}</h2>
+        <OperationStatus t={t} state="editable">{t('理由と選択は本人が変更できます。', 'You can change your reason and choice.')}</OperationStatus>
         {restricted(s.template) && (
           <p>
             {t(
@@ -292,7 +301,7 @@ export function ChoiceView({ s, update, go, role }: Props) {
           {options
             .filter((k) => !independent(s.template) || !['request', 'alternative'].includes(k))
             .map((k) => (
-              <button
+              <OperationButton t={t} reason={!hasWords(reason) ? t("選択の理由を言葉で入力してください。", "Describe your reason for this choice.") : t("現状の画面で本人の入力を確認してから、この選択に戻ってください。", "Confirm your own context, then return to this choice.")}
                 key={k}
                 className="pb-option"
                 data-testid={'pb-choice-' + k}
@@ -303,11 +312,11 @@ export function ChoiceView({ s, update, go, role }: Props) {
                 }
                 onClick={() => {
                   update(choose(s, role, k, reason));
-                  go(k === 'request' || k === 'alternative' ? 'share' : 'outcome');
+                  go(k === 'stop' ? 'finish' : k === 'request' || k === 'alternative' ? 'share' : 'outcome');
                 }}
               >
                 {t(...choices[k])} <span>→</span>
-              </button>
+              </OperationButton>
             ))}
         </div>
         <p className="pb-muted">
@@ -332,9 +341,25 @@ export function Sharing({ s, update, role }: Props) {
   });
   const valid = grant(s, role, scope) !== s;
   const now = access(s, scope.recipient, scope.use);
+  function grantReason() {
+    if (context(s, 'W')?.status !== 'confirmed')
+      return t('現状の画面で本人の入力を確認してください。', 'Confirm your answers on the context screen.');
+    if (!['request', 'alternative'].includes(lastChoice(s)?.kind ?? ''))
+      return t('共有を希望する場合、選択画面で「依頼」または「別案」を選べます。', 'If you want to share, select a request or alternative on the choice screen.');
+    if (scope.use !== permittedUse[scope.recipient])
+      return t('この宛先で使える目的を選んでください。', 'Choose the purpose allowed for this recipient.') + ' ' + t(...uses[permittedUse[scope.recipient]]);
+    if (!validDate(scope.from) || !validDate(scope.until) || scope.from > scope.until)
+      return t('開始日と終了日を入力し、終了日を開始日以降にしてください。', 'Enter both dates. The end date must be on or after the start.');
+    if (scope.recipient === 'A' && !externalTerms(s).length)
+      return t('現行案に別途決裁の条件がありません。該当する条件が記録された場合に同意できます。', 'This version has no external terms. Consent becomes available if a proposal records such terms.');
+    return scope.recipient === 'H'
+      ? t('共有してよい定型文を一つ以上選んでください。', 'Select at least one standard phrase you want to share.')
+      : t('この宛先への共有には「依頼」の項目を選んでください。', 'Select the request field to share with this recipient.');
+  }
   return (
     <section className="pb-panel">
       <h2>{t('誰に、何を、いつまで見せますか？', 'Who may see which information and for how long?')}</h2>
+      <OperationStatus t={t} state="editable">{t('宛先ごとに項目・目的・期間を指定します。', 'Set fields, purpose and dates for each recipient.')}</OperationStatus>
       <p>
         {t(
           '原文と私的な回答を除き、選んだ定型文だけを共有します。変更すると、以前の宛先・用途の同意は個別に残ります。',
@@ -412,33 +437,26 @@ export function Sharing({ s, update, role }: Props) {
           )}
         </div>
       )}
-      {!valid && (
-        <p role="alert">
-          {t(
-            '調整の選択、宛先と目的、日付、選んだ項目を確認してください。',
-            'Check your choice, purpose, dates and selected fields.',
-          )}
-        </p>
-      )}
       <div className="pb-actions">
-        <button
+        <OperationButton t={t} reason={grantReason()}
           className="primary"
           data-testid="pb-grant"
           disabled={!valid}
           onClick={() => update(grant(s, role, scope))}
         >
           {t('この範囲に同意する', 'Consent to this scope')}
-        </button>
-        <button
+        </OperationButton>
+        <OperationButton t={t} reason={t("この宛先には撤回できる同意がありません。同意を記録すると撤回できます。", "There is no active consent to withdraw for this recipient. A recorded grant can be withdrawn.")}
           data-testid="pb-withdraw"
           disabled={!s.grants.filter((x) => x.recipient === scope.recipient).at(-1)?.active}
           onClick={() => update(grant(s, role, scope, false))}
         >
           {t('この宛先の同意を撤回', 'Withdraw for this recipient')}
-        </button>
+        </OperationButton>
       </div>
-      <div className="pb-notice" data-testid="pb-projection" role="status">
+      <div className="pb-notice" data-testid="pb-projection" data-guide-recipient={now?.recipient} role="status">
         <strong>{t('現在の共有内容', 'Currently visible')}</strong>
+        <OperationStatus t={t} state="readonly">{t('ここには現在この宛先で閲覧できる項目が表示されます。', 'This preview shows the fields currently visible to this recipient.')}</OperationStatus>
         {now ? (
           Object.values(projection(s, scope.recipient, scope.use)).map((v) => <p key={v}>{v}</p>)
         ) : (
@@ -476,8 +494,7 @@ export function OfferFields({
   meeting?: boolean;
   change: (offers: Offer[]) => void;
 }) {
-  const t = translation(s.lang),
-    p = scenario(s.template, s.lang);
+  const t = translation(s.lang);
   return (
     <>
       {offers.map((o, i) => {
@@ -486,7 +503,7 @@ export function OfferFields({
         return (
           <details className="pb-line" key={o.id} open={i === 0}>
             <summary>
-              {i + 1} · {p.item.requests[i].subject[s.lang]}　{t(...intent[o.intent])}
+              {i + 1} · {requestName(s.template, o.id, s.lang)}　{t(...intent[o.intent])}
             </summary>
             <div className="pb-grid">
               <label>
@@ -503,6 +520,7 @@ export function OfferFields({
                 {t('決裁権限', 'Authority')}
                 <select
                   disabled={reserved}
+                  aria-describedby={reserved ? 'pb-reserved-authority-' + i : undefined}
                   value={o.authority}
                   onChange={(e) => edit({ authority: e.target.value as Offer['authority'] })}
                 >
@@ -512,6 +530,7 @@ export function OfferFields({
                     </option>
                   ))}
                 </select>
+                {reserved && <OperationStatus t={t} id={'pb-reserved-authority-' + i} state="readonly">{t('この依頼の決裁区分は固定済みです。別途決裁者が面談後の版で資源を確認します。', 'The authority type is fixed for this request. The designated approver checks resources after the meeting.')}</OperationStatus>}
               </label>
               {(Object.keys(replyFields) as (keyof typeof replyFields)[]).map((f) => (
                 <label key={f}>
@@ -555,12 +574,14 @@ export function Offers({ s, update, go, role }: Props) {
       <ContextHeading s={s} role={role} />
       <section className="pb-panel">
         <h2>{t('本人からの共有内容', 'What the worker shared')}</h2>
+        <OperationStatus t={t} state="readonly" />
         {Object.values(src).map((v) => (
           <p key={v}>{v}</p>
         ))}
       </section>
       <section className="pb-panel">
         <h2>{t('職場として何を引き受けますか？', 'What can the workplace provide?')}</h2>
+        <OperationStatus t={t} state="editable" />
         <p>
           {t(
             'ここから下は本人と確認する案です。私的メモや健康情報は入力しないでください。',
@@ -580,7 +601,7 @@ export function Offers({ s, update, go, role }: Props) {
         <div className="pb-grid">
           <label>
             {t('職場の支援目的 O', 'Workplace purpose O')}
-            <textarea value={aim} onChange={(e) => setAim(e.target.value)} />
+            <textarea data-guide-offer-aim value={aim} onChange={(e) => setAim(e.target.value)} />
           </label>
           <label>
             {t('共通目的の候補 S', 'Shared purpose candidate S')}
@@ -588,7 +609,11 @@ export function Offers({ s, update, go, role }: Props) {
           </label>
         </div>
         <OfferFields s={s} offers={offers} change={set} />
-        <button
+        <OperationButton t={t} reason={context(s, 'O')?.status !== 'confirmed'
+            ? t('職場の現状の画面で入力を確認してください。', 'Confirm the workplace context first.')
+            : !aim.trim() || !shared.trim()
+              ? t('職場の支援目的と共通目的の候補を入力してください。', 'Enter the workplace purpose and the proposed shared aim.')
+              : t('現行の共有範囲と依頼に対する回答を確認してください。', 'Check the current sharing scope and the replies to each request.')}
           data-testid="pb-freeze"
           className="primary"
           disabled={next === s}
@@ -598,7 +623,7 @@ export function Offers({ s, update, go, role }: Props) {
           }}
         >
           {t('面談前の版を固定する', 'Freeze the pre-meeting version')} →
-        </button>
+        </OperationButton>
       </section>
     </>
   );

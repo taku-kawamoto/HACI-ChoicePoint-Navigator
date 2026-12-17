@@ -1,3 +1,4 @@
+import { OperationButton, OperationStatus } from './OperationState';
 import { useLayoutEffect, useMemo, useState, useEffect, useRef, type CSSProperties } from 'react';
 import { CirclePalette, tones } from '../circle/Appearance';
 import { translation, type Copy } from '../circle/text';
@@ -24,6 +25,9 @@ import { createAssets, demoAssets, effectEvidence, type AssetsState } from './as
 import { Assets, Future, Portable } from './AssetViews';
 import { Cycles } from './CycleViews';
 import { R3Timeline } from './R3Timeline';
+import { FinishView } from './FinishView';
+import { finishSummary } from './finish';
+import { ManualGuide } from './ManualGuide';
 import { choices, ChoiceView, ContextView, Offers, Sharing } from './Negotiation';
 import { AgendaView, CircleView, DiffView } from './Meeting';
 import { report, type Row } from './report';
@@ -43,6 +47,7 @@ const actors: Record<Account, Copy> = {
   outside: ['別の担当者（割当なし）', 'Other coordinator · unassigned'],
 };
 const names: Record<string, Copy> = {
+  finish: ['終了時の振り返り', 'Session review'],
   board: ['調整するケースを選ぶ', 'Choose a case'],
   context: ['現状と課題を話す', 'Describe the situation'],
   choice: ['次の行動を選ぶ', 'Choose a next step'],
@@ -64,6 +69,26 @@ const names: Record<string, Copy> = {
   decision: ['資源の決裁', 'Resource approval'],
   audit: ['アクセスと変更の記録', 'Access and change log'],
 };
+const auditLabels: Record<string, Copy> = {
+  choice: ['本人の選択を記録', 'Worker choice recorded'],
+  grant: ['共有同意を記録', 'Sharing consent recorded'], withdraw: ['共有同意を撤回', 'Sharing consent withdrawn'],
+  'context.confirmed': ['現状と課題を確認', 'Context confirmed'], 'context.rejected': ['整理案を却下', 'Draft rejected'],
+  'freeze.pre': ['面談前の内容を確定', 'Pre-meeting terms recorded'], 'freeze.post': ['面談後の内容を記録', 'Post-discussion terms recorded'],
+  'resource.confirmed': ['資源の決裁を記録', 'Resource authorization recorded'],
+  purpose: ['目的を確認', 'Aim confirmed'], approve: ['計画を承認', 'Plan approved'],
+  'access.paused': ['担当アクセスを停止', 'Assigned access suspended'], 'access.restored': ['担当アクセスを再開', 'Assigned access restored'],
+  complaint: ['苦情を受付', 'Complaint received'], correction: ['訂正依頼を受付', 'Correction request received'],
+  'observation.scope': ['観測の共有範囲を更新', 'Observation sharing updated'], 'local.export': ['端末への保存を記録', 'Local download recorded'],
+};
+function auditLabel(type: string, lang: Language) {
+  const t = translation(lang);
+  const [action, page] = type.split('.');
+  if ((action === 'view' || action === 'followup') && Object.hasOwn(names, page)) {
+    return t(...names[page]) + ' · ' + (action === 'view' ? t('閲覧', 'Viewed') : t('更新', 'Updated'));
+  }
+  return t(...(auditLabels[type] ?? ['操作を記録', 'Action recorded']));
+}
+
 const sections: Copy[] = [
   ['現状', 'Context'],
   ['折衝と共有', 'Negotiation and consent'],
@@ -86,23 +111,27 @@ function History({ rows, lang, guided }: { rows: Row[]; lang: Language; guided: 
   );
   return (
     <section data-testid="pb-history">
+      {!guided && <OperationStatus t={t} state="readonly">{t('この役割で閲覧できる記録を検索・印刷できます。', 'Search and print the records visible to this role.')}</OperationStatus>}
       <p className="pb-muted">{effectEvidence(lang)}</p>
       <div className="pb-panel pb-tools">
         <label>
           {t('閲覧できる記録を検索', 'Search visible records')}
           <input type="search" data-testid="pb-search" value={q} onChange={(e) => search(e.target.value)} />
         </label>
-        <label>
-          {t('版', 'Version')}
-          <select value={version} onChange={(e) => select(e.target.value)}>
-            <option value="">{t('すべて', 'All')}</option>
-            {[...new Set(rows.map((r) => r.version).filter(Boolean))].map((k) => (
-              <option key={k} value={k}>
-                v{k}
-              </option>
-            ))}
-          </select>
-        </label>
+        <details className="pb-meta">
+          <summary>{t('版で絞り込む', 'Filter by version')}{version && ' · ' + t('適用中', 'Active')}</summary>
+          <label>
+            {t('版', 'Version')}
+            <select value={version} onChange={(e) => select(e.target.value)}>
+              <option value="">{t('すべて', 'All')}</option>
+              {[...new Set(rows.map((r) => r.version).filter(Boolean))].map((k) => (
+                <option key={k} value={k}>
+                  v{k}
+                </option>
+              ))}
+            </select>
+          </label>
+        </details>
         <label>
           {t('周期', 'Period')}
           <select value={cycle} onChange={(e) => period(e.target.value)}>
@@ -126,10 +155,12 @@ function History({ rows, lang, guided }: { rows: Row[]; lang: Language; guided: 
                 <span className="pb-no">0{i + 1}</span>　{t(...title)}
               </h2>
               {visible.map((r, j) => (
-                <p className="pb-line" key={j}>
-                  {r.version && <strong>v{r.version}　</strong>}
+                <div className="pb-line" key={j}>
                   {r.text}
-                </p>
+                  {r.version !== undefined && (
+                    <details className="pb-meta"><summary>{t('記録の版', 'Record version')}</summary>v{r.version}</details>
+                  )}
+                </div>
               ))}
             </article>
           )
@@ -208,7 +239,7 @@ function Start({
     <div className="circle-app pb">
       <header className="pb-top">
         <Brand />
-        <span>v2.1　·　{t('架空ケース', 'Fictional pilot')}</span>
+        <span>v2.2　·　{t('架空ケース', 'Fictional pilot')}</span>
       </header>
       <main className={'pb-intro' + (lang ? ' ux-entry' : '')}>
         <div className="pb-lead">
@@ -316,10 +347,11 @@ function Start({
 }
 export default function Enterprise() {
   const [lang, language] = useState<Language>(),
-    [mode, start] = useState<EnterpriseMode>();
+    [mode, start] = useState<EnterpriseMode>(),
+    [attempt, restart] = useState(0);
   useLayoutEffect(() => {
     document.documentElement.lang = lang ?? 'ja';
-    window.scrollTo(0, 0);
+    if (mode !== 'hand') window.scrollTo(0, 0);
   }, [lang, mode]);
   if (lang && mode === 'r3')
     return <R3Timeline lang={lang} origin="home" close={() => start(undefined)} />;
@@ -332,7 +364,8 @@ export default function Enterprise() {
   if (!lang || !mode) return <Start lang={lang} language={language} start={start} />;
   return (
     <Session
-      key={mode}
+      key={mode + '/' + attempt}
+      replay={() => restart(value => value + 1)}
       lang={lang}
       guided={mode === 'demo'}
       switchMode={() => start(mode === 'demo' ? 'hand' : 'demo')}
@@ -345,14 +378,17 @@ function Session({
   lang,
   guided,
   switchMode,
+  replay,
   home,
 }: {
   lang: Language;
   guided: boolean;
   switchMode: () => void;
+  replay: () => void;
   home: () => void;
 }) {
   const t = translation(lang);
+  const [guideVisible, setGuideVisible] = useState(true);
   const [reviewR3, setReviewR3] = useState(false);
   const [records, setRecords] = useState<Record<string, Bundle>>(() =>
     Object.fromEntries(templates.map((id) => [id, blank(lang, id)])),
@@ -360,6 +396,7 @@ function Session({
   const [who, account] = useState<Account>('W'),
     [active, open] = useState('UC-013'),
     [manual, go] = useState('board');
+  const [openedCase, setOpenedCase] = useState(false), [pickRecord, setPickRecord] = useState(false);
   const [paused, pause] = useState(true),
     [index, step] = useState(0),
     [period, turn] = useState(1),
@@ -379,13 +416,16 @@ function Session({
   const company = role === 'R' || role === 'X';
   const authorized = company || visibleCases([s], role).length > 0;
   const available = authorized ? pages(s, role) : [];
-  const page = guided
+  const finishing = guided ? stopped : manual === 'finish';
+  const page = finishing ? 'finish' : guided
     ? (route ?? stage)
     : company
       ? available[0]
       : manual === 'board' || !available.includes(manual)
         ? 'board'
         : manual;
+  const scopedCase = !company && authorized && (guided || openedCase);
+  const showCase = scopedCase && page !== 'board';
   const header = useRef<HTMLHeadingElement>(null);
   const worker = role === 'W';
   const side = worker || role === 'O' ? role : undefined;
@@ -429,7 +469,6 @@ function Session({
   useLayoutEffect(() => {
     if (guided) return;
     header.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0, behavior: 'instant' });
   }, [screenKey, guided]);
   // Locate is deliberately user initiated. A running demo never moves the viewport.
   function locate(button: HTMLButtonElement) {
@@ -467,27 +506,30 @@ function Session({
   // A view event contains the authorized role and section, never the body or search text.
   const lastView = useRef('');
   useEffect(() => {
-    if (guided || !authorized || company || page === 'board') {
+    if (guided || !authorized || company || page === 'board' || finishing) {
       lastView.current = '';
       return;
     }
     if (lastView.current === screenKey) return;
     lastView.current = screenKey;
     setRecords((prev) => ({ ...prev, [active]: { ...prev[active], s: audit(prev[active].s, role, 'view.' + page) } }));
-  }, [active, authorized, company, guided, page, role, screenKey]);
+  }, [active, authorized, company, finishing, guided, page, role, screenKey]);
   const handle = (person: Account) => {
     account(person);
     turn(1);
     setFilter('');
-    go(visibleCases([s], person).length && manual !== 'board' ? pages(s, person)[0] : 'board');
+    setPickRecord(false);
+    const keepCase = openedCase && visibleCases([s], person).length > 0 && manual !== 'board';
+    setOpenedCase(keepCase);
+    go(keepCase ? pages(s, person)[0] : 'board');
   };
   const props = { s, role: side ?? ('W' as const), guided, update, go };
-  const display = (x: Case) =>
-    role === 'W'
-      ? scenario(x.template, lang).title
-      : (role === 'H' ? t('担当相談', 'Assigned consultation') : t('業務調整', 'Work adjustment')) +
-        ' · ' +
-        x.id.split('-').at(-1);
+  function display(x: Case) {
+    if (role === 'W') return scenario(x.template, lang).title;
+    const title = role === 'H' ? t('担当相談', 'Assigned consultation') : t('業務調整', 'Work adjustment');
+    const position = list.findIndex(record => record.id === x.id) + 1;
+    return position ? title + ' ' + position : title;
+  }
   const phase = chapters.findIndex((v) => v.includes(page));
   const consent = lastChoice(s);
   const choices = (worker ? workerOrder : templates).filter(
@@ -532,9 +574,11 @@ function Session({
                 disabled={guided}
                 onClick={() => {
                   open(k);
+                  setOpenedCase(true);
                   turn(1);
                   setFilter('');
-                  go(pages(x, role)[0]);
+                  go(pickRecord ? 'report' : pages(x, role)[0]);
+                  setPickRecord(false);
                 }}
               >
                 <span className="pb-no">{worker ? caseLabel(k, lang) : t('担当', 'Assigned')}</span>
@@ -567,17 +611,64 @@ function Session({
     );
   }
   function content() {
+    if (finishing) {
+      const pick = !guided && !company && !scopedCase && list.length > 0;
+      const summary = finishSummary(lang, role, scopedCase ? s : undefined, scopedCase ? timeline : undefined,
+        scopedCase && ready(s, role) ? assets : undefined);
+      if (role === 'R') summary.done.push(t('人事用の架空集計を開きました。', 'Opened the synthetic aggregate for HR.'));
+      if (role === 'X') {
+        const events = Object.values(records).flatMap(record => record.s.events.filter(e => e.actor === 'X'));
+        const labels = [
+          ['access.paused', t('担当のアクセスを停止', 'Suspended assigned access')],
+          ['access.restored', t('担当のアクセスを再開', 'Restored assigned access')],
+          ['complaint', t('苦情を受け付けた', 'Logged a complaint')],
+          ['correction', t('訂正依頼を受け付けた', 'Logged a correction request')],
+        ];
+        for (const [type, label] of labels) {
+          const count = events.filter(event => event.type === type).length;
+          if (count) summary.done.push(label + ' × ' + count);
+        }
+      }
+      return <>
+        <FinishView lang={lang} guided={guided}
+          summary={summary}
+          recordsLabel={pick ? t('記録を確認するケースを選ぶ', 'Choose a case to review')
+            : !company && !scopedCase ? t('閲覧できるケースを確認', 'Check available cases')
+            : role === 'R' ? t('組織の集計を確認', 'Review the aggregate')
+            : role === 'X' ? t('監査記録を確認', 'Review the audit log') : t('調整の記録を確認', 'Review case records')}
+          onRecords={() => {
+            if (guided) { pause(true); step(frames.findIndex(frame => frame[0] === 'report')); }
+            else if (company) go(available[0]);
+            else if (scopedCase) go('report');
+            else { setPickRecord(pick); go('board'); }
+          }}
+          onReplay={() => { if (guided) { setMissing(undefined); step(0); pause(false); } else leave(replay); }}
+          onHome={() => leave(home)} />
+        {!guided && scopedCase && worker && consent?.kind === 'stop' && (
+          <p className="pb-panel" data-testid="pb-outcome">{t(
+            '健康支援は引き続き利用できます。別の担当者や専門職への相談も選べます。',
+            'Health support remains available. You can still consult another contact or professional.',
+          )}</p>
+        )}
+        {guided && <Future lang={lang} />}
+      </>;
+    }
     if (page === 'board') return board();
     if (!authorized) return null;
     if (page === 'hr')
       return <Assets role="R" lang={lang} value={createAssets('aggregate')} guided={guided} onChange={() => {}} />;
     if (page === 'audit')
       return (
-        <section className="pb-panel">
+        <section className="pb-panel" data-guide-audit onClick={event => {
+          if ((event.target as Element).closest('button')) dirty.current = true;
+        }}>
           <h2>{t('本文を含まない操作履歴', 'Metadata only')}</h2>
-          {Object.values(records).map(({ s: x }) => (
+          <OperationStatus t={t} state="readonly">{t('履歴の内容は固定されています。', 'Existing audit entries are fixed.')}</OperationStatus>
+          <OperationStatus t={t} state="editable">{t('担当アクセスを停止・再開するか、受付を記録できます。', 'Suspend or restore assigned access, or log a request.')}</OperationStatus>
+          {Object.values(records).map(({ s: x }, index) => (
             <div key={x.id} className="pb-line">
-              <strong>{x.id}</strong>
+              <strong>{t('運用記録', 'Operational record')} {index + 1}</strong>
+              <details className="pb-meta"><summary>{t('記録の識別情報', 'Record identifier')}</summary>{x.id}</details>
               <div className="pb-actions">
                 <button
                   onClick={() =>
@@ -610,9 +701,12 @@ function Session({
                 ))}
               </div>
               {x.events.map((e, i) => (
-                <p key={i}>
-                  {e.at} · {e.actor} · {e.type}
-                </p>
+                <div key={i}>
+                  <p>{new Date(e.at).toLocaleString(lang)} · {t(...actors[e.actor])} · {auditLabel(e.type, lang)}</p>
+                  <details className="pb-meta"><summary>{t('操作の詳細', 'Event details')}</summary>
+                    {e.actor} · {e.type} · v{e.revision} · {e.at}
+                  </details>
+                </div>
               ))}
             </div>
           ))}
@@ -634,14 +728,17 @@ function Session({
           {externalTerms(s).map((text) => (
             <p key={text}>{text}</p>
           ))}
-          <button
+          <OperationButton t={t} reason={s.authority.includes(s.snapshots.length)
+              ? t('現行版の資源確認を記録しました。条件が改版された場合に再確認します。', 'Resource authorization is recorded for this revision. New terms require another check.')
+              : t('面談後の版が記録された後、この版で共有された資源条件を確認できます。', 'Review the shared resource terms after the post-meeting revision is recorded.')} confirmed={s.authority.includes(s.snapshots.length)}
+            data-guide-authorize
             disabled={current(s)?.stage !== 'post' || s.authority.includes(s.snapshots.length)}
             onClick={() => update(authorize(s, role, s.snapshots.length))}
           >
             {s.authority.includes(s.snapshots.length)
               ? t('決裁確認済み', 'Authorized')
               : t('この版の資源を確認', 'Authorize this revision’s resources')}
-          </button>
+          </OperationButton>
         </section>
       );
     if (!side) return null;
@@ -678,6 +775,7 @@ function Session({
               )}
               <button onClick={() => go('choice')}>{t('選び直す', 'Choose again')}</button>
               <button onClick={() => go('board')}>{t('一覧に戻る', 'Back to cases')}</button>
+              <button data-testid="pb-outcome-finish" onClick={() => go('finish')}>{t('終了して振り返る', 'Finish and review')}</button>
             </div>
           </section>
         );
@@ -761,7 +859,8 @@ function Session({
           <button onClick={() => leave(switchMode)} data-testid="pb-switch">
             {guided ? t('手動で試す', 'Try hands-on') : t('自動デモ', 'Guided demo')}
           </button>
-          <button onClick={() => leave(home)}>{t('入口へ', 'Home')}</button>
+          {guided ? <button onClick={() => leave(home)}>{t('入口へ', 'Home')}</button>
+            : !finishing && <button data-testid="pb-finish" onClick={() => go('finish')}>{t('終了して振り返る', 'Finish and review')}</button>}
         </div>
       </header>
       {guided ? (
@@ -862,7 +961,7 @@ function Session({
               ))}
             </select>
           </label>
-          {page !== 'board' && !company && (
+          {showCase && !finishing && (
             <label>
               {t('表示する画面', 'View')}
               <select data-testid="pb-view" value={page} onChange={(e) => go(e.target.value)}>
@@ -874,7 +973,7 @@ function Session({
               </select>
             </label>
           )}
-          {!company && page !== 'board' && (
+          {showCase && !finishing && (
             <button
               onClick={() => {
                 go('board');
@@ -910,7 +1009,7 @@ function Session({
           else if ((e.target as Element).closest('[data-testid^="pb-pick-"][aria-pressed]')) dirty.current = true;
         }}
       >
-        {!guided && page !== 'board' && (
+        {!guided && !finishing && page !== 'board' && (
           <ol className="pb-steps">
             {[t('希望', 'Aim'), t('折衝', 'Terms'), t('実行', 'Action'), t('経過', 'Review'), t('記録', 'Report')].map(
               (label, i) => (
@@ -925,7 +1024,7 @@ function Session({
           <div>
             <p className="pb-tag">
               {t(...actors[role])}
-              {page !== 'board' && !company
+              {showCase
                 ? '　/　' + (worker ? caseLabel(s.template, lang) + ' · ' : '') + display(s)
                 : ''}
             </p>
@@ -933,12 +1032,14 @@ function Session({
               {t(...names[page])}
             </h1>
           </div>
-          {page !== 'board' && !company && (
+          {showCase && (
             <span className="pb-muted">
               {t('架空の基準日', 'Simulated date')}　{s.day}
             </span>
           )}
         </div>
+        {!guided && <ManualGuide page={page} role={role} lang={lang} visible={guideVisible}
+          toggle={() => setGuideVisible(value => !value)} />}
         {content()}
       </main>
       <footer className="pb-foot">

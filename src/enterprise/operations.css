@@ -1,0 +1,8 @@
+.pb-operation-control { display: inline-flex; flex-direction: column; align-items: flex-start; gap: .35rem; min-width: 0; max-width: 100%; }
+.pb-operation-control > button { width: 100%; }
+.pb-operation-status { display: flex; align-items: baseline; flex-wrap: wrap; gap: .15rem .4rem; max-width: 68ch; margin-block: .25rem; font-size: .81rem; line-height: 1.5; overflow-wrap: anywhere; color: #405064; }
+.pb-operation-status strong { font-weight: 700; }
+.pb-operation-status[data-operation-state="blocked"] strong { color: #80501d; }
+.pb-operation-status[data-operation-state="confirmed"] strong { color: #17694e; }
+.pb-operation-status[data-operation-state="editable"] strong { color: #295894; }
+@media print { .pb-operation-control:has(button), .pb-operation-status { display: none; } }
