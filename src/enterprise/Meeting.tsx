@@ -1,3 +1,4 @@
+import './meeting-circle.css';
 import { meetings } from './report';
 import { OperationButton, OperationStatus } from './OperationState';
 import { agendaLabels, authority } from './choices';

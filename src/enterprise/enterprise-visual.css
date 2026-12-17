@@ -1,0 +1,47 @@
+/* The pale field groups related information. Deep purple identifies decisions and focus. */
+@media screen {
+  .circle-app.pb {
+    --base: #f6f2fa;
+    --tint: #eee4f8;
+    --accent: #543080;
+    --ink: #261e30;
+    --muted: #54475e;
+    --line: #d5c8df;
+    --control: #8c799e;
+    color: var(--ink);
+    background-color: var(--base);
+  }
+  .circle-app.pb button[aria-pressed] { transition-property: border-color; }
+  .circle-app.pb .pb-top { border-block-end: 2px solid #c9b8db; }
+  .circle-app.pb .pb-brand, .circle-app.pb .pb-tag { color: #48216e; }
+  .circle-app.pb .pb-brand small { color: #51435c; }
+  .circle-app.pb .pb-panel { border-color: var(--line); }
+  .circle-app.pb .pb-heading { border-block-end-color: #c6b2d8; }
+  .circle-app.pb .pb-entry { gap: clamp(1.25rem, 5vw, 4.5rem); align-items: start; }
+  .circle-app.pb .pb-entry .pb-lead { min-width: 0; max-width: 44rem; }
+  .circle-app.pb .pb-entry h1 { color: #352145; margin-block: .45em .35em; }
+  .circle-app.pb .pb-entry .pb-hero-lead { margin-block: .65rem; }
+  .circle-app.pb .pb-entry .pb-language-hint { margin-block: .45rem; color: var(--muted); }
+  .circle-app.pb .pb-entry .reading-cues { margin-block: 1.15rem; }
+  .circle-app.pb .pb-entry .pb-actions { margin-block: .9rem .4rem; }
+  .pb-entry .pb-actions .primary span { margin-inline-start: .4em; font-size: .85em; }
+  .circle-app.pb .pb-entry .pb-route-note { margin-block: .45rem .8rem; color: var(--muted); font-size: .93rem; }
+  .circle-app.pb .pb-entry .pb-journey { margin-block: .75rem; }
+  .pb-entry .ux-shortcuts { display: grid; gap: .55rem; margin-block-start: 1rem; }
+  .circle-app.pb .pb-entry .ux-shortcuts button {
+    min-width: 0; border: 1px solid var(--line); border-inline-start: 4px solid #a386bb;
+    border-radius: 8px; background: #fffdff; padding: .62rem .85rem; color: #41235e;
+  }
+  .circle-app.pb .pb-entry .ux-shortcuts .pb-shortcut-trend { border-inline-start-color: var(--accent); background: #eee5f7; }
+  .pb-entry .ux-shortcuts button::after { content: "›"; font-size: 1.35em; align-self: center; }
+  .pb-entry .ux-shortcuts button:focus-visible { outline: 3px solid var(--accent); }
+  .pb-entry .pb-graphic { align-self: center; }
+  .pb-entry .pb-disc { background: linear-gradient(90deg, #fdfbff 50%, #ddccec 50%); }
+  .pb-entry .pb-disc div { background: #4d2c73; }
+  .circle-app.pb .pb-entry .ux-map { background: #f2ebf8; border-color: #c6b0d7; }
+}
+@media screen and (max-width: 760px) {
+  .circle-app.pb .pb-entry { gap: 1.15rem; padding-block: 1.15rem; min-height: 0; }
+  .circle-app.pb .pb-entry .pb-english { margin-block: .4rem; }
+  .circle-app.pb .pb-entry .pb-graphic { max-width: 255px; }
+}

@@ -1,0 +1,59 @@
+/* Keep the labels in reading order when text wraps or the device is enlarged. */
+.pb .reading-cues {
+  margin: .55rem 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  color: #302543;
+  text-align: start;
+  container: reading-cues / inline-size;
+}
+.pb .reading-cues > div {
+  min-width: 0;
+  margin: 0;
+  padding: .55rem .7rem;
+  background: #f2ecfb;
+  border-inline-start: 3px solid #b49bd8;
+  overflow-wrap: anywhere;
+}
+.pb .reading-cues dt {
+  margin: 0 0 .2rem;
+  color: #573782;
+  font: 750 .72rem/1.3 system-ui, sans-serif;
+  letter-spacing: .055em;
+}
+.pb .reading-cues dd { margin: 0; color: inherit; font-size: .93rem; line-height: 1.48; }
+.pb .reading-cues > div:last-child { border-inline-start-color: #5b358e; background: #e9ddf7; }
+.pb .reading-cues > div:last-child dt { color: #49236e; }
+.pb [data-reading-target], .pb [data-manual-next],
+.pb .ux-example-row.current, .pb .r3-date-target {
+  outline: 2px solid #7648ac;
+  outline-offset: 2px;
+}
+.pb .manual-guide-peek .reading-cues { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .pb .reading-cues {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .pb .reading-cues > div {
+    display: grid;
+    grid-template-columns: 3.35em minmax(0, 1fr);
+    align-items: baseline;
+    gap: .45rem;
+    padding: .4rem .55rem;
+  }
+}
+/* At high text zoom, a side-by-side label can reduce Japanese to one character per line. */
+@container reading-cues (max-width: 230px) {
+  .pb .reading-cues > div { display: block; padding: .35rem .45rem; }
+}
+.pb :is([data-reading-target], [data-manual-next], .r3-date-target):focus-visible {
+  outline: 3px double #452265;
+  outline-offset: 3px;
+}
+@media print { .pb .reading-cues { display: none; } .pb [data-reading-target], .pb .ux-example-row.current, .pb .r3-date-target { outline: 0; } }
+.pb .tour-reading { grid-column: 1/-1; min-width: 0; }
+.pb .tour-reading details, .pb .manual-guide-detail { margin-block-start: .4rem; color: #46315f; font-size: .88rem; }
+.pb .tour-reading details > p { margin-block: .4rem; }

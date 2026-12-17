@@ -79,7 +79,7 @@ assert.ok(Object.keys(licenses).some(name => name.includes('OFL')), 'font licens
 const json = data => JSON.stringify(data).replace(/</g, '\\u003c');
 const html = original.replace(/<script\b[^>]*\bsrc=[^>]*><\/script>/g, '')
   .replace(/<link\b[^>]*rel="stylesheet"[^>]*>/g, '')
-  .replace(/<title>.*?<\/title>/, '<title>Weave Circle · Powered by HACI</title>')
+  .replace(/<title>.*?<\/title>/, '<title>HACI Circle · Powered by CAVAM</title>')
   .replace('</head>', () => [
     ...styles,
     '<script type="application/json" id="offline-source">' + json(source) + '</script>',

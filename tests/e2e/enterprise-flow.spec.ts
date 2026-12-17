@@ -115,6 +115,11 @@ for (const lang of ['ja', 'en']) {
           document.documentElement.style.zoom = '2';
         });
         await expect(circle('purpose')).toBeVisible();
+        if (width === 320) {
+          const textShare = await trigger.locator('.circle-cell-copy').evaluate(copy =>
+            copy.getBoundingClientRect().width / copy.closest('button')!.getBoundingClientRect().width);
+          expect(textShare).toBeGreaterThan(0.7);
+        }
         await fits(page);
         await press('next');
         await fits(page);

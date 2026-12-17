@@ -20,12 +20,13 @@ for (const lang of ['ja','en'] as const) {
   const copy=names[lang], id=(key:string)=>page.getByTestId('pb-'+key);
   await page.setViewportSize({width:lang==='ja'?320:1280,height:844});
   await page.goto('/?model=enterprise');
-  await expect(page).toHaveTitle(/Weave Circle/);
+  await expect(page).toHaveTitle('HACI Circle · Powered by CAVAM');
+  await expect(page.getByText('Powered by CAVAM', {exact:true})).toBeVisible();
   const disc=page.locator('.pb-disc');
-  await expect(disc).toContainText('Weave');
+  await expect(disc).toContainText('HACI');
   await expect(disc).toContainText('Circle');
   await expect(disc).not.toContainText('WHY');
-  await expect(page.getByRole('heading',{level:1})).toHaveAccessibleName(/Weave Circle/);
+  await expect(page.getByRole('heading',{level:1})).toHaveAccessibleName(/HACI Circle/);
   await expect(page.getByRole('heading',{level:1})).toHaveCount(1);
   await id('lang-'+lang).press('Enter');
   await expect(page.getByRole('heading',{level:1})).toContainText(copy.headline);

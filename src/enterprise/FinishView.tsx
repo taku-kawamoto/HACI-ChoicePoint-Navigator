@@ -37,7 +37,7 @@ export function FinishView({ lang, guided, summary, recordsLabel, onRecords, onR
       <div className="pb-actions">
         <button className="primary" data-testid="pb-end-records" data-manual-finish-action onClick={onRecords}>{recordsLabel}</button>
         <button data-testid="pb-end-replay" onClick={onReplay}>{t('新しい体験を始める', 'Start a new demo session')}</button>
-        <button data-testid="pb-end-home" onClick={onHome}>{t('Weave Circleの入口へ', 'Return to Weave Circle')}</button>
+        <button data-testid="pb-end-home" onClick={onHome}>{t('HACI Circleの入口へ', 'Return to HACI Circle')}</button>
       </div>
     </div>
     <div className="pb-finish-lists">

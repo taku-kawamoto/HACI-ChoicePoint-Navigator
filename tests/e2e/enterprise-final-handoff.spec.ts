@@ -34,9 +34,9 @@ async function saveSheet(page: Page, info: TestInfo, name: string) {
   const pdf = await PDFDocument.load(bytes);
   expect(pdf.getPageCount()).toBe(1);
   expect(pdf.getPage(0).getSize()).toEqual({width:960,height:540});
-  expect(pdf.getAuthor()).toBe('Weave Circle · Powered by HACI');
-  expect(pdf.getSubject()).toMatch(/^Weave Circle v2\.4 · /);
-  expect(download.suggestedFilename()).toMatch(/^Weave-Circle-(worker|workplace|hr-organization)-learning-v2\.4-(ja|en)\.pdf$/);
+  expect(pdf.getAuthor()).toBe('HACI Circle · Powered by CAVAM');
+  expect(pdf.getSubject()).toMatch(/^HACI Circle v2\.4 · /);
+  expect(download.suggestedFilename()).toMatch(/^HACI-Circle-(worker|workplace|hr-organization)-learning-v2\.4-(ja|en)\.pdf$/);
   const sha = createHash('sha256').update(bytes).digest('hex');
   expect(generatedHash).toBe(sha);
   await expect(page.locator('.sheet-delivery details').filter({hasText:'SHA-256'})).toContainText(sha);

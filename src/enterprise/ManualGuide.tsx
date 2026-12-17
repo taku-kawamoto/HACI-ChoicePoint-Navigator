@@ -1,3 +1,5 @@
+import { WatchThinkDo } from './WatchThinkDo';
+import { screenPrompt } from './readingPrompts';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { translation } from '../circle/text';
 import type { Language } from '../services/questions';
@@ -100,18 +102,17 @@ export function ManualGuide({ page, role, lang, visible, toggle }: Props) {
 
   if (!guide) return null;
   const next = guide.cues[index];
-  const instructions = (compact: boolean) => (
-    <dl>
-      <div><dt>{t('この画面で確認すること', 'What this screen is for')}</dt><dd>{t(...guide.purpose)}</dd></div>
-      <div className="manual-guide-action">
-        <dt>{t('次に操作できること', 'Your next available action')}</dt>
-        <dd data-testid={compact ? undefined : 'pb-manual-next-text'} aria-live={compact || !peek ? 'polite' : 'off'}>
-          {next ? t(...next.instruction) : t('この画面に表示された内容を確認してください。', 'Review the content visible on this screen.')}
-        </dd>
-      </div>
-      <div><dt>{t('この画面の確認が終わる条件', 'When this step is complete')}</dt><dd>{t(...guide.complete)}</dd></div>
-    </dl>
-  );
+  const prompt = screenPrompt(page, role);
+  const instructions = (compact: boolean) => <>
+    <WatchThinkDo lang={lang} watch={t(...prompt.watch)} think={t(...prompt.think)}
+      action={<span data-testid={compact ? undefined : 'pb-manual-next-text'} aria-live={compact || !peek ? 'polite' : 'off'}>
+        {next ? t(...next.instruction) : t('この画面に表示された内容を確認してください。', 'Review the content visible on this screen.')}
+      </span>} />
+    <details className="manual-guide-detail">
+      <summary>{t('目的と完了条件', 'Purpose and completion criteria')}</summary>
+      <p>{t(...guide.purpose)} {t(...guide.complete)}</p>
+    </details>
+  </>;
   return <>
     <aside className="manual-guide" ref={host} data-testid="pb-manual-guide"
       aria-label={t('この画面のご案内', 'Guide for this screen')} data-expanded={visible}>

@@ -124,7 +124,6 @@
 .ux-progress i[data-seen='true'] {
   background: var(--accent);
 }
-.pb .ux-tour select,
 .pb .ux-guide-tools select {
   min-height: 44px;
   font-size: 15px;

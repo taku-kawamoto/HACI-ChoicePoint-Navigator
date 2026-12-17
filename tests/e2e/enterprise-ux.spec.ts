@@ -89,8 +89,10 @@ for (const lang of ['ja', 'en']) {
         const why = page.getByTestId('circle-detail-03-worker');
         await expect(why).toBeFocused();
         await expect(why).toBeInViewport({ ratio: 0.99 });
-        const bounds = await id('demo').boundingBox();
-        expect((await why.boundingBox())!.y).toBeGreaterThanOrEqual(bounds!.y + bounds!.height);
+        const bounds = await id('playback-dock').boundingBox();
+        const target = await why.boundingBox();
+        expect(target!.y).toBeGreaterThanOrEqual(0);
+        expect(target!.y + target!.height).toBeLessThanOrEqual(bounds!.y + 1);
         await id('jump').selectOption('15');
         await expect(id('trend')).toBeVisible();
         await click('trend-period-3');

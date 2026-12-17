@@ -1,3 +1,6 @@
+import { WatchThinkDo } from './WatchThinkDo';
+import { tourReading } from './tourReading';
+import { PlaybackDock, PlaybackSurface } from './PlaybackDock';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { translation } from '../circle/text';
 import type { Language } from '../services/questions';
@@ -220,32 +223,31 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
   const advance = (delta: number) => goto(index + delta);
   useLayoutEffect(() => {
     // Reset only the scene body. Keep keyboard focus on the same heading or control.
-    if (sceneBody.current) sceneBody.current.scrollTop = 0;
+    const pane = sceneBody.current?.closest('[data-playback-scroll]');
+    if (pane) pane.scrollTop = 0;
   }, [index]);
   useLayoutEffect(() => {
     heading.current?.focus({ preventScroll: true });
   }, []);
   useEffect(() => {
     if (!auto || last) return;
-    const timer = setTimeout(() => {
-      if (index === scenes.length - 2) setAuto(false);
-      select(index + 1);
-    }, intervalMs);
-    const stop = () => setAuto(false);
+    const stop = (event: Event) => {
+      if (event.type === 'touchstart' && event.target instanceof Element && event.target.closest('.playback-dock')) return;
+      setAuto(false);
+    };
     document.addEventListener('visibilitychange', stop);
     window.addEventListener('wheel', stop, { passive: true });
     window.addEventListener('touchstart', stop, { passive: true });
     window.addEventListener('focusin', stop);
     window.addEventListener('scroll', stop, { passive: true });
     return () => {
-      clearTimeout(timer);
       document.removeEventListener('visibilitychange', stop);
       window.removeEventListener('wheel', stop);
       window.removeEventListener('touchstart', stop);
       window.removeEventListener('focusin', stop);
       window.removeEventListener('scroll', stop);
     };
-  }, [auto, index, intervalMs, last, scenes.length]);
+  }, [auto, last]);
   return (
     <div
       className="ux-tour"
@@ -272,6 +274,7 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
         }
       }}
     >
+      <PlaybackSurface>
       <header className="pb-top">
         <Brand />
         <button data-testid="pb-tour-exit" className="quiet" onClick={exit}>
@@ -279,31 +282,6 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
         </button>
       </header>
       <main className="ux-stage">
-        <div className="ux-progress">
-          <span>
-            {t('場面', 'Scene')} {index + 1} / {scenes.length}
-          </span>
-          <div aria-hidden="true">
-            {scenes.map((s, i) => (
-              <i key={i} data-seen={i <= index} />
-            ))}
-          </div>
-          <label>
-            <span className="circle-sr">{t('場面を選ぶ', 'Go to scene')}</span>
-            <select
-              data-testid="pb-tour-menu"
-              value={index}
-              onFocus={() => setAuto(false)}
-              onChange={(e) => goto(Number(e.target.value))}
-            >
-              {scenes.map((s, i) => (
-                <option key={i} value={i}>
-                  {i + 1} · {s.actor} — {s.title}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
         <div ref={sceneBody} className="ux-scene">
           <section className="ux-caption" aria-live="polite" aria-atomic="true">
             <div className="ux-subject">
@@ -318,9 +296,13 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
           <section className="ux-tableau" aria-label={t('架空の表示例', 'Fictional example')}>
             <Sample lang={lang} index={index} />
           </section>
-          <aside className="ux-hint">
-            <strong>{scene.prompt}</strong>
-            <span>{scene.answer}</span>
+          <aside className="tour-reading">
+            <WatchThinkDo lang={lang} watch={t(...tourReading[index].watch)} think={t(...tourReading[index].think)}
+              action={t(...tourReading[index].action)} />
+            <details>
+              <summary>{scene.prompt}</summary>
+              <p>{scene.answer}</p>
+            </details>
           </aside>
           {last && (
             <div className="ux-finish pb-actions">
@@ -333,41 +315,12 @@ export function Tutorial({ lang, exit, start }: Callbacks) {
             </div>
           )}
         </div>
-        <nav className="ux-pager" aria-label={t('説明の操作', 'Tour controls')}>
-          <button data-testid="pb-tour-back" disabled={!index} onClick={() => advance(-1)}>
-            ← {t('前へ', 'Back')}
-          </button>
-          {!last && (
-            <div className="ux-autoplay">
-              <button data-testid="pb-tour-play" aria-pressed={auto} onClick={() => setAuto(!auto)}>
-                {auto ? t('一時停止', 'Pause') : t('自動再生', 'Play')}
-              </button>
-              <select
-                data-testid="pb-tour-speed"
-                aria-label={t('1場面の表示時間', 'Time per scene')}
-                value={intervalMs}
-                onChange={(e) => speed(Number(e.target.value))}
-              >
-                {[7000, 10000, 15000].map((ms) => (
-                  <option key={ms} value={ms}>
-                    {ms / 1000}
-                    {t('秒', 's')}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
-          {last ? (
-            <button data-testid="pb-tour-replay" onClick={() => goto(0)}>
-              {t('最初から見る', 'Replay')}
-            </button>
-          ) : (
-            <button data-testid="pb-tour-next" className="primary" onClick={() => advance(1)}>
-              {t('次へ', 'Next')} →
-            </button>
-          )}
-        </nav>
       </main>
+      </PlaybackSurface>
+      <PlaybackDock lang={lang} tour index={index} titles={scenes.map(s => s.actor + ' — ' + s.title)}
+        duration={intervalMs} playing={auto} onSpeed={speed}
+        onJump={goto} onPause={() => setAuto(false)} onPlay={() => last ? goto(0) : setAuto(true)}
+        onAdvance={() => { select(index + 1); if (index + 1 === scenes.length - 1) setAuto(false); }} />
     </div>
   );
 }

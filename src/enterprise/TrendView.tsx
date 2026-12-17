@@ -170,7 +170,7 @@ function Plot({
                   </span>
                 ))}
               </span>
-              <span className="pt-day">{periodLabel(p.day, props.lang)}</span>
+              <span className="pt-day">D{p.day}</span>
             </button>
           );
         })}
@@ -308,6 +308,7 @@ function Detail({ props, resource }: { props: Props; resource?: GoalKey }) {
 function PeriodTable({ props, resource }: { props: Props; resource?: GoalKey }) {
   const { periods, current, lang, template, select } = props;
   const t = translation(lang);
+  const heading = useId();
   const columns = [
     t('確認日', 'Review date'),
     t("本人の取り組みの目標", "Employee activity target"),
@@ -323,61 +324,63 @@ function PeriodTable({ props, resource }: { props: Props; resource?: GoalKey }) 
       : []),
   ];
   return (
-    <table className="pt-table" data-testid="pb-trend-table">
-      <caption>
+    <>
+      <h3 className="pt-records-heading" id={heading}>
         {t('周期別の記録', 'Period records')}
         {resource && ' · ' + goalLabel(template, resource, lang)}
-      </caption>
-      <thead>
-        <tr>
-          {columns.map((header) => (
-            <th scope="col" key={header}>
-              {header}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {periods.map((p) => {
-          const trial = p.goals.trial!;
-          const g = resource && p.goals[resource];
-          const cells = [
-            target(trial, t),
-            ...(showsSeries(props, 'trial', 'W') ? [value(trial, 'W', lang)] : []),
-            ...(g
-              ? [
-                ...(showsSeries(props, 'trial', 'O') ? [value(trial, 'O', lang)] : []),
-                target(g, t),
-                ...(showsSeries(props, resource!, 'O') ? [value(g, 'O', lang)] : []),
-                ...(showsSeries(props, resource!, 'W') ? [value(g, 'W', lang)] : []),
-                delivery(g, t),
-              ]
-              : []),
-          ];
-          return (
-            <tr key={p.number} data-selected={p === current}>
-              <th scope="row">
-                <button
-                  type="button"
-                  aria-pressed={p === current}
-                  data-testid={'pb-period-' + p.number}
-                  onClick={() => select(p.number)}
-                >
-                  {periodLabel(p.day, props.lang)}
-                </button>
-                <small>{p.end}</small>
-              </th>
-              {cells.map((text, i) => (
-                <td key={i}>
-                  <span aria-hidden="true">{columns[i + 1]}</span>
-                  {text}
-                </td>
+      </h3>
+      <p className="pt-scroll-hint">{t('表を左右に動かして各項目を比較できます。', 'Scroll the table sideways to compare columns.')}</p>
+      <div className="pt-table-scroll" role="region" aria-labelledby={heading} tabIndex={0}>
+        <table className="pt-table" data-testid="pb-trend-table" aria-labelledby={heading}>
+          <thead>
+            <tr>
+              {columns.map((header) => (
+                <th scope="col" key={header}>
+                  {header}
+                </th>
               ))}
             </tr>
-          );
-        })}
-      </tbody>
-    </table>
+          </thead>
+          <tbody>
+            {periods.map((p) => {
+              const trial = p.goals.trial!;
+              const g = resource && p.goals[resource];
+              const cells = [
+                target(trial, t),
+                ...(showsSeries(props, 'trial', 'W') ? [value(trial, 'W', lang)] : []),
+                ...(g
+                  ? [
+                    ...(showsSeries(props, 'trial', 'O') ? [value(trial, 'O', lang)] : []),
+                    target(g, t),
+                    ...(showsSeries(props, resource!, 'O') ? [value(g, 'O', lang)] : []),
+                    ...(showsSeries(props, resource!, 'W') ? [value(g, 'W', lang)] : []),
+                    delivery(g, t),
+                  ]
+                  : []),
+              ];
+              return (
+                <tr key={p.number} data-selected={p === current}>
+                  <th scope="row">
+                    <button
+                      type="button"
+                      aria-pressed={p === current}
+                      data-testid={'pb-period-' + p.number}
+                      onClick={() => select(p.number)}
+                    >
+                      {periodLabel(p.day, props.lang)}
+                    </button>
+                    <small>{p.end}</small>
+                  </th>
+                  {cells.map((text, i) => (
+                    <td key={i}>{text}</td>
+                  ))}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
@@ -407,8 +410,9 @@ export function TrendView(props: Props) {
       <div className="pt-period-nav" role="group" aria-label={t('周期と確認会', 'Periods and checkpoint')}>
         {periods.map(period => (
           <button key={period.number} type="button" aria-pressed={period.number === current.number}
+            aria-label={periodLabel(period.day, lang)} title={periodLabel(period.day, lang)}
             data-testid={'pb-trend-tab-' + period.number} onClick={() => props.select(period.number)}>
-            {periodLabel(period.day, props.lang)}
+            {t(`${period.day}日目`, `Day ${period.day}`)}
           </button>
         ))}
         {props.onCheckpoint && <button type="button" data-testid="pb-trend-d30" aria-controls="pb-day30-detail"
@@ -471,8 +475,8 @@ export function TrendView(props: Props) {
               )}
             </small>
           )}
+          {Object.values(current.goals).some(goal => goal.changed) && <p>{t("この時点で目標または条件を変更しています。", "The target or arrangements changed at this point.")}</p>}
         </div>
-        {Object.values(current.goals).some(goal => goal.changed) && <p>{t("この時点で目標または条件を変更しています。", "The target or arrangements changed at this point.")}</p>}
         <Detail props={props} resource={key} />
       </div>
       <div className="pt-records">

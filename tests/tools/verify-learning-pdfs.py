@@ -33,7 +33,7 @@ def compact(text):
 def browser_evidence(path, body, text, sentinels):
     receipt = json.loads(path.with_suffix(".pdf.receipt.json").read_text(encoding="utf-8"))
     match = re.fullmatch(r"(guided|deferred|hold|private|stop|decline|pre-agreement)-"
-                         r"(Weave-Circle-(worker|workplace|hr-organization)-learning-v2\.4-(ja|en)\.pdf)", path.name)
+                         r"(HACI-Circle-(worker|workplace|hr-organization)-learning-v2\.4-(ja|en)\.pdf)", path.name)
     assert match, ("unexpected browser filename", path)
     route, filename, slug, lang = match.groups()
     role = ROLES[slug]
@@ -123,10 +123,10 @@ def verify(path, output, browser=False, sentinels=SENTINELS):
         page = doc.pages[0]
         assert (page.width, page.height) == (960, 540), path
         text = page.extract_text() or ""
-        assert doc.metadata["Author"] == "Weave Circle · Powered by HACI", path
+        assert doc.metadata["Author"] == "HACI Circle · Powered by CAVAM", path
         assert compact(doc.metadata["Title"]) in compact(text), path
-        assert doc.metadata["Subject"].startswith("Weave Circle v2.4 · "), path
-        assert all(compact(marker) in compact(text) for marker in ("Weave Circle", "Powered by HACI")), path
+        assert doc.metadata["Subject"].startswith("HACI Circle v2.4 · "), path
+        assert all(compact(marker) in compact(text) for marker in ("HACI Circle", "Powered by CAVAM")), path
         for ref in resolve1(page.page_obj.resources["Font"]).values():
             descendant = resolve1(resolve1(ref)["DescendantFonts"][0])
             assert "FontFile2" in resolve1(descendant["FontDescriptor"]), (path, "font not embedded")

@@ -130,10 +130,10 @@ describe('FINAL-AT05/06/07/08/10/13 · read back selectable, independently compo
         const sheet=projectLearningSheet({role,lang,s,assets,timeline,now})!.sheet;
         const text=await verify(sheet);
         expect(text).toContain(sheet.period);
-        expect(text).toContain('Weave Circle');
-        expect(text).toContain('Powered by HACI');
+        expect(text).toContain('HACI Circle');
+        expect(text).toContain('Powered by CAVAM');
         expect(text).toContain('v2.4');
-        expect(learningPdfFilename(sheet)).toMatch(/^Weave-Circle-.*-learning-v2\.4-(ja|en)\.pdf$/);
+        expect(learningPdfFilename(sheet)).toMatch(/^HACI-Circle-.*-learning-v2\.4-(ja|en)\.pdf$/);
         if (role==='R') {
           expect(text).not.toMatch(/Golden Circle|desk-|UC-013/);
           expect(text).toContain('78/120');

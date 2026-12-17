@@ -55,7 +55,7 @@ export function introduction(lang: Language): Scene[] {
   const subject = (topic: Topic, title: string, text: string, prompt: string, answer: string): Scene => ({
     subject: topic,
     actor: {
-      overview: t('Weave Circleの使い方', 'How Weave Circle works'),
+      overview: t('HACI Circleの使い方', 'How HACI Circle works'),
       A: t('Aさん · 業務調整', 'A · Workload'),
       B: t('Bさん · ウェルビーイング', 'B · Wellbeing'),
       C: t('Cさん · 研修機会', 'C · Training'),

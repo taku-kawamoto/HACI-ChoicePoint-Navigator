@@ -1,5 +1,7 @@
 /* One column per approved period. Labels and patterns remain distinct in print. */
 .pt-view {
+  --period-ink: #452376;
+  --period-tint: #f1ebfa;
   --worker: #6446aa;
   --workplace: #006c65;
   container-type: inline-size;
@@ -263,86 +265,89 @@
 .pt-view .pt-records {
   margin-top: 24px;
 }
+/* Keep the title in ordinary page flow. WebKit can give a native table
+   caption only one glyph of width when the table itself is display:block. */
+.pt-view .pt-records-heading {
+  color: var(--period-ink);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  padding-block: .35rem;
+  overflow-wrap: anywhere;
+}
+.pt-view .pt-scroll-hint {
+  display: none;
+  margin-bottom: .55rem;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.pt-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
 .pt-view .pt-table {
+  min-width: 100%;
   width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  font-size: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: .875rem;
+  line-height: 1.45;
 }
-.pt-view .pt-table caption {
-  text-align: start;
-  padding-block: 12px;
-  font-size: 16px;
-  font-weight: 700;
-}
-.pt-table :is(td, th) {
-  padding: 9px 5px;
+.pt-view .pt-table :is(td, th) {
+  min-width: 6.4rem;
+  padding: .45rem .6rem;
   text-align: start;
   vertical-align: middle;
-  border-block: 1px solid var(--line);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+  overflow-wrap: break-word;
 }
-.pt-table thead {
-  background: var(--base);
+.pt-view .pt-table th {
+  color: var(--period-ink);
 }
-.pt-view .pt-table button {
-  padding: 4px 8px;
-  min-width: 0;
+.pt-view .pt-table thead th {
+  background: var(--period-tint);
+}
+.pt-view .pt-table th[scope=row] {
+  min-width: 8rem;
+  background: white;
 }
 .pt-view .pt-table small {
-  font-size: 13px;
+  display: block;
+  margin-top: .2rem;
+  font-size: .8rem;
   font-weight: 400;
 }
-.pt-table td > span {
-  display: none;
+.pt-view .pt-table button {
+  padding: .25rem .45rem;
+  min-width: 0;
+  max-width: 100%;
 }
-.pt-table [data-selected='true'] {
-  background: var(--tint);
+.pt-view .pt-table [data-selected=true] > :is(th, td) {
+  background: var(--period-tint);
 }
-.pt-view .pt-table th:first-child {
-  width: 14%;
+.pt-view .pt-table tr:last-child td,
+.pt-view .pt-table tbody tr:last-child th {
+  border-bottom: 0;
 }
-
 @container (width < 850px) {
   .pt-content {
     grid-template-columns: minmax(0, 1fr);
   }
-  .pt-view .pt-table {
+  .pt-view .pt-scroll-hint {
     display: block;
   }
-  .pt-table thead {
-    position: absolute;
-    clip-path: inset(50%);
-    height: 1px;
-    width: 1px;
-    overflow: hidden;
-  }
-  .pt-table tbody {
-    display: grid;
-    gap: 12px;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  }
-  .pt-table tr {
-    display: block;
-    padding: 8px;
-    border-top: 1px solid var(--line);
-  }
-  .pt-table :is(td, th),
-  .pt-view .pt-table th:first-child {
-    display: flex;
-    width: auto;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    border: 0;
-    padding: 4px;
-  }
-  .pt-table td {
-    text-align: end;
-  }
-  .pt-table td > span {
-    display: inline;
-    color: var(--muted);
-    text-align: start;
+}
+@container (300px <= width < 850px) {
+  .pt-table th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    box-shadow: 1px 0 var(--line);
   }
 }
 @container (width < 640px) {
@@ -401,6 +406,57 @@
   }
 }
 
-.pt-period-nav { display: flex; flex-wrap: wrap; gap: .35rem; margin: .75rem 0; }
-.pt-period-nav button { min-height: 44px; }
-.pt-period-nav button[aria-pressed=true] { font-weight: 700; text-decoration: underline; }
+.pt-view .pt-period-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .65rem 0 .85rem;
+}
+.pt-view .pt-period-nav button {
+  min-height: 44px;
+  padding: .35rem .65rem;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.pt-view :is(.pt-period-nav, .pt-switch, .pt-table) button[aria-pressed=true] {
+  color: white;
+  background: var(--period-ink);
+  border-color: var(--period-ink);
+}
+.pt-view .pt-day { white-space: nowrap; }
+.r3-review.pb .pt-record-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .6rem 1rem;
+  max-width: 48rem;
+}
+.r3-review.pb .pt-record-filters select {
+  min-height: 44px;
+  margin-block: .15rem;
+  width: 100%;
+  min-width: 0;
+}
+.r3-review .pb-main {
+  container: review / inline-size;
+}
+@container review (min-width: 21rem) and (max-width: 30rem) {
+  .r3-review .pt-record-filters label {
+    display: grid;
+    grid-template-columns: 7.1rem minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem;
+  }
+}
+.r3-review .pb-main > h1 {
+  font-size: clamp(1.5rem, 3.3vw, 2.3rem);
+  line-height: 1.35;
+}
+@media print {
+  .pt-view .pt-scroll-hint { display: none; }
+  .pt-view .pt-table-scroll { overflow: visible; border: 0; }
+  .pt-view .pt-table { table-layout: fixed; font-size: 8pt; }
+  .pt-view .pt-table :is(th,td) { min-width: 0; padding: 3pt; }
+  .pt-view .pt-table th:first-child { position: static; box-shadow: none; }
+  .pt-view .pt-table button { min-height: 0; padding: 0; }
+  .pt-view .pt-table small { font-size: 7pt; }
+}

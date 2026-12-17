@@ -1,3 +1,4 @@
+import { WatchThinkDo } from './WatchThinkDo';
 import { periodLabel } from './cycles';
 import { useEffect, useRef, useState } from 'react';
 import { translation } from '../circle/text';
@@ -23,7 +24,7 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
     title.current?.focus();
   }, []);
   return (
-    <div className={'circle-app pb' + (viewer === 'O' ? ' circle-organization' : '')}>
+    <div className={'circle-app pb r3-review' + (viewer === 'O' ? ' circle-organization' : '')}>
       <header className="pb-top">
         <Brand />
         <button data-testid="r3-close" onClick={close}>
@@ -40,8 +41,12 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
             'Explore on-duty learning with Person C, a fictional worker. Compare the agreed targets, each party’s reports and the delivery log as of the selected date.',
           )}
         </p>
+        <WatchThinkDo lang={lang}
+          watch={t('選んだ日付までに確認できる目標と報告。', 'The goals and reports visible as of the selected date.')}
+          think={t('新しい期間で目標や提供条件はどう変わりましたか？', 'How did the target or support conditions change across periods?')}
+          action={t('確認日を選び、グラフと行動履歴を見比べます。', 'Choose a review date and compare the chart with the activity history.')} />
         <details className="pb-meta"><summary>{t('事例の出所', 'Case source')}</summary>UC-013 · R3</details>
-        <div className="pb-tools">
+        <div className="pb-tools pt-record-filters">
           <label>
             {t("体験する立場", "Demo role")}
             <select
@@ -56,6 +61,7 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
           <label>
             {t('記録を確認する日', 'View records as of')}
             <select
+              className="r3-date-target"
               data-testid="r3-asof"
               value={through}
               onChange={(e) => {

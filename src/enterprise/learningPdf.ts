@@ -15,7 +15,7 @@ const pale = rgb(.962, .970, .973);
 export function learningPdfFilename(sheet: LearningSheetDTO) {
   const role = { W: 'worker', O: 'workplace', R: 'hr-organization' }[sheet.role];
   // Only application-defined identifiers enter a filename.
-  return 'Weave-Circle-' + role + '-learning-v2.4-' + sheet.lang + '.pdf';
+  return 'HACI-Circle-' + role + '-learning-v2.4-' + sheet.lang + '.pdf';
 }
 
 // The renderer sees publishable fields only. It never looks up a case, consent, or private note.
@@ -123,8 +123,8 @@ export async function renderLearningArtifact(sheet: LearningSheetDTO): Promise<{
   }
 
   doc.setTitle(sheet.title);
-  doc.setAuthor('Weave Circle · Powered by HACI');
-  doc.setSubject('Weave Circle v' + sheet.version + ' · ' + t('架空の調整記録', 'Fictional adjustment record'));
+  doc.setAuthor('HACI Circle · Powered by CAVAM');
+  doc.setSubject('HACI Circle v' + sheet.version + ' · ' + t('架空の調整記録', 'Fictional adjustment record'));
   doc.setLanguage(sheet.lang);
   if (/^\d{4}-\d{2}-\d{2}/.test(sheet.created)) {
     const date = new Date(sheet.created);
@@ -133,8 +133,8 @@ export async function renderLearningArtifact(sheet: LearningSheetDTO): Promise<{
 
   const x1 = 32, x2 = 484, width = 444;
   rect(0, 0, 960, 5, accent);
-  text('Weave Circle', x1, 15, 11.5, accent);
-  text('Powered by HACI', 124, 17, 9, muted);
+  text('HACI Circle', x1, 15, 11.5, accent);
+  text('Powered by CAVAM', 124, 17, 9, muted);
   text(t('作成日', 'Created') + '  ' + sheet.created.slice(0, 10) + '    v' + sheet.version, 705, 16, 10, muted);
   copy(sheet.title, x1, 34, 650, 22, 1);
   copy(roleName + '  /  ' + sheet.closure, 705, 38, 223, 10, 2, accent);

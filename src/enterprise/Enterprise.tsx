@@ -1,3 +1,6 @@
+import { DemoReadingGuide } from './DemoReadingGuide';
+import { Fragment } from 'react';
+import { PlaybackDock, PlaybackSurface } from './PlaybackDock';
 import { Brand } from './Brand';
 import { OperationButton, OperationStatus } from './OperationState';
 import { useLayoutEffect, useMemo, useState, useEffect, useRef, type CSSProperties } from 'react';
@@ -40,6 +43,8 @@ import '../circle/circle.css';
 import './enterprise.css';
 import { caseLabel, journey, journeyGuidance, matchesCase, workerOrder } from './intro';
 import { IntroductionMap, Tutorial } from './Tutorial';
+import { WatchThinkDo } from './WatchThinkDo';
+import './enterprise-visual.css';
 
 const actors: Record<Account, Copy> = {
   W: ["本人", "Employee"],
@@ -222,7 +227,7 @@ function pages(s: Case, role: Account) {
   return list;
 }
 
-type EnterpriseMode = 'demo' | 'hand' | 'tour' | 'r3';
+type EnterpriseMode = 'demo' | 'play' | 'hand' | 'tour' | 'r3';
 
 function Start({
   lang,
@@ -240,34 +245,37 @@ function Start({
         <Brand decorative />
         <span className="pb-edition">v2.4 · {t("体験版・架空の事例を使用しています", "Interactive demo · Fictional examples")}</span>
       </header>
-      <main className={'pb-intro' + (lang ? ' ux-entry' : '')}>
+      <main className={'pb-intro pb-entry' + (lang ? ' ux-entry' : '')}>
         <div className="pb-lead">
           <p className="pb-tag">{lang ? t("対話と学びで、働き方を整える", "Workplace conversations and learning") : '日本語 / English'}</p>
-          <h1><span className="circle-sr">Weave Circle{lang !== 'en' && '（ウィーブ・サークル）'}　</span>{t("一人ひとりの希望を、職場の力に。", "Better ways to work, together.")}</h1>
+          <h1><span className="circle-sr">HACI Circle　</span>{t("一人ひとりの希望を、職場の力に。", "Better ways to work, together.")}</h1>
           {!lang && <p className="pb-english" lang="en">Better ways to work, together.</p>}
-          <p className="pb-hero-lead">{t("対話から、働き方を整える。経験から、人と組織が学び合う。", "Turn meaningful conversations into thoughtful workplace adjustments and lasting learning for people and teams.")}</p>
-          {!lang && <p lang="en">Turn meaningful conversations into thoughtful workplace adjustments and lasting learning for people and teams.</p>}
+          <p className="pb-hero-lead">{t("本人の希望と職場が用意できる条件をすり合わせ、実際に何が変わったかを12週間の記録で振り返ります。", "Follow an employee and their workplace as they agree on support and review what changed over 12 weeks.")}</p>
+          {!lang && <p className="pb-language-hint" lang="en">Explore a workplace conversation, its agreement and the 12-week record.</p>}
+          <WatchThinkDo lang={lang ?? 'ja'}
+            watch={lang ? t("サークルで本人の希望と職場の提案を見比べます。", "Compare the employee’s request and the workplace offer in the circle.") : "本人の希望と職場の提案 / Requests and offers"}
+            think={lang ? t("どこまで合意し、職場の支援が実際に届いたかを考えます。", "Consider what both sides agreed and which support actually reached the employee.") : "合意と実際の支援 / Agreement and actual support"}
+            action={lang ? t("一連の対話を見る、自分で選ぶ、時系列グラフから見る、のいずれかを選びます。", "Watch the walkthrough, make your own choices, or go straight to the timeline.") : "表示言語を選びます / Choose your language"} />
           <div className="pb-actions">
             {lang ? <>
-              <button className="primary" data-testid="pb-tour-start" onClick={() => start('tour')}>{t("使い方を見る", "Take a guided tour")}</button>
-              <span className="pb-muted">{t("ご自身のペースで、3つの事例から体験できます。", "Explore three examples at your own pace.")}</span>
+              <button className="primary" data-testid="pb-start-play" onClick={() => start('play')}>{t("デモを連続再生", "Play the walkthrough")} <span>{t("140秒", "140 s")}</span></button>
+              <button data-testid="pb-tour-start" onClick={() => start('tour')}>{t("使い方を見る", "Take a guided tour")}</button>
             </> : (['ja','en'] as const).map(l =>
               <button key={l} data-testid={'pb-lang-' + l} lang={l} className={l === 'ja' ? 'primary' : ''} onClick={() => language(l)}>
                 {l === 'ja' ? '日本語' : 'English'}
               </button>)}
           </div>
           {lang && <>
-            <p>{t("働く人の希望を尊重し、職場が支えられる条件を一緒に考えます。調整の経験は、次の働き方を考えるための学びとして、それぞれの手元に残せます。", "Explore what matters to you at work, what support the workplace can offer, and what you can learn together. Keep a record of the experience to inform your next steps.")}</p>
-            <p className="pb-muted">{t("働く方・職場の支援担当者・人事の皆さまへ", "For employees, workplace support teams and HR")}</p>
+            <p className="pb-route-note">{t("連続再生は時系列グラフと学習シートまで進みます。途中で一時停止できます。", "The walkthrough includes the timeline and learning sheets. Pause at any point.")}</p>
             <details className="pb-journey" data-testid="pb-journey">
               <summary>{t("ご相談から学びを持ち帰るまで", "From conversation to lasting learning")}</summary>
               <ol>{journey.map((heading, i) => <li key={heading[1]}><strong>{t(heading[0], heading[1])}</strong><p>{t(journeyGuidance[i][0], journeyGuidance[i][1])}</p></li>)}</ol>
               <p>{t("相談、調整、共有、振り返りへの参加はそれぞれ任意です。", "Consultation, workplace adjustments, sharing and follow-up are each optional.")}</p>
             </details>
             <section className="ux-shortcuts" aria-label={t('体験方法を選ぶ','Choose an experience')}>
+              <button className="pb-shortcut-trend" data-testid="pb-start-r3" onClick={() => start('r3')}><span>{t("時系列グラフを見る", "Open the timeline chart")}<small>{t("目標、実施の記録、共有範囲がどう変わったかを確認できます。", "Compare goals, reported progress and sharing permissions over time.")}</small></span></button>
               <button data-testid="pb-start-hand" onClick={() => start('hand')}><span>{t("自分で操作してみる", "Explore a case yourself")}<small>{t("本人と職場、それぞれの立場から調整を体験します。", "Try making adjustments from the employee and workplace perspectives.")}</small></span></button>
-              <button data-testid="pb-start-demo" onClick={() => start('demo')}><span>{t("12週間の調整を見る", "Follow a 12-week example")}<small>{t("研修機会を整える事例で、対話から成果物までをたどります。", "Follow a training example from the first conversation to the learning records.")}</small></span></button>
-              <button data-testid="pb-start-r3" onClick={() => start('r3')}><span>{t("調整の経過を詳しく見る", "Explore the adjustment record")}<small>{t("目標、実施の記録、共有範囲がどう変わったかを確認できます。", "Compare goals, reported progress and sharing permissions over time.")}</small></span></button>
+              <button data-testid="pb-start-demo" onClick={() => start('demo')}><span>{t("12週間の調整を場面ごとに見る", "Browse the 12-week walkthrough by scene")}<small>{t("研修機会を整える事例で、対話から成果物までをたどります。", "Follow a training example from the first conversation to the learning records.")}</small></span></button>
             </section>
           </>}
         </div>
@@ -281,7 +289,7 @@ function Start({
             </div>
             <div className="pb-disc">
               <div>
-                <strong>Weave<br />Circle</strong>
+                <strong>HACI<br />Circle</strong>
               </div>
             </div>
             <div className="pb-track">
@@ -311,7 +319,7 @@ export default function Enterprise() {
     [mode, start] = useState<EnterpriseMode>(),
     [attempt, restart] = useState(0);
   useLayoutEffect(() => {
-    document.title = 'Weave Circle · Powered by HACI';
+    document.title = 'HACI Circle · Powered by CAVAM';
     document.documentElement.lang = lang ?? 'ja';
     if (mode !== 'hand') window.scrollTo(0, 0);
   }, [lang, mode]);
@@ -329,22 +337,36 @@ export default function Enterprise() {
       key={mode + '/' + attempt}
       replay={() => restart(value => value + 1)}
       lang={lang}
-      guided={mode === 'demo'}
-      switchMode={() => start(mode === 'demo' ? 'hand' : 'demo')}
+      guided={mode === 'demo' || mode === 'play'}
+      continuous={mode === 'play'}
+      switchMode={() => start(mode === 'hand' ? 'demo' : 'hand')}
       home={() => start(undefined)}
     />
   );
 }
 
+function revealPlaybackTarget(target: HTMLElement) {
+  const pane = target.closest<HTMLElement>('[data-playback-scroll]');
+  if (!pane) return;
+  const rect = target.getBoundingClientRect();
+  const bounds = pane.getBoundingClientRect();
+  if (rect.top >= bounds.top && rect.bottom <= bounds.bottom) return;
+  const zoom = bounds.height / pane.offsetHeight;
+  const space = Math.max(0, (bounds.height - rect.height) / 2);
+  pane.scrollBy({ top: (rect.top - bounds.top - space) / zoom, behavior: 'instant' });
+}
+
 function Session({
   lang,
   guided,
+  continuous,
   switchMode,
   replay,
   home,
 }: {
   lang: Language;
   guided: boolean;
+  continuous: boolean;
   switchMode: () => void;
   replay: () => void;
   home: () => void;
@@ -359,13 +381,14 @@ function Session({
     [active, open] = useState('UC-013'),
     [manual, go] = useState('board');
   const [openedCase, setOpenedCase] = useState(false), [pickRecord, setPickRecord] = useState(false);
-  const [paused, pause] = useState(true),
+  const [paused, pause] = useState(!continuous),
     [index, step] = useState(0),
     [period, turn] = useState(1),
     [color, theme] = useState('');
   const [delay, setDelay] = useState(7000);
   const [missing, setMissing] = useState<number>();
   const dirty = useRef(false);
+  const timerDestination = useRef<number | undefined>(undefined);
   const [filter, setFilter] = useState('');
   const [stage, actor, ja, en, route, cycle] = frames[index];
   const stopped = index === frames.length - 1;
@@ -405,16 +428,15 @@ function Session({
   const screenKey = [role, active, page, index].join('/');
   useEffect(() => {
     if (!guided || paused || stopped) return;
-    const targetReady = () => Boolean(visibleGuideTarget(header.current?.closest('main') ?? null, guideSelector(stage)));
-    function stopIfMissing() {
-      if (targetReady()) return false;
+    if (!visibleGuideTarget(header.current?.closest('main') ?? null, guideSelector(stage))) {
       setMissing(index);
       pause(true);
-      return true;
+      return;
     }
-    if (stopIfMissing()) return;
-    const task = setTimeout(() => { if (!stopIfMissing()) step(index + 1); }, delay);
-    const hold = () => pause(true);
+    const hold = (event?: Event) => {
+      if (event?.type === 'touchstart' && event.target instanceof Element && event.target.closest('.playback-dock')) return;
+      pause(true);
+    };
     const escape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') hold();
     };
@@ -424,7 +446,6 @@ function Session({
     window.addEventListener('touchstart', hold, { passive: true });
     window.addEventListener('scroll', hold, { passive: true });
     return () => {
-      clearTimeout(task);
       document.removeEventListener('visibilitychange', hold);
       document.removeEventListener('keydown', escape);
       window.removeEventListener('wheel', hold);
@@ -436,29 +457,32 @@ function Session({
     if (guided) return;
     header.current?.focus({ preventScroll: true });
   }, [screenKey, guided]);
-  // Locate is deliberately user initiated. A running demo never moves the viewport.
-  function locate(button: HTMLButtonElement) {
-    pause(true);
-    const guide = button.closest('aside');
+  // Only the uninterrupted, explicitly selected full playback presents the chart automatically.
+  // A manual jump, a paused scene or resuming on the same graph does not reposition the page.
+  useLayoutEffect(() => {
+    if (!continuous || paused || timerDestination.current !== index) return;
+    timerDestination.current = undefined;
     const root = header.current?.closest('main');
-    if (!root || !guide) {
-      setMissing(index);
-      return;
+    if (!root) return;
+    if (stage === 'timeline') {
+      const chart = visibleGuideTarget(root, '[data-testid="pb-trend-actions"]');
+      if (chart) revealPlaybackTarget(chart);
+    } else if (frames[index - 1]?.[0] === 'timeline') {
+      const pane = root.closest('[data-playback-scroll]');
+      if (pane) pane.scrollTop = 0;
     }
-    const selector = guideSelector(stage);
-    const target = visibleGuideTarget(root, selector);
+  }, [continuous, index, paused, stage]);
+  function locate() {
+    pause(true);
+    const target = visibleGuideTarget(header.current?.closest('main') ?? null, guideSelector(stage));
     if (!target) {
       setMissing(index);
       return;
     }
     setMissing(undefined);
-    const inset = getComputedStyle(guide).position === 'sticky' ? guide.offsetHeight : 0;
-    const rect = target.getBoundingClientRect();
-    const space = innerHeight - inset - rect.height;
-    const top = inset + Math.max(12, space / 2);
     if (!target.matches('button, input, select, textarea, a[href], [tabindex]')) target.tabIndex = -1;
     target.focus({ preventScroll: true });
-    if (rect.top < inset || rect.bottom > innerHeight) window.scrollBy({ top: rect.top - top, behavior: 'instant' });
+    revealPlaybackTarget(target);
   }
   function leave(action: () => void) {
     if (guided || !dirty.current || window.confirm(action === home ? t("入口に戻ると、この体験中の入力は残りません。戻りますか？", "Returning to the entry will discard the inputs from this demo session. Return to the entry?") : t("画面を移ると、この体験中の入力は残りません。移動しますか？", "Leaving this session will discard the entries you made. Would you like to leave?"))) action();
@@ -856,11 +880,13 @@ function Session({
     }
   }
   if (guided && reviewR3) return <R3Timeline lang={lang} origin="demo" close={() => setReviewR3(false)} />;
+  const Surface = guided ? PlaybackSurface : Fragment;
   return (
     <div
       className={'circle-app pb' + (guided ? ' ux-detailed' : '') + (role === 'O' ? ' circle-organization' : '')}
       style={skin ? ({ '--accent': skin.accent, '--tint': skin.tint } as CSSProperties) : undefined}
     >
+      <Surface>
       <header className="pb-top">
         <Brand />
         <span className="pb-demo-label">{t("体験版・架空の事例", "Interactive demo · Fictional example")}</span>
@@ -885,77 +911,10 @@ function Session({
                 {stopped ? t('デモ完了', 'Complete') : t('自動デモ', 'Guided demo')}　{index + 1} / {frames.length}　·　
                 {t(...actors[role])}
               </span>
-              <button className="quiet" data-testid="pb-locate" onClick={(e) => locate(e.currentTarget)}>
-                {missing === index ? t('対象を再確認', 'Retry target') : t("確認する箇所へ移動", "Go to the relevant section")} ↓
-              </button>
+
             </div>
             <p aria-live="polite">{t(ja, en)}</p>
             {missing === index && <p role="alert" data-testid="pb-missing-target">{t("案内先を確認できませんでした。画面を確認してから再試行できます。", "The guided section is not available. Review the screen and try again.")}</p>}
-          </div>
-          <div className="pb-actions">
-            <button
-              data-testid="pb-back"
-              disabled={!index}
-              onClick={() => {
-                step(index - 1);
-                pause(true);
-              }}
-            >
-              {t('前へ', 'Back')}
-            </button>
-            <button
-              data-testid="pb-pause"
-              onClick={() => {
-                if (stopped) step(0);
-                setMissing(undefined);
-                pause(stopped ? false : !paused);
-              }}
-            >
-              {stopped ? t('再実演', 'Replay') : paused ? t('再開', 'Resume') : t('一時停止', 'Pause')}
-            </button>
-            <button
-              data-testid="pb-next"
-              disabled={stopped}
-              onClick={() => {
-                step(index + 1);
-                pause(true);
-              }}
-            >
-              {t('次へ', 'Next')} →
-            </button>
-          </div>
-          <div className="ux-guide-tools">
-            <label>
-              <span className="circle-sr">{t('デモの場面を選ぶ', 'Jump to a demo scene')}</span>
-              <select
-                data-testid="pb-jump"
-                value={index}
-                onFocus={() => pause(true)}
-                onChange={(e) => {
-                  pause(true);
-                  step(Number(e.target.value));
-                }}
-              >
-                {frames.map(([key, actor, , , route, cycle], i) => (
-                  <option value={i} key={key}>
-                    {i + 1} · {cycle ? 'D' + cycle * 14 + ' · ' : ''}
-                    {t(...names[route ?? key])} · {t(...actors[actor])}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <select
-              aria-label={t('1場面の表示時間', 'Time per scene')}
-              value={delay}
-              onChange={(e) => setDelay(Number(e.target.value))}
-            >
-              {[7000, 12000, 20000].map((ms) => (
-                <option key={ms} value={ms}>
-                  {ms / 1000}
-                  {t('秒', 's')}
-                </option>
-              ))}
-            </select>
           </div>
         </aside>
       ) : (
@@ -1050,6 +1009,7 @@ function Session({
         </div>
         {!guided && <ManualGuide page={page} role={role} lang={lang} visible={guideVisible}
           toggle={() => setGuideVisible(value => !value)} />}
+        {guided && <DemoReadingGuide lang={lang} stage={stage} />}
         {content()}
       </main>
       <footer className="pb-foot">
@@ -1061,6 +1021,18 @@ function Session({
         </span>
         <a href="?model=circle">{t("従来のHACI Circleを開く", "Open the original HACI Circle")}</a>
       </footer>
+      </Surface>
+      {guided && <PlaybackDock lang={lang} onLocate={locate} retryTarget={missing === index} index={index} duration={delay} playing={!paused && !stopped}
+        titles={frames.map(([key, actor, , , route, cycle]) => (cycle ? 'D' + cycle * 14 + ' · ' : '') +
+          t(...names[route ?? key]) + ' · ' + t(...actors[actor]))}
+        onSpeed={setDelay} onJump={next => { pause(true); step(next); }} onPause={() => pause(true)}
+        onPlay={() => { if (stopped) step(0); setMissing(undefined); pause(false); }}
+        onAdvance={() => {
+          if (visibleGuideTarget(header.current?.closest('main') ?? null, guideSelector(stage))) {
+            timerDestination.current = index + 1;
+            step(index + 1);
+          } else { setMissing(index); pause(true); }
+        }} />}
     </div>
   );
 }

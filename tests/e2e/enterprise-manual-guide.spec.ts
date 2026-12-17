@@ -27,7 +27,7 @@ for (const lang of ['en', 'ja'] as const) {
       const { id, marker, press, screen, view, role } = session(page);
       await press('lang-' + lang, 'start-hand');
       await screen('board');
-      await expect(id('manual-guide').locator('dt').first()).toHaveText(lang === 'ja' ? 'この画面で確認すること' : 'What this screen is for');
+      await expect(id('manual-guide').locator('dt').first()).toHaveText('WATCH');
       await press('guide-toggle');
       await expect(marker).toHaveCount(0);
       await press('open-UC-013', 'consult-skip');

@@ -83,8 +83,8 @@ test('UX-AT17 · desktop exit keeps the pager separate when wider fonts wrap', a
   await page.addStyleTag({content: '.ux-example-row strong {font: 22px/1.8 monospace} .ux-hint {font-size:19px}'});
   await id('tour-menu').selectOption('10');
   await expect(id('tour-back')).toBeInViewport({ratio: 0.95});
-  const scene = page.locator('.ux-scene');
-  const pager = page.locator('.ux-pager');
+  const scene = page.locator('[data-playback-scroll]');
+  const pager = id('playback-dock');
   const [panel, controls] = await Promise.all([scene.boundingBox(), pager.boundingBox()]);
   expect(panel!.y + panel!.height).toBeLessThanOrEqual(controls!.y + 1);
   await id('tour-demo').focus();
