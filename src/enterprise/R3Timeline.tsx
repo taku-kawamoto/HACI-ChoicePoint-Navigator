@@ -86,7 +86,7 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
               checked={withdrawn}
               onChange={(e) => withdraw(e.target.checked)}
             />
-            {t('D56の研修枠の共有を撤回した場合を見る', 'Explore withdrawal of the D56 slot report')}
+            {t('Day56の研修枠の共有を撤回した場合を見る', 'Explore withdrawal of the Day56 slot report')}
           </label>
         )}
         <section className="pb-panel" data-testid="r3-projection" data-viewer={viewer}>
@@ -104,7 +104,7 @@ export function R3Timeline({ lang, origin, close }: { lang: Language; origin: 'd
         </section>
         {checkpoints.length > 0 && (
           <section className="pb-panel" data-testid="r3-checkpoint">
-            <h2 id="pb-day30-detail" tabIndex={-1} ref={checkpointHeading}>{t("30日目の支援実施確認", "Day-30 support review")}</h2>
+            <h2 id="pb-day30-detail" tabIndex={-1} ref={checkpointHeading}>{t("Day30 · 支援の実施確認", "Day30 · Support review")}</h2>
             <ul>{checkpoints.map((entry) => (
               <li key={entry.recorded}>
                 {entry.status === 'deferred'

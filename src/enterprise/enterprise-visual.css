@@ -16,6 +16,8 @@
   .circle-app.pb .pb-brand, .circle-app.pb .pb-tag { color: #48216e; }
   .circle-app.pb .pb-brand small { color: #51435c; }
   .circle-app.pb .pb-panel { border-color: var(--line); }
+  .circle-app.pb .pb-agenda-heading { color: var(--ink); font-size: 1rem; margin: 0; }
+  .circle-app.pb .pb-reading-title { font-size: 1.04rem; line-height: 1.45; margin: 0 0 .25em; }
   .circle-app.pb .pb-heading { border-block-end-color: #c6b2d8; }
   .circle-app.pb .pb-entry { gap: clamp(1.25rem, 5vw, 4.5rem); align-items: start; }
   .circle-app.pb .pb-entry .pb-lead { min-width: 0; max-width: 44rem; }

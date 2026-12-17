@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from 'react';
 import { circleReading, type DiagramProps, type Pair, type Side } from './circleReading';
 import { translation } from './text';
 import './circle-diagram.css';
@@ -21,9 +21,9 @@ type Overview = Pick<ReturnType<typeof circleReading>, 'pairs' | 'planStatus' | 
     initial: { id:string; label:Record<'ja'|'en',string> }[];
     specified: { request:{id:string}; reply:{owner:string;startDate:string;reviewDate:string} }[];
   };
-export function NumberedCircle({ view, lang, version, preview=false, printable=false, whyNote='', whatNote='', initialSide }: {
+export function NumberedCircle({ view, lang, version, preview=false, printable=false, whyNote='', whatNote='', initialSide, illustration }: {
   view:Overview; lang:DiagramProps['lang']; version:string; preview?:boolean; printable?:boolean;
-  whyNote?:string; whatNote?:string; initialSide?:Side;
+  whyNote?:string; whatNote?:string; initialSide?:Side; illustration?: { title: string; rings: ReactNode };
 }) {
   const t = translation(lang);
   const names = { worker: t('本人', 'Worker'), organization: t('組織', 'Department') };
@@ -81,11 +81,16 @@ export function NumberedCircle({ view, lang, version, preview=false, printable=f
     </button>;
   }
 
+  const purpose = <div className="circle-core" data-testid="circle-purpose" data-confirmed={view.sharedPurpose}>
+    <span>WHY · {view.purposeStatus}</span><strong>{view.shortPurpose}</strong>
+  </div>;
+
   return <div className="circle-diagram" data-testid="circle-diagram" data-unconfirmed={view.outstanding.length > 0}
     data-phase={preview ? 'proposal' : 'final'} data-printable={printable}>
     <figure ref={figure} className="circle-figure" data-testid="circle-figure" data-side={side}
-      aria-label={t('本人と組織の調整サークル', 'Worker and department circle')} onKeyDown={onKey}>
+      aria-label={illustration?.title ?? t('本人と組織の調整サークル', 'Worker and department circle')} onKeyDown={onKey}>
       <figcaption>
+        {illustration && <h2 className="circle-figure-title">{illustration.title}</h2>}
         <span>{t('01から順に読み、番号で詳細を開きます。', 'Read from 01. Select a number for details.')}</span>
         <strong>{view.planStatus} · {t('架空', 'Fictional')}</strong>
       </figcaption>
@@ -106,14 +111,10 @@ export function NumberedCircle({ view, lang, version, preview=false, printable=f
           touch.current = event.touches.length === 1 && figure.current?.querySelector('.circle-pages')?.getClientRects().length
             ? { x: point.clientX, y: point.clientY } : null;
         }} onTouchCancel={() => { touch.current = null; }} onTouchEnd={finishSwipe}>
-        <div className="circle-orbits" aria-hidden="true"><i/><i/><i/></div>
+        {illustration?.rings ?? <div className="circle-orbits" aria-hidden="true"><i/><i/><i/></div>}
         {view.pairs.map(row => <div key={row.number} className="circle-pair" data-number={row.number}>
           {itemButton(row, 'worker')}
-          {row.ring === 'WHY'
-            ? <div className="circle-core" data-testid="circle-purpose" data-confirmed={view.sharedPurpose}>
-                <span>WHY · {view.purposeStatus}</span><strong>{view.shortPurpose}</strong>
-              </div>
-            : <div className="circle-axis" aria-hidden="true">{row.ring}<span>↓</span></div>}
+          {row.ring === 'WHY' ? purpose : <div className="circle-axis" aria-hidden="true">{row.ring}<span>↓</span></div>}
           {itemButton(row, 'organization')}
         </div>)}
       </div>

@@ -49,7 +49,7 @@ for (const lang of ['ja', 'en']) {
           if (i === 7) await expect(id('tour-review')).toContainText(/2 \/ 4\s+50%/);
           if (subject === 'hr') {
             await expect(id('tour-aggregate')).toContainText('2027 Q1');
-            await expect(id('tour-aggregate')).not.toContainText(/D42|D56|[ABC]さん|Person [ABC]/);
+            await expect(id('tour-aggregate')).not.toContainText(/D(?:ay)?(?:42|56)|[ABC]さん|Person [ABC]/);
           }
           await fits(page);
           if (width > 320) expect(await page.evaluate(() => scrollY)).toBe(0);
@@ -97,18 +97,18 @@ for (const lang of ['ja', 'en']) {
         await expect(id('trend')).toBeVisible();
         await click('trend-period-3');
         await expect(id('trend-detail')).toHaveAttribute('data-cycle', '3');
-        await expect(id('trend-detail')).toContainText('D42');
+        await expect(id('trend-detail')).toContainText('Day42');
         await expect(id('trend-score')).toContainText(/2\/4(回| times) · 50%/);
         await expect(id('trend-score')).toContainText(/(次の目標|Next target)\s*3(回| times)/);
         await expect(id('period-3')).toHaveAttribute('aria-pressed', 'true');
         await expect(id('trend-reframe')).toHaveCount(0);
         await id('trend-period-3').press('ArrowRight');
         await expect(id('trend-period-4')).toBeFocused();
-        await expect(id('trend-provision')).toContainText('D56');
+        await expect(id('trend-provision')).toContainText('Day56');
         if (width < 500) await click('trend-workplace');
         await id('trend-resource').selectOption('cover');
         await click('trend-resource-period-3');
-        await expect(id('trend-provision')).toContainText('D42');
+        await expect(id('trend-provision')).toContainText('Day42');
         await click('period-2');
         await expect(id('trend-detail')).toHaveAttribute('data-cycle', '2');
         await expect(id('trend-resource-period-2')).toHaveAttribute('aria-pressed', 'true');

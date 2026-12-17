@@ -6,6 +6,7 @@
   background: #faf7ff;
 }
 .pb .circle-figure figcaption { border-color: #d8cee6; color: #50485e; }
+.pb .circle-figure-title { flex: 1 0 100%; color: #402359; font-size: clamp(1.2rem, 2.2cqi, 1.6rem); line-height: 1.35; margin: 0; }
 .pb .circle-figure figcaption strong { color: #4e2878; }
 .pb .circle-actors {
   gap: 2rem;
@@ -15,9 +16,33 @@
 }
 .pb .circle-actors span { width: 50%; }
 .pb .circle-actors span:last-child { text-align: center; }
-.pb .circle-rings {
-  background: radial-gradient(ellipse closest-side, #d6c0ec 0 36%, #e4d6f2 36% 66%, #f0e7f8 66% 98%, transparent 99%);
+.golden-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
 }
+.golden-bands {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+}
+.golden-bands i {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+}
+.golden-bands [data-golden-ring="what"] { --diameter: 100%; background: #efe7f8; }
+.golden-bands [data-golden-ring="how"] { --diameter: 66%; background: #e2d3ef; }
+.golden-bands [data-golden-ring="why"] { --diameter: 36%; background: #cfb6e4; }
 .pb .circle-pair::before, .pb .circle-cell::after { display: none; }
 .pb .circle-figure .circle-cell {
   color: #2d213d;
@@ -27,7 +52,7 @@
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.pb .circle-figure .circle-cell:enabled:hover { border-color: #68418a; background: #eee4fa; }
+.pb .circle-figure .circle-cell:enabled:hover { border-color: #68418a; background: #eee4fa; color: #352049; }
 .pb .circle-figure .circle-caption { color: #584b66; }
 .pb .circle-figure :is(.circle-sequence,.circle-open) { color: #592d80; }
 .pb .circle-figure .circle-core {
@@ -41,6 +66,7 @@
   overflow-wrap: anywhere;
 }
 .pb .circle-core strong { color: white; }
+.pb .circle-core span { font-size: 1rem; font-weight: 650; }
 @container diagram (min-width: 704px) {
   .pb .circle-rings {
     grid-template-rows: repeat(5, auto);
@@ -48,8 +74,13 @@
     min-height: 0;
     padding: 14px 6px;
   }
-  .pb .circle-orbits { width: 0; border-left: 1px dashed #ac98bf; }
-  .pb .circle-orbits i { display: none; }
+  .golden-backdrop::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    border-left: 1px dashed #ac98bf;
+  }
   .pb .circle-pair {
     gap: 12px;
     grid-template-columns: minmax(0, 1fr) clamp(140px, 21%, 225px) minmax(0, 1fr);
@@ -62,7 +93,7 @@
     border-radius: 30px;
     background: #fff;
     color: #4e2878;
-    font-size: 13px;
+    font-size: 1.125rem;
     padding: 3px 9px;
   }
   .pb .circle-axis::before, .pb .circle-axis span { display: none; }
@@ -71,12 +102,11 @@
 }
 @container diagram (max-width: 703.99px) {
   .pb .circle-figure { padding: 12px; border-radius: 16px; }
-  .pb .circle-rings { background: transparent; padding: 4px 0; }
-  .pb .circle-orbits {
-    background: radial-gradient(ellipse 96% 50% at 100% 50%, #d6c0ec 0 36%, #e4d6f2 36% 66%, #efe5f8 66% 98%, transparent 99%);
-    border-color: #ae99c2;
-  }
-  .pb .circle-orbits i { display: none; }
+  .pb .circle-rings { padding: 4px 0; }
+  .golden-backdrop { border-inline-end: 1px solid #ae99c2; }
+  .golden-bands { left: 100%; width: min(200cqw, 100cqh); }
+  .circle-figure[data-side="organization"] .golden-backdrop { transform: scaleX(-1); }
+  .pb .circle-mobile-ring { font-size: 1rem; font-weight: 700; color: #4e2878; }
   .pb .circle-figure .circle-cell {
     background: rgba(255,255,255,.88);
     padding: 7px 9px;
@@ -86,6 +116,8 @@
   .pb .circle-figure .circle-cell :is(.circle-caption,strong) { text-shadow: none; }
   .pb .circle-cell .circle-sequence::after { display: none; }
   .pb .circle-figure .circle-pair[data-number="03"] { background: transparent; padding: 4px 0; gap: 4px; }
+  .pb .circle-pair[data-number="03"] .circle-cell { color: #2d213d; }
+  .pb .circle-pair[data-number="03"] .circle-cell:enabled:hover { color: #352049; background: #eee4fa; }
   .pb .circle-pair[data-number="03"] .circle-cell:focus-visible { outline-color: #592d80; }
   .pb .circle-core { padding: 9px 12px; }
 }

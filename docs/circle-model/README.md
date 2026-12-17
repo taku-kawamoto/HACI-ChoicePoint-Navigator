@@ -8,6 +8,10 @@
 
 [修正前の周期別一覧](reports/mobile-reading/before-period-table-ja.png) · [修正後の周期別一覧](reports/mobile-reading/after-period-table-ja.png)
 
+企業版では12月17日のレビューに沿って、図名、同心円、本文の見出し、Day表記を改修しました。[追加要件と受入条件](enterprise-v2/VOICE_REVIEW_REQUIREMENTS_2026-12-17.md)
+
+外部体験版では、7枚目のHACIゴールデンサークルに本人と組織のカードを並べ、中央で双方の目的を確認できます。スマートフォンでは左右の半円を切り替えます。[復元の根拠と受入条件](enterprise-v2/EXTERNAL_REVIEW_2026-12-17.md)・[外部体験版の比較画像・検証記録](reports/external-review-2026-12-17/README.md)
+
 ## 以前の検品記録
 
 ### Weave Circle v2.4

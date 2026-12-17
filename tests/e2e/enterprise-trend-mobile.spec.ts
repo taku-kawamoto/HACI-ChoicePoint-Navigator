@@ -17,7 +17,7 @@ for (const lang of ['ja', 'en'] as const) {
       const table = page.getByRole('table', { name: lang === 'ja' ? /周期別の記録/ : /Period records/ });
       const scroller = page.getByRole('region', { name: lang === 'ja' ? /周期別の記録/ : /Period records/ });
       await expect(table.locator('tbody tr')).toHaveCount(6);
-      await expect(id('pb-trend-period-6')).toHaveAccessibleName(/D84/);
+      await expect(id('pb-trend-period-6')).toHaveAccessibleName(/Day84/);
 
       for (const zoom of [1, 2]) {
         await page.evaluate(value => { document.documentElement.style.zoom = String(value); }, zoom);

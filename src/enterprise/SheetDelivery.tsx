@@ -107,7 +107,7 @@ function AuthorizedSheet({ input, projection, onEvent, history }: Props & { proj
     {reviewing && <>
       <div className="sheet-sections" data-testid="sheet-contents">
         {sheetSections(sheet).map((section, i) => <section key={i}>
-          <h3>{section.title}</h3>
+          <h3 className="pb-reading-title">{section.title}</h3>
           {section.lines.map((line, j) => <p key={j}>{line}</p>)}
         </section>)}
       </div>

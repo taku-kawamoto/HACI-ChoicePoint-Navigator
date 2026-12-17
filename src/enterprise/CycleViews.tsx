@@ -105,7 +105,7 @@ function Plan(p: Editing) {
             : !canEdit && t("この期間は確認済みです。変更する場合は、次の条件の見直しから進めます。", "This period has been recorded. Use the next-plan review to make changes.")}
         </OperationStatus>}
         {c.goals.filter(g => g.side === side).map(g => <div key={g.id} className="pb-plan-goal">
-          <h3>{goalLabel(value.template, g.key, lang)}</h3>
+          <h3 className="pb-reading-title">{goalLabel(value.template, g.key, lang)}</h3>
           <strong>{measure(g, t)}</strong> · {owner(g, t)} · {c.end}
           {g.dependencies.length > 0 && <p className="pb-muted">{t('必要な条件', 'Depends on')} · {g.dependencies.map(id =>
             goalLabel(value.template, c.goals.find(x => x.id === id)!.key, lang)).join(' / ')}</p>}
@@ -422,7 +422,7 @@ function Day30({ value, role, lang, guided, onChange }: Props) {
   }
   const missing = missingDeliveryInput();
   return <section className="pb-panel" data-testid="pb-d30" id="pb-day30-detail" tabIndex={-1}>
-    <h3>D30 · {t("30日目の支援実施確認", "Day-30 support review")}</h3>
+    <h3>{t("Day30 · 支援の実施確認", "Day30 · Support review")}</h3>
     {!guided && <OperationStatus t={t} state={role === 'O' ? 'editable' : 'readonly'} />}
     <p>{t("予定日と実際の確認日を分けて記録します。", "The scheduled date and the actual review date are recorded separately.")}</p>
     <p>{t('通常の6周期とは別に確認します。報告だけでは履行を確定しません。',
@@ -534,8 +534,8 @@ export function Cycles(p: Props) {
     {reentry(value.template) && <p className="pb-notice">{t(
       '限定業務はすでに認められた範囲で維持・縮小。変更は専門職と権限者へ再相談できます。いつでも中断できます。',
       'Maintain or reduce duties within existing limits. Pause at any time and consult the specialist and authorized person about changes.')}</p>}
-    <p className="pb-muted">{t('D0 から14日ごとに12週間を振り返る架空の設定です。日程は変更でき、いつでも相談・中断できます。',
-      'Illustrative schedule from D0, every 14 days for 12 weeks. Dates can change. Seek support or pause at any time.')}</p>
+    <p className="pb-muted">{t('Day0 から14日ごとに12週間を振り返る架空の設定です。日程は変更でき、いつでも相談・中断できます。',
+      'Illustrative schedule from Day0, every 14 days for 12 weeks. Dates can change. Seek support or pause at any time.')}</p>
     {view === 'timeline' ? <TimelineView key={id} {...next} /> : <>
       {paused && <p className="pb-notice">{privateOnly
         ? t('実行の記録は停止中です。「今回の取り組みを振り返る」で履歴を確認できます。', 'Tracking has stopped. View your history under “Review this period”.')

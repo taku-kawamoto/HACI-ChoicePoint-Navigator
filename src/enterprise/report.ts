@@ -2,7 +2,7 @@ import { translation, type Copy } from '../circle/text';
 import { assetReportRows, type AssetsState } from './assets';
 import { authority, choices, contextRows, intent, labels, recipients, uses } from './choices';
 import { requestName } from './scenarios';
-import { timelineReport, type Timeline, type Wellbeing } from './cycles';
+import { dayLabel, timelineReport, type Timeline, type Wellbeing } from './cycles';
 import {
   externalTerms,
   access,
@@ -136,9 +136,9 @@ export function report(s: Case, role: Account, timelines: Timeline[], assets: As
     if (timeline.caseId !== s.id || timeline.template !== s.template) continue;
     if (role === 'O' && (timeline.privateOnly || timeline.planRevision !== current(s)?.revision)) continue;
     timelineReport(timeline, role, s.lang).forEach((x) => add(5, x.text, x.revision, x.cycle));
-    if (role === 'W') timeline.wellbeing.forEach((o) => add(5, 'D' + o.day + ' · ' + label(wellbeing, o.state)));
+    if (role === 'W') timeline.wellbeing.forEach((o) => add(5, dayLabel(o.day) + ' · ' + label(wellbeing, o.state)));
     if (role === 'O')
-      timeline.checkpoints.forEach((o) => add(5, 'D30 · ' + (o.minutes ?? '—') + ' min · ' + o.unresolved));
+      timeline.checkpoints.forEach((o) => add(5, 'Day30 · ' + (o.minutes ?? '—') + ' min · ' + o.unresolved));
   }
   if (assets.caseId === s.id) assetReportRows(assets, role, s.lang).forEach(row => add(6, row.text, row.version));
   if (role === 'W' && lastChoice(s))

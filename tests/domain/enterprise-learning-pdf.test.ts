@@ -154,7 +154,7 @@ describe('FINAL-AT05/06/07/08/10/13 · read back selectable, independently compo
         expect(sheet.points).toHaveLength(0);
         const text=await verify(sheet,kind);
         expect(text).toContain(sheet.closure);
-        expect(text).not.toContain('D84');
+        expect(text).not.toMatch(/D(?:ay)?84/);
       });
     }
   }

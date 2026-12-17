@@ -16,9 +16,9 @@ describe('TPO-AT09/10 · dates and observation wording', () => {
     });
   }
   it('uses exact elapsed days when a date falls between weekly checkpoints', () => {
-    expect(periodLabel(14, 'ja')).toBe('2週目（D14）');
-    expect(periodLabel(84, 'en')).toBe('Week 12 (D84)');
-    expect(periodLabel(30, 'en')).toBe('Day 30 (D30)');
-    expect(periodLabel(15, 'ja')).toBe('15日目（D15）');
+    expect(periodLabel(14, 'ja')).toBe('2週目（Day14）');
+    expect(periodLabel(84, 'en')).toBe('Week 12 (Day84)');
+    expect(periodLabel(30, 'en')).toBe('Day30');
+    expect(periodLabel(15, 'ja')).toBe('15日目（Day15）');
   });
 });

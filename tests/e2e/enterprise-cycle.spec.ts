@@ -36,6 +36,8 @@ test('PB-AT04–07/12 · human approvals, two accounts, D30, withdrawal and a sm
     await expect(field('view')).toHaveValue('timeline');
     await field('trend-workplace').click();
     const point = field('trend-resource-period-1');
+    await expect(point).toHaveAccessibleName(/Week 2 \(Day14\)/);
+    await expect(field('trend-tab-1')).toHaveText('Day14');
     const pairing = field('trend-provision');
     const table = field('trend-table');
     await point.click();

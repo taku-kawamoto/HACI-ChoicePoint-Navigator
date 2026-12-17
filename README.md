@@ -2,6 +2,8 @@
 
 [Open the web demo](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [日本語 README](README_JA.md) · [English concept](docs/HACI_Concept_Overview_EN.md) · [日本語の構想](docs/HACI_Concept_Overview_JA.md) · [Three-minute walkthrough](docs/demo.md)
 
+**Enterprise v2.4** · [Try HACI Circle without signing in](https://weave-circle-v24-review.dappledlime.chatgpt.site/app/?model=enterprise) · [Screenshots and validation](docs/circle-model/reports/external-review-2026-12-17/README.md)
+
 ## Executive summary
 
 HACI explores how an occupational health consultation can lead to a concrete workplace adjustment and a later decision with the worker. Occupational health nurses already consult, coordinate and evaluate support. The research question is which conditions allow a department to deliver what it agreed to and how the worker can decide what to do next.

@@ -50,10 +50,10 @@ def browser_evidence(path, body, text, sentinels):
     # Check independent role and route facts in BOTH screen preview and painted text.
     if role == "R":
         expected = ["2027-03-31", "78/120", "18/60"]
-        withheld = ["D14", "D84", "Golden Circle", "UC-013", "desk-UC",
+        withheld = ["D14", "D84", "Day14", "Day84", "Golden Circle", "UC-013", "desk-UC",
                     "Coordinator learning", "担当者の学び", "Employee learning", "本人の学び"]
     elif route == "guided":
-        expected = ["2027-03-29", "D14", "D56", "D84",
+        expected = ["2027-03-29", "Day14", "Day56", "Day84",
                     {"W": ("本人の学び", "Employee learning"), "O": ("担当者の学び", "Coordinator learning")}[role][lang == "en"]]
         withheld = ["78/120", "18/60", "UC-013",
                     *({"W": ["担当者の学び", "Coordinator learning"],
@@ -61,7 +61,7 @@ def browser_evidence(path, body, text, sentinels):
     else:
         assert role == ("O" if route == "pre-agreement" else "W"), path
         expected = ["2027-01-04"]
-        withheld = ["D84", "78/120", "18/60", "UC-013"]
+        withheld = ["D84", "Day84", "78/120", "18/60", "UC-013"]
     for marker in expected:
         assert all(compact(marker) in value for value in (compact(text), preview)), (path, marker)
     for marker in withheld:
@@ -96,7 +96,7 @@ def guided_chart(page, role, lang, text):
             return compact(page.crop((left, top, right, top + 14)).extract_text() or "")
         # The guided scenario begins its follow-up on the second joint plan version.
         revision = 2 + cycle["plan_revision"] - pilot["cycles"][0]["plan_revision"]
-        assert cell(31, 103) == f'd{cycle["review_day"]}v{revision}', (role, i, "day/version")
+        assert cell(31, 103) == f'day{cycle["review_day"]}v{revision}', (role, i, "day/version")
         target = cell(104, 155)
         assert target == str(goal["target"]) + ("回" if lang == "ja" else "times"), (role, i, target)
         own_cell, peer_cell = cell(156, 237), cell(238, 322)

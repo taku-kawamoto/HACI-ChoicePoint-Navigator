@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { translation } from '../circle/text';
 import type { Language } from '../services/questions';
 import { availableMetrics } from './assets';
-import { demoTimeline, projectObservation } from './cycles';
+import { dayLabel, demoTimeline, projectObservation } from './cycles';
 import { trendPeriods } from './trend';
 import { introduction, moveScene } from './intro';
 import { scenario } from './scenarios';
@@ -118,7 +118,7 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
       const shared = projectObservation(sample, 4, 'slot', 'W', 'O');
       return (
         <div className="ux-example">
-          <b>{t('8週目（D56）· 勤務内の研修枠', 'Week 8 (D56) · Training slots')}</b>
+          <b>{t('8週目（Day56）· 勤務内の研修枠', 'Week 8 (Day56) · Training slots')}</b>
           {row(
             t('職場の報告', 'Workplace report'),
             workplace?.actual == null ? '—' : workplace.actual + ' / ' + workplace.target,
@@ -139,7 +139,7 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
     const next = periods.find((p) => p.number === 4)?.goals.trial;
     return (
       <div className="ux-example" data-testid="pb-tour-review">
-        <b>{t('6週目（D42）· 教材に取り組んだ回数', 'Week 6 (D42) · Training sessions')}</b>
+        <b>{t('6週目（Day42）· 教材に取り組んだ回数', 'Week 6 (Day42) · Training sessions')}</b>
         {row(
           t('本人の報告 / 目標', 'Reported / planned'),
           w?.actual == null ? '—' : w.actual + ' / ' + w.target + '　' + Math.round((w.actual / w.target) * 100) + '%',
@@ -149,7 +149,7 @@ function Sample({ lang, index }: { lang: Language; index: number }) {
             const goal = p.goals.trial!;
             const actual = goal.W?.actual;
             return <span role="listitem" key={p.day}>
-              <small>D{p.day}</small>
+              <small>{dayLabel(p.day)}</small>
               <span aria-hidden="true"><i style={{height: goal.target * 5}} />{actual != null && <b style={{height: actual * 5}} />}</span>
               <small>{actual ?? '—'}/{goal.target}</small>
             </span>;

@@ -7,6 +7,7 @@ import {
   deliveries,
   describe,
   goalLabel,
+  dayLabel,
   periodLabel,
   levels,
   owners,
@@ -170,7 +171,7 @@ function Plot({
                   </span>
                 ))}
               </span>
-              <span className="pt-day">D{p.day}</span>
+              <span className="pt-day">{dayLabel(p.day)}</span>
             </button>
           );
         })}
@@ -412,11 +413,11 @@ export function TrendView(props: Props) {
           <button key={period.number} type="button" aria-pressed={period.number === current.number}
             aria-label={periodLabel(period.day, lang)} title={periodLabel(period.day, lang)}
             data-testid={'pb-trend-tab-' + period.number} onClick={() => props.select(period.number)}>
-            {t(`${period.day}日目`, `Day ${period.day}`)}
+            {dayLabel(period.day)}
           </button>
         ))}
         {props.onCheckpoint && <button type="button" data-testid="pb-trend-d30" aria-controls="pb-day30-detail"
-          onClick={props.onCheckpoint}>{t("30日目の支援実施確認", "Day-30 support review")}</button>}
+          onClick={props.onCheckpoint}>{t("Day30 · 支援の実施確認", "Day30 · Support review")}</button>}
       </div>
       <div className="pt-content">
         <div className="pt-charts" id={id}>

@@ -119,9 +119,13 @@ const sides: Side[] = ['W', 'O'];
 const kinds: GoalKey[] = ['trial', 'slot', 'cover', 'task'];
 const day = 86400000;
 export const plusDays = (date: string, n: number) => new Date(Date.parse(date) + day * n).toISOString().slice(0, 10);
+export function dayLabel(day: number): string {
+  return `Day${day}`;
+}
+
 export function periodLabel(day: number, lang: 'ja' | 'en') {
-  if (day > 0 && day % 7 === 0) return lang === 'ja' ? `${day / 7}週目（D${day}）` : `Week ${day / 7} (D${day})`;
-  return lang === 'ja' ? `${day}日目（D${day}）` : `Day ${day} (D${day})`;
+  if (day > 0 && day % 7 === 0) return lang === 'ja' ? `${day / 7}週目（${dayLabel(day)}）` : `Week ${day / 7} (${dayLabel(day)})`;
+  return lang === 'ja' ? `${day}日目（${dayLabel(day)}）` : dayLabel(day);
 }
 
 export const dayNumber = (date: string) => (Date.parse(date) - Date.parse(pilot.day_zero)) / day;

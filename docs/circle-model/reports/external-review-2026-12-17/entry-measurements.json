@@ -1,0 +1,284 @@
+[
+  {
+    "lang": "ja",
+    "width": 375,
+    "height": 667,
+    "engine": "webkit",
+    "initialScrollY": 0,
+    "visualViewportHeight": 667,
+    "documentHeight": 1360,
+    "buttons": {
+      "play": {
+        "label": "デモを連続再生 140秒",
+        "top": 531.7,
+        "bottom": 584.1,
+        "height": 52.4,
+        "insideViewport": true,
+        "visibleHeight": 52.4,
+        "scrollForEntireButton": 0
+      },
+      "hand": {
+        "label": "自分で操作してみる\n本人と職場、それぞれの立場から調整を体験します。",
+        "top": 799,
+        "bottom": 868.7,
+        "height": 69.6,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 201.7
+      },
+      "r3": {
+        "label": "時系列グラフを見る\n目標、実施の記録、共有範囲がどう変わったかを確認できます。",
+        "top": 699.1,
+        "bottom": 790.2,
+        "height": 91.1,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 123.2
+      },
+      "demo": {
+        "label": "12週間の調整を場面ごとに見る\n研修機会を整える事例で、対話から成果物までをたどります。",
+        "top": 877.5,
+        "bottom": 968.5,
+        "height": 91.1,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 301.5
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 375,
+    "height": 667,
+    "engine": "webkit",
+    "initialScrollY": 0,
+    "visualViewportHeight": 667,
+    "documentHeight": 1514,
+    "buttons": {
+      "play": {
+        "label": "Play the walkthrough 140 s",
+        "top": 575.7,
+        "bottom": 628.1,
+        "height": 52.4,
+        "insideViewport": true,
+        "visibleHeight": 52.4,
+        "scrollForEntireButton": 0
+      },
+      "hand": {
+        "label": "Explore a case yourself\nTry making adjustments from the employee and workplace perspectives.",
+        "top": 905.4,
+        "bottom": 996.5,
+        "height": 91.1,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 329.5
+      },
+      "r3": {
+        "label": "Open the timeline chart\nCompare goals, reported progress and sharing permissions over time.",
+        "top": 805.5,
+        "bottom": 896.6,
+        "height": 91.1,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 229.6
+      },
+      "demo": {
+        "label": "Browse the 12-week walkthrough by scene\nFollow a training example from the first conversation to the learning records.",
+        "top": 1005.3,
+        "bottom": 1122.8,
+        "height": 117.5,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 455.8
+      }
+    }
+  },
+  {
+    "lang": "ja",
+    "width": 390,
+    "height": 844,
+    "engine": "webkit",
+    "initialScrollY": 0,
+    "visualViewportHeight": 844,
+    "documentHeight": 1360,
+    "buttons": {
+      "play": {
+        "label": "デモを連続再生 140秒",
+        "top": 531.7,
+        "bottom": 584.1,
+        "height": 52.4,
+        "insideViewport": true,
+        "visibleHeight": 52.4,
+        "scrollForEntireButton": 0
+      },
+      "hand": {
+        "label": "自分で操作してみる\n本人と職場、それぞれの立場から調整を体験します。",
+        "top": 799,
+        "bottom": 868.7,
+        "height": 69.6,
+        "insideViewport": false,
+        "visibleHeight": 45,
+        "scrollForEntireButton": 24.7
+      },
+      "r3": {
+        "label": "時系列グラフを見る\n目標、実施の記録、共有範囲がどう変わったかを確認できます。",
+        "top": 699.1,
+        "bottom": 790.2,
+        "height": 91.1,
+        "insideViewport": true,
+        "visibleHeight": 91.1,
+        "scrollForEntireButton": 0
+      },
+      "demo": {
+        "label": "12週間の調整を場面ごとに見る\n研修機会を整える事例で、対話から成果物までをたどります。",
+        "top": 877.5,
+        "bottom": 968.5,
+        "height": 91.1,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 124.5
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "height": 844,
+    "engine": "webkit",
+    "initialScrollY": 0,
+    "visualViewportHeight": 844,
+    "documentHeight": 1492,
+    "buttons": {
+      "play": {
+        "label": "Play the walkthrough 140 s",
+        "top": 553.7,
+        "bottom": 606.1,
+        "height": 52.4,
+        "insideViewport": true,
+        "visibleHeight": 52.4,
+        "scrollForEntireButton": 0
+      },
+      "hand": {
+        "label": "Explore a case yourself\nTry making adjustments from the employee and workplace perspectives.",
+        "top": 883.4,
+        "bottom": 974.5,
+        "height": 91.1,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 130.5
+      },
+      "r3": {
+        "label": "Open the timeline chart\nCompare goals, reported progress and sharing permissions over time.",
+        "top": 783.5,
+        "bottom": 874.6,
+        "height": 91.1,
+        "insideViewport": false,
+        "visibleHeight": 60.5,
+        "scrollForEntireButton": 30.6
+      },
+      "demo": {
+        "label": "Browse the 12-week walkthrough by scene\nFollow a training example from the first conversation to the learning records.",
+        "top": 983.3,
+        "bottom": 1100.8,
+        "height": 117.5,
+        "insideViewport": false,
+        "visibleHeight": 0,
+        "scrollForEntireButton": 256.8
+      }
+    }
+  },
+  {
+    "lang": "ja",
+    "width": 1440,
+    "height": 900,
+    "engine": "chromium",
+    "initialScrollY": 0,
+    "visualViewportHeight": 900,
+    "documentHeight": 1050,
+    "buttons": {
+      "play": {
+        "label": "デモを連続再生 140秒",
+        "top": 547,
+        "bottom": 599.4,
+        "height": 52.4,
+        "insideViewport": true,
+        "visibleHeight": 52.4,
+        "scrollForEntireButton": 0
+      },
+      "hand": {
+        "label": "自分で操作してみる\n本人と職場、それぞれの立場から調整を体験します。",
+        "top": 770,
+        "bottom": 841.3,
+        "height": 71.3,
+        "insideViewport": true,
+        "visibleHeight": 71.3,
+        "scrollForEntireButton": 0
+      },
+      "r3": {
+        "label": "時系列グラフを見る\n目標、実施の記録、共有範囲がどう変わったかを確認できます。",
+        "top": 689.9,
+        "bottom": 761.2,
+        "height": 71.3,
+        "insideViewport": true,
+        "visibleHeight": 71.3,
+        "scrollForEntireButton": 0
+      },
+      "demo": {
+        "label": "12週間の調整を場面ごとに見る\n研修機会を整える事例で、対話から成果物までをたどります。",
+        "top": 850.1,
+        "bottom": 921.4,
+        "height": 71.3,
+        "insideViewport": false,
+        "visibleHeight": 49.9,
+        "scrollForEntireButton": 21.4
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "height": 900,
+    "engine": "chromium",
+    "initialScrollY": 0,
+    "visualViewportHeight": 900,
+    "documentHeight": 1050,
+    "buttons": {
+      "play": {
+        "label": "Play the walkthrough 140 s",
+        "top": 547,
+        "bottom": 599.4,
+        "height": 52.4,
+        "insideViewport": true,
+        "visibleHeight": 52.4,
+        "scrollForEntireButton": 0
+      },
+      "hand": {
+        "label": "Explore a case yourself\nTry making adjustments from the employee and workplace perspectives.",
+        "top": 770,
+        "bottom": 841.3,
+        "height": 71.3,
+        "insideViewport": true,
+        "visibleHeight": 71.3,
+        "scrollForEntireButton": 0
+      },
+      "r3": {
+        "label": "Open the timeline chart\nCompare goals, reported progress and sharing permissions over time.",
+        "top": 689.9,
+        "bottom": 761.2,
+        "height": 71.3,
+        "insideViewport": true,
+        "visibleHeight": 71.3,
+        "scrollForEntireButton": 0
+      },
+      "demo": {
+        "label": "Browse the 12-week walkthrough by scene\nFollow a training example from the first conversation to the learning records.",
+        "top": 850.1,
+        "bottom": 921.4,
+        "height": 71.3,
+        "insideViewport": false,
+        "visibleHeight": 49.9,
+        "scrollForEntireButton": 21.4
+      }
+    }
+  }
+]

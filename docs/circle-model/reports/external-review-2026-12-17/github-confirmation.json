@@ -1,0 +1,30 @@
+{
+  "browserCheckedAt": "2026-12-17T13:35:03.774Z",
+  "filesCheckedAt": "2026-12-17T13:35:04.391899+00:00",
+  "successfulRows": 8,
+  "httpStatuses": [
+    200
+  ],
+  "initialCookies": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "pageErrors": 0,
+  "origins": [
+    "https://weave-circle-v24-review.dappledlime.chatgpt.site"
+  ],
+  "requestSummary": {
+    "application GET": 24,
+    "hosting GET": 16,
+    "hosting POST": 8
+  },
+  "rawFileMatches": 9,
+  "htmlHostingScriptRemoved": 2,
+  "normalizedUploadMatches": 11
+}

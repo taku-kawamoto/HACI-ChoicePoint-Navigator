@@ -155,8 +155,8 @@ export function introduction(lang: Language): Scene[] {
       ),
       t('6週目から次の条件へ', 'From week six to the next goal'),
       t(
-        '6週目（D42）の後は3枠に変更します。8週目（D56）の報告の違いを残し、12週目（D84）にCさんは終了を選びます。⑩で各自が学びを確認します。',
-        'After week six (D42), the target changes to three slots. Both reports from week eight (D56) are kept. C chooses to finish at week twelve (D84). In step 10 each side reviews its learning.',
+        '6週目（Day42）の後は3枠に変更します。8週目（Day56）の報告の違いを残し、12週目（Day84）にCさんは終了を選びます。⑩で各自が学びを確認します。',
+        'After week six (Day42), the target changes to three slots. Both reports from week eight (Day56) are kept. C chooses to finish at week twelve (Day84). In step 10 each side reviews its learning.',
       ),
     ),
     subject(

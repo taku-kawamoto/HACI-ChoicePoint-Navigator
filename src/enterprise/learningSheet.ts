@@ -34,6 +34,7 @@ import {
 import { agendaLabels, authority, choices, fieldOptions, intent } from './choices';
 import {
   adjustments,
+  dayLabel,
   dayNumber,
   decisions,
   deliveries,
@@ -205,7 +206,7 @@ function addSeries(sheet: LearningSheetDTO, periods: Period[], role: Side, templ
     const g = p.goals[key];
     if (!g) continue;
     sheet.points.push({
-      period: 'D' + p.day,
+      period: dayLabel(p.day),
       revision: p.revision,
       target: g.target,
       unit: g.unit === 'count' ? t('回', 'count') : g.unit === 'minutes' ? t('分', 'min') : t('段階', 'stage'),
@@ -228,8 +229,7 @@ function addSeries(sheet: LearningSheetDTO, periods: Period[], role: Side, templ
     sheet.activity.push(
       line(
         t('双方の報告の違い', 'Differences between reports'),
-        'D' +
-          different.day +
+        dayLabel(different.day) +
           ' · ' +
           t('本人 ', 'Employee ') +
           g.W!.actual +
@@ -472,11 +472,11 @@ function addLearning(
       (cycle) =>
         own.sources.some((ref) => cycle.goals.some((g) => g.observations[role].at(-1)?.id === ref)) &&
         sheet.points.some(
-          (point) => point.period === 'D' + dayNumber(cycle.end) && point.revision === cycle.revision,
+          (point) => point.period === dayLabel(dayNumber(cycle.end)) && point.revision === cycle.revision,
         ),
     );
     const basis = sources.length
-      ? sources.map((p) => 'D' + dayNumber(p.end)).join(' / ') + ' · ' + t('自分の報告', 'own report')
+      ? sources.map((p) => dayLabel(dayNumber(p.end))).join(' / ') + ' · ' + t('自分の報告', 'own report')
       : own.sources.includes('author_entry')
         ? t('作成者自身の記録', 'Author entry')
         : t('出典に対応する観測は未確認', 'Observation link unconfirmed');

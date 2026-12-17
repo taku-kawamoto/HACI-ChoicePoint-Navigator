@@ -1,0 +1,14 @@
+[
+  {
+    "path": "index.html",
+    "injections": 1,
+    "exact_uploaded_html_after_removing_provider_script": true,
+    "original_sha256": "f53d126eb505889daaff8fc8d80d24f9ceef54ddb3e1af9e9b3734e67441f891"
+  },
+  {
+    "path": "app/index.html",
+    "injections": 1,
+    "exact_uploaded_html_after_removing_provider_script": true,
+    "original_sha256": "554527fffb58c1be0d89c0b5e91fe2f934eebfb251de4a64f8e001a71a1e060e"
+  }
+]

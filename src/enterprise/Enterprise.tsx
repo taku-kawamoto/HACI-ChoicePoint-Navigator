@@ -24,7 +24,7 @@ import {
   type Case,
 } from './case';
 import { templates, scenario } from './scenarios';
-import { createTimeline, demoTimeline, portableCounts, type Timeline } from './cycles';
+import { createTimeline, dayLabel, demoTimeline, portableCounts, type Timeline } from './cycles';
 import { createAssets, demoAssets, effectEvidence, type AssetsState } from './assets';
 import { Assets, Future, Portable } from './AssetViews';
 import { Cycles } from './CycleViews';
@@ -293,11 +293,11 @@ function Start({
               </div>
             </div>
             <div className="pb-track">
-              <span>D0</span>
+              <span>Day0</span>
               <i />
-              <span>D30</span>
+              <span>Day30</span>
               <i />
-              <span>D84</span>
+              <span>Day84</span>
             </div>
           </div>
         )}
@@ -308,7 +308,7 @@ function Start({
             日本語 / English
           </button>
         )}
-        <a href="?model=circle">{t("従来のHACI Circleを開く", "Open the original HACI Circle")}</a>
+        {import.meta.env.MODE !== 'external-demo' && <a href="?model=circle">{t("従来のHACI Circleを開く", "Open the original HACI Circle")}</a>}
         <span>{t("実際の健康情報は入力しないでください。録音や外部送信は行いません。", "Use fictional information only. This demo does not record audio or send information externally.")}</span>
       </footer>
     </div>
@@ -457,17 +457,19 @@ function Session({
     if (guided) return;
     header.current?.focus({ preventScroll: true });
   }, [screenKey, guided]);
-  // Only the uninterrupted, explicitly selected full playback presents the chart automatically.
-  // A manual jump, a paused scene or resuming on the same graph does not reposition the page.
+  // Present the featured diagram or timeline only when the opt-in timer reaches it.
+  // Paused reading and manual jumps keep their scroll position.
   useLayoutEffect(() => {
     if (!continuous || paused || timerDestination.current !== index) return;
     timerDestination.current = undefined;
     const root = header.current?.closest('main');
     if (!root) return;
-    if (stage === 'timeline') {
-      const chart = visibleGuideTarget(root, '[data-testid="pb-trend-actions"]');
-      if (chart) revealPlaybackTarget(chart);
-    } else if (frames[index - 1]?.[0] === 'timeline') {
+    const featured = stage === 'agreement' ? '[data-testid="circle-figure"]'
+      : stage === 'timeline' ? '[data-testid="pb-trend-actions"]' : undefined;
+    if (featured) {
+      const target = visibleGuideTarget(root, featured);
+      if (target) revealPlaybackTarget(target);
+    } else if (['agreement', 'timeline'].includes(frames[index - 1]?.[0])) {
       const pane = root.closest('[data-playback-scroll]');
       if (pane) pane.scrollTop = 0;
     }
@@ -1019,11 +1021,11 @@ function Session({
             'Simulated roles only. No authentication or dispatch. Returning home clears this session.',
           )}
         </span>
-        <a href="?model=circle">{t("従来のHACI Circleを開く", "Open the original HACI Circle")}</a>
+        {import.meta.env.MODE !== 'external-demo' && <a href="?model=circle">{t("従来のHACI Circleを開く", "Open the original HACI Circle")}</a>}
       </footer>
       </Surface>
       {guided && <PlaybackDock lang={lang} onLocate={locate} retryTarget={missing === index} index={index} duration={delay} playing={!paused && !stopped}
-        titles={frames.map(([key, actor, , , route, cycle]) => (cycle ? 'D' + cycle * 14 + ' · ' : '') +
+        titles={frames.map(([key, actor, , , route, cycle]) => (cycle ? dayLabel(cycle * 14) + ' · ' : '') +
           t(...names[route ?? key]) + ' · ' + t(...actors[actor]))}
         onSpeed={setDelay} onJump={next => { pause(true); step(next); }} onPause={() => pause(true)}
         onPlay={() => { if (stopped) step(0); setMissing(undefined); pause(false); }}

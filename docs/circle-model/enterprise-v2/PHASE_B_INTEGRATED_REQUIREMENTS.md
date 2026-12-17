@@ -4,6 +4,8 @@
 
 ## 0. 適用順・資料
 本書はPhase Bの統合仕様。Aの完成UI・既存ドメイン制約を保存し、Bのフロー、期間、観測、面談生成について旧案と差があれば本書を優先する。旧資料の目的・権限・同意・外部持出・根拠制約は維持する。
+- [企業版v2.4 外部体験版の要件・設計判断（2026-12-17）](EXTERNAL_REVIEW_2026-12-17.md) — 製品・図の名称、配信版3の配置復元、読みやすさ、匿名での受入条件。
+- [企業版v2.4 音声レビュー追加要件（2026-12-17）](VOICE_REVIEW_REQUIREMENTS_2026-12-17.md) — 図名・同心円・見出し・日数表記の決定と受入条件。開発引継ぎ時点。
 - [従来の企業内ケース要件](ENTERPRISE_CASE_REQUIREMENTS.md)・[デザイン](DESIGN_SYSTEM.md)・[データ契約](DATA_CONTRACT.md)・[評価・再目標化詳細](MILESTONE_REFRAMING_SPEC.md)
 - [Phase A受入記録](../reports/phase-a-v1.1.md)
 - [Phase Bデータ契約・権限・指標](PHASE_B_DATA_AND_METRICS.md)

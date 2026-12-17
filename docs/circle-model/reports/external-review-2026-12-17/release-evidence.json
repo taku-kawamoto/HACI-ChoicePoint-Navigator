@@ -1,0 +1,463 @@
+{
+  "site": "https://weave-circle-v24-review.dappledlime.chatgpt.site/app/?model=enterprise",
+  "runStartedUTC": "2026-12-17T13:26:01.562Z",
+  "sessions": [
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "width": 390,
+      "lang": "ja",
+      "mode": "manual",
+      "steps": [
+        "language entry",
+        "mode selection",
+        "choose fictional case",
+        "prepare employee request",
+        "grant; withdraw; coordinator loses access",
+        "employee grants again; coordinator submits workplace offer",
+        "role-projected circle",
+        "meeting before/after; dual confirmation and approval",
+        "plan",
+        "finish and read record"
+      ],
+      "errors": [],
+      "initialCookies": 0,
+      "httpStatus": 200,
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "width": 390,
+      "lang": "ja",
+      "mode": "auto",
+      "steps": [
+        "language entry",
+        "mode selection",
+        "real timer advanced; pause",
+        "circle",
+        "Day42 graph",
+        "explicit finish"
+      ],
+      "errors": [],
+      "initialCookies": 0,
+      "httpStatus": 200,
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "width": 390,
+      "lang": "en",
+      "mode": "manual",
+      "steps": [
+        "language entry",
+        "mode selection",
+        "choose fictional case",
+        "prepare employee request",
+        "grant; withdraw; coordinator loses access",
+        "employee grants again; coordinator submits workplace offer",
+        "role-projected circle",
+        "meeting before/after; dual confirmation and approval",
+        "plan",
+        "finish and read record"
+      ],
+      "errors": [],
+      "initialCookies": 0,
+      "httpStatus": 200,
+      "ok": true
+    },
+    {
+      "engine": "webkit",
+      "browser": "27.2",
+      "width": 390,
+      "lang": "en",
+      "mode": "auto",
+      "steps": [
+        "language entry",
+        "mode selection",
+        "real timer advanced; pause",
+        "circle",
+        "Day42 graph",
+        "explicit finish"
+      ],
+      "errors": [],
+      "initialCookies": 0,
+      "httpStatus": 200,
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "browser": "160.0.8195.19",
+      "width": 1440,
+      "lang": "ja",
+      "mode": "manual",
+      "steps": [
+        "language entry",
+        "mode selection",
+        "choose fictional case",
+        "prepare employee request",
+        "grant; withdraw; coordinator loses access",
+        "employee grants again; coordinator submits workplace offer",
+        "role-projected circle",
+        "meeting before/after; dual confirmation and approval",
+        "plan",
+        "finish and read record"
+      ],
+      "errors": [],
+      "initialCookies": 0,
+      "httpStatus": 200,
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "browser": "160.0.8195.19",
+      "width": 1440,
+      "lang": "ja",
+      "mode": "auto",
+      "steps": [
+        "language entry",
+        "mode selection",
+        "real timer advanced; pause",
+        "circle",
+        "Day42 graph",
+        "explicit finish"
+      ],
+      "errors": [],
+      "initialCookies": 0,
+      "httpStatus": 200,
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "browser": "160.0.8195.19",
+      "width": 1440,
+      "lang": "en",
+      "mode": "manual",
+      "steps": [
+        "language entry",
+        "mode selection",
+        "choose fictional case",
+        "prepare employee request",
+        "grant; withdraw; coordinator loses access",
+        "employee grants again; coordinator submits workplace offer",
+        "role-projected circle",
+        "meeting before/after; dual confirmation and approval",
+        "plan",
+        "finish and read record"
+      ],
+      "errors": [],
+      "initialCookies": 0,
+      "httpStatus": 200,
+      "ok": true
+    },
+    {
+      "engine": "chromium",
+      "browser": "160.0.8195.19",
+      "width": 1440,
+      "lang": "en",
+      "mode": "auto",
+      "steps": [
+        "language entry",
+        "mode selection",
+        "real timer advanced; pause",
+        "circle",
+        "Day42 graph",
+        "explicit finish"
+      ],
+      "errors": [],
+      "initialCookies": 0,
+      "httpStatus": 200,
+      "ok": true
+    }
+  ],
+  "packagedFileCount": 11,
+  "excludedMaterialChecks": {
+    "audit_reconciliation_body": {
+      "unique_original_values_tested": 6,
+      "matching_package_files": 0
+    },
+    "fixture_authorship_notes": {
+      "unique_original_values_tested": 7,
+      "matching_package_files": 0
+    },
+    "prototype_editorial_text": {
+      "unique_original_values_tested": 12,
+      "matching_package_files": 0
+    },
+    "prototype_internal_refs": {
+      "unique_original_values_tested": 6,
+      "matching_package_files": 0
+    },
+    "research_review_notes": {
+      "unique_original_values_tested": 144,
+      "matching_package_files": 0
+    },
+    "research_source_locators": {
+      "unique_original_values_tested": 42,
+      "matching_package_files": 0
+    },
+    "research_source_metadata": {
+      "unique_original_values_tested": 63,
+      "matching_package_files": 0
+    },
+    "internal_field_names": {
+      "unique_original_values_tested": 9,
+      "matching_package_files": 0
+    },
+    "secret_and_local_path_markers": {
+      "unique_original_values_tested": 8,
+      "matching_package_files": 0
+    }
+  },
+  "assets": [
+    {
+      "path": "app/assets/BIZUDPGothic-Regular-BstmBFSx.js",
+      "bytes": 6226303,
+      "sha256": "df96e39cced7715baf39772cf0aabad7bd23a1012022f38a67330dad39106a9e"
+    },
+    {
+      "path": "app/assets/index-Bk9-ONbO.css",
+      "bytes": 83043,
+      "sha256": "0204330bd14595c68519afaa20d7743b83b426ea26200384eae0f7626f2de27c"
+    },
+    {
+      "path": "app/assets/index-_P49eV_w.js",
+      "bytes": 703184,
+      "sha256": "e3f02d3b896e63d9c9c5b525f8d3b749a9d3295d857f4a87c5f37063ae9498d0"
+    },
+    {
+      "path": "app/assets/learningPdf-Biha7Dzr.js",
+      "bytes": 1586774,
+      "sha256": "4fe4247b7c88b8e6c6c06fa6aab75d323956bb3632bcee20a434dbf22187674d"
+    },
+    {
+      "path": "app/index.html",
+      "bytes": 605,
+      "sha256": "554527fffb58c1be0d89c0b5e91fe2f934eebfb251de4a64f8e001a71a1e060e"
+    },
+    {
+      "path": "app/licenses/BIZUDPGothic-OFL.txt",
+      "bytes": 4407,
+      "sha256": "2b5ec1d32c0bc3f76d8cab11ecb65f9d9d43801ce124a7ec2b2e3061e8f4e9ea"
+    },
+    {
+      "path": "app/licenses/dependencies.md",
+      "bytes": 9739,
+      "sha256": "0714bd13d66e9146236457bfa7a597c510d8cea7cf87a2a0a97017fe70210395"
+    },
+    {
+      "path": "app/licenses/fontkit-MIT.txt",
+      "bytes": 1077,
+      "sha256": "cf22b8198f0886a8d4626121579114f23141070e1fceab02ab3c1c361e163440"
+    },
+    {
+      "path": "app/licenses/pdf-lib-MIT.txt",
+      "bytes": 1070,
+      "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb"
+    },
+    {
+      "path": "index.html",
+      "bytes": 408,
+      "sha256": "f53d126eb505889daaff8fc8d80d24f9ceef54ddb3e1af9e9b3734e67441f891"
+    },
+    {
+      "path": "robots.txt",
+      "bytes": 62,
+      "sha256": "2488b0c86e3754dda46c0102660019a08c6c8ed88269b1871c12b5b2ea322d0f"
+    }
+  ],
+  "archiveSHA256": "c4916554375733ae524cfe1d870b7793d17519fc1119b7e63bb4ae8ef621e4c6",
+  "pdfs": [
+    {
+      "engine": "webkit",
+      "lang": "ja",
+      "width": 390,
+      "downloads": [
+        {
+          "role": "O",
+          "name": "HACI-Circle-workplace-learning-v2.4-ja.pdf",
+          "pages": 1,
+          "size": {
+            "width": 960,
+            "height": 540
+          },
+          "bytes": 226368,
+          "sha256": "037ef08b63a1a981583b2471479e96255ba4b9a1cfdd7bd2eb81436bfbdd795e"
+        },
+        {
+          "role": "W",
+          "name": "HACI-Circle-worker-learning-v2.4-ja.pdf",
+          "pages": 1,
+          "size": {
+            "width": 960,
+            "height": 540
+          },
+          "bytes": 225891,
+          "sha256": "a72f917aaf8ee6132071467609610f3e96c662c437e5c4bfa6f23a8ce80f925a"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "lang": "en",
+      "width": 390,
+      "downloads": [
+        {
+          "role": "O",
+          "name": "HACI-Circle-workplace-learning-v2.4-en.pdf",
+          "pages": 1,
+          "size": {
+            "width": 960,
+            "height": 540
+          },
+          "bytes": 226688,
+          "sha256": "e4d3127f881e2e24096972a13199e9078a136db21d63c3f59a5c9a4bcced92cf"
+        },
+        {
+          "role": "W",
+          "name": "HACI-Circle-worker-learning-v2.4-en.pdf",
+          "pages": 1,
+          "size": {
+            "width": 960,
+            "height": 540
+          },
+          "bytes": 226221,
+          "sha256": "31f3c02039be8e85a15ae30f6ff77295f7a0e2fd08e917c8bbbfab2bf69a167b"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "lang": "ja",
+      "width": 1440,
+      "downloads": [
+        {
+          "role": "O",
+          "name": "HACI-Circle-workplace-learning-v2.4-ja.pdf",
+          "pages": 1,
+          "size": {
+            "width": 960,
+            "height": 540
+          },
+          "bytes": 226368,
+          "sha256": "037ef08b63a1a981583b2471479e96255ba4b9a1cfdd7bd2eb81436bfbdd795e"
+        },
+        {
+          "role": "W",
+          "name": "HACI-Circle-worker-learning-v2.4-ja.pdf",
+          "pages": 1,
+          "size": {
+            "width": 960,
+            "height": 540
+          },
+          "bytes": 225891,
+          "sha256": "a72f917aaf8ee6132071467609610f3e96c662c437e5c4bfa6f23a8ce80f925a"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "lang": "en",
+      "width": 1440,
+      "downloads": [
+        {
+          "role": "O",
+          "name": "HACI-Circle-workplace-learning-v2.4-en.pdf",
+          "pages": 1,
+          "size": {
+            "width": 960,
+            "height": 540
+          },
+          "bytes": 226688,
+          "sha256": "e4d3127f881e2e24096972a13199e9078a136db21d63c3f59a5c9a4bcced92cf"
+        },
+        {
+          "role": "W",
+          "name": "HACI-Circle-worker-learning-v2.4-en.pdf",
+          "pages": 1,
+          "size": {
+            "width": 960,
+            "height": 540
+          },
+          "bytes": 226221,
+          "sha256": "31f3c02039be8e85a15ae30f6ff77295f7a0e2fd08e917c8bbbfab2bf69a167b"
+        }
+      ]
+    }
+  ],
+  "deployment": {
+    "status": "succeeded",
+    "url": "https://weave-circle-v24-review.dappledlime.chatgpt.site",
+    "updatedUTC": "2026-12-17T13:25:31.639681+00:00",
+    "audience": "public"
+  },
+  "screenshots": {
+    "date": "2026-12-17T13:26:07.089Z",
+    "browser": "160.0.8195.19",
+    "base": "https://weave-circle-v24-review.dappledlime.chatgpt.site/app",
+    "checks": [
+      {
+        "scene": 5,
+        "width": 390,
+        "phase": "after",
+        "file": "scene-05-390-after.png",
+        "selected": "5 · 話し合いで確認したいこと · 本人",
+        "overflow": 0,
+        "fontScale": 1
+      },
+      {
+        "scene": 6,
+        "width": 390,
+        "phase": "after",
+        "file": "scene-06-390-after.png",
+        "selected": "6 · 話し合いの前後で変わったこと · 本人",
+        "overflow": 0,
+        "fontScale": 1,
+        "detail": "scene-06-390-after-detail.png"
+      },
+      {
+        "scene": 7,
+        "width": 390,
+        "phase": "after",
+        "file": "scene-07-390-after.png",
+        "selected": "7 · 本人と職場の目的を見比べる · 職場の調整担当",
+        "overflow": 0,
+        "fontScale": 1
+      },
+      {
+        "scene": 5,
+        "width": 1440,
+        "phase": "after",
+        "file": "scene-05-1440-after.png",
+        "selected": "5 · 話し合いで確認したいこと · 本人",
+        "overflow": 0,
+        "fontScale": 1
+      },
+      {
+        "scene": 6,
+        "width": 1440,
+        "phase": "after",
+        "file": "scene-06-1440-after.png",
+        "selected": "6 · 話し合いの前後で変わったこと · 本人",
+        "overflow": 0,
+        "fontScale": 1
+      },
+      {
+        "scene": 7,
+        "width": 1440,
+        "phase": "after",
+        "file": "scene-07-1440-after.png",
+        "selected": "7 · 本人と職場の目的を見比べる · 職場の調整担当",
+        "overflow": 0,
+        "fontScale": 1
+      }
+    ]
+  },
+  "regression": {
+    "unit": 293,
+    "chromium_e2e": 188,
+    "targeted_chromium_webkit": 20,
+    "github_ci": "not run for this Sites deployment"
+  }
+}

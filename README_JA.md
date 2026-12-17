@@ -2,6 +2,8 @@
 
 [Webデモを開く](https://taku-kawamoto.github.io/HACI-ChoicePoint-Navigator/) · [English README](README.md) · [日本語の構想](docs/HACI_Concept_Overview_JA.md) · [English concept](docs/HACI_Concept_Overview_EN.md) · [3分間デモ](docs/demo.md)
 
+**企業版 v2.4** · [HACI Circle をログインなしで体験する](https://weave-circle-v24-review.dappledlime.chatgpt.site/app/?model=enterprise) · [比較画像と検証結果](docs/circle-model/reports/external-review-2026-12-17/README.md)
+
 産業保健師は既に、面談や支援、職場との調整、介入後の確認を担っています。HACIが調べたいのは、必要と確認した業務調整がどの条件なら部署で実行され、本人が次の選択をできるかです。
 
 ベティ・ニューマンのシステムモデルを手がかりに、本人、対人関係、仕事と組織の条件を一緒に考えます。AIによる継続フォローでは、合意内容と実績を照らし、次に確かめることを整理する役割を想定しています。本人が希望すれば、学びと仕事を続けられる条件を一緒に整える。HACIは、そのための意思決定を架空ケースで試す研究プロトタイプです。 [設計背景と評価計画](docs/why.md#日本語)

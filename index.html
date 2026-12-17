@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090b10" />
   <title>HACI — Choice Point Navigator</title>
+  <script>
+    if (new URLSearchParams(location.search).get('model') === 'enterprise') {
+      document.title = 'HACI Circle · Powered by CAVAM';
+    }
+  </script>
 </head>
 <body>
   <div id="root"></div>

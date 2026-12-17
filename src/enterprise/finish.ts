@@ -152,8 +152,8 @@ function summarizeFollowup(lang: Language, role: Side, timeline: Timeline, summa
   }
   const checkpoint = timeline.checkpoints.at(-1);
   if (role === 'O' && checkpoint?.actor === 'O') {
-    summary.done.push(t('D30の履行確認状況を記録', 'Recorded D30 delivery-check status'));
-    if (checkpoint.unresolved.trim()) summary.open.push('D30 · ' + checkpoint.unresolved);
-    if (checkpoint.result === 'deferred') summary.held.push(t('D30の履行確認を保留', 'D30 delivery check deferred'));
+    summary.done.push(t('Day30の履行確認状況を記録', 'Recorded Day30 delivery-check status'));
+    if (checkpoint.unresolved.trim()) summary.open.push('Day30 · ' + checkpoint.unresolved);
+    if (checkpoint.result === 'deferred') summary.held.push(t('Day30の履行確認を保留', 'Day30 delivery check deferred'));
   }
 }

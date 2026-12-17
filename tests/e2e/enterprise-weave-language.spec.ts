@@ -15,6 +15,18 @@ const names = {
  },
 };
 
+test('The enterprise tab has its product title before the application starts', async ({ page }) => {
+  await page.route('**/*', route => route.request().resourceType() === 'script'
+    ? route.abort()
+    : route.continue());
+  await page.goto('/?model=enterprise');
+  await expect(page).toHaveTitle('HACI Circle · Powered by CAVAM');
+  await expect(page.locator('#root')).toBeEmpty();
+
+  await page.goto('/');
+  await expect(page).toHaveTitle('HACI — Choice Point Navigator');
+});
+
 for (const lang of ['ja','en'] as const) {
  test('TPO-AT02/03/04/05/16 · product circle, optional journey and three fictional introductions · '+lang,async({page})=>{
   const copy=names[lang], id=(key:string)=>page.getByTestId('pb-'+key);

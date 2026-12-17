@@ -80,6 +80,16 @@ for (const lang of ['ja', 'en'] as const) {
     for (let i = 1; i <= 15; i++) {
       await page.clock.runFor(7000);
       await expect(menu).toHaveValue(String(i));
+      if (i === 6) {
+        const figure = page.getByTestId('circle-figure');
+        await expect(figure.locator('figcaption')).toBeInViewport({ratio:.98});
+        const labels = figure.locator('.circle-cell:visible .circle-mobile-ring');
+        await expect(labels).toHaveCount(5);
+        await expect(labels.nth(0)).toBeInViewport({ratio:.98});
+        await expect(labels.nth(1)).toBeInViewport({ratio:.98});
+        await expect(figure.getByTestId('circle-purpose').locator('span')).toBeInViewport({ratio:.98});
+        await expect(demo).toHaveAttribute('data-status','running');
+      }
     }
     await expect(demo).toHaveAttribute('data-stage','timeline');
     await expect(id('trend-actions')).toBeInViewport({ratio:0.9});

@@ -30,6 +30,9 @@ jobs:
       - run: npm ci
       - run: npm run test
       - run: npm run build
+      - name: Build the external enterprise demo
+        if: github.ref == 'refs/heads/alter/circle-model'
+        run: npm run build:enterprise-site
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e -- --workers=1
         env:

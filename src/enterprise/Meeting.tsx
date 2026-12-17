@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { keywords } from '../circle/keywords';
 import { requestName, scenario } from './scenarios';
 import { NumberedCircle } from '../circle/CircleDiagram';
+import { GoldenCircle } from './GoldenCircle';
 import type { Pair } from '../circle/circleReading';
 import { translation, type Copy } from '../circle/text';
 import {
@@ -162,6 +163,7 @@ export function CircleView({ s, role, go, guided }: Props) {
     <>
       {!guided && <OperationStatus t={t} state="readonly">{t('番号を選ぶと、この版の根拠と条件を閲覧できます。', 'Select a number to inspect the evidence and terms recorded for this revision.')}</OperationStatus>}
       <NumberedCircle
+        illustration={{ title: t('HACIゴールデンサークル', 'HACI Golden Circle'), rings: <GoldenCircle /> }}
         lang={s.lang}
         version={'v' + p.revision}
         initialSide={role === 'O' ? 'organization' : 'worker'}
@@ -346,10 +348,10 @@ export function AgendaView(props: Props) {
       <section className="pb-panel" data-testid="pb-agenda" data-guide-agenda={p.stage}>
         {agenda(s, role).map(({ kind, wording, items }, i) => (
           <div className="pb-agenda-row" data-testid={'pb-agenda-' + kind} key={kind}>
-            <div className="pb-agenda-heading">
+            <h3 className="pb-agenda-heading">
               <span className="pb-no">0{i + 1}</span>
               <strong>{t(...agendaLabels[kind])}</strong>
-            </div>
+            </h3>
             <div className="pb-agenda-body">
               <p>{wording}</p>
               {p.meeting?.results[kind] && <p>{t('面談で記録した結果', 'Recorded meeting outcome')} · {t(...results[p.meeting.results[kind]])}</p>}
@@ -450,13 +452,13 @@ function SnapshotText({ p, s }: { p: Snapshot; s: Case }) {
       <span className="pb-tag">
         {p.stage === 'pre' ? t('面談前', 'Before') : t('経路選択後', 'After')}
       </span>
-      <h3>{p.shared}</h3>
+      <h3 className="pb-snapshot-purpose">{p.shared}</h3>
       {p.offers.map((o) => (
         <div key={o.id} className="pb-line">
-          <strong>
+          <h4 className="pb-reading-title">
             {requestName(s.template, o.id, s.lang)}{' '}
             · {t(...intent[o.intent])}
-          </strong>
+          </h4>
           <p>
             {o.action} · {o.owner} · {o.due} · {o.duration || '—'}
           </p>

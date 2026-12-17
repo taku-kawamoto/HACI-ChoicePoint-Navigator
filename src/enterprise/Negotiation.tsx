@@ -244,7 +244,7 @@ export function Comparison({ s }: { s: Case }) {
       <div className="pb-grid">
         {(['before', 'after'] as const).map((k) => (
           <article key={k}>
-            <h3>{k === 'before' ? t('調整前', 'Before') : t('調整案を検討した後', 'After')}</h3>
+            <h3 className="pb-reading-title">{k === 'before' ? t('調整前', 'Before') : t('調整案を検討した後', 'After')}</h3>
             <p>{p[k]}</p>
             {!!p.dialogue && (
               <details>

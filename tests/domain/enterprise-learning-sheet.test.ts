@@ -149,7 +149,7 @@ describe('FINAL-AT03/05/07–13 · learning sheet boundaries', () => {
     const guided = projectLearningSheet({ ...input, demonstrationEnded: true })!.sheet;
     expect(guided.closure).toContain('Fictional demo ended');
     expect(projectLearningSheet(input)!.sheet.closure).not.toContain('demo');
-    expect(guided.activity.find((l) => l.label === 'Differences between reports')?.text).toMatch(/D56.*2.*3/);
+    expect(guided.activity.find((l) => l.label === 'Differences between reports')?.text).toMatch(/Day56.*2.*3/);
     const t = input.timeline!,
       peer = t.cycles[3].goals.find((g) => g.key === 'slot')!.observations.W.at(-1)!;
     expect(
@@ -157,7 +157,7 @@ describe('FINAL-AT03/05/07–13 · learning sheet boundaries', () => {
         ...input,
         timeline: shareObservation(t, 4, 'W', 'slot', peer.id, false),
       })!.sheet.activity.find((l) => l.label === 'Differences between reports')?.text,
-    ).not.toMatch(/D56/);
+    ).not.toMatch(/D(?:ay)?56/);
   });
   it('keeps unshared choice and consultation closures private without minting a completed process', () => {
     const s = newCase('UC-013', 'en');

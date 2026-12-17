@@ -37,7 +37,7 @@ function Dashboard({ lang, release }: { lang: Language; release?: D4Release }) {
     <div className="pb-measures">
       {metrics.map(({ id, name, unit, definition, result }) =>
         <article key={id} data-testid={'pb-metric-' + id}>
-          <h3>{name}</h3>
+          <h3 className="pb-reading-title">{name}</h3>
           {result ? <>
             <p className="pb-metric-value">{result.value}<span>{unit}</span></p>
             <p className="pb-muted">{result.numerator === null

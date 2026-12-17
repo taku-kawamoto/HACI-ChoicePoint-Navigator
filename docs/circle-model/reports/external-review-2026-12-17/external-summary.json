@@ -1,0 +1,24 @@
+{
+  "success": 8,
+  "initial_cookie_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "origins": [
+    "https://weave-circle-v24-review.dappledlime.chatgpt.site"
+  ],
+  "main_request_counts": {
+    "app_static_load GET": 24,
+    "hosting_browser_check GET": 16,
+    "hosting_browser_check POST": 8
+  },
+  "js_errors": 0,
+  "role_sheet_pdf_downloads": 8,
+  "devices": "WebKit emulator 390 \u00d7 844; Chromium 1440 \u00d7 900, both Japanese and English. No real phone or first-time human tested."
+}
